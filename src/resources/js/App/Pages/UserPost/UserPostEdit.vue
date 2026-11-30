@@ -7,16 +7,14 @@ import MyPostsLayout from '@/App/Layouts/MyPostsLayout.vue';
 const props = defineProps({
   authUser: { type: Object, default: null },
   post: { type: Object, default: null },
-  statuses: { type: Array, default: [] },
-  previousUrl: { type: String, default: null },
-  errors: { type: Object, default: {} },
+  availableTags: { type: Array, required: true },
+  statuses: { type: Array, default: () => [] },
+  listQuery: { type: Object, default: () => ({}) },
+  errors: { type: Object, default: () => ({}) },
 });
 
-const submit = async (form) => {
-  form.post(route('user.post.update', { id: props.post.id, redirect: props.previousUrl }), {
-    onFinish: (res) => {
-    },
-  });
+const submit = (form) => {
+  form.post(route('user.post.update', { id: props.post.id, ...props.listQuery }), { preserveScroll: 'errors' });
 };
 </script>
 
@@ -32,9 +30,10 @@ const submit = async (form) => {
     </Head>
 
     <post-form
-      :auth-user="authUser"
       :post="post"
+      :list-query="listQuery"
       :statuses="statuses"
+      :available-tags="availableTags"
       :errors="errors"
       @submit="submit"
     />

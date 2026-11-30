@@ -20,7 +20,7 @@ class PostService
      * @param int $paginateCount
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
      */
-    public function getPostPaginate(int $paginateCount): LengthAwarePaginator
+    public function getPostPaginate(int $paginateCount, array $tagIds = []): LengthAwarePaginator
     {
         $posts = Post::query()
             ->select([
@@ -35,11 +35,13 @@ class PostService
             ->with([
                 'user:id,name,avatar,rang_id',
                 'user.rang',
-                'status'
+                'status',
+                'tags',
             ])
             ->withCount(['views', 'comments' => function ($q) {
                 $q->where('is_show', true);
             }])
+            ->withAnyTag($tagIds)
             ->orderByDesc('updated_at')
             ->paginate($paginateCount);
 
@@ -63,7 +65,8 @@ class PostService
             ->with([
                 'user:id,name,avatar,rang_id',
                 'user.rang',
-                'status'
+                'status',
+                'tags',
             ])
             ->withCount(['views', 'comments' => function ($q) {
                 $q->where('is_show', true);

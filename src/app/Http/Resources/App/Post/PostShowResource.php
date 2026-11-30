@@ -19,6 +19,7 @@ class PostShowResource extends JsonResource
         $result = [
             'id' => $this->id,
             'title' => $this->title,
+            'tags' => $this->tags,
             'content' => $this->content,
             'user' => UserResource::make($this->user),
             'status' => $this->status,

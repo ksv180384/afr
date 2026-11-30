@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin\Post;
 
 use App\Helpers\Helper;
+use App\Models\Post\PostTag;
+use App\Http\Requests\Post\PostListRequest;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Post\UpdatePostStatusRequest;
 use App\Http\Requests\Post\UpdatePostRequest;
@@ -21,16 +23,18 @@ class PostController extends Controller
      * @param PostStatusService $postStatusService
      * @return \Inertia\Response
      */
-    public function index(PostService $postService, PostStatusService $postStatusService): Response
+    public function index(PostListRequest $request, PostService $postService, PostStatusService $postStatusService): Response
     {
         $authUser = Helper::getUserData();
-        $posts = $postService->getPostPaginate(PostService::POSTS_PAGINATE);
+        $posts = $postService->getPostPaginate(PostService::POSTS_PAGINATE, $request->tagIds());
         $postStatuses = $postStatusService->getPostStatuses();
 
         return Inertia::render('Post/Posts', [
             'authUser' => $authUser,
             'postStatuses' => $postStatuses,
             'posts' => PostResource::collection($posts->items()),
+            'availableTags' => PostTag::catalog(),
+            'selectedTags' => $request->tagIds(),
             'paginate' => PaginateResource::make($posts),
         ]);
     }

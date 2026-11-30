@@ -20,7 +20,7 @@ class OldToNewUserConfigSeeder extends Seeder
 
         //
         $users_configs = DB::connection('mysql2')->table('users_conf')
-            ->select('conf_id_user', 'conf_jour_naissance', 'conf_annee_naissance')->get();
+            ->select('conf_id_user')->get();
 
 
         DB::connection('mysql');
@@ -28,8 +28,6 @@ class OldToNewUserConfigSeeder extends Seeder
 
             \App\Models\User\UserConfig::create([
                 'user_id' => $item->conf_id_user,
-                'day_birthday' => $item->conf_jour_naissance == 'on' ? true : false,
-                'yar_birthday' => $item->conf_annee_naissance == 'on' ? true : false,
                 'email' => 1,
                 'facebook' => 1,
                 'skype' => 1,

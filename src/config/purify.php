@@ -39,6 +39,16 @@ return [
 
     'configs' => [
 
+        'post' => [
+            'Core.Encoding' => 'utf-8',
+            'HTML.Doctype' => 'HTML 4.01 Transitional',
+            'HTML.Allowed' => 'p[style],br,h1[style],h2[style],h3[style],h4[style],h5[style],h6[style],strong,b,em,i,s,del,u,mark,code,pre,hr,span[style],blockquote,ul,ol[start],li,a[href|title],img[src|alt|title|width|height|style],table[class|style],thead,tbody,tr,th[colspan|rowspan],td[colspan|rowspan]',
+            'Attr.AllowedClasses' => ['w-full', 'table-border'],
+            'CSS.AllowedProperties' => ['font-size', 'color', 'text-align', 'text-decoration', 'background-color', 'width', 'min-width', 'margin', 'margin-left', 'margin-right'],
+            'URI.AllowedSchemes' => ['http' => true, 'https' => true, 'mailto' => true],
+            'AutoFormat.RemoveEmpty' => false,
+        ],
+
         'default' => [
             'Core.Encoding' => 'utf-8',
             'HTML.Doctype' => 'HTML 4.01 Transitional',

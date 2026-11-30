@@ -4,7 +4,6 @@ namespace App\Models\User;
 
 use App\Models\Player\PlayerSongs;
 use App\Notifications\ResetPasswordNotification;
-use Carbon\Carbon;
 use Database\Factories\User\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -30,10 +29,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'password',
         'avatar',
         'gender_id',
-        'birthday',
         'info',
         'signature',
-        'residence',
         'rang_id',
         'admin',
         'confirm_token',
@@ -42,13 +39,12 @@ class User extends Authenticatable implements MustVerifyEmail
     ];
 
     protected $hidden = [
-        'password', 'remember_token',
+        'password', 'remember_token', 'birthday', 'residence',
     ];
 
 
     protected $casts = [
         'email_verified_at' => 'datetime:d.m.Y H:i:s',
-        'birthday' => 'date:Y-m-d',
     ];
 
     protected $appends = [
@@ -107,13 +103,6 @@ class User extends Authenticatable implements MustVerifyEmail
         return Storage::url($this->getAvatarDir() . $fileName);
     }
 
-//    public function setBirthdayAttribute($birthday)
-//    {
-//        $birthday = Carbon::parse($birthday)->format('Y-m-d H:i:s');
-//        return $birthday;
-//    }
-
-
     /**
      * Проверяем подтвердил ли пользователь емаил
      * @return bool
@@ -161,8 +150,6 @@ class User extends Authenticatable implements MustVerifyEmail
 
             UserConfig::create([
                 'user_id' => $user->id,
-                'day_birthday' => 0,
-                'yar_birthday' => 0,
                 'email' => $configsView->id,
                 'facebook' => $configsView->id,
                 'skype' => $configsView->id,

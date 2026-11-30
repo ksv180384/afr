@@ -87,6 +87,12 @@ const toggleOptionsList = () => {
   activeItemBounding.min_width=rect.width+8+'px';
   activeItemBounding.left=rect.left-(parent?.getBoundingClientRect().left ?? 0)-4+'px';
 };
+const chooseNative = event => {
+  const value = event.target.value;
+  model.value = value;
+  emits('change', value);
+};
+
 const clickSelectOption = event => {
   const option=event.target.closest('[data-option]');
   if (!option || option.disabled || blocked.value) return;
@@ -114,7 +120,7 @@ if (!props.native || props.searchable) useClickOutside(refOptionsList,() => prop
       </Teleport>
     </div>
     <div v-else-if="native" class="afr-native-select">
-      <select :id="id" :name="name" :aria-label="ariaLabel" :disabled="blocked" :value="model" @change="model=$event.target.value; emits('change',model)"><slot /></select>
+      <select :id="id" :name="name" :aria-label="ariaLabel" :disabled="blocked" :value="model" @change="chooseNative"><slot /></select>
       <svg class="afr-native-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 8 4 4 4-4" /></svg>
     </div>
     <div v-else :class="{flex:slots.prepend}">

@@ -13,7 +13,7 @@ class UserInfo extends Model
 
     public $timestamps = false;
 
-    protected $hidden = ['skype'];
+    protected $hidden = ['skype', 'whatsapp'];
 
     protected $fillable = [
         'user_id',
@@ -24,7 +24,6 @@ class UserInfo extends Model
         'mail',
         'odnoklassniki',
         'telegram',
-        'whatsapp',
         'viber',
         'instagram',
         'youtube',

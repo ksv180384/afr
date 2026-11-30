@@ -1,4 +1,5 @@
 <script setup>
+import PostTags from '@/App/Components/Post/PostTags.vue';
 import { Link } from '@inertiajs/vue3';
 import { Icon } from '@iconify/vue';
 
@@ -46,6 +47,7 @@ defineProps({
       </div>
     </header>
 
+    <post-tags :tags="post.tags" route-name="user.posts" :status="$page.props.query?.status" class="mb-3" />
     <div v-html="post.preview" class="post-content"></div>
 
     <div class="post-footer">
@@ -60,7 +62,7 @@ defineProps({
       </div>
       <div>
         <template v-if="currentUserId === post.user.id">
-          <Link :href="route('user.post.edit', { id: post.id })">
+          <Link :href="route('user.post.edit', { id: post.id, page: $page.props.query?.page, status: $page.props.query?.status, tags: $page.props.query?.tags })">
             <afr-button class="flex gap-2" size="small" title="Редактировать">
               <Icon icon="lucide:edit" width="18" height="18" /> Редактировать
             </afr-button>

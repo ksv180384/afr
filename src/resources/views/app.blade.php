@@ -33,7 +33,7 @@
     <meta inertia="twitter:title" name="twitter:title" content="{{ $seo['title'] }}" />
     <meta inertia="twitter:description" name="twitter:description" content="{{ $seo['description'] }}" />
     @if ($seo['jsonLd'])
-        <script inertia="jsonld" type="application/ld+json">{!! json_encode($seo['jsonLd'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+        <script inertia="jsonld" type="application/ld+json">{!! json_encode($seo['jsonLd'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
     @endif
 
     <!-- Fonts -->

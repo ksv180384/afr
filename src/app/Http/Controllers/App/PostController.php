@@ -3,12 +3,11 @@
 namespace App\Http\Controllers\App;
 
 use App\Helpers\Helper;
+use App\Models\Post\PostTag;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Post\CreatePostRequest;
-use App\Http\Requests\Post\UpdatePostRequest;
+use App\Http\Requests\Post\SavePostRequest;
 use App\Http\Resources\App\Post\PostShowResource;
 use App\Http\Resources\App\PostComment\PostShowCommentResource;
-use App\Models\Post\Post;
 use App\Services\App\Post\PostService;
 use App\Services\App\Post\PostStatusService;
 use App\Services\App\PostComment\PostCommentService;
@@ -42,17 +41,18 @@ class PostController extends Controller
         return Inertia::render('Post/PostCreate', [
             'authUser' => $authUser,
             'statuses' => $statuses,
+            'availableTags' => PostTag::catalog(),
         ]);
     }
 
     /**
-     * @param CreatePostRequest $request
+     * @param SavePostRequest $request
      * @param PostService $postService
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function store(CreatePostRequest $request, PostService $postService): RedirectResponse
+    public function store(SavePostRequest $request, PostService $postService): RedirectResponse
     {
-        $post = $postService->create($request->all());
+        $post = $postService->create($request->validated());
 
         SendTelegramLogJob::dispatch('Добавлен новый пост: ' . route('post.show', ['id' => $post->id]))->afterResponse();
 
@@ -65,30 +65,33 @@ class PostController extends Controller
      * @return Response
      *
      */
-    public function edit(int $id, PostStatusService $postStatusService): Response
+    public function edit(int $id, PostStatusService $postStatusService, PostService $postService): Response
     {
         $authUser = Helper::getUserData();
-        $post = Post::findOrFail($id);
+        $post = $postService->getOwnedPost($id);
         $statuses = $postStatusService->getCreatePostStatuses();
 
         return Inertia::render('Post/PostEdit', [
             'authUser' => $authUser,
             'statuses' => $statuses,
+            'availableTags' => PostTag::catalog(),
             'post' => PostShowResource::make($post),
         ]);
     }
 
     /**
      * @param int $id
-     * @param UpdatePostRequest $request
+     * @param SavePostRequest $request
      * @param PostService $postService
      * @return RedirectResponse
      */
-    public function update(int $id, UpdatePostRequest $request, PostService $postService): RedirectResponse
+    public function update(int $id, SavePostRequest $request, PostService $postService): RedirectResponse
     {
-        $post = $postService->update($id, $request->all());
+        $post = $postService->update($id, $request->validated());
 
-        SendTelegramLogJob::dispatch('Обновлен пост: ' . route('post.show', ['id' => $post->id]))->afterResponse();
+        if ($post->wasChanged(['title', 'content', 'status_id'])) {
+            SendTelegramLogJob::dispatch('Обновлен пост: ' . route('post.show', ['id' => $post->id]))->afterResponse();
+        }
 
         return Redirect::route('user.posts');
     }

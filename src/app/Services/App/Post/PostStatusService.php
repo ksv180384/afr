@@ -15,6 +15,7 @@ class PostStatusService
     {
         $postStatuses = PostStatus::query()
             ->where('for_create', true)
+            ->where('alias', '!=', PostStatus::LOCKED_ALIAS)
             ->get(['id', 'title', 'alias']);
 
         return $postStatuses;

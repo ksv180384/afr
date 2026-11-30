@@ -1,9 +1,13 @@
 <script setup>
+import PostFilters from '@/App/Components/Post/PostFilters.vue';
+import Pagination from '@/App/Components/Pagination/Pagination.vue';
 import DefaultLayout from '@/App/Layouts/DefaultLayout.vue';
 import AfrPostItem from '@/App/Components/Post/AfrPostItem.vue';
 import SeoHead from '@/App/Components/Seo/SeoHead.vue';
 
 const props = defineProps({
+  availableTags: { type: Array, required: true },
+  selectedTags: { type: Array, required: true },
   authUser: { type: Object, default: null },
   words: { type: Array, default: [] },
   proverb: { type: Object, default: {} },
@@ -34,12 +38,18 @@ const jsonLd = {
   />
 
   <div class="flex flex-col gap-1">
-    <template v-for="post in posts">
+    <post-filters feed :tags="availableTags" :selected="selectedTags" route-name="index" />
+    <template v-for="post in posts" :key="post.id">
       <afr-post-item
         :current-user-id="authUser?.id"
         :post="post"
       />
     </template>
+    <p v-if="selectedTags.length && !posts.length" class="rounded bg-sky-50 px-4 py-6 text-center text-slate-600">Постов с выбранными тегами пока нет.</p>
+    <div v-if="paginate.last_page > 1" class="flex justify-end">
+      <pagination route-name="index" :current-page="paginate.current_page" :last-page="paginate.last_page"
+        :total="paginate.total" :per-page="paginate.per_page" />
+    </div>
   </div>
 </default-layout>
 </template>

@@ -76,9 +76,7 @@ const mainFields = computed(() => [
   { label: 'Email', value: user.value.email },
   { label: 'Email подтвержден', value: user.value.email_verified_at },
   { label: 'Письмо подтверждения отправлено', value: user.value.send_verified_email_at },
-  { label: 'Дата рождения', value: user.value.birthday },
   { label: 'Пол', value: user.value.gender?.title },
-  { label: 'Место жительства', value: user.value.residence },
   { label: 'Ранг', value: user.value.rang?.title },
   { label: 'Alias ранга', value: user.value.rang?.alias },
   { label: 'Флаг admin', value: user.value.admin },
@@ -102,27 +100,22 @@ const contactFields = computed(() => [
   { label: 'VK', value: user.value.infos?.vk },
   { label: 'Одноклассники', value: user.value.infos?.odnoklassniki },
   { label: 'Telegram', value: user.value.infos?.telegram },
-  { label: 'WhatsApp', value: user.value.infos?.whatsapp },
   { label: 'Viber', value: user.value.infos?.viber },
   { label: 'Instagram', value: user.value.infos?.instagram },
   { label: 'YouTube', value: user.value.infos?.youtube },
 ]);
 
 const privacyFields = computed(() => [
-  { label: 'День рождения', value: user.value.config?.day_birthday },
-  { label: 'Год рождения', value: user.value.config?.yar_birthday },
   { label: 'Email', value: user.value.config?.email?.title },
   { label: 'Facebook', value: user.value.config?.facebook?.title },
   { label: 'Twitter', value: user.value.config?.twitter?.title },
   { label: 'VK', value: user.value.config?.vk?.title },
   { label: 'Одноклассники', value: user.value.config?.odnoklassniki?.title },
   { label: 'Telegram', value: user.value.config?.telegram?.title },
-  { label: 'WhatsApp', value: user.value.config?.whatsapp?.title },
   { label: 'Viber', value: user.value.config?.viber?.title },
   { label: 'Instagram', value: user.value.config?.instagram?.title },
   { label: 'YouTube', value: user.value.config?.youtube?.title },
   { label: 'О себе', value: user.value.config?.info?.title },
-  { label: 'Место жительства', value: user.value.config?.residence?.title },
   { label: 'Пол', value: user.value.config?.sex?.title },
 ]);
 </script>

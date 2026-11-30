@@ -9,6 +9,7 @@ const props = defineProps({
   width: { type: String, default: null },
   center: { type: Boolean, default: true },
   fullScreen: { type: Boolean, default: false },
+  scrollBody: { type: Boolean, default: false },
   classStyle: { type: String, default: '' },
 });
 const emit = defineEmits(['update:modelValue', 'open', 'opened', 'close', 'closed']);
@@ -27,11 +28,11 @@ watch([dialog, () => props.modelValue], ([element, visible]) => {
   if (!element || element.open === visible) return;
 
   if (!visible) {
-    element.close();
+    close();
     return;
   }
 
-  opener = document.activeElement;
+  opener = document.activeElement || document.body;
   pressedBackdrop = false;
   element.showModal();
   emit('open');
@@ -40,10 +41,15 @@ watch([dialog, () => props.modelValue], ([element, visible]) => {
   });
 }, { flush: 'post' });
 
-const close = () => dialog.value?.close();
+const close = () => {
+  if (!dialog.value?.open) return;
+  dialog.value.close();
+  // Restore focus before the next keystroke. The native close event is queued.
+  onClose();
+};
 
 const onClose = () => {
-  if (dialog.value?.open) return;
+  if (dialog.value?.open || !opener) return;
 
   opener?.focus({ preventScroll: true });
   opener = null;
@@ -60,7 +66,7 @@ const isBackdrop = (event) => {
 };
 
 onBeforeUnmount(() => {
-  if (dialog.value?.open) close();
+  if (dialog.value?.open) dialog.value.close();
 });
 </script>
 
@@ -69,7 +75,7 @@ onBeforeUnmount(() => {
     <dialog
       ref="dialog"
       class="afr-dialog mobile-dialog-sheet"
-      :class="[classStyle, { 'afr-dialog--top': !center, 'afr-dialog--full-screen': fullScreen }]"
+      :class="[classStyle, { 'afr-dialog--top': !center, 'afr-dialog--full-screen': fullScreen, 'afr-dialog--scroll': scrollBody }]"
       :style="{ '--dialog-width': width || '50rem' }"
       :aria-labelledby="$slots.header ? titleId : undefined"
       :aria-label="$slots.header ? undefined : 'Диалог'"
@@ -87,7 +93,8 @@ onBeforeUnmount(() => {
           <afr-close-btn class="dialog-close" size="large" @click="close" />
         </div>
         <div class="dialog-content">
-          <slot />
+          <div v-if="scrollBody" class="dialog-scroll"><slot /></div>
+          <slot v-else />
           <div v-if="$slots.footer" class="dialog-footer">
             <slot name="footer" />
           </div>
@@ -150,5 +157,18 @@ onBeforeUnmount(() => {
 
 .dialog-footer {
   @apply mt-4 border-t border-sky-100 pt-3;
+}
+
+.afr-dialog--scroll[open] { @apply flex flex-col overflow-hidden; }
+.afr-dialog--scroll .dialog-header, .afr-dialog--scroll .dialog-footer { @apply shrink-0; }
+.afr-dialog--scroll .dialog-content { @apply flex min-h-0 flex-col p-0; }
+.dialog-scroll {
+  @apply min-h-0 overflow-y-auto overscroll-contain py-4;
+  padding-inline: var(--dialog-padding-start) var(--dialog-padding-end);
+}
+.afr-dialog--scroll .dialog-footer {
+  @apply mt-0 bg-white pt-3;
+  padding-inline: var(--dialog-padding-start) var(--dialog-padding-end);
+  padding-bottom: max(.75rem, env(safe-area-inset-bottom, 0px));
 }
 </style>

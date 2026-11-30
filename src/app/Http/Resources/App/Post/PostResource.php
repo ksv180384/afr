@@ -18,6 +18,7 @@ class PostResource extends JsonResource
         $result = [
             'id' => $this->id,
             'title' => $this->title,
+            'tags' => $this->tags,
             'preview' => $this->preview,
             'user' => $this->user,
             'views_count' => $this->views_count,

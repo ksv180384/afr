@@ -23,39 +23,54 @@ test('profile page is displayed', function () {
     $response->assertOk();
 });
 
-test('legacy Skype details are omitted from profile pages and ignored on update', function () {
+test('retired profile details stay private and are ignored on update', function () {
     Proverb::query()->create(['text' => 'Bonjour', 'translation' => 'Привет']);
     $public = UserConfigsView::query()->create(['alias' => UserConfigsView::VSEM, 'title' => 'Всем']);
     $user = User::factory()->create();
-    $user->infos()->update(['skype' => 'legacy-name', 'telegram' => 'bonjour']);
-    $user->config()->update(['skype' => $public->id, 'telegram' => $public->id]);
+    $details = ['birthday' => '1990-01-15', 'residence' => 'Paris'];
+    $contacts = ['skype' => 'legacy-name', 'whatsapp' => '+33123456789'];
+    $visibility = [
+        'day_birthday' => true, 'yar_birthday' => true,
+        'skype' => $public->id, 'whatsapp' => $public->id, 'residence' => $public->id,
+    ];
+    $user->forceFill($details)->save();
+    $user->infos()->update([...$contacts, 'telegram' => 'bonjour']);
+    $user->config()->update([...$visibility, 'telegram' => $public->id]);
 
     $this->get(route('user.show', $user->id))->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->missing('user.skype')->where('user.telegram', 'bonjour'));
+        ->assertInertia(fn (Assert $page) => $page->where('user.telegram', 'bonjour')
+            ->missing('user.birthday')->missing('user.day_birthday')->missing('user.yar_birthday')
+            ->missing('user.residence')->missing('user.whatsapp')->missing('user.skype'));
 
+    $assertDetailsHidden = function (Assert $page) {
+        return $page->missing('user.birthday')->missing('user.residence')
+            ->missing('user.infos.skype')->missing('user.infos.whatsapp')
+            ->missing('user.config.day_birthday')->missing('user.config.yar_birthday')
+            ->missing('user.config.skype')->missing('user.config.whatsapp')->missing('user.config.residence');
+    };
     $this->actingAs($user)->get('/profile')->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->missing('user.infos.skype')->missing('user.config.skype')
-            ->where('user.infos.telegram', 'bonjour'));
+        ->assertInertia(fn (Assert $page) => $assertDetailsHidden($page)->where('user.infos.telegram', 'bonjour')
+            ->missing('auth.user.birthday')->missing('auth.user.residence')->missing('auth.user.infos.whatsapp'));
 
     $this->patch('/profile', [
         'name' => $user->name,
-        'day_birthday' => false,
-        'yar_birthday' => false,
         'telegram' => 'salut',
-        'skype' => 'ignored',
-        'view_skype' => $user->config->email,
+        'view_telegram' => $user->config->email,
+        'birthday' => '2000-03-04', 'residence' => 'Lyon',
+        'skype' => 'ignored', 'whatsapp' => '+33987654321',
+        'day_birthday' => false, 'yar_birthday' => false,
+        'view_skype' => $user->config->email, 'view_whatsapp' => $user->config->email,
+        'view_residence' => $user->config->email,
     ])->assertSessionHasNoErrors()->assertRedirect('/profile');
 
-    expect($user->infos()->first()->skype)->toBe('legacy-name')
-        ->and($user->infos()->first()->telegram)->toBe('salut')
-        ->and($user->config()->first()->skype)->toBe($public->id);
+    $this->assertDatabaseHas('users', ['id' => $user->id, ...$details]);
+    $this->assertDatabaseHas('user_infos', ['user_id' => $user->id, ...$contacts, 'telegram' => 'salut']);
+    $this->assertDatabaseHas('user_configs', ['user_id' => $user->id, ...$visibility, 'telegram' => $user->config->email]);
 
     $rank = Rang::query()->create(['alias' => 'administrator', 'title' => 'Администратор']);
     $admin = User::factory()->create(['rang_id' => $rank->id]);
-    $this->actingAs($admin)->get(route('admin.user.show', $user->id))
-        ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->missing('user.infos.skype')->missing('user.config.skype')
-            ->where('user.infos.telegram', 'salut'));
+    $this->actingAs($admin)->get(route('admin.user.show', $user->id))->assertOk()
+        ->assertInertia(fn (Assert $page) => $assertDetailsHidden($page)->where('user.infos.telegram', 'salut'));
 });
 
 test('profile information can be updated', function () {
@@ -63,11 +78,7 @@ test('profile information can be updated', function () {
 
     $response = $this
         ->actingAs($user)
-        ->patch('/profile', [
-            'name' => 'Test User',
-            'day_birthday' => false,
-            'yar_birthday' => false,
-        ]);
+        ->patch('/profile', ['name' => 'Test User']);
 
     $response
         ->assertSessionHasNoErrors()
@@ -83,11 +94,7 @@ test('email verification status is unchanged when the email address is unchanged
 
     $response = $this
         ->actingAs($user)
-        ->patch('/profile', [
-            'name' => 'Test User',
-            'day_birthday' => false,
-            'yar_birthday' => false,
-        ]);
+        ->patch('/profile', ['name' => 'Test User']);
 
     $response
         ->assertSessionHasNoErrors()
@@ -142,7 +149,7 @@ test('profile timezone is validated and saved without changing the selected lear
     $this->seed(LearningLevelSeeder::class);
     $user = User::factory()->create();
     $profile = LearningProfile::factory()->create(['user_id' => $user->id, 'current_level' => 'A1', 'revision' => 3]);
-    $input = ['name' => $user->name, 'day_birthday' => false, 'yar_birthday' => false];
+    $input = ['name' => $user->name];
     $this->actingAs($user)->patch('/profile', [...$input, 'timezone' => 'Europe/Paris'])
         ->assertSessionHasNoErrors()->assertRedirect('/profile');
     expect($user->fresh()->timezone)->toBe('Europe/Paris')
@@ -157,7 +164,7 @@ test('profile timezone is validated and saved without changing the selected lear
 test('saving the detected timezone initializes it for new practice sessions', function () {
     $this->seed(LearningLevelSeeder::class);
     $user = User::factory()->create();
-    $this->actingAs($user)->patch('/profile', ['name' => $user->name, 'day_birthday' => false, 'yar_birthday' => false, 'timezone' => 'Asia/Vladivostok'])
+    $this->actingAs($user)->patch('/profile', ['name' => $user->name, 'timezone' => 'Asia/Vladivostok'])
         ->assertSessionHasNoErrors();
     expect(app(\App\Services\Learning\AccountRunService::class)->profile($user))
         ->toMatchArray(['timezone' => 'Asia/Vladivostok', 'persisted' => false, 'current_level' => 'PRE_A1']);

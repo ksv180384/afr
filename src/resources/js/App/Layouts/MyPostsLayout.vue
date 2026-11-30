@@ -1,9 +1,17 @@
 <script setup>
-import menu from '@/App/Store/menuMyPosts.js';
+import { computed } from 'vue';
+import { usePage } from '@inertiajs/vue3';
+import items from '@/App/Store/menuMyPosts.js';
 
 import AfrHeader from '@/App/Components/Header/AfrHeader.vue';
 import AfrFooter from '@/App/Components/Footer/AfrFooter.vue';
 import AfrMenuSimple from '@/App/Components/Menu/MenuSimple/AfrMenuSimple.vue';
+
+const page = usePage();
+const menu = computed(() => items.map(item => ({
+  ...item,
+  params: { ...item.params, tags: page.props.query?.tags },
+})));
 
 const props = defineProps({
   authUser: { type: Object, default: null },
@@ -54,7 +62,7 @@ const props = defineProps({
 }
 
 .content-container{
-  @apply flex-1 flex flex-col gap-0.5 min-h-full bg-sky-50;
+  @apply min-w-0 flex-1 flex flex-col gap-0.5 min-h-full bg-sky-50;
 }
 
 .menu-header{

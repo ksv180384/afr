@@ -5,7 +5,9 @@ namespace App\Models\Post;
 use App\Models\PostComment\PostComment;
 use App\Models\User\User;
 use App\Traits\Filterable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Stevebauman\Purify\Casts\PurifyHtmlOnGet;
 
 class Post extends Model
@@ -21,8 +23,8 @@ class Post extends Model
     ];
 
     protected $casts = [
-        'preview' => PurifyHtmlOnGet::class,
-        'content' => PurifyHtmlOnGet::class,
+        'preview' => PurifyHtmlOnGet::class.':post',
+        'content' => PurifyHtmlOnGet::class.':post',
     ];
 
     public function user()
@@ -33,6 +35,16 @@ class Post extends Model
     public function status()
     {
         return $this->belongsTo(PostStatus::class, 'status_id');
+    }
+
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(PostTag::class, 'post_tag_assignments')->orderBy('post_tags.title');
+    }
+
+    public function scopeWithAnyTag(Builder $query, array $tagIds): Builder
+    {
+        return $tagIds ? $query->whereHas('tags', fn (Builder $tags) => $tags->whereKey($tagIds)) : $query;
     }
 
     public function views()

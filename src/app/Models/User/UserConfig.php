@@ -13,12 +13,10 @@ class UserConfig extends Model
 
     public $timestamps = false;
 
-    protected $hidden = ['skype'];
+    protected $hidden = ['skype', 'day_birthday', 'yar_birthday', 'whatsapp', 'residence'];
 
     protected $fillable = [
         'user_id',
-        'day_birthday',
-        'yar_birthday',
         'email',
         'facebook',
         'skype',
@@ -33,11 +31,6 @@ class UserConfig extends Model
         'info',
         'residence',
         'sex',
-    ];
-
-    protected $casts = [
-        'day_birthday' => 'boolean',
-        'yar_birthday' => 'boolean',
     ];
 
     public function email(){
@@ -64,10 +57,6 @@ class UserConfig extends Model
         return $this->hasOne(UserConfigsView::class, 'id', 'telegram');
     }
 
-    public function whatsapp(){
-        return $this->hasOne(UserConfigsView::class, 'id', 'whatsapp');
-    }
-
     public function viber(){
         return $this->hasOne(UserConfigsView::class, 'id', 'viber');
     }
@@ -82,10 +71,6 @@ class UserConfig extends Model
 
     public function info(){
         return $this->hasOne(UserConfigsView::class, 'id', 'info');
-    }
-
-    public function residence(){
-        return $this->hasOne(UserConfigsView::class, 'id', 'residence');
     }
 
     public function sex(){

@@ -80,12 +80,10 @@ class UserService
                 'config.vk',
                 'config.odnoklassniki',
                 'config.telegram',
-                'config.whatsapp',
                 'config.viber',
                 'config.instagram',
                 'config.youtube',
                 'config.info',
-                'config.residence',
                 'config.sex',
             ])
             ->findOrFail($userId);

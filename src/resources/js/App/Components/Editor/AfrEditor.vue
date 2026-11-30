@@ -1,622 +1,294 @@
 <script setup>
-import { ref, watch, nextTick } from 'vue';
-import { useEditor, EditorContent, Node } from '@tiptap/vue-3';
-import { Icon } from '@iconify/vue'; // IconPark Outline
-import { isImageUrl } from '@/Helpers/helper.js'; // IconPark Outline
+import { computed, nextTick, ref, watch } from 'vue';
+import { EditorContent, useEditor } from '@tiptap/vue-3';
+import { closeHistory } from '@tiptap/pm/history';
+import { Back, Right, List, Picture, ArrowDown, Grid } from '@element-plus/icons-vue';
 import StarterKit from '@tiptap/starter-kit';
-import { Color } from '@tiptap/extension-color';
-import ListItem from '@tiptap/extension-list-item';
-import TextStyle from '@tiptap/extension-text-style';
+import Color from '@tiptap/extension-color';
 import Highlight from '@tiptap/extension-highlight';
-import Underline from '@tiptap/extension-underline';
 import Placeholder from '@tiptap/extension-placeholder';
-import HardBreak from '@tiptap/extension-hard-break';
-import Table from '@tiptap/extension-table';
-import TableCell from '@tiptap/extension-table-cell';
-import TableHeader from '@tiptap/extension-table-header';
 import TableRow from '@tiptap/extension-table-row';
-import Image from '@tiptap/extension-image';
 import TextAlign from '@tiptap/extension-text-align';
-import ImageResize from 'tiptap-extension-resize-image';
-import { FontSize } from './FontSize';
+import TextStyle from '@tiptap/extension-text-style';
+import Underline from '@tiptap/extension-underline';
+import AfrDialog from '@/App/Components/Dialog/AfrDialog.vue';
+import AfrButton from '@/App/Components/Form/AfrButton.vue';
+import AfrInput from '@/App/Components/Form/AfrInput.vue';
+import AfrInputErrorMessage from '@/App/Components/Form/AfrInputErrorMessage.vue';
 import AfrSelect from '@/App/Components/Form/Select/AfrSelect.vue';
 import AfrOption from '@/App/Components/Form/Select/AfrOption.vue';
+import { FontSize } from './FontSize';
+import { isWebImage, PostImage, PostLink, PostTable, PostTableCell, PostTableHeader, tableClasses } from './editorExtensions';
 
-const model = defineModel();
-const refInputImageLink = ref(null);
-const isShowAddImageField = ref(false);
-const imageLink = ref('');
-const selectFontSize = ref(16);
-
-const CustomTable = Table.extend({
-  addAttributes() {
-    return {
-      ...this.parent?.(),
-      class: {
-        default: null,
-        parseHTML: (element) => {
-          return element.getAttribute('class');
-        },
-        renderHTML: (attributes) => {
-          if (attributes.class) {
-            return {
-              class: attributes.class,
-            };
-          }
-        },
-      },
-    };
-  },
+const props = defineProps({
+  labelledBy: { type: String, required: true },
+  readOnly: Boolean,
+  errorId: { type: String, default: null },
 });
+const model = defineModel({ type: String, default: '' });
+const expanded = ref(false);
+const imageOpen = ref(false);
+const imageUrl = ref('');
+const imageAlt = ref('');
+const imageError = ref('');
+const editingImage = ref(false);
+let focusAfterImageSave = false;
+const previewUrl = ref('');
+const previewFailed = ref(false);
+const validImageUrl = computed(() => {
+  const url = imageUrl.value.trim();
+  if (editingImage.value && url === editor.value?.getAttributes('image').src && isWebImage(url, document.baseURI)) return url;
+  return /^https?:\/\//i.test(url) && isWebImage(url) ? url : '';
+});
+watch([imageOpen, validImageUrl], ([open, url], _, onCleanup) => {
+  previewUrl.value = '';
+  previewFailed.value = false;
+  imageError.value = '';
+  if (open && url) {
+    const timer = setTimeout(() => { previewUrl.value = url; }, 300);
+    onCleanup(() => clearTimeout(timer));
+  }
+});
+const focus = () => editor.value?.commands.focus();
+defineExpose({ focus });
+
+function editorAttributes() {
+  const attrs = {
+    role: 'textbox', 'aria-multiline': 'true', 'aria-labelledby': props.labelledBy,
+    'aria-readonly': String(props.readOnly), 'aria-invalid': String(!!props.errorId),
+  };
+  if (props.errorId) attrs['aria-describedby'] = props.errorId;
+  return attrs;
+}
 
 const editor = useEditor({
-  editorProps: {
-    attributes: {
-      class: 'focus:outline-none bg-white p-3 rounded-lg border min-h-[200px]',
-    },
-  },
   content: model.value,
+  editable: !props.readOnly,
+  editorProps: { attributes: editorAttributes() },
   extensions: [
-    Placeholder.configure({
-      // Use a placeholder:
-      placeholder: 'Используйте Shift + Enter для перехода на новую строку без отступа',
-      // Use different placeholders depending on the node type:
-      // placeholder: ({ node }) => {
-      //   if (node.type.name === 'heading') {
-      //     return 'What’s the title?'
-      //   }
-
-      //   return 'Can you add some further context?'
-      // },
-    }),
-    // Table.configure({
-    //   resizable: true,
-    // }),
-    CustomTable.configure({
-      resizable: false,
-    }),
-    TableRow,
-    TableHeader,
-    TableCell,
-    Image.configure({
-      HTMLAttributes: {
-        class: 'content-image',
-      },
-    }),
-    ImageResize,
-    Color.configure({ types: [TextStyle.name, ListItem.name] }),
-    TextStyle.configure({ types: [ListItem.name] }),
-    TextAlign.configure({
-      types: ['heading', 'paragraph'],
-    }),
-    StarterKit,
-    Highlight,
-    Underline,
-    FontSize,
-    HardBreak.extend({
-      addKeyboardShortcuts () {
-        return {
-          'Shift-Enter': () => this.editor.commands.setHardBreak()
-        }
-      }
-    }),
+    StarterKit.configure({ dropcursor: { color: '#0284c7', width: 3 } }), Underline, Highlight, TextStyle, Color, FontSize,
+    PostTable, TableRow, PostTableHeader, PostTableCell, PostImage, PostLink,
+    TextAlign.configure({ types: ['heading', 'paragraph'] }),
+    Placeholder.configure({ placeholder: 'Начните писать здесь…' }),
   ],
-  onUpdate: ({ editor }) => {
-    const newContent = editor.getHTML();
-    if (model.value !== newContent) {
-      model.value = newContent;
-    }
-  },
+  onUpdate: ({ editor }) => { model.value = editor.getHTML(); },
 });
 
-const clearMarks = (editor) => {
-  editor.chain().focus().unsetAllMarks().run();
-  editor.chain().focus().clearNodes().run();
-}
+watch(model, html => {
+  if (editor.value && html !== editor.value.getHTML()) editor.value.commands.setContent(html, false);
+});
+watch(() => [props.readOnly, props.errorId, props.labelledBy], () => {
+  editor.value?.setEditable(!props.readOnly, false);
+  editor.value?.setOptions({ editorProps: { attributes: editorAttributes() } });
+});
 
-const toggleImg = () => {
-  isShowAddImageField.value = !isShowAddImageField.value;
-  if(isShowAddImageField.value){
-    nextTick(() => {
-      refInputImageLink.value.focus();
-    });
-  }
-  // editor.value.chain().focus().redo().run();
+const colorPresets = [
+  { value: '#16a34a', label: 'Зелёный текст' }, { value: '#ea580c', label: 'Оранжевый текст' },
+];
+const marks = [
+  { name: 'bold', label: 'Полужирный', glyph: 'B', command: 'toggleBold' },
+  { name: 'italic', label: 'Курсив', glyph: 'I', command: 'toggleItalic' },
+];
+const tableAction = ref('');
+async function applyTableAction(action) {
+  run(action);
+  await nextTick();
+  tableAction.value = '';
 }
+const extraMarks = [
+  { name: 'underline', label: 'Подчёркивание', glyph: 'U', command: 'toggleUnderline' },
+  { name: 'strike', label: 'Зачёркивание', glyph: 'S', command: 'toggleStrike' },
+];
+const alignments = [
+  { value: 'left', label: 'По левому краю' }, { value: 'center', label: 'По центру' }, { value: 'right', label: 'По правому краю' },
+];
+const tableActions = [
+  ['addColumnBefore', 'Добавить столбец слева'], ['addColumnAfter', 'Добавить столбец справа'], ['deleteColumn', 'Удалить столбец'],
+  ['addRowBefore', 'Добавить строку выше'], ['addRowAfter', 'Добавить строку ниже'], ['deleteRow', 'Удалить строку'],
+  ['mergeCells', 'Объединить ячейки'], ['splitCell', 'Разделить ячейку'],
+  ['toggleHeaderColumn', 'Переключить заголовки столбца'], ['toggleHeaderRow', 'Переключить заголовки строки'],
+  ['toggleHeaderCell', 'Переключить заголовок ячейки'], ['deleteTable', 'Удалить таблицу'],
+];
 
-const addLink = () => {
-  if(!isImageUrl(imageLink.value)){
-    imageLink.value = '';
+function run(command, ...args) {
+  editor.value.chain().focus()[command](...args).run();
+}
+function toggleTableClass(name) {
+  const current = (editor.value.getAttributes('table').class || '').split(' ');
+  const classes = tableClasses.filter(item => item === name ? !current.includes(item) : current.includes(item));
+  run('updateAttributes', 'table', { class: classes.join(' ') });
+}
+function openImage(edit = false) {
+  editingImage.value = edit;
+  const attrs = edit ? editor.value.getAttributes('image') : {};
+  imageUrl.value = attrs.src || '';
+  imageAlt.value = attrs.alt || '';
+  imageError.value = '';
+  imageOpen.value = true;
+}
+function saveImage() {
+  const src = validImageUrl.value;
+  if (!src) {
+    imageError.value = 'Введите полный адрес изображения, начинающийся с https:// или http://.';
     return;
   }
-  editor.value.commands.setImage({ src: imageLink.value })
-  imageLink.value = '';
-  isShowAddImageField.value = false;
-  editor.value.chain().focus().redo().run();
+  const attrs = { src, alt: imageAlt.value.trim() };
+  const chain = editor.value.chain();
+  if (editingImage.value) chain.updateAttributes('image', attrs);
+  else chain.setImage(attrs);
+  chain.continueAfterImage().run();
+  focusAfterImageSave = true;
+  imageOpen.value = false;
 }
 
-const addTableClass = (className) => {
-  const { state, commands } = editor.value;
-  const { from } = state.selection;
-
-  // Обновляем содержимое контента, которое будет храниться в переменной
-  // Проверяем, находится ли курсор внутри таблицы
-  const isInTable = editor.value.isActive('table');
-  if (isInTable) {
-    const currentClass = editor.value.getAttributes('table').class || '';
-    const newClass = currentClass.includes(className)
-      ? currentClass.replace(className, '').trim()
-      : `${currentClass} ${className}`.trim();
-
-    // Обновляем атрибуты таблицы
-    commands.updateAttributes('table', { class: newClass });
+function onImageDialogClosed() {
+  if (!focusAfterImageSave) return;
+  focusAfterImageSave = false;
+  if (editor.value && !editor.value.isDestroyed) {
+    const { view } = editor.value;
+    view.focus();
+    view.dispatch(closeHistory(view.state.tr).scrollIntoView());
   }
-};
-
-const changeFontSize = () => {
-  console.log(selectFontSize.value)
-  editor.value.chain().focus().setFontSize(`${selectFontSize.value}px`).run();
 }
-
-watch(
-  () => model.value,
-  (newVal) => {
-    if (!editor) return;
-    // HTML
-    // const isSame = editor.getHTML() === value;
-    // JSON
-    // const isSame = JSON.stringify(this.editor.getJSON()) === JSON.stringify(value)
-    // if (isSame) {
-    //   return
-    // }
-    const currentContent = editor.value.getHTML();
-    if (currentContent !== newVal) {
-      editor.value.commands.setContent(newVal, false);
-    }
-  }
-);
-watch(editor, (newEditor) => {
-  if (!newEditor) return
-
-  // Обновляем выбранный размер при изменении выделения
-  newEditor.on('selectionUpdate', () => {
-    const fontSize = newEditor.getAttributes('textStyle').fontSize || 16;
-    if (fontSize) {
-      selectFontSize.value = parseInt(fontSize)
-    }
-  })
-}, { immediate: true })
 </script>
 
 <template>
-  <div class="bg-blue-100 rounded-lg">
-    <div class="text-controls-container">
-      <div class="flex items-center text-sky-800 gap-2 border border-sky-800 ps-2 pe-0.5 text-xs rounded">
-        Размер шрифта
-        <afr-select
-          v-model="selectFontSize"
-          @change="changeFontSize"
-        >
-          <afr-option label="13" :value="13"/>
-          <afr-option label="14" :value="14"/>
-          <afr-option label="15" :value="15"/>
-          <afr-option label="16" :value="16"/>
-          <afr-option label="17" :value="17"/>
-          <afr-option label="18" :value="18"/>
-          <afr-option label="19" :value="19"/>
-          <afr-option label="20" :value="20"/>
-          <afr-option label="22" :value="22"/>
-          <afr-option label="24" :value="24"/>
-          <afr-option label="26" :value="26"/>
-        </afr-select>
-      </div>
-      <div class="flex items-center gap-1 border border-sky-800 px-0.5 rounded">
-        <input
-          type="color"
-          @input="editor && editor.chain().focus().setColor($event.target.value).run()"
-          :value="editor && editor.getAttributes('textStyle').color"
-        >
-        <button
-          class="btn-preset-color !bg-[#16a34a]"
-          :class="{ 'is-active': editor && editor.isActive('textStyle', { color: '#16a34a' })}"
-          @click="editor.chain().focus().setColor('#16a34a').run()"
-        ></button>
-        <button
-          class="btn-preset-color !bg-[#ea580c]"
-          :class="{ 'is-active': editor && editor.isActive('textStyle', { color: '#ea580c' })}"
-          @click="editor.chain().focus().setColor('#ea580c').run()"
-        ></button>
-      </div>
-      <button
-        title="Заголовок"
-        :class="{ 'is-active': editor && editor.isActive('heading', { level: 3 }) }"
-        @click="editor.chain().focus().toggleHeading({ level: 3 }).run()"
-      >
-        <Icon icon="icon-park-outline:h" width="16" height="16" />
-      </button>
-      <button
-        title="Жирный текст"
-        :class="{ 'is-active': editor && editor.isActive('bold') }"
-        :disabled="editor && !editor.can().chain().focus().toggleBold().run()"
-        @click="editor.chain().focus().toggleBold().run()"
-      >
-        <Icon icon="icon-park-outline:text-bold" width="16" height="16" />
-      </button>
-      <button
-        title="Наклонный шрифт"
-        :class="{ 'is-active': editor && editor.isActive('italic') }"
-        :disabled="editor && !editor.can().chain().focus().toggleItalic().run()"
-        @click="editor.chain().focus().toggleItalic().run()"
-      >
-        <Icon icon="icon-park-outline:text-italic" width="16" height="16" />
-      </button>
-      <button
-        title="Зачеркнуть текст"
-        :class="{ 'is-active': editor && editor.isActive('strike') }"
-        :disabled="editor && !editor.can().chain().focus().toggleStrike().run()"
-        @click="editor.chain().focus().toggleStrike().run()"
-      >
-        <Icon icon="icon-park-outline:strikethrough" width="16" height="16" />
-      </button>
-      <button
-        title="Подчеркнуть текст"
-        @click="editor.chain().focus().toggleUnderline().run()" :class="{ 'is-active': editor && editor.isActive('underline') }"
-      >
-        <Icon icon="icon-park-outline:text-underline" width="16" height="16" />
-      </button>
-      <button
-        title="К левому краю"
-        :class="{ 'is-active': editor && editor.isActive({ textAlign: 'left' }) }"
-        type="button"
-        @click="editor.chain().focus().setTextAlign('left').run()"
-      >
-        <Icon icon="quill:text-left" width="16" height="16" />
-      </button>
-      <button
-        title="По центру"
-        :class="{ 'is-active': editor && editor.isActive({ textAlign: 'center' }) }"
-        type="button"
-        @click="editor.chain().focus().setTextAlign('center').run()"
-      >
-        <Icon icon="quill:text-center" width="16" height="16" />
-      </button>
-      <button
-        title="К правому краю"
-        :class="{ 'is-active': editor && editor.isActive({ textAlign: 'right' }) }"
-        type="button"
-        @click="editor.chain().focus().setTextAlign('right').run()"
-      >
-        <Icon icon="quill:text-right" width="16" height="16" />
-      </button>
-      <button
-        title="Подсветить текст"
-        @click="editor.chain().focus().toggleHighlight().run()" :class="{ 'is-active': editor && editor.isActive('highlight') }"
-      >
-        <Icon icon="icon-park-outline:write" width="16" height="16" />
-      </button>
-      <button
-        title="Добавить список"
-        :class="{ 'is-active': editor && editor.isActive('bulletList') }"
-        @click="editor.chain().focus().toggleBulletList().run()"
-      >
-        <Icon icon="icon-park-outline:list-two" width="16" height="16" />
-      </button>
-      <button
-        title="Добавить нумерованный список"
-        :class="{ 'is-active': editor && editor.isActive('orderedList') }"
-        @click="editor.chain().focus().toggleOrderedList().run()"
-      >
-        <Icon icon="icon-park-outline:list-numbers" width="16" height="16" />
-      </button>
-      <button
-        title="Добавить цитату"
-        :class="{ 'is-active': editor && editor.isActive('blockquote') }"
-        @click="editor.chain().focus().toggleBlockquote().run()"
-      >
-        <Icon icon="icon-park-outline:quote" width="16" height="16" />
-      </button>
-      <button
-        title="Добавить разделитель"
-        @click="editor.chain().focus().setHorizontalRule().run()"
-      >
-        <Icon icon="icon-park-outline:dividing-line" width="16" height="16" />
-      </button>
-      <button
-        title="Перейти на строку ниже"
-        @click="editor.chain().focus().setHardBreak().run()"
-      >
-        <Icon icon="icon-park-outline:paragraph-break-two" width="16" height="16" />
-      </button>
-      <button
-        title="Добавить таблицу"
-        @click="editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()"
-      >
-        <Icon icon="icon-park-outline:insert-table" width="16" height="16" />
-      </button>
-      <div
-        title="Добавить изображение"
-        class="btn-add-image" :class="{ 'is-show-add-image-field': isShowAddImageField }" @click.prevent="toggleImg"
-      >
-        <button>
-          <Icon icon="icon-park-outline:picture-one" width="16" height="16" />
-        </button>
-        <div class="input-add-link" @click.stop="() => false">
-          <input ref="refInputImageLink" v-model="imageLink" @keydown.enter="addLink"/>
-          <button class="btn-add-link" @click="addLink">
-            <Icon icon="lets-icons:done-round" width="16" height="16" />
+  <div class="editor-frame" :class="{ 'has-error': errorId }">
+    <template v-if="editor && !readOnly">
+      <div class="tool-row" role="group" aria-label="Форматирование текста">
+        <div class="tool-group">
+          <button type="button" title="Подзаголовок" aria-label="Подзаголовок" :aria-pressed="editor.isActive('heading', { level: 3 })"
+            @click="run('toggleHeading', { level: 3 })"><strong>H</strong></button>
+          <button v-for="mark in marks" :key="mark.name" type="button" :title="mark.label" :aria-label="mark.label"
+            :aria-pressed="editor.isActive(mark.name)" @click="run(mark.command)">
+            <span :class="mark.name">{{ mark.glyph }}</span>
           </button>
         </div>
+        <div class="tool-group">
+          <button type="button" title="Маркированный список" aria-label="Маркированный список" :aria-pressed="editor.isActive('bulletList')" @click="run('toggleBulletList')"><List /></button>
+          <button type="button" title="Нумерованный список" aria-label="Нумерованный список" :aria-pressed="editor.isActive('orderedList')" @click="run('toggleOrderedList')"><strong>1.</strong></button>
+          <button type="button" title="Цитата" aria-label="Цитата" :aria-pressed="editor.isActive('blockquote')" @click="run('toggleBlockquote')"><span class="quote">“</span></button>
+        </div>
+        <button type="button" title="Вставить изображение" aria-label="Вставить изображение" aria-haspopup="dialog" @click="openImage()"><Picture /></button>
+        <button type="button" class="wide-tool" :aria-expanded="expanded" aria-label="Дополнительные инструменты" @click="expanded = !expanded">Ещё <ArrowDown :class="{ 'rotate-180': expanded }" /></button>
+        <div class="tool-group history-tools">
+          <button type="button" title="Отменить" aria-label="Отменить" :disabled="!editor.can().undo()" @click="run('undo')"><Back /></button>
+          <button type="button" title="Повторить" aria-label="Повторить" :disabled="!editor.can().redo()" @click="run('redo')"><Right /></button>
+        </div>
       </div>
-      <button
-        title="Отменить действие"
-        :disabled="editor && !editor.can().chain().focus().undo().run()"
-        @click="editor.chain().focus().undo().run()"
-      >
-        <Icon icon="icon-park-outline:back" width="16" height="16" />
-      </button>
-      <button
-        title="Повторить действие"
-        :disabled="editor && !editor.can().chain().focus().redo().run()"
-        @click="editor.chain().focus().redo().run()"
-      >
-        <Icon icon="icon-park-outline:next" width="16" height="16" />
-      </button>
-      <button
-        title="Удалить стилизацию"
-        @click="clearMarks(editor)"
-      >
-        <Icon icon="icon-park-outline:clear-format" width="16" height="16" />
-      </button>
-    </div>
-    <div v-if="editor && editor.isActive('table')" class="table-controls-container">
-      <!--      <button-->
-      <!--        @click="editor.chain().focus().insertContent(tableHTML, { parseOptions: { preserveWhitespace: false }}).run()"-->
-      <!--      >-->
-      <!--        Insert HTML table-->
-      <!--      </button>-->
-      <button
-        title="Добавить колонку слева"
-        @click="editor.chain().focus().addColumnBefore().run()" :disabled="editor && !editor.can().addColumnBefore()"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <path stroke="currentColor" stroke-width="0.2" d="M13,2A2,2 0 0,0 11,4V20A2,2 0 0,0 13,22H22V2H13M20,10V14H13V10H20M20,16V20H13V16H20M20,4V8H13V4H20M9,11H6V8H4V11H1V13H4V16H6V13H9V11Z" />
-        </svg>
-      </button>
-      <button
-        title="Добавить колонку справа"
-        @click="editor.chain().focus().addColumnAfter().run()" :disabled="editor && !editor.can().addColumnAfter()"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <path stroke="currentColor" stroke-width="0.2" d="M11,2A2,2 0 0,1 13,4V20A2,2 0 0,1 11,22H2V2H11M4,10V14H11V10H4M4,16V20H11V16H4M4,4V8H11V4H4M15,11H18V8H20V11H23V13H20V16H18V13H15V11Z" />
-        </svg>
-      </button>
-      <button
-        title="Удалить колонку"
-        @click="editor.chain().focus().deleteColumn().run()" :disabled="editor && !editor.can().deleteColumn()"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <path stroke="currentColor" stroke-width="0.2" d="M4,2H11A2,2 0 0,1 13,4V20A2,2 0 0,1 11,22H4A2,2 0 0,1 2,20V4A2,2 0 0,1 4,2M4,10V14H11V10H4M4,16V20H11V16H4M4,4V8H11V4H4M17.59,12L15,9.41L16.41,8L19,10.59L21.59,8L23,9.41L20.41,12L23,14.59L21.59,16L19,13.41L16.41,16L15,14.59L17.59,12Z" />
-        </svg>
-      </button>
-      <button
-        title="Добавить строку ниже"
-        @click="editor.chain().focus().addRowBefore().run()" :disabled="editor && !editor.can().addRowBefore()"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <path stroke="currentColor" stroke-width="0.2" d="M22,14A2,2 0 0,0 20,12H4A2,2 0 0,0 2,14V21H4V19H8V21H10V19H14V21H16V19H20V21H22V14M4,14H8V17H4V14M10,14H14V17H10V14M20,14V17H16V14H20M11,10H13V7H16V5H13V2H11V5H8V7H11V10Z" />
-        </svg>
-      </button>
-      <button
-        title="Добавить строку выше"
-        @click="editor.chain().focus().addRowAfter().run()" :disabled="editor && !editor.can().addRowAfter()"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <path stroke="currentColor" stroke-width="0.2" d="M22,10A2,2 0 0,1 20,12H4A2,2 0 0,1 2,10V3H4V5H8V3H10V5H14V3H16V5H20V3H22V10M4,10H8V7H4V10M10,10H14V7H10V10M20,10V7H16V10H20M11,14H13V17H16V19H13V22H11V19H8V17H11V14Z" />
-        </svg>
-      </button>
-      <button
-        title="Удалить строку"
-        @click="editor.chain().focus().deleteRow().run()" :disabled="editor && !editor.can().deleteRow()"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <path stroke="currentColor" stroke-width="0.2" d="M9.41,13L12,15.59L14.59,13L16,14.41L13.41,17L16,19.59L14.59,21L12,18.41L9.41,21L8,19.59L10.59,17L8,14.41L9.41,13M22,9A2,2 0 0,1 20,11H4A2,2 0 0,1 2,9V6A2,2 0 0,1 4,4H20A2,2 0 0,1 22,6V9M4,9H8V6H4V9M10,9H14V6H10V9M16,9H20V6H16V9Z" />
-        </svg>
-      </button>
-      <button
-        title="Удалить таблицу"
-        @click="editor.chain().focus().deleteTable().run()" :disabled="editor && !editor.can().deleteTable()"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <path stroke="currentColor" stroke-width="0.2" d="M3 3H17C18.11 3 19 3.9 19 5V12.08C17.45 11.82 15.92 12.18 14.68 13H11V17H12.08C11.97 17.68 11.97 18.35 12.08 19H3C1.9 19 1 18.11 1 17V5C1 3.9 1.9 3 3 3M3 7V11H9V7H3M11 7V11H17V7H11M3 13V17H9V13H3M18.5 14C16 14 14 16 14 18.5S16 23 18.5 23 23 21 23 18.5 21 14 18.5 14M18.5 21.5C16.84 21.5 15.5 20.16 15.5 18.5C15.5 17.94 15.65 17.42 15.92 17L20 21.08C19.58 21.35 19.06 21.5 18.5 21.5M21.08 20L17 15.92C17.42 15.65 17.94 15.5 18.5 15.5C20.16 15.5 21.5 16.84 21.5 18.5C21.5 19.06 21.35 19.58 21.08 20Z" />
-        </svg>
-      </button>
-      <button
-        title="Разделить ячейку"
-        @click="editor.chain().focus().mergeCells().run()" :disabled="editor && !editor.can().mergeCells()"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <path stroke="currentColor" stroke-width="0.2" d="M5,10H3V4H11V6H5V10M19,18H13V20H21V14H19V18M5,18V14H3V20H11V18H5M21,4H13V6H19V10H21V4M8,13V15L11,12L8,9V11H3V13H8M16,11V9L13,12L16,15V13H21V11H16Z" />
-        </svg>
-      </button>
-      <button
-        title="Объединить ячейки"
-        @click="editor.chain().focus().splitCell().run()" :disabled="editor && !editor.can().splitCell()"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <path stroke="currentColor" stroke-width="0.2" d="M19 14H21V20H3V14H5V18H19V14M3 4V10H5V6H19V10H21V4H3M11 11V13H8V15L5 12L8 9V11H11M16 11V9L19 12L16 15V13H13V11H16Z" />
-        </svg>
-      </button>
-      <button
-        title="Сделать колонку заголовком"
-        @click="editor.chain().focus().toggleHeaderColumn().run()" :disabled="editor && !editor.can().toggleHeaderColumn()"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v14m6-8h-6m6 4h-6m-9-3h1.99M4 19h16a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1m8-7a2 2 0 1 1-4 0a2 2 0 0 1 4 0" />
-        </svg>
 
-      </button>
-      <button
-        title="Сделать строку заголовком"
-        @click="editor.chain().focus().toggleHeaderRow().run()" :disabled="editor && !editor.can().toggleHeaderRow()"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3M3 15V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v9M3 15h18M8 15v4m4-4v4m4-4v4m-7-9h1.99M15 10a2 2 0 1 1-4 0a2 2 0 0 1 4 0" />
-        </svg>
-      </button>
-      <button
-        title="Сделать ячейку заголовком"
-        @click="editor.chain().focus().toggleHeaderCell().run()" :disabled="editor && !editor.can().toggleHeaderCell()"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15v3a1 1 0 0 0 1 1h10M3 15v-4m0 4h9m-9-4V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3M3 11h11m-2-.208V19m3-4h1.99M21 15a2 2 0 1 1-4 0a2 2 0 0 1 4 0" />
-        </svg>
-      </button>
-      <button @click="addTableClass('w-full')" title="Растянуть по ширине на все свободное пространство">
-        <Icon icon="fluent:arrow-fit-16-regular" width="24" height="24" />
-      </button>
-      <button @click="addTableClass('table-border')" title="Добавить/удалить границы">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-          <path fill="currentColor" d="M21 19a1 1 0 0 1-1 1h-1v-2h2zm-6 1v-2h2v2zm-4 0v-2h2v2zm-4 0v-2h2v2zm-3 0a1 1 0 0 1-1-1v-1h2v2zM19 4H5a2 2 0 0 0-2 2v2h18V6c0-1.11-.89-2-2-2M5 14H3v2h2zm0-4H3v2h2zm16 0h-2v2h2zm0 4h-2v2h2zm-10 2v-2h2v2zm0-4v-2h2v2z"/>
-        </svg>
-      </button>
-      <!--      <button @click="editor.chain().focus().mergeOrSplit().run()" :disabled="editor && !editor.can().mergeOrSplit()">-->
-      <!--        Merge or split-->
-      <!--      </button>-->
-      <!--      <button @click="editor.chain().focus().setCellAttribute('backgroundColor', '#FAF594').run()" :disabled="editor && !editor.can().setCellAttribute('backgroundColor', '#FAF594')">-->
-      <!--        Set cell attribute-->
-      <!--      </button>-->
-      <!--      <button @click="editor.chain().focus().fixTables().run()" :disabled="editor && !editor.can().fixTables()">-->
-      <!--        Fix tables-->
-      <!--      </button>-->
-      <!--      <button @click="editor.chain().focus().goToNextCell().run()" :disabled="editor && !editor.can().goToNextCell()">-->
-      <!--        Go to next cell-->
-      <!--      </button>-->
-      <!--      <button @click="editor.chain().focus().goToPreviousCell().run()" :disabled="editor && !editor.can().goToPreviousCell()">-->
-      <!--        Go to previous cell-->
-      <!--      </button>-->
-    </div>
-    <editor-content :editor="editor" />
+      <div v-if="expanded" class="tool-row extra-tools" role="group" aria-label="Дополнительные инструменты">
+        <afr-select native aria-label="Размер шрифта" :model-value="parseInt(editor.getAttributes('textStyle').fontSize) || 16"
+          @change="value => run('setFontSize', value + 'px')">
+          <afr-option v-for="size in [13,14,15,16,17,18,19,20,22,24,26]" :key="size" :value="size" :label="size + ' px'" />
+        </afr-select>
+        <label class="color-tool" title="Цвет текста">Цвет
+          <input type="color" aria-label="Цвет текста" :value="editor.getAttributes('textStyle').color || '#1f2937'" @input="run('setColor', $event.target.value)" />
+        </label>
+        <button v-for="preset in colorPresets" :key="preset.value" type="button" :aria-label="preset.label" :title="preset.label"
+          :aria-pressed="editor.isActive('textStyle', { color: preset.value })" @click="run('setColor', preset.value)">
+          <span class="h-4 w-4 rounded-full" :style="{ backgroundColor: preset.value }" />
+        </button>
+        <button v-for="mark in extraMarks" :key="mark.name" type="button" :title="mark.label" :aria-label="mark.label"
+          :aria-pressed="editor.isActive(mark.name)" @click="run(mark.command)"><span :class="mark.name">{{ mark.glyph }}</span></button>
+        <button type="button" class="wide-tool" title="Выделить маркером" aria-label="Выделить маркером"
+          :aria-pressed="editor.isActive('highlight')" @click="run('toggleHighlight')">
+          <span class="marker-sample" aria-hidden="true">Аа</span> Маркер
+        </button>
+        <afr-select native aria-label="Выравнивание текста" :model-value="editor.getAttributes('paragraph').textAlign || editor.getAttributes('heading').textAlign || 'left'"
+          @change="value => run('setTextAlign', value)">
+          <afr-option v-for="align in alignments" :key="align.value" v-bind="align" />
+        </afr-select>
+        <button type="button" class="wide-tool" @click="run('insertTable', { rows: 3, cols: 3, withHeaderRow: true })"><Grid /> Таблица</button>
+        <button type="button" class="wide-tool" @click="run('setHorizontalRule')">Разделитель</button>
+        <button type="button" class="wide-tool" @click="run('setHardBreak')">Перенос строки</button>
+        <button type="button" class="wide-tool" @click="editor.chain().focus().unsetAllMarks().clearNodes().run()">Сбросить формат</button>
+      </div>
+      <div v-if="editor.isActive('table')" class="tool-row extra-tools" role="group" aria-label="Таблица">
+        <afr-select native aria-label="Действия с таблицей" v-model="tableAction" @change="applyTableAction">
+          <afr-option label="Действия с таблицей" value="" disabled />
+          <afr-option v-for="[command, label] in tableActions" :key="command" :value="command" :label="label" :disabled="!editor.can()[command]()" />
+        </afr-select>
+        <button type="button" class="wide-tool" :aria-pressed="(editor.getAttributes('table').class || '').includes('w-full')" @click="toggleTableClass('w-full')">Во всю ширину</button>
+        <button type="button" class="wide-tool" :aria-pressed="(editor.getAttributes('table').class || '').includes('table-border')" @click="toggleTableClass('table-border')">Границы</button>
+      </div>
+      <div v-if="editor.isActive('image')" class="tool-row image-tools" role="group" aria-label="Изображение">
+        <button type="button" class="wide-tool" aria-haspopup="dialog" @click="openImage(true)"><Picture /> Изменить</button>
+        <afr-select native aria-label="Ширина изображения" :model-value="editor.getAttributes('image').width || ''"
+          @change="width => run('updateAttributes', 'image', { width: width || null })">
+          <afr-option label="Исходный размер" value="" />
+          <afr-option v-if="editor.getAttributes('image').width?.endsWith('px')" :value="editor.getAttributes('image').width" :label="editor.getAttributes('image').width" />
+          <afr-option v-for="width in ['25%', '50%', '75%', '100%']" :key="width" :value="width" :label="width + ' ширины'" />
+        </afr-select>
+        <afr-select native aria-label="Выравнивание изображения" :model-value="editor.getAttributes('image').align"
+          @change="align => run('updateAttributes', 'image', { align })">
+          <afr-option v-for="align in alignments" :key="align.value" v-bind="align" />
+        </afr-select>
+        <p class="image-tip">Тяните за край, чтобы изменить размер, или за саму картинку, чтобы переместить её.</p>
+      </div>
+    </template>
+
+    <editor-content :editor="editor" class="writing-area" />
+
+    <afr-dialog v-model="imageOpen" width="31rem" @closed="onImageDialogClosed">
+      <template #header>{{ editingImage ? 'Изменить изображение' : 'Вставить изображение' }}</template>
+      <form class="space-y-4" novalidate @submit.prevent="saveImage">
+        <div>
+          <afr-input id="post-image-url" v-model="imageUrl" label="Адрес изображения" placeholder="https://…" native-type="url"
+            autofocus :aria-invalid="!!imageError" :aria-describedby="imageError ? 'image-error' : undefined" />
+          <afr-input-error-message v-if="imageError" id="image-error" role="alert">{{ imageError }}</afr-input-error-message>
+        </div>
+        <div v-if="previewUrl" class="image-preview">
+          <img v-if="!previewFailed" :key="previewUrl" :src="previewUrl" :alt="imageAlt || 'Предпросмотр изображения'"
+            referrerpolicy="no-referrer" @error="previewFailed = true" />
+          <span v-else role="status">Не удалось загрузить предпросмотр. Проверьте ссылку.</span>
+        </div>
+        <afr-input id="post-image-alt" v-model="imageAlt" label="Описание для читателей (необязательно)" maxlength="255" />
+        <div class="flex justify-end gap-2">
+          <afr-button @click="imageOpen = false">Отмена</afr-button>
+          <afr-button native-type="submit" type="success">{{ editingImage ? 'Сохранить' : 'Вставить' }}</afr-button>
+        </div>
+      </form>
+    </afr-dialog>
   </div>
 </template>
 
 <style scoped>
-.text-controls-container{
-  @apply flex flex-row flex-wrap gap-1 px-1 py-2 max-w-full sticky top-[56px] bg-blue-100 rounded-t-lg;
-  z-index: 1;
-}
-
-.text-controls-container button{
-  @apply flex w-[32px] h-[32px] items-center justify-center rounded-md bg-blue-100 border border-blue-100 text-sky-800 hover:text-sky-600;
-}
-
-.text-controls-container button[disabled]{
-  @apply text-blue-300;
-}
-
-.text-controls-container button.is-active{
-  @apply border border-sky-800;
-}
-
-:deep(.tiptap p.is-editor-empty:first-child::before) {
-  color: #adb5bd;
-  content: attr(data-placeholder);
-  float: left;
-  height: 0;
-  pointer-events: none;
-}
-
-.table-controls-container{
-  @apply flex flex-row flex-wrap gap-1;
-}
-
-.table-controls-container button{
-  @apply w-[36px] h-[36px] flex items-center justify-center rounded bg-blue-100;
-}
-
-.table-controls-container button[disabled]{
-  @apply text-gray-500;
-}
-
-.table-controls-container button.is-active{
-
-}
-
-.table-controls-container button svg{
-  @apply w-[20px] h-[20px] text-sky-800 fill-sky-800;
-}
-
-.tiptap table{
-
-}
-
-.tiptap table tbody{
-
-}
-
-.tiptap table tbody tr{
-
-}
-
-:deep(.tiptap table tbody tr th){
-  @apply border border-gray-300 border-dashed bg-gray-200;
-}
-
-:deep(.tiptap table tbody tr td){
-  @apply border border-gray-300 border-dashed;
-}
-
-:deep(.tiptap table tbody th p){
-  @apply px-2 py-1;
-}
-
-:deep(.tiptap table tbody td p){
-  @apply px-2 py-1;
-}
-
-:deep(.tiptap .selectedCell){
-  @apply bg-amber-100;
-}
-
-:deep(.tiptap mark){
-  background-color: #faf594;
-  border-radius: .4rem;
-  box-decoration-break: clone;
-  padding: .1rem .3rem;
-}
-
-.btn-add-image{
-  @apply flex bg-blue-100 rounded-lg w-[34px];
-  transition: all 0.5s ease;
-}
-
-.input-add-link{
-  @apply hidden items-center pe-1;
-  transition: all 0.2s ease;
-  opacity: 0;
-}
-
-.btn-add-image.is-show-add-image-field .input-add-link{
-  @apply flex;
-  opacity: 1;
-}
-
-.btn-add-image.is-show-add-image-field{
-  @apply w-[240px] overflow-hidden;
-}
-
-.input-add-link input{
-  @apply border rounded px-2 py-0.5 text-sm;
-}
-
-.btn-add-link{
-
-}
-
-img.content-image{
-  @apply max-w-full;
-}
-
-.btn-preset-color{
-  @apply !w-[26px] !h-[26px] !border-0;
-}
+.editor-frame { @apply min-w-0 rounded-lg border border-slate-300 bg-white; }
+.editor-frame:focus-within { @apply border-sky-500 ring-2 ring-sky-100; }
+.editor-frame.has-error { @apply border-red-500; }
+.tool-row { @apply flex flex-wrap items-center gap-1 border-b border-sky-100 bg-sky-50 px-2 py-1.5 text-sky-900; }
+.tool-row:first-child { @apply rounded-t-lg; }
+.tool-group { @apply flex items-center gap-0.5 border-r border-sky-200 pr-1; }
+.history-tools { @apply ml-auto border-0 p-0; }
+.tool-row button { @apply inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-md px-1.5 hover:bg-sky-100 focus-visible:outline-sky-700; }
+.tool-row button[aria-pressed="true"] { @apply bg-sky-200 text-sky-950; }
+.tool-row button:disabled { @apply cursor-default bg-transparent text-slate-400; }
+.tool-row button svg { @apply h-4 w-4; }
+.tool-row button.wide-tool, .color-tool { @apply px-2 text-sm; }
+.extra-tools { @apply bg-slate-50; }
+.extra-tools :deep(select) { @apply min-h-9 text-sm; }
+.color-tool { @apply inline-flex min-h-9 items-center gap-1; }
+.color-tool input { @apply h-7 w-9 cursor-pointer rounded-md border border-slate-300 bg-white p-0.5; }
+.color-tool input::-webkit-color-swatch-wrapper { padding: 0; }
+.color-tool input::-webkit-color-swatch { border: 0; border-radius: 3px; }
+.color-tool input::-moz-color-swatch { border: 0; border-radius: 3px; }
+.bold { font-weight: 800; }
+.italic { font: italic 700 1.15rem Georgia, serif; }
+.strike { text-decoration: line-through; }
+.marker-sample { @apply inline-flex h-6 min-w-8 items-center justify-center rounded border border-amber-300 bg-yellow-200 px-1 text-sm font-semibold text-amber-950; }
+.image-tools { @apply bg-sky-50/60; }
+.image-tools :deep(select) { @apply min-h-9 text-sm; }
+.image-tip { @apply w-full px-1 py-0.5 text-xs leading-relaxed text-slate-600; }
+.image-preview { @apply grid min-h-20 place-items-center rounded-lg border border-sky-100 bg-slate-50 p-3 text-center text-sm text-slate-600; }
+.image-preview img { @apply max-h-44 max-w-full rounded object-contain; }
+.quote { font: bold 1.7rem Georgia, serif; line-height: 1; transform: translateY(.18em); }
+.writing-area { @apply min-w-0 overflow-x-auto; }
+:deep(.tiptap) { @apply min-h-64 px-4 py-3 leading-relaxed outline-none sm:min-h-80 sm:px-5; overflow-wrap: anywhere; }
+:deep(.tiptap p.is-editor-empty:first-child::before) { content: attr(data-placeholder); @apply pointer-events-none float-left h-0 text-slate-500; }
+:deep(.tiptap img) { @apply block h-auto max-w-full; }
+:deep(.post-image-node.ProseMirror-selectednode) { outline: none; }
+:deep(.tiptap td), :deep(.tiptap th) { @apply min-w-10 border border-dashed border-slate-300 px-2 py-1; }
+:deep(.tiptap th) { @apply bg-slate-100; }
+:deep(.tiptap .selectedCell) { @apply bg-sky-100; }
 </style>

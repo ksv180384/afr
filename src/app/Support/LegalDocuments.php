@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 
 final class LegalDocuments
 {
-    public const VERSION = '2026-11-27';
+    public const VERSION = '2026-11-30';
 
     public const TITLES = [
         'privacy' => 'Политика конфиденциальности',

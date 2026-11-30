@@ -3,8 +3,11 @@
 namespace App\Providers;
 
 use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 
@@ -26,6 +29,16 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Vite::prefetch(concurrency: 3);
+
+        RateLimiter::for('post-write', fn (Request $request) => Limit::perMinute(12)
+            ->by($request->user()->getAuthIdentifier())
+            ->response(function (Request $request, array $headers) {
+                $message = 'Слишком много попыток сохранения. Попробуйте через минуту.';
+
+                return $request->inertia()
+                    ? back()->withErrors(['rate' => $message])
+                    : response()->json(['message' => $message], 429, $headers);
+            }));
 
         // Чтоб ресурсы возвращали результат без data
         ResourceCollection::withoutWrapping();

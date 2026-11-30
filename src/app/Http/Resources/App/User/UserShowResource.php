@@ -28,12 +28,6 @@ class UserShowResource extends JsonResource
             'created_at' => ViewerTime::format($createdAt ? Carbon::parse($createdAt) : null, $request, 'd.m.Y'),
         ];
 
-        if(data_get($this, 'config.day_birthday')){
-            $result['day_birthday'] = $this['birthday'] ? Carbon::parse($this['birthday'])->format('d.m') : '';
-        }
-        if(data_get($this, 'config.yar_birthday')){
-            $result['yar_birthday'] = $this['birthday'] ? Carbon::parse($this['birthday'])->format('Y') : '';
-        }
         if(Helper::isShowInfoUser(data_get($this, 'config.sex.alias'))){
             $result['gender'] = $this['gender'];
         }
@@ -42,9 +36,6 @@ class UserShowResource extends JsonResource
         }
         if(Helper::isShowInfoUser(data_get($this, 'config.info.alias'))){
             $result['info'] = $this['info'];
-        }
-        if(Helper::isShowInfoUser(data_get($this, 'config.residence.alias'))){
-            $result['residence'] = $this['residence'];
         }
         if(Helper::isShowInfoUser(data_get($this, 'config.facebook.alias'))){
             $result['facebook'] = data_get($this, 'infos.facebook');
@@ -66,9 +57,6 @@ class UserShowResource extends JsonResource
         }
         if(Helper::isShowInfoUser(data_get($this, 'config.vk.alias'))){
             $result['vk'] = data_get($this, 'infos.vk');
-        }
-        if(Helper::isShowInfoUser(data_get($this, 'config.whatsapp.alias'))){
-            $result['whatsapp'] = data_get($this, 'infos.whatsapp');
         }
         if(Helper::isShowInfoUser(data_get($this, 'config.youtube.alias'))){
             $result['youtube'] = data_get($this, 'infos.youtube');

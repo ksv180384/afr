@@ -18,7 +18,7 @@ const props = defineProps({
     type: String,
     default: 'text',
     validator(value) {
-      return ['text', 'number', 'password', 'date'].includes(value);
+      return ['text', 'number', 'password', 'date', 'url'].includes(value);
     }
   },
   label: { type: String, default: null },

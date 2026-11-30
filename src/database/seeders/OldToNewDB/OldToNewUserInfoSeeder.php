@@ -26,7 +26,6 @@ class OldToNewUserInfoSeeder extends Seeder
                 'vk' => $item->vc?:null,
                 'odnoklassniki' => null,
                 'telegram' => null,
-                'whatsapp' => null,
                 'viber' => null,
                 'youtube' => null,
                 'instagram' => null,

@@ -1,4 +1,5 @@
 <script setup>
+import PostTags from '@/App/Components/Post/PostTags.vue';
 import { ref } from 'vue';
 import { Icon } from '@iconify/vue';
 
@@ -60,6 +61,7 @@ const onChangeStatus = () => {
     </div>
   </header>
 
+  <post-tags :tags="post.tags" route-name="admin.posts" class="mb-3" />
   <div v-html="post.preview" class="post-content"></div>
 
   <div class="post-footer">

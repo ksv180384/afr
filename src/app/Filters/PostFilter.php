@@ -2,7 +2,6 @@
 
 namespace App\Filters;
 
-use App\Models\Post\PostStatus;
 use Illuminate\Database\Eloquent\Builder;
 
 class PostFilter extends Filter
@@ -15,8 +14,6 @@ class PostFilter extends Filter
      */
     protected function status(string $value): Builder
     {
-        $postStatus = PostStatus::query()->where('alias', $value)->first();
-
-        return $this->builder->where('status_id', $postStatus->id);
+        return $this->builder->whereHas('status', fn (Builder $query) => $query->where('alias', $value));
     }
 }

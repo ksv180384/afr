@@ -19,6 +19,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -41,15 +42,13 @@ class ProfileController extends Controller
         $user = Auth::user()->load([
             'infos',
             'rang',
-            'config:user_id,day_birthday,yar_birthday,email,vk,odnoklassniki,telegram,whatsapp,youtube,info,residence,sex',
+            'config:user_id,email,vk,odnoklassniki,telegram,youtube,info,sex',
             'config.email',
             'config.vk',
             'config.odnoklassniki',
             'config.telegram',
-            'config.whatsapp',
             'config.youtube',
             'config.info',
-            'config.residence',
             'config.sex',
         ]);
 
@@ -80,28 +79,12 @@ class ProfileController extends Controller
         //        }
 
         $validatedData = collect($request->validated());
-        $userData = $validatedData->only(['name', 'birthday', 'gender_id', 'info', 'residence'])->toArray();
-        $userInfoData = $validatedData->only(['odnoklassniki', 'telegram', 'vk', 'whatsapp', 'youtube'])->toArray();
+        $userData = $validatedData->only(['name', 'gender_id', 'info'])->toArray();
+        $userInfoData = $validatedData->only(['odnoklassniki', 'telegram', 'vk', 'youtube'])->toArray();
         $userConfigData = $validatedData->only([
-            'view_email', 'view_info', 'view_odnoklassniki', 'view_residence', 'view_sex',
-            'view_telegram', 'view_vk', 'view_whatsapp', 'view_youtube', 'day_birthday', 'yar_birthday',
-        ])->mapWithKeys(function ($value, $key) {
-            $keyMapping = [
-                'view_email' => 'email',
-                'view_info' => 'info',
-                'view_odnoklassniki' => 'odnoklassniki',
-                'view_residence' => 'residence',
-                'view_sex' => 'sex',
-                'view_telegram' => 'telegram',
-                'view_vk' => 'vk',
-                'view_whatsapp' => 'whatsapp',
-                'view_youtube' => 'youtube',
-                'day_birthday' => 'day_birthday',
-                'yar_birthday' => 'yar_birthday',
-            ];
-
-            return [$keyMapping[$key] => $value];
-        })->toArray();
+            'view_email', 'view_info', 'view_odnoklassniki', 'view_sex',
+            'view_telegram', 'view_vk', 'view_youtube',
+        ])->mapWithKeys(fn ($value, $key) => [Str::after($key, 'view_') => $value])->toArray();
 
         $userService->update($request->user(), $userData, $userInfoData, $userConfigData);
         if ($request->has('timezone')) {

@@ -26,6 +26,11 @@ export default [
     title: 'Посты'
   },
   {
+    path: '/admin/post-tags',
+    name: 'admin.post-tags.index',
+    title: 'Теги постов'
+  },
+  {
     path: '/admin/posts-comments',
     name: 'admin.posts-comments',
     title: 'Комментарии постов'

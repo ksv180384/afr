@@ -31,6 +31,13 @@
                 <h1 style="margin:0;font-size:30px;line-height:1.2">
                     {{ $postTitle }}
                 </h1>
+                @if (count(data_get($post, 'tags', [])))
+                    <ul aria-label="Теги поста">
+                        @foreach (data_get($post, 'tags') as $tag)
+                            <li><a href="{{ route('index', ['tags' => [data_get($tag, 'id')]]) }}">{{ data_get($tag, 'title') }}</a></li>
+                        @endforeach
+                    </ul>
+                @endif
             </header>
 
             <div>

@@ -2,13 +2,16 @@
 
 namespace App\Services\App\Post;
 
-use App\Filters\PostFilter;
 use App\Helpers\Helper;
 use App\Models\Post\Post;
 use App\Models\Post\PostView;
+use App\Models\Post\PostStatus;
+use App\Models\Post\PostTag;
 use App\Services\App\HtmlTruncatorService;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class PostService
 {
@@ -20,7 +23,7 @@ class PostService
      * @param int $paginateCount
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
      */
-    public function getPostPaginate(int $paginateCount): LengthAwarePaginator
+    public function getPostPaginate(int $paginateCount, array $tagIds = []): LengthAwarePaginator
     {
         $post = Post::query()
             ->select([
@@ -31,7 +34,8 @@ class PostService
                 'created_at',
                 'updated_at',
             ])
-            ->with(['user:id,name,avatar'])
+            ->with(['user:id,name,avatar', 'tags'])
+            ->withAnyTag($tagIds)
             ->withCount(['views', 'comments' => function ($q) {
                 $q->where('is_show', true);
             }])
@@ -44,10 +48,8 @@ class PostService
         return $post;
     }
 
-    public function getPostByUserIdPaginate(int $userId, int $paginateCount): LengthAwarePaginator
+    public function getPostByUserIdPaginate(int $userId, int $paginateCount, array $tagIds = [], ?string $status = null): LengthAwarePaginator
     {
-        $filter = new PostFilter(request());
-
         $posts = Post::query()
             ->select([
                 'id',
@@ -61,12 +63,14 @@ class PostService
             ->with([
                 'user:id,name,avatar,rang_id',
                 'user.rang',
-                'status'
+                'status',
+                'tags',
             ])
             ->withCount(['views', 'comments' => function ($q) {
                 $q->where('is_show', true);
             }])
-            ->filter($filter)
+            ->withAnyTag($tagIds)
+            ->when($status, fn ($q) => $q->whereHas('status', fn ($statuses) => $statuses->where('alias', $status)))
             ->where('user_id', $userId)
             ->orderByDesc('updated_at')
             ->paginate($paginateCount);
@@ -80,61 +84,83 @@ class PostService
      */
     public function getPostByIdAvailable(int $id): Post
     {
-        return Post::query()
+        return Post::query()->with('tags')
             ->where(function ($q) {
                 $q->whereHas('status', function ($q) {
                     $q->where('alias', 'published');
                 })->orWhere(function ($q){
                     $q->whereHas('status', function ($q) {
                         $q->where('alias', 'draft');
-                    })->where('user_id', Auth::id());
+                    })->whereNotNull('user_id')->where('user_id', Auth::id());
                 });
             })
             ->where('id', $id)
             ->firstOrFail();
     }
 
-    /**
-     * @param array $postData
-     * @return Post
-     */
-    public function create(array $postData): Post
+    public function getOwnedPost(int $id): Post
     {
-        $htmlTruncator = new HtmlTruncatorService();
-        $preview = $htmlTruncator->truncateTextInHtml($postData['content'], self::POST_PREVIEW_LENGTH);
-
-        $post = Post::create([
-            'user_id' => Auth::id(),
-            'title' => $postData['title'],
-            'preview' => $preview,
-            'content' => $postData['content'],
-            'status_id' => $postData['status_id'],
-        ]);
-
-        return $post;
+        return Post::query()->with('tags')->where('user_id', Auth::id())->findOrFail($id);
     }
 
-    /**
-     * @param int $postId
-     * @param array $postData
-     * @return Post
-     */
+    public function create(array $postData): Post
+    {
+        return DB::transaction(function () use ($postData) {
+            $tagIds = $postData['tag_ids'] ?? [];
+            unset($postData['tag_ids']);
+            $post = Post::create([...$this->withPreview($postData), 'user_id' => Auth::id()]);
+            $this->syncTags($post, $tagIds);
+
+            return $post;
+        });
+    }
+
     public function update(int $postId, array $postData): Post
     {
-        $post = Post::query()->findOrFail($postId);
+        return DB::transaction(function () use ($postId, $postData) {
+            $post = Post::query()->where('user_id', Auth::id())->lockForUpdate()->findOrFail($postId);
+            abort_if($post->status?->alias === PostStatus::LOCKED_ALIAS, 403);
 
-        $htmlTruncator = new HtmlTruncatorService();
-        $preview = $htmlTruncator->truncateTextInHtml($postData['content'], self::POST_PREVIEW_LENGTH);
+            $tagIds = $postData['tag_ids'] ?? null;
+            unset($postData['tag_ids']);
+            if (isset($postData['content'])) {
+                if ($postData['content'] === $post->content) {
+                    unset($postData['content']);
+                } else {
+                    $postData = $this->withPreview($postData);
+                }
+            }
 
-        $post->update([
-            'user_id' => Auth::id(),
-            'title' => $postData['title'],
-            'preview' => $preview,
-            'content' => $postData['content'],
-            'status_id' => $postData['status_id'],
-        ]);
+            $post->fill($postData);
+            if ($post->isDirty()) {
+                $post->save();
+            }
+            if ($tagIds !== null) {
+                $this->syncTags($post, $tagIds);
+            }
 
-        return $post;
+            return $post;
+        });
+    }
+
+    private function syncTags(Post $post, array $tagIds): void
+    {
+        // Keep selected tags available until the surrounding post transaction commits.
+        if ($tagIds) {
+            $available = PostTag::query()->whereKey($tagIds)->orderBy('id')->sharedLock()->pluck('id');
+            if ($available->count() !== count($tagIds)) {
+                throw ValidationException::withMessages(['tag_ids' => 'Список тегов изменился. Проверьте выбранные теги.']);
+            }
+        }
+
+        $post->tags()->sync($tagIds);
+    }
+
+    private function withPreview(array $postData): array
+    {
+        $postData['preview'] = (new HtmlTruncatorService())->truncateTextInHtml($postData['content'], self::POST_PREVIEW_LENGTH);
+
+        return $postData;
     }
 
     /**

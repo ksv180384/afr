@@ -20,7 +20,6 @@ import AfrTabPlane from '@/App/Components/Tabs/AfrTabPlane.vue';
 import AfrUploadImage from '@/App/Components/Form/AfrUploadImage.vue';
 import AfrButton from '@/App/Components/Form/AfrButton.vue';
 import AfrTextarea from '@/App/Components/Form/AfrTextarea.vue';
-import AfrCheckbox from '@/App/Components/Form/AfrCheckbox.vue';
 import InputError from "@/App/Components/InputError.vue";
 
 const props = defineProps({
@@ -42,15 +41,10 @@ const page = usePage();
 const form = useForm({
   name: props.user.name,
   gender_id: props.user.gender_id || '',
-  residence: props.user.residence,
-  birthday: props.user.birthday,
   info: props.user.info,
   timezone: props.practiceTimezone || 'Europe/Moscow',
-  day_birthday: props.user.config.day_birthday,
-  yar_birthday: props.user.config.yar_birthday,
   view_email: props.user.config.email.id,
   view_info: props.user.config.info.id,
-  view_residence: props.user.config.residence.id,
   view_sex: props.user.config.sex.id,
   odnoklassniki: props.user.infos.odnoklassniki,
   view_odnoklassniki: props.user.config.odnoklassniki.id,
@@ -60,8 +54,6 @@ const form = useForm({
   view_youtube: props.user.config.youtube.id,
   telegram: props.user.infos.telegram,
   view_telegram: props.user.config.telegram.id,
-  whatsapp: props.user.infos.whatsapp,
-  view_whatsapp: props.user.config.whatsapp.id,
 });
 const avatarLink = ref(props.user.avatar ? props.user.avatar_link : '');
 const tabActive = ref('profile');
@@ -194,50 +186,12 @@ const removeAvatar = async () => {
                         />
                       </afr-select>
                     </div>
-
-                    <div>
-                      <afr-mixed-input v-model="form.residence" placeholder="Место жительства">
-                        <template #prepend>
-                          Город
-                        </template>
-                      </afr-mixed-input>
-                    </div>
-
-                    <div class="flex-1">
-                      <afr-mixed-input
-                        v-model="form.birthday"
-                        placeholder="Дата рождения"
-                        :native-type="`date`"
-                      >
-                        <template #prepend>
-                          Дата рождения
-                        </template>
-                      </afr-mixed-input>
-                    </div>
-
-                    <div>
-                      <afr-checkbox
-                        v-model="form.day_birthday"
-                        id="day_birthday"
-                        class="flex-grow"
-                        label="Показывать дату рождения (день, месяц)"
-                      />
-                    </div>
-
-                    <div>
-                      <afr-checkbox
-                        v-model="form.yar_birthday"
-                        id="yar_birthday"
-                        class="flex-grow"
-                        label="Показывать возраст (год рождения)"
-                      />
-                    </div>
                   </div>
                 </div>
 
                 <div class="mt-4">
                   <label for="profile-timezone" class="block text-sm mb-1">Часовой пояс</label>
-                  <afr-select id="profile-timezone" v-model="form.timezone" searchable search-placeholder="Город, часовой пояс или UTC+3…" :disabled="form.processing">
+                  <afr-select id="profile-timezone" v-model="form.timezone" searchable search-placeholder="Часовой пояс или UTC+3…" :disabled="form.processing">
                     <afr-option v-for="item in timezoneOptions" :key="item.value" :value="item.value" :label="item.label" />
                   </afr-select>
                   <InputError class="mt-2" :message="form.errors.timezone" />
@@ -292,23 +246,6 @@ const removeAvatar = async () => {
                         </div>
                       </div>
                       <div class="flex flex-col gap-3 flex-1 overflow-hidden">
-
-                        <div>
-                          <afr-select
-                            v-model="form.view_residence"
-                            placeholder="Место жительства"
-                          >
-                            <template #prepend>
-                              Место жительства
-                            </template>
-                            <afr-option
-                              v-for="viewConf in userConfigsView"
-                              :key="viewConf.id"
-                              :label="viewConf.title"
-                              :value="viewConf.id"
-                            />
-                          </afr-select>
-                        </div>
 
                         <div>
                           <afr-select
@@ -415,29 +352,6 @@ const removeAvatar = async () => {
                           <template #append>
                             <afr-select
                               v-model="form.view_telegram"
-                            >
-                              <afr-option
-                                v-for="viewConf in userConfigsView"
-                                :key="viewConf.id"
-                                :label="viewConf.title"
-                                :value="viewConf.id"
-                              />
-                            </afr-select>
-                          </template>
-                        </afr-mixed-input>
-                      </div>
-
-                      <div class="contacts-item">
-                        <afr-mixed-input
-                          v-model="form.whatsapp"
-                          placeholder="Whatsapp"
-                        >
-                          <template #prepend>
-                            <Icon icon="ic:baseline-whatsapp" width="20px" height="20px" />
-                          </template>
-                          <template #append>
-                            <afr-select
-                              v-model="form.view_whatsapp"
                             >
                               <afr-option
                                 v-for="viewConf in userConfigsView"

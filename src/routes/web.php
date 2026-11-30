@@ -75,7 +75,7 @@ Route::get('word/search', [\App\Http\Controllers\App\Word\WordController::class,
 Route::get('/user/show/{id}', [\App\Http\Controllers\App\User\UserController::class, 'show'])->name('user.show');
 
 // Post
-Route::get('/post/show/{id}', [\App\Http\Controllers\App\PostController::class, 'show'])->name('post.show');
+Route::get('/post/show/{id}', [\App\Http\Controllers\App\PostController::class, 'show'])->whereNumber('id')->name('post.show');
 
 // widgets (используется в мобильной версии)
 Route::get('/widget/learning-write', [\App\Http\Controllers\App\Widget\WidgetController::class, 'learningWrite'])->name('widget.learning-write');
@@ -94,14 +94,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('profile/avatar-remove', [ProfileController::class, 'removeAvatar']);
     Route::get('/users', [\App\Http\Controllers\App\User\UserController::class, 'index'])->name('users');
     Route::get('/user/posts', [\App\Http\Controllers\App\User\UserPostController::class, 'index'])->name('user.posts');
-    Route::get('/user/post/edit/{id}', [\App\Http\Controllers\App\User\UserPostController::class, 'edit'])->name('user.post.edit');
-    Route::post('/user/post/update/{id}', [\App\Http\Controllers\App\User\UserPostController::class, 'update'])->middleware(['is-user-ban'])->name('user.post.update');
+    Route::get('/user/post/edit/{id}', [\App\Http\Controllers\App\User\UserPostController::class, 'edit'])->whereNumber('id')->name('user.post.edit');
+    Route::post('/user/post/update/{id}', [\App\Http\Controllers\App\User\UserPostController::class, 'update'])->middleware(['is-user-ban', 'throttle:post-write'])->whereNumber('id')->name('user.post.update');
 
     // Post
     Route::get('/post/create', [\App\Http\Controllers\App\PostController::class, 'create'])->name('post.create');
-    Route::post('/post/store', [\App\Http\Controllers\App\PostController::class, 'store'])->middleware(['is-user-ban'])->name('post.store');
-    Route::get('/post/edit/{id}', [\App\Http\Controllers\App\PostController::class, 'edit'])->name('post.edit');
-    Route::post('/post/update/{id}', [\App\Http\Controllers\App\PostController::class, 'update'])->middleware(['is-user-ban'])->name('post.update');
+    Route::post('/post/store', [\App\Http\Controllers\App\PostController::class, 'store'])->middleware(['is-user-ban', 'throttle:post-write'])->name('post.store');
+    Route::get('/post/edit/{id}', [\App\Http\Controllers\App\PostController::class, 'edit'])->whereNumber('id')->name('post.edit');
+    Route::post('/post/update/{id}', [\App\Http\Controllers\App\PostController::class, 'update'])->middleware(['is-user-ban', 'throttle:post-write'])->whereNumber('id')->name('post.update');
     Route::post('/post-comment/store', [\App\Http\Controllers\App\PostCommentController::class, 'store'])->middleware(['is-user-ban'])->name('post-comment.store');
 
 });
@@ -117,6 +117,14 @@ Route::middleware(['auth', 'verified', 'is-admin'])->group(function () {
     // Post
     Route::get('/admin/posts', [\App\Http\Controllers\Admin\Post\PostController::class, 'index'])->name('admin.posts');
     Route::post('/admin/post/update-status/{id}', [\App\Http\Controllers\Admin\Post\PostController::class, 'updateStatus'])->name('admin.post.update-status');
+
+    Route::controller(\App\Http\Controllers\Admin\Post\PostTagController::class)
+        ->prefix('admin/post-tags')->name('admin.post-tags.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->name('store');
+            Route::put('/{tag}', 'update')->whereNumber('tag')->name('update');
+            Route::delete('/{tag}', 'destroy')->whereNumber('tag')->name('destroy');
+        });
 
     // Post status
     Route::get('/admin/post-statuses', [\App\Http\Controllers\Admin\Post\PostStatusController::class, 'index'])->name('admin.posts-statuses');

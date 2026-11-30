@@ -1,4 +1,5 @@
 <script setup>
+import PostTags from '@/App/Components/Post/PostTags.vue';
 import { computed } from 'vue';
 import { Link, useForm } from '@inertiajs/vue3';
 
@@ -27,10 +28,10 @@ const postPlainText = computed(() => {
     return props.post.title;
   }
 
-  const container = document.createElement('div');
+  const container = document.createElement('template');
   container.innerHTML = props.post.content || '';
 
-  return (container.textContent || '').replace(/\s+/g, ' ').trim();
+  return (container.content.textContent || '').replace(/\s+/g, ' ').trim();
 });
 
 const seoDescription = computed(() => {
@@ -111,6 +112,7 @@ const submitComment = () => {
           {{ post.title }}
         </h1>
 
+        <post-tags :tags="post.tags" route-name="index" class="mb-3" />
         <div v-html="post.content" class="post-content"></div>
       </article>
 

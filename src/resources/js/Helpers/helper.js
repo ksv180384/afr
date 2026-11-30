@@ -94,30 +94,6 @@ export const getScrollbarWidth = () => {
   return scrollbarWidth;
 }
 
-export const declensionYears = (number) => {
-  const titles = ['год', 'года', 'лет']; // массив с формами слова
-  const mod10 = number % 10; // остаток от деления на 10
-  const mod100 = number % 100; // остаток от деления на 100
-
-  if (mod10 === 1 && mod100 !== 11) {
-    return `${number} ${titles[0]}`; // 1 год
-  } else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
-    return `${number} ${titles[1]}`; // 2 года, 3 года, 4 года
-  } else {
-    return `${number} ${titles[2]}`; // 5 лет, 0 лет, 11 лет и т.д.
-  }
-}
-
-export const isImageUrl = (url) => {
-  const imageRegex = /\.(jpeg|jpg|gif|png|webp|svg)$/i; // Регулярное выражение для проверки расширений изображений
-  try {
-    const parsedUrl = new URL(url); // Проверяем, является ли строка валидным URL
-    return imageRegex.test(parsedUrl.pathname); // Проверяем, заканчивается ли путь на расширение изображения
-  } catch (e) {
-    return false; // Если строка не является валидным URL, возвращаем false
-  }
-};
-
 /**
  * Получаем нужный параметр из url
  * @param paramName

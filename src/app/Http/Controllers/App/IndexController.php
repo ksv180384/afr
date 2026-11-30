@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\App;
 
 use App\Helpers\Helper;
+use App\Models\Post\PostTag;
+use App\Http\Requests\Post\PostListRequest;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\App\Post\PostResource;
 use App\Http\Resources\PaginateResource;
@@ -14,12 +16,13 @@ use Inertia\Inertia;
 class IndexController extends Controller
 {
     public function index(
+        PostListRequest $request,
         PostService $postService,
         WordService $wordService,
         ProverbService $proverbService,
     )
     {
-        $posts = $postService->getPostPaginate(PostService::POSTS_PAGINATE);
+        $posts = $postService->getPostPaginate(PostService::POSTS_PAGINATE, $request->tagIds());
 
         $words = $wordService->wordsRandom();
         $proverb = $proverbService->proverbRandomOne();
@@ -30,6 +33,8 @@ class IndexController extends Controller
             'proverb' => $proverb,
             'authUser' => $authUser,
             'posts' => PostResource::collection($posts->items()),
+            'availableTags' => PostTag::catalog(),
+            'selectedTags' => $request->tagIds(),
             'paginate' => PaginateResource::make($posts),
         ]);
     }
