@@ -1,4 +1,4 @@
-import { usableReviewItems, reviewCategory, selectShortReview, shortReviewOption, estimateReviewSeconds } from './shortReview.js';
+import { usableReviewItems, reviewCategory, selectShortReview, shortReviewOption, shortReviewOptions, distinctReviewItems, estimateReviewSeconds } from './shortReview.js';
 import { initialPresentation, evaluateEvent, taskSnapshot, reviewSnapshot } from './answerChecker.js';
 
 const copy = structuredClone;
@@ -157,7 +157,7 @@ export const guestShortReviewPlan = (state,instant,mode='manual',filters={}) => 
     const items=run.snapshot.review_items ?? [];
     for(const item of items){const key=item.review_lexeme_key;if(index===0)previousKeys.push(key);
       previousKinds[key] ??= reviewCategory(item.task,run.snapshot.vocabulary.find(word=>word.lexeme_key===key) ?? {});}
-    if(run.status==='completed' && items.length>0 && items.length<=3 && run.finished_at && localDate(run.finished_at,state.timezone)===localDate(instant,state.timezone)
+    if(run.status==='completed' && items.length>0 && new Set(items.map(item=>item.review_lexeme_key)).size<=3 && run.finished_at && localDate(run.finished_at,state.timezone)===localDate(instant,state.timezone)
       && run.result?.all_steps_processed) {
       finished = true;
       done ||= run.result.independent_correct_steps === items.length;
@@ -175,9 +175,11 @@ export const guestShortReviewPlan = (state,instant,mode='manual',filters={}) => 
   const settings=state.review_suggestions;
   const blocked=!!active || (mode==='suggested' && (!settings.enabled || (settings.snoozed_until && Date.parse(settings.snoozed_until)>Date.parse(instant)) || finished));
   const selection=blocked ? [] : selectShortReview(rows,mode==='manual' ? previousKeys : []);
-  const estimate = selection.reduce((seconds, row, index) =>
-    seconds + estimateReviewSeconds(guestWordSource(state.vocabulary[row.id]), index, row.previous_kind), 0);
-  return {mode,total:selection.length,estimated_seconds:estimate,word_ids:selection.map(row=>row.id),selection,
+  const estimate = selection.reduce((seconds, row) =>
+    seconds + estimateReviewSeconds(guestWordSource(state.vocabulary[row.id])), 0);
+  const questionCount = selection.reduce((count, row) =>
+    count + Math.min(3, distinctReviewItems(guestWordSource(state.vocabulary[row.id])).length), 0);
+  return {mode,total:selection.length,question_count:questionCount,estimated_seconds:estimate,word_ids:selection.map(row=>row.id),selection,
     self_check_count:selfCheck,active_run_id:active?.id ?? null,completed_today:done,finished_today:finished,
     includes_not_due:selection.some(row=>row.tier===2)};
 };
@@ -195,7 +197,7 @@ export const guestTestSource = (state,keys,seed,idFactory,kind='vocabulary_test'
   if (!words.length || words.some((word)=>!word)) throw new Error('Выбранные выражения недоступны.');
   const usable = words.filter((word)=>reviewItems(guestWordSource(word)).length);
   if (!usable.length) throw new Error('Для этих слов доступна самопроверка без зачёта.');
-  const vocabulary = []; const items = [];
+  const vocabulary = []; const rounds = [];
   const previous = new Map();
   if (!shortPlan) {
     const runs = Object.values(state.runs).filter(run => run.status !== 'cancelled' && ['review', 'vocabulary_test'].includes(run.kind))
@@ -208,9 +210,12 @@ export const guestTestSource = (state,keys,seed,idFactory,kind='vocabulary_test'
     const source = copy(guestWordSource(word));
     const previousItem = previous.get(word.lexeme_key);
     const previousKind = previousItem ? reviewCategory(previousItem, source) : shortPlan?.selection.find(row=>row.key===word.lexeme_key)?.previous_kind;
-    items.push(reviewSnapshot(shortReviewOption(source,seed,word.lexeme_key,index,previousKind,previousItem?.id),word.lexeme_key));
+    const questions = kind === 'review' ? shortReviewOptions(source, seed, word.lexeme_key, index, previousKind)
+      : [shortReviewOption(source, seed, word.lexeme_key, index, previousKind, previousItem?.id)];
+    questions.forEach((item, round) => (rounds[round] ??= []).push(reviewSnapshot(item, word.lexeme_key)));
     vocabulary.push({...source,id:'word-'+word.lexeme_key,lexeme_key:word.lexeme_key});
   }
+  const items = rounds.flat();
   return {session_version_id:null,checking_policy_version:1,snapshot:{id:idFactory(),level:state.current_level,title:kind==='review'?'Повторение выражений':'Тест личного словаря',
     description:shortPlan?.includes_not_due ? 'Повторение изученного: срок части слов ещё не наступил.' : 'Набор выражений закреплён при старте.',review_mode:shortPlan?.mode ?? null,duration_minutes:shortPlan ? Math.ceil(shortPlan.estimated_seconds / 60) : 3,prerequisite_ids:[],introductions:[],seed,
     vocabulary,tasks:items.map((item)=>item.task),review_items:items,remaining_word_ids:usable.slice(10).map((word)=>word.lexeme_key),

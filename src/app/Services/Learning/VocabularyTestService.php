@@ -142,7 +142,7 @@ class VocabularyTestService
         $items = [];
         foreach ($snapshot['items'] ?? [] as $item) {
             $key = $item['review_lexeme_key'];
-            $items[$key] = ['id' => $item['task']['id'],
+            $items[$key] ??= ['id' => $item['task']['id'],
                 'category' => ShortReviewSelection::category($item['task'], $sources[$key] ?? [])];
         }
 
@@ -215,7 +215,7 @@ class VocabularyTestService
                 && PracticeTime::localDate($run->finished_at, $profile['timezone']) === PracticeTime::localDate(PracticeTime::now(), $profile['timezone'])
                 && ($result['all_steps_processed'] ?? false)) {
                 $finished = true;
-                $done = $done || ($result['independent_correct_steps'] ?? 0) === count($items);
+                $done = $done || ($result['independent_correct_steps'] ?? 0) === ($result['total_steps'] ?? count($items));
             }
         }
 
@@ -247,12 +247,13 @@ class VocabularyTestService
         $blocked = $active !== null || ($mode === 'suggested' && (! $profile['review_suggestions']['can_suggest'] || $finished));
         $selected = $blocked ? [] : ShortReviewSelection::select($rows, $mode === 'manual' ? $previousKeys : []);
 
-        $estimate = 0;
-        foreach ($selected as $index => $row) {
-            $estimate += ShortReviewSelection::estimateSeconds($sources[$row['id']], $index, $row['previous_kind']);
+        $estimate = 0; $questionCount = 0;
+        foreach ($selected as $row) {
+            $estimate += ShortReviewSelection::estimateSeconds($sources[$row['id']]);
+            $questionCount += min(3, count(ShortReviewSelection::distinctItems($sources[$row['id']])));
         }
 
-        return ['mode' => $mode, 'total' => count($selected), 'estimated_seconds' => $estimate, 'word_ids' => array_column($selected, 'id'), 'selection' => $selected,
+        return ['mode' => $mode, 'total' => count($selected), 'question_count' => $questionCount, 'estimated_seconds' => $estimate, 'word_ids' => array_column($selected, 'id'), 'selection' => $selected,
             'self_check_count' => $selfCheck, 'active_run_id' => $active?->id, 'completed_today' => $done, 'finished_today' => $finished,
             'includes_not_due' => count(array_filter($selected, fn ($row) => $row['tier'] === 2)) > 0];
     }
@@ -322,7 +323,7 @@ class VocabularyTestService
             throw new AnswerCheckingException(PracticeErrorCode::Unavailable, 'Для этих слов доступна самопроверка в словаре без автоматического зачёта.');
         }
         $seed = (string) \Illuminate\Support\Str::uuid();
-        $items = [];
+        $rounds = [];
         $vocabulary = [];
         $previous = $short ? [] : $this->previousTestItems($actor, $gradable->take(10)->pluck('lexeme_key')->all());
         foreach ($gradable->take(10) as $index => $word) {
@@ -330,13 +331,19 @@ class VocabularyTestService
             $previousItem = $previous[$word->lexeme_key] ?? null;
             $previousKind = collect($short['selection'] ?? [])->firstWhere('key', $word->lexeme_key)['previous_kind'] ?? null;
             if ($previousItem) { $previousKind = $previousItem['category']; }
-            $item = ShortReviewSelection::option($source, $seed, $word->lexeme_key, $index, $previousKind, $previousItem['id'] ?? null);
+            $questions = $short
+                ? ShortReviewSelection::options($source, $seed, $word->lexeme_key, $index, $previousKind)
+                : [ShortReviewSelection::option($source, $seed, $word->lexeme_key, $index, $previousKind, $previousItem['id'] ?? null)];
             $source['id'] = 'word-'.$word->id;
             $source['lexeme_key'] = $word->lexeme_key;
-            $items[] = PresentationSnapshot::forReview($item, $word->lexeme_key);
+            foreach ($questions as $round => $item) {
+                $rounds[$round][] = PresentationSnapshot::forReview($item, $word->lexeme_key);
+            }
             unset($source['review_items']);
             $vocabulary[] = $source;
         }
+        ksort($rounds);
+        $items = array_merge(...array_values($rounds));
 
         return [['id' => (string) \Illuminate\Support\Str::uuid(), 'title' => $input['kind'] === 'review' ? 'Повторение выражений' : 'Тест личного словаря',
             'description' => $short && $short['includes_not_due'] ? 'Повторение изученного: срок части слов ещё не наступил.' : 'Набор выражений закреплён при старте.', 'review_mode' => $short['mode'] ?? null, 'level' => $level, 'duration_minutes' => $short ? (int) ceil($short['estimated_seconds'] / 60) : 3, 'seed' => $seed,

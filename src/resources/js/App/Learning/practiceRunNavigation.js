@@ -1,6 +1,8 @@
 import { router } from '@inertiajs/vue3';
 
 let returnScroll;
+// Inertia replaces the current history state while booting a restored document.
+let resumedTrailScroll = typeof window !== 'undefined' ? window.history?.state?.practiceTrailScroll : null;
 let panelHistoryHandler;
 const runPath = /^\/daily\/(run|guest)\/[0-9a-f-]+$/i;
 
@@ -73,5 +75,34 @@ export function restorePracticeScroll() {
   if (!position || window.location.pathname + window.location.search !== position.path) return false;
   returnScroll = undefined;
   window.scrollTo({top: position.scroll, left: 0, behavior: 'instant'});
+  return true;
+}
+
+export function rememberPracticeTrailScroll(trail) {
+  const practiceTrailScroll = {href: window.location.href, top: window.scrollY};
+  const state = window.history.state;
+  if (trail) {
+    try {
+      window.history.replaceState({...state, practiceTrailScroll: {...practiceTrailScroll, trail}}, '');
+      return;
+    } catch { /* A large trail can exceed the browser's history limit. */ }
+  }
+  try {
+    window.history.replaceState({...state, practiceTrailScroll}, '');
+  } catch { /* The browser may already have deactivated the document. */ }
+}
+
+export function restoredPracticeTrail(owner) {
+  const trail = resumedTrailScroll?.trail;
+  if (!trail?.route?.level || !Array.isArray(trail.route.topics) || trail.owner !== owner ||
+      (owner === null && !trail.guestId) || resumedTrailScroll.href !== window.location.href) return null;
+  return trail;
+}
+
+export function restorePracticeTrailOnMount() {
+  const position = resumedTrailScroll;
+  resumedTrailScroll = null;
+  if (!position || position.href !== window.location.href || !Number.isFinite(position.top)) return false;
+  window.scrollTo({top: position.top, left: 0, behavior: 'instant'});
   return true;
 }

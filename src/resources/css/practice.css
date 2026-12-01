@@ -1,7 +1,7 @@
 html { scrollbar-gutter: stable; }
 @supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
 
-.practice-layout, .practice-static, .daily-session-card {
+.practice-layout, .practice-static, .daily-session-card, .practice-loading {
   --practice-ink: #18344c;
   --practice-muted: #475f75;
   --practice-blue: #165ca7;
@@ -78,6 +78,45 @@ html { scrollbar-gutter: stable; }
   border-radius: var(--practice-radius);
   background: var(--practice-surface);
 }
+.practice-loading {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  max-width: 27rem;
+  margin-inline: auto;
+  background: linear-gradient(110deg, #f1f7ff, var(--practice-surface) 75%);
+}
+.practice-loading-icon {
+  position: relative;
+  flex: 0 0 2.875rem;
+  height: 2.875rem;
+  border-radius: 50%;
+  background: #e5f0ff url('../js/App/Components/Learning/assets/lesson-satchel.webp') center / 72% no-repeat;
+}
+.practice-loading-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid #c9daee;
+  border-top-color: var(--practice-blue);
+  border-radius: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .practice-loading-icon::after { animation: practice-loading-turn 1.8s linear infinite; }
+}
+@keyframes practice-loading-turn { to { transform: rotate(1turn); } }
+.practice-loading-copy {
+  display: grid;
+  flex: 1;
+  gap: .125rem;
+  min-width: 0;
+  line-height: 1.45;
+  color: var(--practice-ink);
+}
+/* Reserve the same two rows, including wrapped translations, during both loading stages. */
+.practice-loading-copy [lang="ru"] { grid-area: 1 / 1; }
+.practice-loading-copy [lang="fr"] { grid-area: 2 / 1; font-size: .875rem; color: var(--practice-muted); }
+.practice-loading-copy [aria-hidden="true"] { visibility: hidden; }
 .practice-shell .lesson-main {
   margin: 0;
   padding: clamp(1rem, 3vw, 1.6rem);

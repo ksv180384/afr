@@ -4,13 +4,35 @@ import { readFileSync } from 'node:fs';
 import { createLocalPlayerAdapter, createPreviewAdapter, createTransportAdapter } from '../../resources/js/App/Learning/playerAdapter.js';
 import { trainingSession, trainingModes, guestTrainingProgress } from '../../resources/js/App/Learning/training.js';
 import { createAudioPlayer } from '../../resources/js/App/Learning/audioPlayer.js';
-import { emptyAnswer, answerComplete, introductionPages, insertedValue, questionSupport } from '../../resources/js/App/Learning/playerUi.js';
+import { choicePronunciation } from '../../resources/js/App/Learning/answerPronunciation.js';
+import { emptyAnswer, answerComplete, introductionPages, insertedValue, questionSupport, taskHelp } from '../../resources/js/App/Learning/playerUi.js';
 
 const packages = ['pre-a1-u01-examples', 'task-types'].map((name) => JSON.parse(readFileSync(new URL('../../resources/practice/templates/' + name + '.json', import.meta.url))));
 packages.push({ sessions: [JSON.parse(readFileSync(new URL('../Fixtures/Learning/twelve-task-package.json', import.meta.url))).sessions[0]] });
 let serial = 0;
 const adapterFor = (session) => createPreviewAdapter({ loadSession: async () => session, idFactory: () => 'presentation-' + ++serial });
 const input = (view, extra = {}) => ({ client_event_id: 'event-' + ++serial, presentation_id: view.presentation.presentation_id, ...extra });
+
+test('Russian answer choices use the authored French equivalent from the exercise', () => {
+  const task = {instruction:'Что делает посетитель?', prompt:{text:'Le client entre. Il demande un café.',text_lang:'fr'}, vocabulary_ids:['coffee']};
+  const vocabulary = [{id:'coffee',fr:'un café',ru:['кофе'],example:{fr:'Il demande un café.',ru:'Он просит кофе.'}}];
+  const choice = text => choicePronunciation(task, {text,text_lang:'ru'}, vocabulary)?.text;
+  assert.equal(choice('Кофе.'), 'un café');
+  assert.equal(choice('Он просит кофе'), 'Il demande un café.');
+  assert.equal(choice('Это его любимый напиток.'), undefined);
+});
+
+test('question help groups matching directions without hiding context needed to answer', () => {
+  const task = { type: 'matching_pairs', prompt: { text_lang: 'ru' } };
+  const direction = 'У каждого выражения одно соответствие.';
+  const help = taskHelp(task, direction);
+  assert.equal(help.prompt, direction);
+  assert.match(help.controls, /Можно начать с любой стороны/);
+  assert.equal(taskHelp(task, direction + ' Начните с приветствия.').prompt, '');
+  assert.equal(taskHelp({ type: 'word_order' }, 'Начните с «Je».').prompt, '');
+  assert.equal(taskHelp({ type: 'single_choice', prompt: { text_lang: 'fr' } }, direction).prompt, '');
+  assert.equal(taskHelp({ type: 'single_choice' }, 'Выберите один ответ.').controls, '');
+});
 const correct = (task) => task.type === 'matching_pairs' ? { pairs: task.correct_pairs.map(({ left_id, right_id }) => ({ left_id, right_id })) }
   : task.type === 'word_order' ? { token_ids: task.accepted_orders[0] }
     : task.correct_choice_id ? { choice_id: task.correct_choice_id } : { value: task.accepted_answers[0] };

@@ -1,7 +1,7 @@
 <script setup>
 import { randomUuid } from '@/App/Learning/randomUuid.js';
 import ReviewSuggestionCard from '@/App/Components/Learning/ReviewSuggestionCard.vue';
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import PracticeLayout from '@/App/Layouts/PracticeLayout.vue';
 import AfrButton from '@/App/Components/Form/AfrButton.vue';
@@ -11,8 +11,9 @@ import GuestPractice from '@/App/Components/Learning/GuestPractice.vue';
 import PracticeRouteTopic from '@/App/Components/Learning/PracticeRouteTopic.vue';
 import PracticeStatus from '@/App/Components/Learning/PracticeStatus.vue';
 import PracticeErrorNotice from '@/App/Components/Learning/PracticeErrorNotice.vue';
+import PracticeLoading from '@/App/Components/Learning/PracticeLoading.vue';
 import PracticeDate from '@/App/Components/Learning/PracticeDate.vue';
-import { returnToPractice, visitPracticeRun } from '@/App/Learning/practiceRunNavigation.js';
+import { restoredPracticeTrail, returnToPractice, visitPracticeRun } from '@/App/Learning/practiceRunNavigation.js';
 import { usePracticeHome } from '@/App/Learning/practiceHome.js';
 import { createAccountAdapter, deliverAccountQueue, startAccountRun } from '@/App/Learning/accountAdapter.js';
 import { guestSyncRevision } from '@/App/Learning/guestSyncState.js';
@@ -25,6 +26,7 @@ const props = defineProps({ authUser:Object, runId:String, guestRunId:String, en
 const homeStore = usePracticeHome();
 const repository = homeStore.accountRepository;
 const owner = computed(() => props.authUser?.id ?? null);
+const previousTrail = shallowRef(props.embedded && owner.value != null ? restoredPracticeTrail(owner.value) : null);
 const home = computed(() => homeStore.state.owner === owner.value ? homeStore.state.home : null);
 const history = computed(() => homeStore.state.owner === owner.value ? homeStore.state.history : null);
 const busy = ref(false);
@@ -117,7 +119,10 @@ const reconnect = async () => {
     try {
       if (!props.runId && actor === owner.value && !disposed) await loadHome();
     } catch (failure) {
-      if (currentActor(actor)) error.value ||= loadError(failure);
+      if (currentActor(actor)) {
+        if ([401, 403, 419].includes(failure.response?.status)) previousTrail.value = null;
+        error.value ||= loadError(failure);
+      }
     }
     if (currentActor(actor)) syncing.value = false;
   }
@@ -164,6 +169,7 @@ const repeat = input => {
 };
 watch(guestSyncRevision, () => { if (owner.value && props.enabled) reconnect(); });
 watch(owner, actor => {
+  previousTrail.value = null;
   homeStore.setOwner(actor);
   error.value = '';
   pendingStart.value = false;
@@ -174,6 +180,7 @@ watch(owner, actor => {
   if (actor && props.enabled) reconnect();
 });
 watch(() => props.routeSelection, () => {
+  previousTrail.value = null;
   if (owner.value && props.enabled && !props.runId) {
     error.value = '';
     loadHome().catch(failure => { error.value = loadError(failure); });
@@ -193,7 +200,7 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('online',onO
       <template v-else>
         <p v-if="saving.kind === 'auth'" class="muted"><Link href="/login?practice=1">Войти в аккаунт</Link>, чтобы продолжить занятие. Ваш ответ сохранён.</p>
         <p v-if="!error && saving.message && !feedback.enabled" role="status">{{ saving.message }}</p>
-        <practice-error-notice v-if="error && !feedback.enabled && (adapter || home)" :message="error" />
+        <practice-error-notice v-if="error && !feedback.enabled && (adapter || home || previousTrail)" :message="error" />
         <div v-if="saving.kind === 'conflict' && (adapter || conflictingRun)" class="actions">
           <afr-button v-if="adapter" @click="player?.reconcile()">Загрузить состояние сервера</afr-button>
           <afr-button v-else :disabled="busy || syncing" @click="continueRun(conflictingRun)">Открыть сохранённое занятие</afr-button>
@@ -201,10 +208,11 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('online',onO
         <session-player v-if="adapter" :key="runId" ref="player" :adapter="adapter" :locked="locked"
           :route-owner="owner" :route-store="homeStore" :navigation-busy="busy || syncing || pendingStart"
           @next-lesson="startLesson()" @continue-run="continueRun" @review="startReview" @repeat="repeat" @test-next="repeat" @vocabulary="router.visit('/daily/vocabulary')" @exit="exitRun" />
-        <template v-else-if="home">
+        <template v-else-if="home || previousTrail">
           <template v-if="screen!=='progress'">
-            <practice-route-topic :trail="embedded" :route="home.route" :current-level="home.profile.current_level" :owner="owner" :selection="routeSelection"
-              :busy="busy || syncing || pendingStart" @start="startLesson" @continue="continueRun">
+            <practice-route-topic :trail="embedded" :route="home?.route ?? previousTrail.route"
+              :current-level="home?.profile.current_level ?? previousTrail?.currentLevel" :owner="owner" :selection="routeSelection"
+              :inert="!home" :busy="!home || busy || syncing || pendingStart" @start="startLesson" @continue="continueRun">
             <section v-if="selectedSession" class="practice-panel lesson-main">
               <p class="eyebrow">Выбранное занятие</p><h2>{{ selectedSession.title }}</h2>
               <afr-button v-if="selectedRun" type="primary" :disabled="busy || syncing"
@@ -248,7 +256,7 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('online',onO
           </details>
         </template>
         <practice-error-notice v-else-if="error" title="Учебный маршрут недоступен" :message="error" :announce="!feedback.enabled" />
-        <p v-else role="status" class="muted">Загружаем учебный маршрут…</p>
+        <practice-loading v-else />
       </template>
     </div></component>
 </template>

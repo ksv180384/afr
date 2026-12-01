@@ -72,15 +72,44 @@ test('starting a lesson remembers the topic chosen on the rendered trail', async
   await visitPracticeRun('/daily/run/d0f0', {level: 'A1', unit: 'A1-U01'});
 });
 
-test('the practice path uses the latest target after Inertia resets scroll on navigation', async (context) => {
+const navigationServer = async (context, cacheName) => {
   const root = fileURLToPath(new URL('../../', import.meta.url));
   const server = await createServer({
-    configFile: false, root, cacheDir: root + 'node_modules/.vite-tests/practice-path-scroll',
+    configFile: false, root, cacheDir: root + 'node_modules/.vite-tests/' + cacheName,
     optimizeDeps: { noDiscovery: true, include: [] }, plugins: [vue()],
     resolve: { alias: { '@': root + 'resources/js' } },
     server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error',
   });
   context.after(() => server.close());
+  return server;
+};
+
+test('returning focus to the same mobile practice control preserves the reading position', async context => {
+  const server = await navigationServer(context, 'practice-layout-focus');
+  const {default: layout} = await server.ssrLoadModule('/resources/js/App/Layouts/PracticeLayout.vue');
+  const renderer = createRenderer({createElement: () => ({}), insert() {}, remove() {}});
+  const app = renderer.createApp({...layout, render: () => h('div')});
+  app.provide(ssrContextKey, {});
+  const vm = app.mount({});
+  globalThis.window = {innerHeight: 844, matchMedia: () => ({matches: true})};
+  context.after(() => { app.unmount(); delete globalThis.window; });
+  const controls = vm.$.setupState;
+  controls.navHeight = 64;
+  const revealed = [];
+  const control = id => ({matches: () => true, closest: () => null,
+    getBoundingClientRect: () => ({bottom: 820}), scrollIntoView: () => revealed.push(id)});
+  const first = control('first');
+  const second = control('second');
+  controls.revealFocusedControl({target: first, relatedTarget: null});
+  controls.revealFocusedControl({target: first, relatedTarget: null});
+  assert.deepEqual(revealed, ['first']);
+  controls.revealFocusedControl({target: second, relatedTarget: first});
+  controls.revealFocusedControl({target: first, relatedTarget: second});
+  assert.deepEqual(revealed, ['first', 'second', 'first']);
+});
+
+test('the practice path centers the initial lesson and keeps the position when the tab resumes', async (context) => {
+  const server = await navigationServer(context, 'practice-path-scroll');
   const { default: pathComponent } = await server.ssrLoadModule('/resources/js/App/Components/Learning/PracticeLevelPath.vue');
   const listeners = new Map();
   const frames = new Map();
@@ -90,7 +119,7 @@ test('the practice path uses the latest target after Inertia resets scroll on na
     addEventListener: (event, callback) => listeners.set(event, callback),
     removeEventListener: event => listeners.delete(event),
   };
-  globalThis.document = { readyState: 'interactive' };
+  globalThis.document = Object.assign(new EventTarget(), { readyState: 'interactive' });
   globalThis.requestAnimationFrame = callback => (frames.set(++frameId, callback), frameId);
   globalThis.cancelAnimationFrame = id => frames.delete(id);
   const nextFrame = () => {
@@ -105,7 +134,8 @@ test('the practice path uses the latest target after Inertia resets scroll on na
   })))};
   const renderer = createRenderer({createElement: () => container, createComment: () => ({}),
     insert() {}, remove() {}, patchProp() {}, parentNode: () => null, nextSibling: () => null});
-  const app = renderer.createApp({...pathComponent, render: () => h('div', {ref: 'path'})}, {route});
+  const app = renderer.createApp({...pathComponent, render: () => h('div', {ref: 'path'})},
+    {route, owner: 7, currentLevel: 'PRE_A1'});
   app.provide(ssrContextKey, {});
   app.mount({});
   try {
@@ -123,6 +153,37 @@ test('the practice path uses the latest target after Inertia resets scroll on na
     assert.deepEqual(scrolls, [['reset', 0]]);
     nextFrame();
     assert.deepEqual(scrolls, [['reset', 0], ['current', {block: 'center', behavior: 'instant'}]]);
+    // Progress from another tab can change the next lesson while the user is browsing the trail.
+    route.current_lesson_id = 'first';
+    await nextTick();
+    assert.equal(frames.size, 0);
+
+    window.scrollY = 1400;
+    window.history = {state: {url: '/practice'}, replaceState(state) { this.state = structuredClone(state); }};
+    document.hidden = true;
+    document.dispatchEvent(new Event('visibilitychange'));
+    const saved = window.history.state.practiceTrailScroll;
+    assert.equal(window.history.state.url, '/practice');
+    assert.equal(saved.href, window.location.href);
+    assert.equal(saved.top, 1400);
+    assert.deepEqual(saved.trail.route, route);
+    document.hidden = false;
+    document.dispatchEvent(new Event('visibilitychange'));
+    assert.equal(frames.size, 0);
+
+    // A discarded document boots again. Inertia replaces its history state before the trail mounts.
+    const restored = await import('../../resources/js/App/Learning/practiceRunNavigation.js?discarded');
+    window.history.state = {url: '/practice'};
+    assert.equal(restored.restoredPracticeTrail(null), null);
+    assert.equal(restored.restoredPracticeTrail(8), null);
+    window.location.search = '?level=A2';
+    assert.equal(restored.restoredPracticeTrail(7), null);
+    window.location.search = '';
+    assert.deepEqual(restored.restoredPracticeTrail(7), saved.trail);
+    window.scrollTo = options => scrolls.push(options);
+    assert.equal(restored.restorePracticeTrailOnMount(), true);
+    assert.deepEqual(scrolls.at(-1), {top: 1400, left: 0, behavior: 'instant'});
+    assert.equal(restored.restorePracticeTrailOnMount(), false);
   } finally {
     app.unmount();
     for (const key of ['window', 'document', 'requestAnimationFrame', 'cancelAnimationFrame']) delete globalThis[key];

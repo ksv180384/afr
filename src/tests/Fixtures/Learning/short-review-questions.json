@@ -1,0 +1,237 @@
+{
+  "source": {
+    "id": "bonjour",
+    "lexeme_key": "fr:bonjour:greeting",
+    "fr": "bonjour",
+    "ru": [
+      "Здравствуйте!",
+      "Добрый день!"
+    ],
+    "transcription_ru": "бо(н)жу́р",
+    "dictionary_word_id": null,
+    "review_items": [
+      {
+        "id": "meaning",
+        "type": "single_choice",
+        "instruction": "Выберите перевод выражения.",
+        "prompt": {
+          "text": "bonjour",
+          "text_lang": "fr",
+          "transcription_ru": "бо(н)жу́р"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": "Здравствуйте!",
+            "text_lang": "ru"
+          },
+          {
+            "id": "b",
+            "text": "Спасибо",
+            "text_lang": "ru"
+          },
+          {
+            "id": "c",
+            "text": "До скорой встречи!",
+            "text_lang": "ru"
+          }
+        ],
+        "correct_choice_id": "a",
+        "feedback": {
+          "correct": "Верно. Это означает «Здравствуйте!».",
+          "incorrect": "Правильный перевод: «Здравствуйте!»."
+        }
+      },
+      {
+        "id": "context-1",
+        "type": "single_choice",
+        "instruction": "Choisissez le sens de la salutation.",
+        "prompt": {
+          "text": "Bonjour, madame.",
+          "text_lang": "fr",
+          "transcription_ru": "бо(н)жу́р"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": "Здравствуйте!",
+            "text_lang": "ru"
+          },
+          {
+            "id": "b",
+            "text": "Спасибо",
+            "text_lang": "ru"
+          },
+          {
+            "id": "c",
+            "text": "До скорой встречи!",
+            "text_lang": "ru"
+          }
+        ],
+        "correct_choice_id": "a",
+        "feedback": {
+          "correct": "Верно. Это означает «Здравствуйте!».",
+          "incorrect": "Правильный перевод: «Здравствуйте!»."
+        }
+      },
+      {
+        "id": "context-copy",
+        "type": "single_choice",
+        "instruction": "Choisissez le sens de la salutation.",
+        "prompt": {
+          "text": "Bonjour, madame.",
+          "text_lang": "fr",
+          "transcription_ru": "бо(н)жу́р"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": "Здравствуйте!",
+            "text_lang": "ru"
+          },
+          {
+            "id": "b",
+            "text": "Спасибо",
+            "text_lang": "ru"
+          },
+          {
+            "id": "c",
+            "text": "До скорой встречи!",
+            "text_lang": "ru"
+          }
+        ],
+        "correct_choice_id": "a",
+        "feedback": {
+          "correct": "Autre explication.",
+          "incorrect": "Правильный перевод: «Здравствуйте!»."
+        }
+      },
+      {
+        "id": "context-2",
+        "type": "single_choice",
+        "instruction": "Choisissez le sens de la salutation.",
+        "prompt": {
+          "text": "Il dit bonjour à son voisin.",
+          "text_lang": "fr",
+          "transcription_ru": "бо(н)жу́р"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": "Здравствуйте!",
+            "text_lang": "ru"
+          },
+          {
+            "id": "b",
+            "text": "Спасибо",
+            "text_lang": "ru"
+          },
+          {
+            "id": "c",
+            "text": "До скорой встречи!",
+            "text_lang": "ru"
+          }
+        ],
+        "correct_choice_id": "a",
+        "feedback": {
+          "correct": "Верно. Это означает «Здравствуйте!».",
+          "incorrect": "Правильный перевод: «Здравствуйте!»."
+        }
+      },
+      {
+        "id": "context-3",
+        "type": "single_choice",
+        "instruction": "Choisissez le sens de la salutation.",
+        "prompt": {
+          "text": "Bonjour, monsieur.",
+          "text_lang": "fr",
+          "transcription_ru": "бо(н)жу́р"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": "Здравствуйте!",
+            "text_lang": "ru"
+          },
+          {
+            "id": "b",
+            "text": "Спасибо",
+            "text_lang": "ru"
+          },
+          {
+            "id": "c",
+            "text": "До скорой встречи!",
+            "text_lang": "ru"
+          }
+        ],
+        "correct_choice_id": "a",
+        "feedback": {
+          "correct": "Верно. Это означает «Здравствуйте!».",
+          "incorrect": "Правильный перевод: «Здравствуйте!»."
+        }
+      },
+      {
+        "id": "meaning",
+        "type": "single_choice",
+        "instruction": "Выберите перевод выражения.",
+        "prompt": {
+          "text": "bonjour",
+          "text_lang": "fr",
+          "transcription_ru": "бо(н)жу́р"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": "Здравствуйте!",
+            "text_lang": "ru"
+          },
+          {
+            "id": "b",
+            "text": "Спасибо",
+            "text_lang": "ru"
+          },
+          {
+            "id": "c",
+            "text": "До скорой встречи!",
+            "text_lang": "ru"
+          }
+        ],
+        "correct_choice_id": "a",
+        "feedback": {
+          "correct": "Верно. Это означает «Здравствуйте!».",
+          "incorrect": "Правильный перевод: «Здравствуйте!»."
+        }
+      }
+    ]
+  },
+  "seed": "révision",
+  "cases": [
+    {
+      "previous_kind": null,
+      "index": 0,
+      "expected": [
+        "context-2",
+        "meaning",
+        "context-1"
+      ]
+    },
+    {
+      "previous_kind": "context",
+      "index": 0,
+      "expected": [
+        "meaning",
+        "context-3",
+        "context-1"
+      ]
+    },
+    {
+      "previous_kind": "meaning",
+      "index": 1,
+      "expected": [
+        "context-2",
+        "meaning",
+        "context-1"
+      ]
+    }
+  ]
+}

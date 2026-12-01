@@ -72,6 +72,12 @@ export const createGuestAdapter = ({repository,runId,tabId,transport,onStatus = 
     storeDraft: (input) => execute('draft',{...input,client_event_id:idFactory()}),
     async storeDraft(input) { await execute('draft',{...input,client_event_id:idFactory()}); },
     async saveDraft(input) { await execute('draft',{...input,client_event_id:idFactory()}); if (current.status !== 'completed') await command('pause'); },
+    async needsReload() {
+      if (!current || repository.temporary) return false;
+      const state = await repository.read();
+      const run = state?.runs[runId];
+      return state?.bound_user_id != null || !run || run.lease !== tabId || run.revision !== current.revision || run.status !== current.status;
+    },
     async checkOwnership() {
       const state = await repository.read();
       if (state?.bound_user_id !== null) { onStatus({kind:'bound',message:'Гостевой прогресс связан с аккаунтом. Продолжите занятие в аккаунте.'}); return; }

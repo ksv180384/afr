@@ -35,6 +35,12 @@ export const normalizeSurface = (value) => {
 
 export const normalizeAnswer = (value) => normalizeSurface(value).toLowerCase().replace(/^[\p{P} ]+|[\p{P} ]+$/gu, '');
 
+export const matchesWordOrder = (tokens, orders, ids) => {
+  if (ids.length !== tokens.length || new Set(ids).size !== ids.length) return false;
+  const words = new Map(tokens.map(({id, text}) => [id, normalizeSurface(text)]));
+  return orders.some(order => order.length === ids.length && order.every((id, i) => words.get(id) === words.get(ids[i])));
+};
+
 const permutation = (actual, expected) => {
   if (!Array.isArray(actual) || actual.length !== expected.length || actual.some((id) => typeof id !== 'string')
     || JSON.stringify([...actual].sort()) !== JSON.stringify([...expected].sort())) {
@@ -74,9 +80,7 @@ export const checkAnswer = (task, answer, version) => {
   if (task.type === 'word_order') {
     keys(answer, ['token_ids']);
     permutation(answer.token_ids, task.tokens.map(({ id }) => id));
-    const text = new Map(task.tokens.map(({ id, text }) => [id, normalizeSurface(text)]));
-    const actual = answer.token_ids.map((id) => text.get(id));
-    const correct = task.accepted_orders.some((order) => JSON.stringify(order.map((id) => text.get(id))) === JSON.stringify(actual));
+    const correct = matchesWordOrder(task.tokens, task.accepted_orders, answer.token_ids);
     return { correct, pairs: [], solution };
   }
   keys(answer, ['pairs']);

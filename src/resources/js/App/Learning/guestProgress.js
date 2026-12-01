@@ -130,6 +130,7 @@ export const guestRunView = (run, {restore = false} = {}) => {
     session:{id:snapshot.id,title:snapshot.title,description:snapshot.description,level:snapshot.level,duration_minutes:snapshot.duration_minutes,pronunciation_notes:snapshot.pronunciation_notes ?? []},
     session_version_id:run.session_version_id,checking_policy_version:run.checking_policy_version,timezone:run.timezone,local_date:run.local_date,started_at:run.started_at,finished_at:run.finished_at,
     task,presentation,position:run.cursor+1,total:run.presentations.length,
+    review_word_count:run.kind === 'review' ? new Set(snapshot.review_items.map(item=>item.review_lexeme_key)).size : null,
     mistakes_count:corrections ? (corrections.initial_total ?? corrections.positions.length) : mistakePositions(run).length,
     corrections:corrections ? {started:corrections.started, position:corrections.index+1, total:corrections.positions.length,
       round:corrections.round ?? 1, fixed_last_round:corrections.fixed_last_round ?? 0, can_finish:canFinishCorrections(corrections)} : null,

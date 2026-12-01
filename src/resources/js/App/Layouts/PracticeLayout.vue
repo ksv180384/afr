@@ -5,7 +5,11 @@ import PracticeNavigation from '@/App/Components/Learning/PracticeNavigation.vue
 defineProps({authUser:{type:Object,default:null},title:String,active:String,navigation:{type:Boolean,default:true},focused:Boolean,hideHeading:Boolean});
 const navHeight = ref(0);
 const content = ref(null);
-const revealFocusedControl = ({target}) => {
+let lastFocusedControl;
+const revealFocusedControl = ({target, relatedTarget}) => {
+  // Returning to the browser can focus the same control again after the user scrolled away.
+  if (!relatedTarget && target === lastFocusedControl) return;
+  lastFocusedControl = target;
   if (!target.matches(':focus-visible') || target.closest('.practice-nav, dialog')) return;
   if (!navHeight.value || !window.matchMedia('(max-width: 800px)').matches) return;
   const edge = window.innerHeight - navHeight.value;

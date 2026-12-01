@@ -96,3 +96,70 @@ it('reports planned and prepared content separately without publishing or creati
         ->and($report['authoring_remaining'])->toBe($report['target_sessions'] - $report['machine_valid_sessions'])->and($report['db_published_sessions'])->toBe(0);
     expect(\App\Models\Learning\LearningSession::count())->toBe(0)->and(\App\Models\Learning\LearningRun::count())->toBe(0);
 });
+
+
+it('keeps individual letters and spelling drills out of every active course exercise', function () {
+    $root = config('daily_practice.content_path').'/programme/';
+    $map = json_decode(file_get_contents($root.'map.v1.json'), true, 512, JSON_THROW_ON_ERROR);
+    $forbidden = '~(?:letter-name|request-spelling|letter-[a-z](?![a-z])|épel|алфавит|букв(?:а|ы|у|е|ой|ам|ами|ах)?\b)~iu';
+    foreach ($map['levels'] as $level) {
+        foreach ($level['units'] as $unit) {
+            $package = json_decode(file_get_contents($root.$unit['package_path']), true, 512, JSON_THROW_ON_ERROR);
+            foreach ($package['sessions'] as $session) {
+                $exercises = [...$session['tasks'], ...($session['training_tasks']['recall'] ?? []), ...($session['training_tasks']['dialogue'] ?? [])];
+                foreach ($session['vocabulary'] as $word) {
+                    expect(preg_match($forbidden, $word['lexeme_key']), $session['id'].' '.$word['id'])->toBe(0);
+                    $exercises = [...$exercises, ...($word['review_items'] ?? [])];
+                }
+                foreach ($exercises as $exercise) {
+                    $json = json_encode($exercise, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+                    expect(preg_match($forbidden, $json), $session['id'].' '.$exercise['id'])->toBe(0);
+                    foreach (['choices', 'left_items', 'right_items'] as $field) {
+                        foreach ($exercise[$field] ?? [] as $item) {
+                            if (($item['text_lang'] ?? null) === 'fr') {
+                                expect(preg_match('~^[B-HJ-Z]$|^[A-Z](?:[ ,;—-]+[A-Z])+$~u', trim($item['text'])), $session['id'].' '.$exercise['id'])->toBe(0);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+});
+
+
+it('grades every matching card and keeps the programme task counts aligned with authored lessons', function () {
+    $root = config('daily_practice.content_path').'/programme/';
+    $map = json_decode(file_get_contents($root.'map.v1.json'), true, 512, JSON_THROW_ON_ERROR);
+    $checker = app(App\Services\Learning\AnswerChecker::class);
+    foreach ($map['levels'] as $level) {
+        foreach ($level['units'] as $unit) {
+            $package = json_decode(file_get_contents($root.$unit['package_path']), true, 512, JSON_THROW_ON_ERROR);
+            $planned = array_column($unit['sessions'], 'planned_task_count', 'id');
+            foreach ($package['sessions'] as $session) {
+                if (! in_array($level['code'], ['C1', 'C2'], true)) {
+                    $this->assertSame(count($session['tasks']), $planned[$session['id']], $session['id']);
+                }
+                $tasks = [...$session['tasks'], ...($session['training_tasks']['recall'] ?? []), ...($session['training_tasks']['dialogue'] ?? [])];
+                foreach ($tasks as $task) {
+                    if ($task['type'] !== 'matching_pairs') continue;
+                    $label = $session['id'].' '.$task['id'];
+                    foreach (['left_items', 'right_items'] as $side) {
+                        $texts = array_map(fn ($item) => mb_strtolower(trim($item['text'])), $task[$side]);
+                        $this->assertCount(count($texts), array_unique($texts), $label);
+                    }
+                    $answer = ['pairs' => array_map(fn ($p) => ['left_id' => $p['left_id'], 'right_id' => $p['right_id']], $task['correct_pairs'])];
+                    $this->assertTrue($checker->check($task, $answer, 1)->correct, $label);
+                    foreach (range(0, count($answer['pairs']) - 2) as $index) {
+                        $wrong = $answer;
+                        [$wrong['pairs'][$index]['right_id'], $wrong['pairs'][$index + 1]['right_id']] =
+                            [$wrong['pairs'][$index + 1]['right_id'], $wrong['pairs'][$index]['right_id']];
+                        $result = $checker->check($task, $wrong, 1);
+                        $this->assertFalse($result->correct, $label);
+                        $this->assertCount(count($answer['pairs']) - 2, array_filter($result->pairs, fn ($pair) => $pair['correct']), $label);
+                    }
+                }
+            }
+        }
+    }
+});

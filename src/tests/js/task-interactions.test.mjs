@@ -70,7 +70,8 @@ const pairTask = { left_items: [{id:'l1',text:'Bonjour',text_lang:'fr'}, {id:'l2
 const wordTask = { tokens: [{id:'a',text:'Je'}, {id:'b',text:'suis'}, {id:'c',text:'ici'}] };
 
 test('matching pairs starts from either column, reassigns uniquely and respects disabled state', async () => {
-  const fixture = mount(await load('MatchingPairsTask'), {task:pairTask,showTranscription:false}, {pairs:[]});
+  const spoken = [];
+  const fixture = mount(await load('MatchingPairsTask'), {task:pairTask,showTranscription:false,onPronounce:text=>spoken.push(text)}, {pairs:[]});
   try {
     const tile = text => byClass(fixture.root, 'pair-tile').find(el => el.props['aria-label'].startsWith(text));
     await click(tile('Здравствуйте'));
@@ -87,6 +88,7 @@ test('matching pairs starts from either column, reassigns uniquely and respects 
     await nextTick();
     await click(tile('Merci'));
     assert.equal(tile('Merci').props['aria-pressed'], false);
+    assert.deepEqual(spoken, ['Bonjour','Merci','Bonjour']);
     assert.equal(all(fixture.root).some(el => el.type === 'select'), false);
   } finally { fixture.unmount(); }
 });

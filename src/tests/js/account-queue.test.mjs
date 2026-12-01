@@ -96,6 +96,19 @@ const playbackRun = () => {
 };
 const playbackInput = {client_event_id:'playback-answer',presentation_id:'p1',answer:{choice_id:'b'}};
 
+test('only the current word-order step supplies the solution for pronunciation', async () => {
+  const view = playbackRun();
+  const solution = {accepted_orders:[['a','b']], completed_phrases:[{fr:'Oui, merci.'}]};
+  const task = {type:'word_order', tokens:[{id:'a',text:'Oui,'},{id:'b',text:'merci.'}]};
+  view.task = task;
+  view.playback.steps[0].task = {...task,...solution};
+  const adapter = createAccountAdapter({ownerUserId:1,runId:'r1',repository:new MemoryRepository(),transport:{loadRun:async()=>view}});
+  const current = await adapter.load();
+  assert.equal(current.task.accepted_orders, undefined);
+  assert.deepEqual(adapter.pronunciationSolution('p1'), solution);
+  assert.equal(adapter.pronunciationSolution('p2'), undefined);
+});
+
 test('shows the grade and next task before the first request returns and sends in order without loading the profile', {timeout:2000}, async () => {
   const {playback,...initial} = playbackRun();
   const repository = new MemoryRepository();
@@ -120,6 +133,7 @@ test('shows the grade and next task before the first request returns and sends i
     },
   }});
   await adapter.load();
+  assert.equal(adapter.pronunciationSolution('p1').choice_id, 'b');
   const grade = await adapter.answer(playbackInput);
   assert.equal(grade.presentation.first_result.correct,true);
   const next = await adapter.load({advanceFrom:'p1'});

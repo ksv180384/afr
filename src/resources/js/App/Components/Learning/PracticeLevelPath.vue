@@ -1,8 +1,10 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, toRaw, watch } from 'vue';
 import PracticeTopicPicker from './PracticeTopicPicker.vue';
 import PracticePathIcon from './PracticePathIcon.vue';
-import { practiceTopicFromHash, restorePracticeScroll } from '@/App/Learning/practiceRunNavigation.js';
+import {
+  practiceTopicFromHash, rememberPracticeTrailScroll, restorePracticeScroll, restorePracticeTrailOnMount,
+} from '@/App/Learning/practiceRunNavigation.js';
 import { canTrainTopic, trainingModes } from '@/App/Learning/training.js';
 import satchelIllustration from './assets/lesson-satchel.webp';
 import flagIllustration from './assets/lesson-flag.webp';
@@ -11,7 +13,7 @@ import medalIllustration from './assets/lesson-medal.webp';
 import expressionsIllustration from './assets/training-expressions.webp';
 import dialoguesIllustration from './assets/training-dialogues.webp';
 
-const props = defineProps({ route: Object, currentLevel: String, selection: Object, busy: Boolean });
+const props = defineProps({ route: Object, currentLevel: String, selection: Object, busy: Boolean, owner: Number, guestId: String });
 const emit = defineEmits(['open', 'train', 'topics']);
 const trainingIllustrations = { recall: expressionsIllustration, dialogue: dialoguesIllustration };
 const path = ref(null);
@@ -74,6 +76,7 @@ const topicStyle = index => {
   };
 };
 let scrollFrame;
+let positioned = false;
 const scrollToLesson = () => {
   if (document.readyState !== 'complete') return;
   cancelAnimationFrame(scrollFrame);
@@ -88,19 +91,45 @@ const applyScroll = () => {
   const container = path.value;
   const hashTopic = practiceTopicFromHash(window.location.hash);
   if (!container || (window.location.hash && !hashTopic)) return;
-  if (restorePracticeScroll()) return;
+  if (restorePracticeScroll()) {
+    positioned = true;
+    return;
+  }
   const selectedTopic = hashTopic ?? props.selection?.unit;
   const target = selectedTopic
     ? [...container.querySelectorAll('[data-topic]')].find(element => element.dataset.topic === selectedTopic)
     : [...container.querySelectorAll('[data-lesson]')].find(element => element.dataset.lesson === current.value?.id);
-  target?.scrollIntoView({ block: selectedTopic ? 'start' : 'center', behavior: 'instant' });
+  if (target) {
+    target.scrollIntoView({ block: selectedTopic ? 'start' : 'center', behavior: 'instant' });
+    positioned = true;
+  }
+};
+const rememberTrail = () => {
+  const trail = props.owner != null || props.guestId ? {
+    owner: props.owner ?? null, guestId: props.guestId, currentLevel: props.currentLevel, route: toRaw(props.route),
+  } : undefined;
+  rememberPracticeTrailScroll(trail);
+};
+const onVisibilityChange = () => {
+  if (document.hidden) rememberTrail();
 };
 onMounted(() => {
-  if (document.readyState === 'complete') scrollToLesson();
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  window.addEventListener('pagehide', rememberTrail);
+  if (restorePracticeTrailOnMount()) positioned = true;
+  else if (document.readyState === 'complete') scrollToLesson();
   else window.addEventListener('load', scrollToLesson, { once: true });
 });
-watch([() => props.route.level.id, () => props.selection?.unit, () => current.value?.id], scrollToLesson, { flush: 'post' });
+watch([() => props.selection?.level, () => props.selection?.unit], () => {
+  positioned = false;
+  scrollToLesson();
+}, { flush: 'post' });
+watch(() => current.value?.id, () => {
+  if (!positioned) scrollToLesson();
+}, { flush: 'post' });
 onBeforeUnmount(() => {
+  document.removeEventListener('visibilitychange', onVisibilityChange);
+  window.removeEventListener('pagehide', rememberTrail);
   window.removeEventListener('load', scrollToLesson);
   cancelAnimationFrame(scrollFrame);
 });

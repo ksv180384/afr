@@ -367,3 +367,71 @@ it('throttles imported successes by trusted receipt time across batches and igno
     expect($credit->applied_at->toIso8601String())->toBe('2026-11-07T12:00:00+00:00')
         ->and($word->fresh()->review_step)->toBe(2);
 });
+
+function multiQuestionReviewBundle($test, array $source, bool $finished = true): array
+{
+    $bundle = syncReviewFixture($test, $source, 30);
+    $bundle['kind'] = 'review';
+    $items = array_slice(App\Services\Learning\ShortReviewSelection::distinctItems($source), 0, 3);
+    $bundle['snapshot']['tasks'] = $items;
+    $bundle['snapshot']['review_items'] = array_map(fn ($item) => ['task' => $item, 'lexemes' => [], 'review_lexeme_key' => $source['lexeme_key']], $items);
+    $bundle['presentation_ids'] = array_map(fn () => (string) Str::uuid(), $items);
+    $events = [$bundle['events'][0]]; $sequence = 31; $revision = 1;
+    foreach ($items as $i => $item) {
+        $base = ['client_event_id' => (string) Str::uuid(), 'sequence' => $sequence++, 'run_id' => $bundle['guest_run_id'],
+            'expected_revision' => $revision++, 'presentation_id' => $bundle['presentation_ids'][$i], 'client_occurred_at' => $bundle['started_at']];
+        $events[] = [...$base, 'action' => 'answer', 'event_type' => 'answer', 'answer' => ['choice_id' => $item['correct_choice_id']]];
+        if ($i < count($items) - 1) {
+            $events[] = [...$base, 'client_event_id' => (string) Str::uuid(), 'sequence' => $sequence++,
+                'expected_revision' => $revision++, 'action' => 'advance'];
+        }
+        if (! $finished) { break; }
+    }
+    if ($finished) {
+        $events[] = ['client_event_id' => (string) Str::uuid(), 'sequence' => $sequence, 'run_id' => $bundle['guest_run_id'],
+            'expected_revision' => $revision, 'client_occurred_at' => $bundle['started_at'], 'action' => 'finish'];
+    }
+    $bundle['events'] = $events;
+
+    return $bundle;
+}
+
+it('imports several questions for one expression with stable counts and idempotent progress', function (bool $finished) {
+    $fixture = json_decode(file_get_contents(base_path('tests/Fixtures/Learning/short-review-questions.json')), true);
+    $this->payload['vocabulary'][0]['review_items'] = $fixture['source']['review_items'];
+    $this->version->update(['payload' => $this->payload, 'checksum' => CanonicalJson::hash($this->payload)]);
+    $bundle = multiQuestionReviewBundle($this, $this->payload['vocabulary'][0], $finished);
+    $batch = syncBatch([syncFixture($this, true, 2), $bundle]);
+    $receipt = $this->postJson('/daily/api/guest-sync', $batch)->assertOk()->assertJsonCount(0, 'rejected')->json();
+    $run = LearningRun::findOrFail($receipt['mapping'][$bundle['guest_run_id']]['server_run_id']);
+    $this->getJson('/daily/api/runs/'.$run->id)->assertOk()->assertJsonPath('total', 3)
+        ->assertJsonPath('review_word_count', 1)->assertJsonPath('finished', $finished)
+        ->assertJsonPath('summary.independent_correct_steps', $finished ? 3 : 1);
+    $word = PersonalVocabulary::where('user_id', $this->learner->id)->where('lexeme_key', $this->payload['vocabulary'][0]['lexeme_key'])->sole();
+    expect($word->streak)->toBe(1)->and($word->review_step)->toBe(1);
+    $before = $word->getAttributes();
+    $this->postJson('/daily/api/guest-sync', $batch)->assertExactJson($receipt);
+    expect($word->fresh()->getAttributes())->toBe($before);
+    if (! $finished) {
+        expect($run->snapshot['vocabulary'])->toHaveCount(1)->and($run->cursor_position)->toBe(2);
+    }
+})->with([true, false]);
+
+it('rejects repeated or excessive imported questions and preserves vocabulary test uniqueness', function (string $variant) {
+    $fixture = json_decode(file_get_contents(base_path('tests/Fixtures/Learning/short-review-questions.json')), true);
+    $this->payload['vocabulary'][0]['review_items'] = $fixture['source']['review_items'];
+    $this->version->update(['payload' => $this->payload, 'checksum' => CanonicalJson::hash($this->payload)]);
+    $bundle = multiQuestionReviewBundle($this, $this->payload['vocabulary'][0]);
+    if ($variant === 'duplicate') {
+        $bundle['snapshot']['review_items'][1] = $bundle['snapshot']['review_items'][0];
+    } elseif ($variant === 'too_many') {
+        $items = App\Services\Learning\ShortReviewSelection::distinctItems($fixture['source']);
+        $bundle['snapshot']['review_items'][] = ['task' => $items[3], 'review_lexeme_key' => $fixture['source']['lexeme_key']];
+    } else {
+        $bundle['kind'] = 'vocabulary_test';
+    }
+    $receipt = $this->postJson('/daily/api/guest-sync', syncBatch([syncFixture($this, true, 2), $bundle]))
+        ->assertOk()->assertJsonCount(1, 'rejected')->assertJsonPath('rejected.0.code', 'validation_failed')->json();
+    expect($receipt['mapping'])->not->toHaveKey($bundle['guest_run_id']);
+    $this->assertDatabaseCount('learning_runs', 1);
+})->with(['duplicate', 'too_many', 'vocabulary_test']);

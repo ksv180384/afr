@@ -59,7 +59,7 @@ it('counts zero one two three and many owned gradable words without inferring kn
     $this->getJson('/daily/api/vocabulary/review-plan?mode=suggested')->assertOk()->assertJsonPath('total', min(3, $count));
     $today = $this->getJson('/daily/api/today')->assertOk();
     if (! $count) { $today->assertJsonPath('review_suggestion', null);$this->assertDatabaseCount('learning_runs', 0); }
-    else { expect(shortStart($this, 'suggested')['total'])->toBe(min(3, $count)); }
+    else { expect(shortStart($this, 'suggested')['total'])->toBe(2 * min(3, $count)); }
 })->with([0, 1, 2, 3, 9]);
 
 it('matches guest priority diversity and rotation fixtures and classifies content instead of IDs', function () {
@@ -74,7 +74,7 @@ it('filters missing questions before counting and rechecks changes between card 
     $word = shortWord($this);$good = shortWord($this, 1);
     $this->getJson('/daily/api/vocabulary/review-plan?mode=suggested')->assertJsonPath('total', 2);
     $snapshot = $word->sources->first()->entry->content();$snapshot['review_items'] = [];changeShortWord($word, $snapshot);
-    expect(shortStart($this, 'suggested')['total'])->toBe(1);
+    expect(shortStart($this, 'suggested')['total'])->toBe(2);
     $this->getJson('/daily/api/vocabulary')->assertOk()->assertJsonPath('pagination.total', 2);
 });
 
@@ -225,11 +225,78 @@ it('budgets time for filtered audio and keeps the manual entry after a helped fi
         'client_event_id' => (string) Str::uuid(), 'expected_revision' => $state['revision'],
         'presentation_id' => $state['presentation']['presentation_id'], 'event_type' => 'unknown',
     ])->assertOk()->json('state');
-    $this->postJson($run.'/finish', [
-        'client_event_id' => (string) Str::uuid(), 'expected_revision' => $helped['revision'],
-    ])->assertOk();
+    finishShort($this, $helped);
     $this->getJson('/daily/api/vocabulary/review-plan?mode=suggested')->assertOk()
         ->assertJsonPath('finished_today', true)->assertJsonPath('completed_today', false)->assertJsonPath('total', 0);
     $this->getJson('/daily/api/today')->assertJsonPath('review_suggestion', null);
     $this->getJson('/daily/api/vocabulary/review-plan?mode=manual')->assertJsonPath('total', 1);
+});
+
+it('selects up to three distinct authored questions with the same seeded order as the guest', function () {
+    $fixture = json_decode(file_get_contents(base_path('tests/Fixtures/Learning/short-review-questions.json')), true);
+    $source = $fixture['source'];
+    foreach ($fixture['cases'] as $case) {
+        $items = ShortReviewSelection::options($source, $fixture['seed'], $source['lexeme_key'], $case['index'], $case['previous_kind']);
+        expect(array_column($items, 'id'))->toBe($case['expected']);
+        foreach ($items as $item) { expect($item)->toBe(collect($source['review_items'])->firstWhere('id', $item['id'])); }
+    }
+    expect(ShortReviewSelection::distinctItems($source))->toHaveCount(4);
+    $one = [...$source, 'review_items' => [$source['review_items'][0], [...$source['review_items'][0], 'id' => 'copy']]];
+    expect(ShortReviewSelection::options($one, '', $source['lexeme_key'], 0, null))->toHaveCount(1)
+        ->and(ShortReviewSelection::estimateSeconds($one))->toBe(30)
+        ->and(ShortReviewSelection::estimateSeconds($source))->toBe(90)
+        ->and(ShortReviewSelection::options(['review_items' => []], '', '', 0, null))->toBe([])
+        ->and(ShortReviewSelection::estimateSeconds(['review_items' => []]))->toBe(0);
+});
+
+it('interleaves nine questions for three expressions and credits each expression once', function () {
+    $fixture = json_decode(file_get_contents(base_path('tests/Fixtures/Learning/short-review-questions.json')), true);
+    $words = [];
+    for ($i = 0; $i < 3; $i++) {
+        $word = shortWord($this, $i);
+        $source = $word->sources->first()->entry->content();
+        $source['review_items'] = $fixture['source']['review_items'];
+        changeShortWord($word, $source);
+        $words[] = $word;
+    }
+    $plan = $this->getJson('/daily/api/vocabulary/review-plan')->assertOk()
+        ->assertJsonPath('total', 3)->assertJsonPath('question_count', 9)->assertJsonPath('estimated_seconds', 270)->json();
+    $state = shortStart($this);
+    $snapshot = LearningRun::findOrFail($state['run_id'])->snapshot;
+    $keys = array_map(fn ($id) => PersonalVocabulary::findOrFail($id)->lexeme_key, $plan['word_ids']);
+    expect(array_column($snapshot['items'], 'review_lexeme_key'))->toBe([...$keys, ...$keys, ...$keys])
+        ->and($snapshot['vocabulary'])->toHaveCount(3)->and($state['review_word_count'])->toBe(3);
+    $finished = finishShort($this, $state);
+    expect($finished['total'])->toBe(9)->and($finished['review_word_count'])->toBe(3)
+        ->and($finished['summary']['independent_correct_steps'])->toBe(9);
+    foreach ($words as $word) { expect($word->fresh()->streak)->toBe(1)->and($word->fresh()->review_step)->toBe(1); }
+    $this->getJson('/daily/api/runs/'.$state['run_id'])->assertOk()->assertJsonPath('review_word_count', 3)->assertJsonPath('total', 9);
+    $this->getJson('/daily/api/vocabulary/review-plan?mode=suggested')->assertOk()->assertJsonPath('completed_today', true);
+});
+
+it('retains a later error for the same expression after a correct final question', function () {
+    $word = shortWord($this);
+    $source = $word->sources->first()->entry->content();
+    $third = $source['review_items'][1]; $third['id'] = 'third'; $third['prompt']['text'] = 'Bonjour, monsieur.';
+    $source['review_items'][] = $third;
+    changeShortWord($word, $source);
+    $state = shortStart($this);
+    $snapshot = LearningRun::findOrFail($state['run_id'])->snapshot;
+    $url = '/daily/api/runs/'.$state['run_id'];
+    foreach ($snapshot['items'] as $i => $item) {
+        $task = $item['task'];
+        $choice = $i === 1 ? collect($task['choices'])->firstWhere('id', '!=', $task['correct_choice_id'])['id'] : $task['correct_choice_id'];
+        $state = $this->postJson($url.'/answers', ['client_event_id' => (string) Str::uuid(), 'expected_revision' => $state['revision'],
+            'presentation_id' => $state['presentation']['presentation_id'], 'event_type' => 'answer', 'answer' => ['choice_id' => $choice]])->assertOk()->json('state');
+        if ($i < count($snapshot['items']) - 1) {
+            $state = $this->postJson($url.'/advance', ['client_event_id' => (string) Str::uuid(), 'expected_revision' => $state['revision'],
+                'presentation_id' => $state['presentation']['presentation_id']])->assertOk()->json('state');
+        }
+    }
+    $this->postJson($url.'/finish', ['client_event_id' => (string) Str::uuid(), 'expected_revision' => $state['revision']])
+        ->assertOk()->assertJsonPath('state.summary.independent_correct_steps', 2);
+    expect($word->fresh()->review_step)->toBe(0)->and($word->fresh()->streak)->toBe(0)
+        ->and($word->fresh()->errors)->toBe(1)->and($word->fresh()->needs_review)->toBeTrue();
+    $this->getJson('/daily/api/vocabulary/review-plan?mode=suggested')->assertOk()
+        ->assertJsonPath('finished_today', true)->assertJsonPath('completed_today', false);
 });

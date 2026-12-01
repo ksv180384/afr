@@ -58,8 +58,21 @@ class GuestRunImporter
             AnswerChecker::invalid('Неверный набор повторения.');
         }
         $keys = array_column($review, 'review_lexeme_key');
-        if (count(array_unique($keys)) !== count($review)) {
-            AnswerChecker::invalid('Слово повторяется в одном тесте.');
+        if (count($keys) !== count($review) || count(array_filter($keys, fn ($key) => is_string($key) && $key !== '')) !== count($keys)) {
+            AnswerChecker::invalid('Неверные выражения повторения.');
+        }
+        $groups = [];
+        foreach ($review as $item) { $groups[$item['review_lexeme_key']][] = $item['task'] ?? []; }
+        if (count($groups) !== count($review)) {
+            // Old snapshots with one question per word remain importable.
+            if ($bundle['kind'] !== 'review' || count($groups) > 3) {
+                AnswerChecker::invalid('Слово повторяется в одном тесте.');
+            }
+            foreach ($groups as $questions) {
+                if (count($questions) > 3 || count(ShortReviewSelection::distinctItems(['review_items' => $questions])) !== count($questions)) {
+                    AnswerChecker::invalid('Допустимо до трёх разных вопросов на выражение.');
+                }
+            }
         }
         $words = PersonalVocabulary::where('user_id', $actor->id)->whereIn('lexeme_key', $keys)
             ->with(['lexeme', 'sources.entry'])->get()->keyBy('lexeme_key');
@@ -87,12 +100,17 @@ class GuestRunImporter
             $matched['lexeme_key'] = $word->lexeme_key;
             $items[] = PresentationSnapshot::forReview($item['task'], $word->lexeme_key);
             unset($matched['review_items']);
-            $vocabulary[] = $matched;
+            $vocabulary[$word->lexeme_key] = $matched;
         }
         $remaining = PersonalVocabulary::where('user_id', $actor->id)->whereIn('lexeme_key', $snapshot['remaining_word_ids'] ?? [])->pluck('id')->all();
 
-        return [null, ['id' => $bundle['guest_run_id'], 'title' => 'Тест изученных выражений', 'level' => $snapshot['level'] ?? 'PRE_A1', 'duration_minutes' => 3,
-            'description' => 'Начато до входа.', 'items' => $items, 'vocabulary' => $vocabulary, 'introductions' => [], 'remaining_word_ids' => $remaining],
+        $isReview = $bundle['kind'] === 'review';
+        $seconds = array_sum(array_map(fn ($questions) => ShortReviewSelection::estimateSeconds(['review_items' => $questions]), $groups));
+
+        return [null, ['id' => $bundle['guest_run_id'], 'title' => $isReview ? 'Повторение выражений' : 'Тест изученных выражений',
+            'level' => $snapshot['level'] ?? 'PRE_A1', 'duration_minutes' => $isReview ? (int) ceil($seconds / 60) : 3,
+            'review_mode' => $isReview && ($snapshot['review_mode'] ?? '') === 'suggested' ? 'suggested' : null,
+            'description' => 'Начато до входа.', 'items' => $items, 'vocabulary' => array_values($vocabulary), 'introductions' => [], 'remaining_word_ids' => $remaining],
             array_map(fn (array $item) => $item['task']['id'], $items), null];
     }
 

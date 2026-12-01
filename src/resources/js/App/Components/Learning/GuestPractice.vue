@@ -14,6 +14,7 @@ import VocabularyPanel from './VocabularyPanel.vue';
 import PracticeStatus from './PracticeStatus.vue';
 import PracticeDate from './PracticeDate.vue';
 import PracticeErrorNotice from './PracticeErrorNotice.vue';
+import PracticeLoading from './PracticeLoading.vue';
 import { browserTimezone } from '@/App/Learning/practiceTime.js';
 import { rememberTemporaryGuest, registerGuestAuthentication } from '@/App/Learning/guestSyncState.js';
 import { guestTestSource } from '@/App/Learning/guestVocabulary.js';
@@ -21,12 +22,13 @@ import { GuestProgressRepository } from '@/App/Learning/guestRepository.js';
 import { createGuestAdapter } from '@/App/Learning/guestAdapter.js';
 import { addGuestRun, changeGuestProfile, discardGuestLesson } from '@/App/Learning/guestProgress.js';
 import { guestContentTransport } from '@/App/Services/Api/daily_practice.js';
-import { returnToPractice, visitPracticeRun } from '@/App/Learning/practiceRunNavigation.js';
+import { restoredPracticeTrail, returnToPractice, visitPracticeRun } from '@/App/Learning/practiceRunNavigation.js';
 import { usePracticeFeedback } from '@/App/Learning/usePracticeFeedback.js';
 
 const props = defineProps({runId:String,levels:Array,progressOnly:Boolean,trail:Boolean,selectedSession:Object,routeSelection:Object});
 const sharedStore = usePracticeHome();
 const store = shallowRef(sharedStore);
+const previousTrail = shallowRef(props.trail ? restoredPracticeTrail(null) : null);
 const cachedGuest = !props.runId && !props.progressOnly && sharedStore.cachedHome(null, props.routeSelection ?? {})
   ? sharedStore.state.guest : null;
 const state = ref(cachedGuest);
@@ -36,7 +38,8 @@ const home = computed(() => store.value.state.owner === null ? store.value.state
 const selectedAccess = computed(() => home.value?.route.lessons.find(lesson => lesson.id === props.selectedSession?.id));
 const adapter = shallowRef(null);
 const player = ref(null);
-const saving = ref(cachedGuest ? {kind:'idle',message:''} : {kind:'loading',message:'Проверяем хранилище браузера…'});
+const loadingLesson = computed(() => !!adapter.value && !vocabularyMode.value && (player.value?.loadingView ?? true));
+const saving = ref({kind: cachedGuest || previousTrail.value ? 'idle' : 'loading', message: ''});
 const error = ref('');
 const feedback = usePracticeFeedback({ status: saving, error, source: 'practice-session' });
 const busy = ref(false);
@@ -47,6 +50,13 @@ const guestLoginPath = computed(() => {
 });
 let temporaryScroll = 0;
 const ready = ref(!!cachedGuest);
+const preview = computed(() => {
+  const saved = previousTrail.value;
+  if (!saved || saved.guestId !== store.value.state.guest?.guest_id) return null;
+  return ready.value && home.value && !home.value.content_error ? null : saved;
+});
+const loadingProgress = computed(() => !error.value && (saving.value.kind === 'loading'
+  || (ready.value && state.value && !vocabularyMode.value && !adapter.value && !props.progressOnly && !home.value && !preview.value)));
 const level = ref(cachedGuest?.current_level ?? 'PRE_A1');
 const timezone = ref(cachedGuest?.timezone ?? browserTimezone());
 let repository;
@@ -191,6 +201,7 @@ const reload = () => perform(async () => {
   if (adapter.value) await player.value.reload();
   else { await initialize(true); }
 });
+const retryUnavailableTrail = () => { if (preview.value && home.value?.content_error) reload(); };
 const prepareAuthentication = async () => {
   if (busy.value || !ready.value) throw new Error('Дождитесь сохранения текущего действия.');
   await player.value?.prepareAuthentication();
@@ -207,7 +218,13 @@ const openGuestLogin = event => {
     onFinish: () => { if (window.location.href === source) window.location.assign(destination); },
   });
 };
-const focus = () => { if (adapter.value && document.hasFocus()) player.value?.reload(); };
+const refreshChangedRun = async () => {
+  const active = adapter.value;
+  if (!active || !document.hasFocus()) return;
+  try {
+    if (await active.needsReload() && active === adapter.value && document.hasFocus()) await player.value?.reload();
+  } catch (failure) { if (active === adapter.value) fail(failure); }
+};
 onMounted(() => {
   tabId = randomUuid();
   timezone.value = browserTimezone();
@@ -215,22 +232,31 @@ onMounted(() => {
   unsubscribe = repository.subscribe(tabId,(notice) => {
     if(notice.rotated) { router.visit('/daily'); return; }
     if(notice.bound) { onStatus({kind:'bound',message:'Гостевой прогресс связан с аккаунтом. Продолжите в аккаунте.'}); return; }
-    if (notice.run_id === activeRun) focus();
+    if (notice.run_id === activeRun) refreshChangedRun();
     else if (!adapter.value && ready.value) readLocal().catch(fail);
   });
-  window.addEventListener('focus',focus);
+  window.addEventListener('focus',refreshChangedRun);
+  window.addEventListener('online',retryUnavailableTrail);
   unregisterAuthentication = registerGuestAuthentication(prepareAuthentication);
   perform(initialize);
 });
 watch(() => props.routeSelection, () => {
+  previousTrail.value = null;
   if (repository && !props.runId && !props.progressOnly) initialize().catch(fail);
 });
-onBeforeUnmount(() => { window.removeEventListener('focus',focus); unregisterAuthentication?.(); unsubscribe?.(); if (repository?.temporary) repository.close(); });
+onBeforeUnmount(() => {
+  window.removeEventListener('focus',refreshChangedRun);
+  window.removeEventListener('online',retryUnavailableTrail);
+  unregisterAuthentication?.();
+  unsubscribe?.();
+  if (repository?.temporary) repository.close();
+});
 </script>
 <template>
   <section class="guest-practice">
-    <section v-if="saving.message && (!feedback.enabled || saving.kind === 'loading' || ['storage','bound'].includes(saving.kind))" class="practice-panel notice" :class="saving.kind">
-      <p v-if="!feedback.enabled || saving.kind === 'loading'" role="status">{{ saving.message }}</p><a v-if="saving.kind === 'bound'" href="/daily">Продолжить в аккаунте</a>
+    <practice-loading v-if="loadingLesson || loadingProgress" :stage="loadingLesson ? 'lesson' : 'progress'" />
+    <section v-if="saving.message && (!feedback.enabled || ['storage','bound'].includes(saving.kind))" class="practice-panel notice" :class="saving.kind">
+      <p v-if="!feedback.enabled" role="status">{{ saving.message }}</p><a v-if="saving.kind === 'bound'" href="/daily">Продолжить в аккаунте</a>
       <div v-if="saving.kind === 'storage'" class="actions">
         <afr-button :disabled="busy" @click="temporary">Продолжить временно</afr-button>
         <a v-if="runId && !adapter" class="guest-return" :href="guestLoginPath">Войти в аккаунт</a>
@@ -244,6 +270,7 @@ onBeforeUnmount(() => { window.removeEventListener('focus',focus); unregisterAut
       v-else-if="adapter"
       :key="activeRun"
       ref="player"
+      parent-shows-loading
       :adapter="adapter"
       :locked="locked"
       :timezone="timezone"
@@ -258,9 +285,6 @@ onBeforeUnmount(() => { window.removeEventListener('focus',focus); unregisterAut
       @test-next="nextTest"
       @vocabulary="openVocabulary"
     >
-      <template #guest-progress>
-        <span class="guest-progress">{{ repository.temporary ? 'Временный прогресс' : 'Прогресс в браузере' }}</span>
-      </template>
       <template #guest-login>
         <a
           class="guest-sign-in"
@@ -271,10 +295,10 @@ onBeforeUnmount(() => { window.removeEventListener('focus',focus); unregisterAut
         >Войти</a>
       </template>
     </session-player>
-    <template v-else-if="ready && state">
-      <p v-if="!progressOnly && !home" role="status">Загружаем учебный маршрут…</p>
-      <practice-route-topic v-if="!progressOnly && home" :trail="trail" :route="home.route" :current-level="home.profile.current_level" :store="store" :selection="routeSelection"
-        :busy="busy || locked || dirty" @start="start" @continue="open" guest>
+    <template v-else-if="(ready && state) || preview">
+      <practice-route-topic v-if="!progressOnly && (home || preview)" :trail="trail" :route="preview?.route ?? home.route"
+        :current-level="preview?.currentLevel ?? home?.profile.current_level" :store="store" :selection="routeSelection"
+        :inert="!!preview" :busy="!!preview || busy || locked || dirty" @start="start" @continue="open" guest>
       <section v-if="selectedSession" class="practice-panel lesson-main">
         <p class="muted">Выбранное занятие</p><h2>{{ selectedSession.title }}</h2>
         <p v-if="['locked','unavailable'].includes(selectedAccess?.status)" role="status">{{ selectedAccess.reason }}</p>
@@ -333,7 +357,6 @@ h2 { font-size:1.2rem; font-weight:bold; margin-bottom:.7rem; }
 .notice { background:#eff6ff; }
 .guest-note { margin-top:1rem; }
 .guest-note a,.guest-return { display:inline-flex; align-items:center; min-height:44px; }
-.guest-progress { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #526a7b; font-size: .75rem; line-height: 1.25; }
 .guest-sign-in { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .25rem .7rem; border: 1px solid #cadcf0; border-radius: .6rem; background: #eef5fd; font-size: .8125rem; font-weight: 650; text-decoration: none; }
 .guest-sign-in:hover { background: #e1eefb; border-color: #aecae6; }
 .notice.storage,.notice.conflict,.notice.temporary { background:#fffbeb; border-color:#b45309; }

@@ -90,6 +90,7 @@ export const createPracticeHomeStore = ({transport, guestTransport, guestReposit
           let local = await guestRepository.initialize() ?? await guestRepository.read();
           if (homeRequest !== request) return null;
           if (local.bound_user_id != null) throw new Error('Продолжите в связанном аккаунте.');
+          state.guest = local;
           if (force || !catalog) {
             try {
               const response = await guestTransport.catalog();

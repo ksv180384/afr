@@ -11,6 +11,8 @@ import Pagination from '@/App/Components/Pagination/Pagination.vue';
 import AfrSelect from '@/App/Components/Form/Select/AfrSelect.vue';
 import AfrOption from '@/App/Components/Form/Select/AfrOption.vue';
 import PracticeReport from './PracticeReport.vue';
+import PracticeLoading from './PracticeLoading.vue';
+import PracticeErrorNotice from './PracticeErrorNotice.vue';
 import PracticeDate from './PracticeDate.vue';
 import FrenchText from './FrenchText.vue';
 import AudioControl from './AudioControl.vue';
@@ -21,7 +23,7 @@ import { reviewDurationLabel, reviewWordCount } from '@/App/Learning/shortReview
 import ReviewSuggestionSetting from './ReviewSuggestionSetting.vue';
 import DailyPracticeIcon from './DailyPracticeIcon.vue';
 import { addGuestRun, recordGuestEvent } from '@/App/Learning/guestProgress.js';
-import { filterGuestWords, guestWordData, guestTestPlan, guestTestSource } from '@/App/Learning/guestVocabulary.js';
+import { filterGuestWords, guestShortReviewPlan, guestWordData, guestTestPlan, guestTestSource } from '@/App/Learning/guestVocabulary.js';
 import { usePracticeHome } from '@/App/Learning/practiceHome.js';
 import { startAccountRun, deliverAccountQueue } from '@/App/Learning/accountAdapter.js';
 import { refreshGuestDictionary } from '@/App/Learning/guestDictionaryUpdates.js';
@@ -31,7 +33,7 @@ import { browserTimezone } from '@/App/Learning/practiceTime.js';
 
 const props = defineProps({authUser:Object,guestRepository:Object,routeStore:Object,addedInRun:String});
 const emit = defineEmits(['open-guest-run','back']);
-const words = ref([]);
+const words = ref(null);
 const pagination = ref({current_page:1,last_page:1,total:0});
 const sessions = ref([]);
 const defaultFilters = {filter:'all',source_session:'',q:''};
@@ -65,6 +67,7 @@ const markingWordId = ref(null);
 const markingField = ref(null);
 const isMarking = (word, field) => markingWordId.value === word.id && markingField.value === field;
 const error = ref('');
+const reviewLoading = computed(() => !shortPlan.value && !shortError.value && !error.value);
 const saving = ref({kind:'loading',message:''});
 const pendingStart = ref(false);
 const feedback = usePracticeFeedback({
@@ -131,33 +134,48 @@ const perform = async (action) => {
   }
   finally { busy.value = false; }
 };
+const showGuestDictionary = (state, page) => {
+  if (!state || state.bound_user_id != null || state.sync?.owner_user_id != null) {
+    throw Object.assign(new Error('Продолжите работу со словарём в аккаунте.'), {code:'bound_owner'});
+  }
+  const all = filterGuestWords(state, appliedFilters.value);
+  const titles = new Map(Object.values(state.runs).map(run => [run.session_version_id, run.snapshot.title]));
+  const sources = Object.values(state.vocabulary).flatMap(word => word.sources ?? [])
+    .sort((a, b) => b.version - a.version);
+  const sessionOptions = new Map();
+  for (const source of sources) {
+    if (!sessionOptions.has(source.session_id)) {
+      sessionOptions.set(source.session_id, {id:source.session_id,
+        title:titles.get(source.session_version_id) || source.session_title || 'Изученное занятие'});
+    }
+  }
+  sessions.value = [...sessionOptions.values()].sort((a, b) => a.title.localeCompare(b.title, 'ru'));
+  pagination.value = {current_page:page,last_page:Math.max(1,Math.ceil(all.length/30)),total:all.length};
+  words.value = all.slice((page-1)*30,page*30).map(word => {
+    const data = guestWordData(word);
+    data.sources = data.sources.map(source => ({...source, session_title: titles.get(source.session_version_id)}));
+    return data;
+  });
+  shortPlan.value = guestShortReviewPlan(state, new Date().toISOString(), 'manual', appliedFilters.value);
+  shortError.value = '';
+};
 const load = async (page = pagination.value.current_page) => {
-  const current = appliedFilters.value;
   if (owner) {
-    const result = await vocabularyTransport.list({...current,page});
+    const checkProfile = words.value === null;
+    const [result, profile] = await Promise.all([
+      vocabularyTransport.list({...appliedFilters.value, page}),
+      checkProfile ? accountTransport.profile() : null,
+    ]);
+    if (disposed) return;
+    if (checkProfile) {
+      if (profile.owner_user_id !== owner) throw new Error('Войдите в свой аккаунт.');
+      if (profile.persisted) timezone.value = profile.timezone;
+    }
     words.value = result.words;
     pagination.value = result.pagination;
     sessions.value = result.source_session_options;
   } else {
-    const state = await repository.read();
-    const all = filterGuestWords(state, current);
-    const titles = new Map(Object.values(state.runs).map(run => [run.session_version_id, run.snapshot.title]));
-    const sources = Object.values(state.vocabulary).flatMap(word => word.sources ?? [])
-      .sort((a, b) => b.version - a.version);
-    const sessionOptions = new Map();
-    for (const source of sources) {
-      if (!sessionOptions.has(source.session_id)) {
-        sessionOptions.set(source.session_id, {id:source.session_id,
-          title:titles.get(source.session_version_id) || source.session_title || 'Изученное занятие'});
-      }
-    }
-    sessions.value = [...sessionOptions.values()].sort((a, b) => a.title.localeCompare(b.title, 'ru'));
-    pagination.value = {current_page:page,last_page:Math.max(1,Math.ceil(all.length/30)),total:all.length};
-    words.value = all.slice((page-1)*30,page*30).map(word => {
-      const data = guestWordData(word);
-      data.sources = data.sources.map(source => ({...source, session_title: titles.get(source.session_version_id)}));
-      return data;
-    });
+    showGuestDictionary(await repository.read(), page);
   }
   clock.value = Date.now();
   if (owner) pendingStart.value = (await accountRepository.pending(owner,null)).length>0;
@@ -173,12 +191,13 @@ const loadShortPlan = async () => {
     }
   }
 };
+const loadDictionary = () => owner ? Promise.all([load(1), loadShortPlan()]) : load(1);
 const refresh = () => perform(async () => {
   searching.value = true;
   try {
     closeFilters();
     appliedFilters.value = requestFilters();
-    await Promise.all([load(1), loadShortPlan()]);
+    await loadDictionary();
   } finally {
     searching.value = false;
   }
@@ -216,7 +235,7 @@ const mark = (word, field = 'needs_review') => perform(async () => {
       recordGuestEvent(state,{action:'vocabulary_mark',lexeme_key:word.lexeme_key,[field]:target,client_event_id:randomUuid(),client_occurred_at:new Date().toISOString()});
     });
     invalidateHome();
-    await Promise.all([load(1), loadShortPlan()]);
+    await loadDictionary();
     onStatus({kind:'saved',message:field === 'is_difficult'
       ? (target ? 'Слово добавлено в сложные.' : 'Отметка сложного слова снята.')
       : (target ? 'Выражение отмечено для повторения.' : 'Отметка повторения снята.')});
@@ -313,19 +332,19 @@ const recover = async () => {
 };
 onMounted(async () => {
   await perform(async () => {
-    if (owner) {
-      const profile=await accountTransport.profile();
-      if (profile.owner_user_id !== owner) throw new Error('Войдите в свой аккаунт.');
-      if (profile.persisted) timezone.value=profile.timezone;
-    }
     if (!owner) {
       repository = props.guestRepository ?? homeStore.guestRepository;
       if(!props.guestRepository) await repository.archiveBound();
+      if (disposed) return;
       unsubscribe=repository.subscribe('vocabulary-'+randomUuid(),(notice)=>{if(notice.bound || notice.rotated) router.visit('/daily/vocabulary');});
-      await refreshGuestDictionary(repository, guestContentTransport, await repository.initialize());
+      const local = await repository.initialize();
+      if (disposed) return;
+      showGuestDictionary(local, 1);
       unregisterAuthentication = registerGuestAuthentication(prepareAuthentication);
+      await refreshGuestDictionary(repository, guestContentTransport, local);
+      if (disposed) return;
     }
-    await Promise.all([load(), loadShortPlan()]);
+    await loadDictionary();
     saved();
   });
   if (owner && pendingStart.value) await recover();
@@ -383,19 +402,21 @@ onBeforeUnmount(() => { disposed=true; window.removeEventListener('online',recov
       <afr-button v-if="guestRepository" text @click="emit('back')">К занятиям</afr-button>
     </div>
     <p v-if="saving.message && !feedback.enabled" role="status" class="notice">{{ saving.message }}</p>
-    <p v-if="error && !feedback.enabled" role="alert" class="error">{{ error }}</p>
+    <p v-if="words && error && !feedback.enabled" role="alert" class="error">{{ error }}</p>
     <afr-button v-if="pendingStart" :disabled="busy" @click="recover">Повторить отправку</afr-button>
-    <section v-if="!shortPlan?.active_run_id && (shortPlan?.total || shortError)" class="short-review" aria-label="Короткое повторение">
-      <template v-if="shortPlan?.total">
-        <div>
-          <p>{{ reviewWordCount(shortPlan.total) }} · {{ reviewDurationLabel(shortPlan.estimated_seconds) }}</p>
-          <p v-if="shortPlan.includes_not_due" class="review-note">Включая слова для досрочного повторения</p>
-        </div>
-        <afr-button type="primary" :disabled="busy || pendingStart" @click="startShortReview">Повторить изученное</afr-button>
-      </template>
-      <template v-else-if="shortError">
-        <p role="alert">{{ shortError }}</p><afr-button :disabled="busy" @click="perform(loadShortPlan)">Обновить предложение</afr-button>
-      </template>
+    <section class="short-review" aria-label="Короткое повторение" :aria-busy="reviewLoading">
+      <div>
+        <p v-if="reviewLoading" class="review-placeholder" aria-hidden="true"></p>
+        <p v-else-if="shortError" role="alert">{{ shortError }}</p>
+        <p v-else-if="shortPlan?.active_run_id">Сначала завершите начатое занятие.</p>
+        <p v-else-if="shortPlan?.total">{{ reviewWordCount(shortPlan.total) }} · {{ reviewDurationLabel(shortPlan.estimated_seconds) }}</p>
+        <p v-else-if="shortPlan">В этой выборке пока нечего повторять.</p>
+        <p v-else>Повторение недоступно.</p>
+        <p class="review-note" :class="{ invisible: !shortPlan?.includes_not_due }">Включая слова для досрочного повторения</p>
+      </div>
+      <afr-button v-if="shortError" :disabled="busy" @click="perform(loadShortPlan)">Обновить предложение</afr-button>
+      <afr-button v-else type="primary" :disabled="busy || pendingStart || !shortPlan?.total || !!shortPlan?.active_run_id"
+        @click="startShortReview">Повторить изученное</afr-button>
     </section>
     <form ref="filterBar" class="filters" aria-label="Фильтр словаря" @submit.prevent="refresh">
       <afr-input id="vocabulary-search" v-model="filters.q" aria-label="Поиск по слову или переводу" maxlength="100" placeholder="Слово или перевод" />
@@ -451,7 +472,9 @@ onBeforeUnmount(() => { disposed=true; window.removeEventListener('online',recov
       <button type="button" class="utility-button filter-reset" :disabled="busy || !canResetFilters"
         aria-label="Сбросить фильтры" title="Сбросить фильтры" @click="resetFilters"><daily-practice-icon name="reset" /></button>
     </form>
-    <template v-if="!busy && !words.length">
+    <practice-error-notice v-if="words === null && error" :message="error" :announce="!feedback.enabled" />
+    <practice-loading v-else-if="words === null" stage="words" />
+    <template v-else-if="!words.length">
       <p v-if="appliedFilters.filter === 'difficult'">Сложных слов в этой выборке пока нет. В списке «Все выражения» отметьте слова звёздочкой.</p>
       <p v-else-if="appliedFilters.added_in_run">В этой выборке нет новых выражений. Измените фильтры или откройте весь словарь.</p>
       <p v-else>В этом списке пока нет выражений. Завершите занятие или измените фильтры.</p>
@@ -460,7 +483,7 @@ onBeforeUnmount(() => { disposed=true; window.removeEventListener('online',recov
       <Pagination :current-page="pagination.current_page" :last-page="pagination.last_page"
         :disabled="busy" aria-label="Страницы словаря над списком" @change="turnPage" />
     </div>
-    <ol class="word-list">
+    <ol v-if="words?.length" class="word-list">
       <li v-for="word in words" :key="word.id" :class="{ 'word-due': due(word) }">
         <div class="word-main">
           <french-text
@@ -557,7 +580,6 @@ onBeforeUnmount(() => { disposed=true; window.removeEventListener('online',recov
   height: var(--vocabulary-control-size);
 }
 .vocabulary-header,
-.short-review,
 .word-actions,
 .word-stats {
   display: flex;
@@ -565,8 +587,7 @@ onBeforeUnmount(() => { disposed=true; window.removeEventListener('online',recov
   flex-wrap: wrap;
   gap: .5rem 1rem;
 }
-.vocabulary-header,
-.short-review {
+.vocabulary-header {
   justify-content: space-between;
 }
 h2 {
@@ -606,6 +627,10 @@ p {
   font-size: .8125rem;
 }
 .short-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem 1rem;
   margin-top: .5rem;
   padding: .5rem .75rem;
   border-radius: var(--practice-radius);
@@ -614,6 +639,18 @@ p {
 }
 .short-review p {
   margin: 0;
+}
+.short-review .review-placeholder {
+  height: 1.5em;
+  display: flex;
+  align-items: center;
+}
+.review-placeholder::before {
+  content: '';
+  width: min(12rem, 75%);
+  height: .6em;
+  border-radius: 1em;
+  background: var(--practice-border);
 }
 .short-review .review-note {
   margin-top: .2rem;
@@ -899,7 +936,8 @@ a {
     max-width: none;
   }
   .short-review {
-    align-items: flex-start;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
   }
 }
 @media (pointer: coarse) {

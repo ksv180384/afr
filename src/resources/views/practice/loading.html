@@ -1,0 +1,15 @@
+<div class="practice-panel practice-loading" role="status" aria-atomic="true">
+  <span class="practice-loading-icon" aria-hidden="true"></span>
+  <div class="practice-loading-copy">
+    <strong lang="ru" :aria-hidden="stage !== 'progress' || undefined">Загружаем ваш прогресс…</strong>
+    <span lang="fr" :aria-hidden="stage !== 'progress' || undefined">Chargement de votre progression…</span>
+    <template v-if="stage === 'lesson'">
+      <strong lang="ru">Загружаем занятие…</strong>
+      <span lang="fr">Chargement de la leçon…</span>
+    </template>
+    <template v-if="stage === 'words'">
+      <strong lang="ru">Загружаем слова…</strong>
+      <span lang="fr">Chargement des mots…</span>
+    </template>
+  </div>
+</div>

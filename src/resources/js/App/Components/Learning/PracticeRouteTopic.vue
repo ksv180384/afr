@@ -233,6 +233,7 @@ const search = async () => {
     <slot v-if="!trail" />
 
     <practice-level-path v-if="trail" :route="route" :current-level="currentLevel" :selection="selection" :busy="busy"
+      :owner="owner" :guest-id="guest && !store?.guestRepository.temporary ? store?.state.guest?.guest_id : undefined"
       @open="openLesson" @train="openTraining" @topics="openPanel('topics', $event)" />
 
     <section v-if="!trail" class="route-lessons" aria-labelledby="practice-lessons-title">

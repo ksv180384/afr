@@ -1,6 +1,7 @@
 import { randomUuid } from './randomUuid.js';
 import { practiceDraftId } from './accountRepository.js';
 import { accountPlayback, playbackPrediction, projectAccountAction } from './accountPlayback.js';
+import { pronunciationSolution } from './answerPronunciation.js';
 
 const id = () => randomUuid();
 const statusError = (message, status, code) => Object.assign(new Error(message), { response: { status, data: { message, code } } });
@@ -274,6 +275,10 @@ export const createAccountAdapter = ({ ownerUserId, runId, repository, transport
   };
   return Object.freeze({
     mode:'account',
+    pronunciationSolution(presentationId) {
+      const step = playback?.steps[state.position - 1];
+      if (step && step.presentation_id === presentationId) return pronunciationSolution(step.task);
+    },
     onCancelled(listener) { onCancelled = listener; return () => { onCancelled = undefined; }; },
     async load({advanceFrom,introductionSeen} = {}) {
       if (advanceFrom) return command('advance',{presentation_id:advanceFrom});

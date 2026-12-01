@@ -4,8 +4,11 @@ import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } f
 import { Link } from '@inertiajs/vue3';
 import AfrButton from '@/App/Components/Form/AfrButton.vue';
 import AfrCard from '@/App/Components/Card/AfrCard.vue';
+import AfrHelpPopover from '@/App/Components/Info/AfrHelpPopover.vue';
 import { assertPlayerAdapter } from '@/App/Learning/playerAdapter.js';
-import { answerComplete, emptyAnswer, questionSupport, isListeningTask } from '@/App/Learning/playerUi.js';
+import { answerComplete, emptyAnswer, questionSupport, isListeningTask, taskHelp, wordOrderPhrase } from '@/App/Learning/playerUi.js';
+import { matchesWordOrder } from '@/App/Learning/answerChecker.js';
+import { choicePronunciation, frenchSpeech, pronunciationSolution } from '@/App/Learning/answerPronunciation.js';
 import { lookupRecording } from '@/App/Learning/recordingLookup.js';
 import { createAudioPlayer } from '@/App/Learning/audioPlayer.js';
 import { practiceErrorMessage } from '@/App/Learning/practiceNotifications.js';
@@ -13,6 +16,8 @@ import { usePracticeFeedback } from '@/App/Learning/usePracticeFeedback.js';
 import { practiceReturnDestination } from '@/App/Learning/practiceRunNavigation.js';
 import PracticeReport from './PracticeReport.vue';
 import PracticeErrorNotice from './PracticeErrorNotice.vue';
+import PracticeLoading from './PracticeLoading.vue';
+import PracticeScrollPane from './PracticeScrollPane.vue';
 import ReviewSuggestionCard from './ReviewSuggestionCard.vue';
 import { reviewWordCount } from '@/App/Learning/shortReview.js';
 import FrenchText from './FrenchText.vue';
@@ -30,7 +35,7 @@ import PracticeDate from './PracticeDate.vue';
 import DailyPracticeIcon from './DailyPracticeIcon.vue';
 import QuestionOverlay from './QuestionOverlay.vue';
 
-const props = defineProps({ locked: Boolean, timezone: String, routeOwner: Number, routeStore: Object, navigationBusy: Boolean, adapter: { type: Object, required: true }, audioUrls: { type: Object, default: () => ({}) } });
+const props = defineProps({ locked: Boolean, timezone: String, routeOwner: Number, routeStore: Object, navigationBusy: Boolean, parentShowsLoading: Boolean, adapter: { type: Object, required: true }, audioUrls: { type: Object, default: () => ({}) } });
 const emit = defineEmits(['exit', 'repeat', 'review', 'next-lesson', 'continue-run', 'test-next', 'vocabulary']);
 const adapter = assertPlayerAdapter(props.adapter);
 const audio = createAudioPlayer({ lookupRecording, resolveAsset: (id) => props.audioUrls[id] ?? view.value?.audioUrls?.[id] ?? null });
@@ -39,6 +44,7 @@ const view = ref(null);
 const draft = ref(null);
 const busy = ref(false);
 const error = ref('');
+const loadingView = computed(() => !view.value && !error.value);
 let disposed = false;
 const transcriptVisible = ref(false);
 const languageSupportVisible = ref(false);
@@ -51,7 +57,7 @@ const resultTrigger = ref(null);
 const hintOpen = ref(false);
 const audioUnavailable = ref(false);
 const heading = ref(null);
-const questionPane = ref(null);
+const lessonPane = ref(null);
 const activeLesson = computed(() => view.value?.started && !view.value.finished && view.value.total > 0 && !view.value.exhausted);
 const isPreview = computed(() => adapter.mode === 'preview');
 const isTraining = adapter.mode === 'training';
@@ -131,6 +137,57 @@ const correcting = ref(false);
 const graded = computed(() => Boolean(view.value?.presentation?.first_result));
 const completedSteps = computed(() => stepPosition.value - (graded.value ? 0 : 1));
 const result = computed(() => view.value?.presentation?.last_result?.solution ? view.value.presentation.last_result : view.value?.presentation?.first_result);
+const speechSolution = computed(() => {
+  if (!task.value?.choices && task.value?.type !== 'word_order') return null;
+  return pronunciationSolution(task.value) ?? adapter.pronunciationSolution?.(view.value.presentation.presentation_id) ?? result.value?.solution;
+});
+const choiceSounds = computed(() => {
+  const sounds = new Map();
+  for (const choice of task.value?.choices ?? []) {
+    if (speechSolution.value?.choice_id && speechSolution.value.choice_id !== choice.id) continue;
+    const sound = choicePronunciation(task.value, choice, view.value.vocabulary, speechSolution.value);
+    if (sound) sounds.set(choice.id, sound);
+  }
+  return sounds;
+});
+let phraseRecordings = new Map();
+let speakingAnswer = false;
+watch(() => {
+  if (task.value?.type === 'matching_pairs') {
+    return [...task.value.left_items, ...task.value.right_items].filter(item => item.text_lang === 'fr').map(item => item.text);
+  }
+  if (task.value?.type === 'word_order') return (speechSolution.value?.completed_phrases ?? []).map(phrase => phrase.fr);
+  return [...choiceSounds.value.values()].filter(sound => !sound.asset_id && sound.text).map(sound => sound.text);
+}, texts => {
+  const recordings = new Map();
+  phraseRecordings = recordings;
+  for (const text of new Set(texts)) {
+    audio.lookupRecording(text).then(files => recordings.set(text, files));
+  }
+});
+const playAnswerSound = sound => {
+  if (!sound) {
+    if (speakingAnswer) audio.stop();
+    return;
+  }
+  audio.play({...sound, recordings:phraseRecordings.get(sound.text)}, {
+    onState: ({state}) => { speakingAnswer = state === 'loading' || state === 'playing'; },
+  });
+};
+const selectedSound = (answer, solution) => {
+  if (answer.choice_id && answer.choice_id === solution?.choice_id) return choiceSounds.value.get(answer.choice_id);
+  if (answer.token_ids && solution?.accepted_orders && matchesWordOrder(task.value.tokens, solution.accepted_orders, answer.token_ids)) {
+    return frenchSpeech(wordOrderPhrase(task.value, answer, solution.completed_phrases));
+  }
+  return null;
+};
+const updateAnswer = answer => {
+  const previous = draft.value;
+  draft.value = answer;
+  if (!answer.token_ids) return;
+  if (answer.token_ids.length === previous.token_ids.length && answer.token_ids.every((id, i) => id === previous.token_ids[i])) return;
+  playAnswerSound(selectedSound(answer, speechSolution.value));
+};
 const resultTitle = computed(() => result.value?.technical_skip ? 'Шаг пропущен' : result.value?.correct
   ? (corrections.value ? 'Исправлено' : result.value.first_independent_success ? 'Верно' : 'Верно с помощью') : 'Неверно');
 watch(graded, value => { feedbackOpen.value = value; });
@@ -153,21 +210,19 @@ const listeningCue = computed(() => {
   if (trainingInstruction.value) return '';
   return prompt?.text_lang !== 'fr' && prompt?.text !== listeningText.value ? prompt?.text : '';
 });
+const directions = computed(() => taskHelp(task.value, listening.value ? listeningCue.value : task.value?.prompt?.text));
+const showWrittenPrompt = computed(() => !listening.value && !directions.value.prompt && !!task.value?.prompt?.text);
 const listeningTranscription = computed(() => task.value?.prompt?.audio?.transcription_ru || (task.value?.prompt?.text === listeningText.value ? task.value.prompt.transcription_ru : '') || '');
 const referenceIntroductions = computed(() => {
   const introductions = view.value?.introductions.length ? view.value.introductions : [{ id: 'reference', text: 'Выражения для этого вопроса' }];
   return introductions.map(intro => ({ ...intro, vocabulary_ids: [...new Set([...(intro.vocabulary_ids ?? []), ...(task.value?.vocabulary_ids ?? [])])] }));
 });
 const notesFor = (surface) => (task.value?.pronunciation_notes ?? []).filter(({ fr }) => (surface ?? '').normalize('NFC').includes(fr.normalize('NFC')));
-const visibleNotes = computed(() => notesFor([task.value?.instruction,
-  promptVisible.value ? task.value?.prompt?.text : '',
-  listening.value && promptVisible.value ? task.value?.prompt?.audio?.text : '',
-].filter(Boolean).join(' ')));
-// Keep the full listening prompt in the layout even before its transcript is revealed.
-const reservedNotes = computed(() => listening.value ? notesFor([
-  task.value?.instruction, task.value?.prompt?.text, task.value?.prompt?.audio?.text,
-].filter(Boolean).join(' ')) : visibleNotes.value);
-const reservePronunciationToggle = computed(() => listening.value && !!(reservedNotes.value.length || task.value?.prompt?.transcription_ru || task.value?.prompt?.audio?.transcription_ru));
+const visibleNotes = computed(() => {
+  const prompt = promptVisible.value ? task.value?.prompt : null;
+  const text = task.value?.type === 'word_order' ? prompt?.text?.replace(/начните с\s*«[^»]+»/giu, '') : prompt?.text;
+  return notesFor([task.value?.instruction, text, listening.value && prompt?.audio?.text].filter(Boolean).join(' '));
+});
 const support = computed(() => questionSupport(view.value?.session?.level, task.value, {
   // The solution carries pronunciation after grading; keep the question's geometry unchanged.
   revealed: languageSupportVisible.value, hasNotes: !!visibleNotes.value.length,
@@ -212,7 +267,7 @@ watch([() => view.value?.presentation?.presentation_id, () => corrections.value?
   feedbackOpen.value = graded.value;
   hintOpen.value = false;
   audioUnavailable.value = false;
-  if (questionPane.value) questionPane.value.scrollTop = 0;
+  lessonPane.value?.scrollToTop();
   focusQuestion();
 });
 watch(() => view.value, () => {
@@ -243,6 +298,7 @@ const introPage = computed(() => {
   }
 });
 const rememberIntroPage = index => {
+  lessonPane.value?.scrollToTop();
   const key = introPositionKey();
   if (!key) return;
   try { window.localStorage.setItem(key, String(index)); } catch {}
@@ -260,8 +316,17 @@ const continueIntroduction = () => {
 const submit = () => {
   if (!ready.value || (graded.value && !correcting.value) || busy.value) return;
   const input = { client_event_id: randomUuid(), presentation_id: view.value.presentation.presentation_id, answer: JSON.parse(JSON.stringify(draft.value)) };
-  audio.stop();
-  return perform(() => adapter.answer(input), () => { correcting.value = false; feedbackOpen.value = true; });
+  const needsServerCheck = (input.answer.choice_id || input.answer.token_ids) && !speechSolution.value;
+  if (!speakingAnswer) audio.stop();
+  // Start known audio during the button gesture so mobile browsers can play it.
+  if (input.answer.choice_id && speechSolution.value) playAnswerSound(selectedSound(input.answer, speechSolution.value));
+  return perform(() => adapter.answer(input), () => {
+    correcting.value = false;
+    feedbackOpen.value = true;
+    if (needsServerCheck && view.value.presentation?.presentation_id === input.presentation_id && result.value?.correct) {
+      playAnswerSound(selectedSound(input.answer, result.value.solution));
+    }
+  });
 };
 const sendHelp = (fields, after) => {
   const input = { client_event_id: randomUuid(), presentation_id: view.value.presentation.presentation_id, ...fields };
@@ -330,7 +395,7 @@ const exit = async () => {
       () => emit('exit'));
   } else emit('exit');
 };
-defineExpose({prepareAuthentication:async () => {
+defineExpose({loadingView, prepareAuthentication:async () => {
   if (busy.value) throw new Error('Дождитесь сохранения текущего действия.');
   if (adapter.saveDraft && view.value?.presentation && !view.value.finished) {
     busy.value = true;
@@ -352,18 +417,24 @@ onMounted(() => {
 onBeforeUnmount(() => { disposed=true; unsubscribeCancellation?.(); audio.stop(); });
 </script>
 <template>
-  <section class="session-player" :class="{ 'lesson-active': activeLesson, 'training-player': isTraining }" :aria-busy="busy">
+  <section v-if="!parentShowsLoading || !loadingView" class="session-player" :class="{ 'lesson-active': activeLesson, 'training-player': isTraining }" :aria-busy="busy">
     <p v-if="isPreview" class="preview-notice">Предпросмотр · Учебный прогресс и словарь не записываются. После обновления страницы просмотр начнётся заново.</p>
     <practice-error-notice v-if="error && !feedback?.enabled" :message="error" />
     <template v-if="!view && error">
       <afr-button :disabled="busy" @click="exit">К моему пути</afr-button>
       <slot name="guest-login" />
     </template>
-    <p v-if="!view && !error" role="status" class="loading-message">Загружаем занятие…</p>
+    <practice-loading v-if="loadingView" stage="lesson" />
     <header v-if="view" class="player-header">
       <div class="lesson-title">
         <h1 :title="view.session.title">{{ view.session.title }}</h1>
-        <slot v-if="activeLesson" name="guest-progress" />
+        <div v-if="activeLesson && !correctionIntro" class="step-progress">
+          <p>{{ corrections ? `Круг ${corrections.round} · ` : 'Шаг ' }}{{ stepPosition }} из {{ stepTotal }}</p>
+          <div class="step-progress-track" role="progressbar" aria-label="Пройдено заданий"
+            aria-valuemin="0" :aria-valuenow="completedSteps" :aria-valuemax="stepTotal">
+            <div class="step-progress-fill" :style="{ transform: `scaleX(${completedSteps / stepTotal})` }" />
+          </div>
+        </div>
         <p v-if="!cancelled && !activeLesson && !isTraining" class="level-label">{{ view.session.level === 'PRE_A1' ? 'С нуля' : view.session.level }}<template v-if="!lessonFinished"> · Около {{ view.session.duration_minutes }} мин</template></p>
       </div>
       <div class="header-tools">
@@ -389,7 +460,7 @@ onBeforeUnmount(() => { disposed=true; unsubscribeCancellation?.(); audio.stop()
         <afr-button @click="exit">К выбору занятий</afr-button>
       </afr-card>
       <afr-card v-else-if="view.finished" class="player-card result-card">
-        <h2 ref="heading" tabindex="-1">{{ isTraining ? 'Тренировка завершена' : isPreview ? 'Предпросмотр завершён' : reviewFinished ? 'Повторили ' + reviewWordCount(view.total) : 'Занятие завершено' }}</h2>
+        <h2 ref="heading" tabindex="-1">{{ isTraining ? 'Тренировка завершена' : isPreview ? 'Предпросмотр завершён' : reviewFinished ? 'Повторили ' + reviewWordCount(view.review_word_count ?? view.total) : 'Занятие завершено' }}</h2>
         <p v-if="lessonFinished" class="result-score result-lesson-score">
           <strong>{{ view.summary.independent_correct_steps }} из {{ view.summary.total_steps }}</strong>
           <span>Правильные ответы с первой попытки без подсказок</span>
@@ -495,55 +566,52 @@ onBeforeUnmount(() => { disposed=true; unsubscribeCancellation?.(); audio.stop()
         </afr-button>
       </section>
       <template v-else>
-        <div class="step-progress">
-          <p>{{ corrections ? `Круг ${corrections.round} · Задание ` : 'Шаг ' }}{{ stepPosition }} из {{ stepTotal }}</p>
-          <div class="step-progress-track" role="progressbar" aria-label="Пройдено заданий"
-            aria-valuemin="0" :aria-valuenow="completedSteps" :aria-valuemax="stepTotal">
-            <div class="step-progress-fill" :style="{ transform: `scaleX(${completedSteps / stepTotal})` }" />
-          </div>
-        </div>
-        <afr-card v-if="introductory" :key="view.presentation.presentation_id" class="player-card introduction-card question-enter">
-          <introduction-cards :introductions="view.introductions" :vocabulary="view.vocabulary"
+        <practice-scroll-pane v-if="introductory" ref="lessonPane" :key="view.presentation.presentation_id" class="introduction-pane question-enter">
+          <introduction-cards class="lesson-introduction" :introductions="view.introductions" :vocabulary="view.vocabulary"
             :busy="busy" :initial-page="introPage" @page-change="rememberIntroPage" @complete="continueIntroduction" />
-        </afr-card>
+        </practice-scroll-pane>
         <form v-else class="exercise-form" @submit.prevent="submit">
           <div class="question-stage">
-          <div ref="questionPane" class="question-pane" :inert="referenceOpen || (feedbackOpen && graded && !correcting && !!result)">
-          <div :key="view.presentation.presentation_id" class="exercise-card question-enter">
-            <h2 ref="heading" tabindex="-1" class="question-heading">{{ trainingInstruction ?? task.instruction }}</h2>
-            <p v-if="listening && listeningCue" class="listening-cue">{{ listeningCue }}</p>
-            <div class="prompt-row" :class="{ 'listening-prompt': listening }">
-            <div v-if="listening" class="question-prompt">
-              <french-text :class="{ concealed: !transcriptVisible }" :aria-hidden="!transcriptVisible || undefined"
-                :text="listeningText" :transcription-ru="listeningTranscription" :show-transcription="showPromptPronunciation" reserve-transcription />
+          <practice-scroll-pane ref="lessonPane" :inert="referenceOpen || (feedbackOpen && graded && !correcting && !!result)">
+          <div :key="view.presentation.presentation_id" class="exercise-card question-enter" :class="{ 'listening-exercise': listening }">
+            <div class="question-header">
+              <h2 ref="heading" tabindex="-1" class="question-heading">{{ trainingInstruction ?? task.instruction }}</h2>
+              <afr-help-popover v-if="directions.prompt || directions.controls" label="Как выполнить задание">
+                <p v-if="directions.prompt">{{ directions.prompt }}</p>
+                <p v-if="directions.controls">{{ directions.controls }}</p>
+              </afr-help-popover>
             </div>
-            <div v-else class="question-prompt">
-              <french-text v-if="task.prompt?.text_lang === 'fr'" :text="task.prompt.text"
-                :show-transcription="showPromptPronunciation" :reserve-transcription="listening"
-                :transcription-ru="task.prompt.transcription_ru || (task.prompt.audio?.text === task.prompt.text ? task.prompt.audio?.transcription_ru : '')" />
-              <p v-else-if="task.prompt?.text">{{ task.prompt.text }}</p>
+            <p v-if="listening && listeningCue && !directions.prompt" class="listening-cue">{{ listeningCue }}</p>
+            <div v-if="showWrittenPrompt || task.prompt?.audio || (listening && listeningText)" class="prompt-row" :class="{ 'listening-prompt': listening }">
+              <div v-if="showWrittenPrompt" class="question-prompt">
+                <french-text v-if="task.prompt?.text_lang === 'fr'" :text="task.prompt.text" :show-transcription="showPromptPronunciation"
+                  :transcription-ru="task.prompt.transcription_ru || (task.prompt.audio?.text === task.prompt.text ? task.prompt.audio?.transcription_ru : '')" />
+                <p v-else-if="task.prompt?.text">{{ task.prompt.text }}</p>
+              </div>
+              <audio-control v-if="task.prompt?.audio" :key="view.presentation.presentation_id" :audio="task.prompt.audio" compact
+                @available="audioUnavailable = false" @unavailable="audioUnavailable = true" />
+              <button v-if="listening && listeningText" type="button" class="help-link" :disabled="busy || locked"
+                :aria-expanded="transcriptVisible" :aria-controls="'transcript-' + view.presentation.presentation_id"
+                @click="toggleTranscript">{{ transcriptVisible ? 'Скрыть текст' : 'Показать текст' }}</button>
             </div>
-            <audio-control v-if="task.prompt?.audio" :key="view.presentation.presentation_id" :audio="task.prompt.audio" compact @available="audioUnavailable = false" @unavailable="audioUnavailable = true" />
-            </div>
-            <div v-if="listening && (task.prompt?.audio?.text || task.prompt?.text)" class="assistance-link">
-              <button type="button" class="help-link" :disabled="busy || locked" :aria-expanded="transcriptVisible" @click="toggleTranscript">{{ transcriptVisible ? 'Скрыть текст' : 'Показать текст' }}</button>
-            </div>
-            <div v-if="reservedNotes.length" :class="{ concealed: !showPromptPronunciation || (listening && !promptVisible) }" :aria-hidden="!showPromptPronunciation || (listening && !promptVisible) || undefined">
-              <pronunciation-notes :notes="reservedNotes" />
+            <french-text v-if="listening && listeningText" v-show="transcriptVisible" :id="'transcript-' + view.presentation.presentation_id"
+              class="listening-transcript" compact :text="listeningText" :transcription-ru="listeningTranscription" :show-transcription="showPromptPronunciation" />
+            <div v-if="visibleNotes.length && promptVisible" :class="{ concealed: !showPromptPronunciation }" :aria-hidden="!showPromptPronunciation || undefined">
+              <pronunciation-notes :notes="visibleNotes" />
             </div>
             <div class="task-controls">
-              <component :is="component" v-if="component && draft" :key="view.presentation.presentation_id" v-model="draft" :task="task" :uid="view.presentation.presentation_id"
+              <component :is="component" v-if="component && draft" :key="view.presentation.presentation_id" :model-value="draft" @update:model-value="updateAnswer" @pronounce="playAnswerSound(frenchSpeech($event))" :task="task" :uid="view.presentation.presentation_id"
                 v-bind="task.type === 'short_answer' ? {} : {showTranscription:!pronunciationHidden && support.choices}" :disabled="busy || (graded && !correcting) || locked" />
               <p v-else role="alert">Этот тип задания пока недоступен.</p>
             </div>
             <div class="help-actions">
-              <button v-if="hasPronunciation || reservePronunciationToggle" type="button" class="pronunciation-toggle" :class="{ concealed: !hasPronunciation }" :aria-hidden="!hasPronunciation || undefined" role="switch" :aria-checked="!!pronunciationShown" :disabled="busy || locked || !hasPronunciation" @click="togglePronunciation"><span class="switch-track" aria-hidden="true"><span /></span>Произношение</button>
+              <button v-if="hasPronunciation" type="button" class="pronunciation-toggle" role="switch" :aria-checked="!!pronunciationShown" :disabled="busy || locked" @click="togglePronunciation"><span class="switch-track" aria-hidden="true"><span /></span>Произношение</button>
               <button v-if="task.hint || task.has_hint" type="button" class="help-link" :disabled="busy || locked" :aria-expanded="hintOpen" @click="hintOpen ? hintOpen = false : showHint()">{{ hintOpen ? 'Скрыть подсказку' : 'Подсказка' }}</button>
               <button ref="referenceTrigger" type="button" class="help-link" :disabled="busy || locked" aria-haspopup="dialog" :aria-expanded="referenceOpen" @click="showReference">Справка и перевод</button>
             </div>
             <div v-if="hintOpen" class="hint-panel"><p>{{ task.hint }}</p><pronunciation-notes :notes="notesFor(task.hint)" /></div>
           </div>
-          </div>
+          </practice-scroll-pane>
           <question-overlay v-if="referenceOpen" title="Справка к вопросу" full @close="closeReference">
             <introduction-cards :introductions="referenceIntroductions" :vocabulary="view.vocabulary" reference hide-heading @close="closeReference" />
           </question-overlay>
@@ -575,7 +643,7 @@ onBeforeUnmount(() => { disposed=true; unsubscribeCancellation?.(); audio.stop()
   </section>
 </template>
 <style scoped>
-.session-player { max-width: 820px; margin: 0 auto; padding: var(--player-padding, 1rem); color: var(--practice-ink, #1e293b); overflow-wrap: anywhere; }
+.session-player { --practice-transcription: #c2410c; max-width: 820px; margin: 0 auto; padding: var(--player-padding, 1rem); color: var(--practice-ink, #1e293b); overflow-wrap: anywhere; }
 .correction-intro {
   display: grid;
   justify-items: center;
@@ -601,7 +669,7 @@ onBeforeUnmount(() => { disposed=true; unsubscribeCancellation?.(); audio.stop()
 .correction-intro .practice-primary { width: auto; margin-top: .3rem; }
 .preview-notice { padding: .75rem 1rem; background: #dbeafe; border: 1px solid #93c5fd; border-radius: .25rem; font-size: .875rem; margin-bottom: 1.25rem; }
 .player-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .5rem; flex-shrink: 0; }
-.lesson-title { min-width: 0; }
+.lesson-title { flex: 1; min-width: 0; }
 h1 { font-size: clamp(1.05rem, .9rem + .5vw, 1.3rem); line-height: 1.4; font-weight: 700; }
 .lesson-active h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .header-tools { position: relative; display: flex; align-items: center; gap: .6rem; flex-shrink: 0; }
@@ -611,46 +679,44 @@ h1 { font-size: clamp(1.05rem, .9rem + .5vw, 1.3rem); line-height: 1.4; font-wei
 .player-audio-settings { margin: 0; --vocabulary-control-size: 44px; }
 h2 { font-size: 1.25rem; font-weight: bold; line-height: 1.5; }
 .level-label { color: #475569; font-size: .95rem; margin-bottom: .3rem; }
-.step-progress { display: flex; align-items: center; gap: .85rem; margin: 0 0 .8rem; color: #64748b; font-size: .8rem; flex-shrink: 0; }
-.step-progress p { flex-shrink: 0; font-variant-numeric: tabular-nums; }
-.step-progress-track { order: -1; flex: 1; min-width: 0; height: .5rem; border-radius: 1rem; background: #cbdfee; overflow: hidden; }
+.step-progress { display: flex; align-items: center; flex-wrap: wrap; gap: .15rem .5rem; max-width: 18rem; margin-top: .125rem; color: #49657e; font-size: .75rem; line-height: 1.3; }
+.step-progress p { margin: 0; font-variant-numeric: tabular-nums; }
+.step-progress-track { flex: 1 1 2rem; height: .3125rem; border-radius: 1rem; background: #cbdfee; overflow: hidden; }
 .step-progress-fill { height: 100%; background: #19679b; transform-origin: left center; }
 .player-card :deep(.body) { padding: var(--practice-pad, 1.25rem); border: 1px solid var(--practice-border, #bdd3e7); border-radius: var(--practice-radius, .85rem); background: white; }
 .player-header :deep(button) { justify-self: start; }
-.question-heading { margin-bottom: .75rem; scroll-margin-top: 1rem; }
+.question-header { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; }
+.question-heading { min-width: 0; scroll-margin-top: 1rem; }
+.question-header :deep(.help-popover) { margin-block: -.3rem; margin-inline-end: -.3rem; }
+.question-header p + p { margin-top: .375rem; }
 .question-prompt p { white-space: pre-line; }
 .prompt-row { display: flex; align-items: flex-start; gap: .75rem; }
 .question-prompt { display: grid; gap: .75rem; min-width: 0; }
-.listening-cue { margin-bottom: .75rem; color: var(--practice-ink, #1e293b); font-weight: 650; line-height: 1.5; white-space: pre-line; }
+.listening-exercise .question-header { margin-bottom: .375rem; }
+.listening-cue { margin-bottom: .25rem; color: var(--practice-ink, #1e293b); font-size: .9rem; font-weight: 600; line-height: 1.4; white-space: pre-line; }
 .prompt-row > .practice-audio { margin-left: .25rem; }
-.listening-prompt > .practice-audio { order: -1; margin-left: 0; }
+.listening-prompt { align-items: center; flex-wrap: wrap; gap: .125rem .5rem; }
+.listening-prompt > .practice-audio { margin-left: 0; }
+.listening-transcript { display: flex; margin-top: .375rem; }
 .concealed { visibility: hidden; }
-.assistance-link { margin-top: .25rem; }
 .task-controls { margin-top: 1.25rem; }
+.listening-exercise .task-controls { margin-top: .625rem; }
+.question-header + .task-controls { margin-top: 0; }
 .help-actions, .secondary-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .secondary-actions { flex-wrap: nowrap; align-items: center; }
 .secondary-actions :deep(button) { font-size: .8rem; padding-inline: .35rem; }
 .help-actions { margin-top: .75rem; align-items: center; gap: .4rem 1rem; }
 .hint-panel { border-top: 1px solid #cbd5e1; padding-top: 1rem; margin-top: 1rem; }
-.lesson-active { height: calc(100svh - 1.5rem); min-height: 540px; display: flex; flex-direction: column; }
+.lesson-active { height: calc(100vh - 1.5rem); height: calc(100dvh - 1.5rem); display: flex; flex-direction: column; }
 .training-player { width: 100%; }
 .training-player.lesson-active { flex: 1; height: auto; min-height: 0; }
 .exercise-form { display: grid; grid-template-rows: minmax(0, 1fr) auto; flex: 1; min-height: 0; gap: .75rem; }
 .question-stage { position: relative; display: grid; min-height: 0; }
-.question-pane {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  overflow: hidden auto;
-  scrollbar-gutter: stable;
-  overflow-anchor: none;
-  border: 1px solid var(--practice-border, #bdd3e7);
-  border-radius: var(--practice-radius, .85rem);
-  background: white;
-}
-.training-player .question-pane { overscroll-behavior: contain; }
+.training-player :deep(.question-pane) { overscroll-behavior: contain; }
 .exercise-card { flex: 1 0 auto; padding: clamp(1rem, 2.8vw, 1.75rem); }
-.introduction-card { min-height: 0; overflow-y: auto; flex: 1; }
+.introduction-pane { flex: 1; }
+.lesson-introduction { display: flex; flex-direction: column; flex: 1 0 auto; padding: var(--practice-pad, 1.25rem); }
+.lesson-introduction :deep(.introduction-actions) { margin-top: auto; padding-top: 1rem; }
 .answer-dock { min-height: 68px; padding: .55rem .8rem; background: #fff; border: 1px solid #d5e1ec; border-radius: .85rem; }
 .player-actions { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
 .primary-action { margin-left: auto; flex-shrink: 0; }
@@ -665,7 +731,6 @@ h2 { font-size: 1.25rem; font-weight: bold; line-height: 1.5; }
 .pronunciation-toggle[aria-checked="true"] .switch-track span { margin-left: auto; }
 .session-player :deep(button) { max-width: 100%; white-space: normal; }
 .session-player :deep(:focus-visible) { outline: 3px solid #1d4ed8; outline-offset: 3px; }
-.loading-message { padding: 2rem; }
 .overview-card p, .result-card p { margin: .75rem 0; line-height: 1.6; }
 .overview-card :deep(button) { margin-top: 1rem; }
 .result-score { font-size: 1.5rem; font-weight: bold; }
@@ -775,12 +840,15 @@ h2 { font-size: 1.25rem; font-weight: bold; line-height: 1.5; }
 @media (max-width: 600px) {
   .player-header { gap: .5rem; }
   .header-tools { gap: .25rem; }
-  .exercise-form { gap: .5rem; }
-  .answer-dock { padding: .55rem .65rem; }
-  .primary-action :deep(button) { min-width: 130px; }
   .question-heading { font-size: 1.15rem; line-height: 1.4; }
   .secondary-actions { font-size: .85rem; }
   .result-lesson-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .35rem; }
+}
+@media (max-width: 600px), (pointer: coarse) and (max-height: 600px) {
+  .exercise-form { gap: .25rem; }
+  .answer-dock { min-height: 0; padding: 0 .375rem; }
+  .answer-dock :deep(button) { min-height: 44px; padding-block: 0; }
+  .primary-action :deep(button) { min-width: 8rem; }
 }
 @media (prefers-reduced-motion: reduce) { .session-player :deep(*) { transition: none !important; } }
 </style>

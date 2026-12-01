@@ -109,7 +109,6 @@ onBeforeUnmount(() => { cancelDrag(); observer?.disconnect(); clearTimeout(click
 </script>
 <template>
   <div class="word-order-task" @keydown.esc="cancelDrag">
-    <p class="word-instructions" :id="uid + '-instructions'">Нажимайте или перетаскивайте слова. В ответе их можно менять местами.</p>
     <p class="sr-only" :id="uid + '-keyboard'">Чтобы поменять порядок с клавиатуры, используйте Alt и стрелки влево или вправо. Нажмите на слово в ответе, чтобы убрать его.</p>
     <ol ref="assembled" class="assembled" :class="{ 'drop-active': drag?.active && drag.zone === 'answer', 'drop-at-end': insertionId === 'end' }" :style="{ minHeight: Math.max(110, bankHeight + 16) + 'px' }" aria-label="Собранная фраза">
       <li v-for="id in modelValue.token_ids" :key="id" :data-token="id" class="assembled-token" :class="{ 'insert-before': insertionId === id, dragging: drag?.active && drag.id === id }">
@@ -139,7 +138,6 @@ onBeforeUnmount(() => { cancelDrag(); observer?.disconnect(); clearTimeout(click
   </div>
 </template>
 <style scoped>
-.word-instructions { color: #64748b; font-size: .9rem; margin-bottom: .9rem; }
 .assembled { position: relative; border: 2px dashed #cad9e7; padding: .65rem; border-radius: .85rem; display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; gap: .5rem; background: #f8fafc; }
 .assembled-token { position: relative; min-width: 0; max-width: 100%; }
 .word-tile { display: flex; text-align: left; border: 1px solid #c6d5e3; border-radius: .65rem; background: #fff; padding: .55rem .8rem; min-height: 46px; max-width: 100%; box-shadow: 0 3px 0 #dce5ed; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -159,4 +157,21 @@ onBeforeUnmount(() => { cancelDrag(); observer?.disconnect(); clearTimeout(click
 .dragging { opacity: .3; }
 .word-drag-ghost { position: fixed; z-index: 100; pointer-events: none; transform: translate(-50%, -65%); padding: .55rem .8rem; max-width: 80vw; border-radius: .65rem; border: 2px solid #165ca7; background: #fff; color: #18344c; box-shadow: 0 8px 24px #17365430; }
 button:disabled { cursor: default; }
+@media (max-width: 600px), (pointer: coarse) and (max-height: 600px) {
+  .assembled { gap: .375rem; padding: .5rem; }
+  .token-bank { gap: .375rem; margin-top: .625rem; }
+  .word-tile, .word-drag-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: .1875rem .5rem;
+  }
+  :is(.word-tile, .word-drag-ghost) :deep(.french-line) { font-size: .9375rem; line-height: 1.25; }
+  :is(.word-tile, .word-drag-ghost) :deep(.transcription-line),
+  :is(.word-tile, .word-drag-ghost) :deep(.transcription-missing) { font-size: .8125rem; line-height: 1.25; }
+  .word-tile { box-shadow: 0 2px 0 #dce5ed; }
+  .drop-at-end::after { height: 44px; }
+}
 </style>

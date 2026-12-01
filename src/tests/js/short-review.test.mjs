@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
-import { selectShortReview, reviewCategory } from '../../resources/js/App/Learning/shortReview.js';
+import { selectShortReview, reviewCategory, shortReviewOptions, distinctReviewItems, estimateReviewSeconds } from '../../resources/js/App/Learning/shortReview.js';
 import { guestShortReviewPlan, guestShortReviewSource, guestTestPlan, guestTestSource } from '../../resources/js/App/Learning/guestVocabulary.js';
-import { newGuestState, addGuestRun, applyGuestOperation, migrateGuestState } from '../../resources/js/App/Learning/guestProgress.js';
+import { newGuestState, addGuestRun, applyGuestOperation, migrateGuestState, guestRunView } from '../../resources/js/App/Learning/guestProgress.js';
 const now='2026-11-06T12:00:00Z';const original=JSON.parse(readFileSync(new URL('../../resources/practice/templates/pre-a1-u01-examples.json',import.meta.url))).sessions[0].vocabulary[0];
 const stateFor=(n=0)=>{const state=newGuestState({idFactory:randomUUID,now,timezone:'Europe/Moscow'});state.current_level='B1';
   for(let i=0;i<n;i++){const snapshot=structuredClone(original);const key='fr:short:'+i;snapshot.lexeme_key=key;const context=structuredClone(snapshot.review_items[0]);context.id='misleading-meaning-'+i;context.prompt={text:'Bonjour, je suis Marie.',text_lang:'fr',transcription_ru:'бо(н)жур, жё сюи мари'};snapshot.review_items.push(context);
@@ -14,7 +14,7 @@ const finish=(state,run,instant=now)=>{const act=(action,extra={})=>applyGuestOp
   for(let i=0;i<run.snapshot.tasks.length;i++){act('answer',{presentation_id:run.presentations[i].presentation_id,event_type:'answer',answer:{choice_id:run.snapshot.tasks[i].correct_choice_id}});if(i<run.snapshot.tasks.length-1)act('advance',{presentation_id:run.presentations[i].presentation_id});}act('finish');};
 for(const count of [0,1,2,3,9])test(`short guest count ${count} uses only personal questions`,()=>{
   const state=stateFor(count);const plan=guestShortReviewPlan(state,now,'suggested');assert.equal(plan.total,Math.min(count,3));
-  if(count){const run=start(state,'suggested');assert.equal(run.snapshot.tasks.length,plan.total);}else assert.throws(()=>start(state,'suggested'),/нет подходящего/);
+  if(count){const run=start(state,'suggested');assert.equal(run.snapshot.tasks.length,2*plan.total);assert.equal(run.snapshot.tasks.length,plan.question_count);}else assert.throws(()=>start(state,'suggested'),/нет подходящего/);
 });
 test('PHP and guest selection share priorities topic diversity rotation and content classification',()=>{
   const fixture=JSON.parse(readFileSync(new URL('../Fixtures/Learning/short-review-parity.json',import.meta.url)));for(const row of fixture.cases)assert.deepEqual(selectShortReview(row.rows,row.previous).map(x=>x.key),row.expected);
@@ -86,4 +86,66 @@ test('personal difficult selection survives mastery and alternates vocabulary te
   assert.equal(word.needs_review, false);
   word.is_difficult = false;
   assert.equal(guestTestPlan(state, {filter:'difficult'}).total, 0);
+});
+
+test('selects up to three distinct authored questions with the same seeded order as PHP', () => {
+  const fixture = JSON.parse(readFileSync(new URL('../Fixtures/Learning/short-review-questions.json', import.meta.url)));
+  const {source, seed} = fixture;
+  for (const row of fixture.cases) {
+    const items = shortReviewOptions(source, seed, source.lexeme_key, row.index, row.previous_kind);
+    assert.deepEqual(items.map(item => item.id), row.expected);
+    for (const item of items) assert.deepEqual(item, source.review_items.find(raw => raw.id === item.id));
+  }
+  assert.equal(distinctReviewItems(source).length, 4);
+  const one = {...source, review_items:[source.review_items[0], {...source.review_items[0], id:'copy'}]};
+  assert.equal(shortReviewOptions(one, seed, source.lexeme_key, 0).length, 1);
+  assert.equal(estimateReviewSeconds(one), 30);
+  assert.equal(estimateReviewSeconds(source), 90);
+  assert.deepEqual(shortReviewOptions({...source,review_items:[]}, seed, source.lexeme_key, 0), []);
+  assert.equal(estimateReviewSeconds({...source,review_items:[]}), 0);
+});
+
+test('interleaves nine questions for three expressions and credits each expression once', () => {
+  const state = stateFor(3);
+  const fixture = JSON.parse(readFileSync(new URL('../Fixtures/Learning/short-review-questions.json', import.meta.url)));
+  for (const word of Object.values(state.vocabulary)) word.snapshot.review_items = structuredClone(fixture.source.review_items);
+  const plan = guestShortReviewPlan(state, now);
+  assert.equal(plan.question_count, 9);
+  assert.equal(plan.estimated_seconds, 270);
+  const run = start(state);
+  assert.deepEqual(run.snapshot.review_items.map(item => item.review_lexeme_key), [...plan.word_ids, ...plan.word_ids, ...plan.word_ids]);
+  assert.equal(guestRunView(run).review_word_count, 3);
+  finish(state, run);
+  assert.equal(run.result.total_steps, 9);
+  assert.equal(run.result.independent_correct_steps, 9);
+  assert.equal(guestRunView(run).review_word_count, 3);
+  for (const word of Object.values(state.vocabulary)) {
+    assert.equal(word.streak, 1);
+    assert.equal(word.review_step, 1);
+  }
+  assert.equal(guestShortReviewPlan(state, now, 'suggested').completed_today, true);
+});
+
+test('a later error for the same expression is retained even after a correct final question', () => {
+  const state = stateFor(1);
+  const word = state.vocabulary['fr:short:0'];
+  const third = structuredClone(word.snapshot.review_items[1]);
+  third.id = 'third'; third.prompt.text = 'Bonjour, monsieur.';
+  word.snapshot.review_items.push(third);
+  const run = start(state);
+  const act = (action, extra={}) => applyGuestOperation(state, run.id, 'tab', action, {
+    client_event_id:randomUUID(), expected_revision:run.revision, client_occurred_at:now, ...extra,
+  });
+  run.snapshot.tasks.forEach((task, i) => {
+    const presentation_id = run.presentations[i].presentation_id;
+    const choice_id = i === 1 ? task.choices.find(choice => choice.id !== task.correct_choice_id).id : task.correct_choice_id;
+    act('answer', {presentation_id, event_type:'answer', answer:{choice_id}});
+    if (i < run.snapshot.tasks.length - 1) act('advance', {presentation_id});
+  });
+  act('finish');
+  assert.equal(run.result.independent_correct_steps, 2);
+  assert.equal(word.review_step, 0); assert.equal(word.streak, 0);
+  assert.equal(word.errors, 1); assert.equal(word.needs_review, true);
+  assert.equal(guestShortReviewPlan(state, now, 'suggested').completed_today, false);
+  assert.equal(guestShortReviewPlan(state, now, 'suggested').finished_today, true);
 });

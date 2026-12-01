@@ -54,7 +54,11 @@ test('plans all actual programme packages and ignores all companion files', asyn
  if (!existsSync(new URL('../../../learning/programme/packages/', import.meta.url))) return t.skip('Local learning bank is not installed');
  const root=new URL('../../../learning/programme/packages/',import.meta.url);const files=[];
  async function walk(dir){for(const item of await readdir(dir,{withFileTypes:true})){const url=new URL(item.name+(item.isDirectory()?'/':''),dir);if(item.isDirectory())await walk(url);else files.push({name:item.name,webkitRelativePath:decodeURIComponent(url.pathname.slice(root.pathname.length)),size:1,text:()=>readFile(url,'utf8')});}}
- await walk(root);const rows=await prepareImport(files);assert.equal(rows.filter(r=>r.status==='pending').length,140);assert.equal(rows.filter(r=>['error','invalid'].includes(r.status)).length,0);assert.equal(rows.filter(r=>r.status==='pending').reduce((n,r)=>n+r.sessions.length,0),700);
+ const map=JSON.parse(await readFile(new URL('../../../learning/programme/map.v1.json',import.meta.url),'utf8'));
+ const units=map.levels.flatMap(level=>level.units);
+ await walk(root);const rows=await prepareImport(files);assert.equal(rows.filter(r=>r.status==='pending').length,units.length);assert.equal(rows.filter(r=>['error','invalid'].includes(r.status)).length,0);
+ const actualIds=rows.filter(r=>r.status==='pending').flatMap(row=>row.sessions).sort();
+ assert.deepEqual(actualIds,units.flatMap(unit=>unit.sessions.map(session=>session.id)).sort());
  const seen=new Set();for(const row of rows.filter(r=>r.status==='pending')){for(const dependency of row.dependencies)assert.ok(seen.has(dependency));seen.add(row);}
 });
 

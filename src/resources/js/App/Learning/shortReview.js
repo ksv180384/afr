@@ -28,12 +28,35 @@ const optionPool = (source, index, previousKind) => {
   return choices.length ? choices : items;
 };
 
-export const estimateReviewSeconds = (source, index, previousKind) => Math.max(...optionPool(source, index, previousKind).map(item => {
+export const distinctReviewItems = source => {
+  const ids = new Set(); const prompts = new Set();
+  return usableReviewItems(source).filter(item => {
+    const signature = JSON.stringify([item.type, item.instruction ?? '', item.prompt.text ?? '',
+      item.prompt.text_lang ?? '', item.prompt.audio?.text ?? '']);
+    if (ids.has(item.id) || prompts.has(signature)) return false;
+    ids.add(item.id); prompts.add(signature);
+    return true;
+  });
+};
+
+export const estimateReviewSeconds = source => distinctReviewItems(source).map(item => {
   const base = item.type === 'short_answer' ? 40 : 30;
   if (!item.prompt.audio) return base;
   const words = (item.prompt.audio.text ?? '').trim().split(/\s+/u).filter(Boolean).length;
   return base + Math.max(25, Math.ceil(words * 4 / 3));
-}));
+}).sort((a, b) => b - a).slice(0, 3).reduce((sum, seconds) => sum + seconds, 0);
+
+export const shortReviewOptions = (source, seed, key, index, previousKind) => {
+  const remaining = {...source, review_items:distinctReviewItems(source)};
+  const selected = [];
+  while (remaining.review_items.length && selected.length < 3) {
+    const item = shortReviewOption(remaining, seed + selected.length, key, index, previousKind);
+    selected.push(item);
+    previousKind = reviewCategory(item, source);
+    remaining.review_items = remaining.review_items.filter(other => other.id !== item.id);
+  }
+  return selected;
+};
 
 export const shortReviewOption = (source, seed, key, index, previousKind, previousId = null) => {
   const options = optionPool(source, index, previousKind);

@@ -196,8 +196,11 @@ test('only one tab can write a run; takeover preserves draft and accepted revisi
   const first = adapterFor(repository,runId,'first',(notice)=>notices.push(notice));
   let view = await first.load();
   await first.storeDraft({presentation_id:view.presentation.presentation_id,answer:correct(view.task)});
+  assert.equal(await first.needsReload(), false);
   const second = adapterFor(repository,runId,'second');
   view = await second.load();
+  assert.equal(await first.needsReload(), true);
+  assert.equal(repository.state.runs[runId].lease, 'second');
   assert.deepEqual(view.local_draft,correct(view.task));
   await first.checkOwnership();
   assert.equal(notices.at(-1).kind,'conflict');

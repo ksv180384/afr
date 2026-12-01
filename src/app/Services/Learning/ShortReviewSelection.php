@@ -61,9 +61,39 @@ final class ShortReviewSelection
         return array_values(array_filter($items, fn ($item) => self::category($item, $source) === $preferred)) ?: $items;
     }
 
-    public static function estimateSeconds(array $source, int $index, ?string $previousKind): int
+    /** Ignore repeated IDs and copies whose only changes are answers or feedback. */
+    public static function distinctItems(array $source): array
     {
-        return max(array_map(function ($item) {
+        $items = []; $ids = []; $prompts = [];
+        foreach (self::items($source) as $item) {
+            $signature = json_encode([$item['type'], $item['instruction'] ?? '',
+                $item['prompt']['text'] ?? '', $item['prompt']['text_lang'] ?? '',
+                $item['prompt']['audio']['text'] ?? ''], JSON_UNESCAPED_UNICODE);
+            if (isset($ids[$item['id']]) || isset($prompts[$signature])) { continue; }
+            $ids[$item['id']] = true; $prompts[$signature] = true; $items[] = $item;
+        }
+
+        return $items;
+    }
+
+    /** At most three authored questions; alternate meaning and context when available. */
+    public static function options(array $source, string $seed, string $key, int $index, ?string $previousKind): array
+    {
+        $source['review_items'] = self::distinctItems($source);
+        $selected = [];
+        while ($source['review_items'] && count($selected) < 3) {
+            $item = self::option($source, $seed.count($selected), $key, $index, $previousKind);
+            $selected[] = $item;
+            $previousKind = self::category($item, $source);
+            $source['review_items'] = array_values(array_filter($source['review_items'], fn ($other) => $other['id'] !== $item['id']));
+        }
+
+        return $selected;
+    }
+
+    public static function estimateSeconds(array $source): int
+    {
+        $durations = array_map(function ($item) {
             $seconds = $item['type'] === 'short_answer' ? 40 : 30;
             $audio = $item['prompt']['audio'] ?? null;
             if ($audio) {
@@ -72,7 +102,10 @@ final class ShortReviewSelection
             }
 
             return $seconds;
-        }, self::optionPool($source, $index, $previousKind)));
+        }, self::distinctItems($source));
+        rsort($durations);
+
+        return array_sum(array_slice($durations, 0, 3));
     }
 
     public static function option(array $source, string $seed, string $key, int $index, ?string $previousKind, ?string $previousId = null): array

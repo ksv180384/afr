@@ -21,7 +21,11 @@ test('player and all task components render on the server without browser global
   try {
     let loads = 0;
     const adapter = { mode: 'preview', load: async () => { loads++; }, start() {}, answer() {}, help() {}, finish() {} };
-    assert.match(await render('SessionPlayer', { adapter }), /Загружаем занятие/);
+    const lessonLoading = await render('SessionPlayer', { adapter });
+    assert.match(lessonLoading, /class="practice-panel practice-loading" role="status"/);
+    assert.match(lessonLoading, /lang="ru" aria-hidden="true">Загружаем ваш прогресс…/);
+    assert.match(lessonLoading, /lang="ru">Загружаем занятие…/);
+    assert.match(lessonLoading, /lang="fr">Chargement de la leçon…/);
     assert.equal(loads, 0);
     assert.match(await render('TrainingPanel', {unit:'PRE_A1-U02',mode:{id:'recall',icon:'book',title:'Отработка выражений',description:'Только изученное'}}), /Отработка выражений/);
     // A resumed run retains the assistance history without reopening transient UI.
@@ -61,16 +65,106 @@ test('player and all task components render on the server without browser global
       assert.equal(state.referenceOpen, false);
       assert.equal(helpCalls, 0);
     } finally { mounted.unmount(); }
-    assert.match(await render('GuestPractice', {levels:[]}), /Проверяем хранилище браузера/);
+    const wordView = {...savedView, local_draft:{token_ids:['a','b']}, task:{
+      type:'word_order', prompt:{text:'Да, спасибо. Начните с «Oui,».',text_lang:'ru'},
+      tokens:[{id:'a',text:'Oui,'},{id:'b',text:'merci'}], pronunciation_notes:[{fr:'Oui',transcription_ru:'уи'}],
+    }};
+    const solution = {accepted_orders:[['a','b']], completed_phrases:[{fr:'Oui, merci.'}]};
+    let grades = 0;
+    const wordAdapter = {...restoredAdapter, load:async()=>structuredClone(wordView), pronunciationSolution:()=>solution,
+      answer:async()=>{ grades++; return {...wordView, presentation:{...wordView.presentation,first_result:{correct:true,solution}}}; }};
+    const wordApp = renderer.createApp({...SessionPlayer,render:()=>h('div')}, {adapter:wordAdapter});
+    wordApp.provide(ssrContextKey, {});
+    const wordApi = wordApp.mount({});
+    try {
+      const state = wordApp._instance.setupState;
+      const audio = wordApp._instance.provides.practiceAudioPlayer;
+      const spoken = [];
+      let stops = 0;
+      audio.lookupRecording = async () => ({lea:'/oui-merci.mp3'});
+      audio.play = (phrase, {onState}) => { spoken.push(phrase); onState({state:'playing'}); };
+      audio.stop = () => { stops++; };
+      await new Promise(resolve=>setImmediate(resolve));
+      assert.deepEqual(state.visibleNotes, []);
+      assert.deepEqual(state.draft.token_ids, ['a','b']);
+      assert.deepEqual(spoken, []);
+      state.updateAnswer({token_ids:['b']});
+      state.updateAnswer({token_ids:['b','a']});
+      assert.deepEqual(spoken, []);
+      state.updateAnswer({token_ids:['a','b']});
+      state.updateAnswer({token_ids:['a','b']});
+      assert.deepEqual(spoken, [{text:'Oui, merci.',lang:'fr-FR',recordings:{lea:'/oui-merci.mp3'}}]);
+      assert.equal(grades, 0);
+      const stopsBeforeCheck = stops;
+      await state.submit();
+      assert.equal(grades, 1);
+      assert.equal(stops, stopsBeforeCheck);
+      assert.equal(spoken.length, 1);
+      // An oversized account run may have only the server-side checker.
+      delete wordAdapter.pronunciationSolution;
+      await wordApi.reload();
+      await nextTick();
+      state.updateAnswer({token_ids:['b']});
+      state.updateAnswer({token_ids:['a','b']});
+      assert.equal(spoken.length, 1);
+      await state.submit();
+      assert.equal(spoken.length, 2);
+      assert.equal(spoken[1].text, 'Oui, merci.');
+    } finally { wordApp.unmount(); }
+    const promptAudio = {text:'Bonjour !', lang:'fr-FR', asset_id:'greeting'};
+    const frenchChoices = [{id:'a',text:'Au revoir !',text_lang:'fr'}, {id:'b',text:'Bonjour !',text_lang:'fr'}];
+    for (const [instruction, choices, local] of [
+      ['Choisissez.', frenchChoices, true],
+      ['Прослушайте голосовое сообщение. Как его передать по-русски?', [{id:'a',text:'Пока',text_lang:'ru'},{id:'b',text:'Добрый день',text_lang:'ru'}], true],
+      ['Прослушайте фразу. Что она значит?', [{id:'a',text:'Пока',text_lang:'ru'},{id:'b',text:'Добрый день',text_lang:'ru'}], true],
+      ['Choisissez.', frenchChoices, false],
+    ]) {
+      const choiceView = {...savedView, task:{type:'single_choice', instruction, prompt:{audio:promptAudio}, choices}};
+      const solution = {choice_id:'b'};
+      const adapter = {...restoredAdapter, load:async()=>structuredClone(choiceView), pronunciationSolution:()=>local ? solution : null,
+        answer:async({answer})=>({...choiceView,presentation:{...choiceView.presentation,first_result:{correct:answer.choice_id==='b',solution}}})};
+      const app = renderer.createApp({...SessionPlayer,render:()=>h('div')}, {adapter});
+      app.provide(ssrContextKey, {});
+      app.mount({});
+      try {
+        const state = app._instance.setupState, audio = app._instance.provides.practiceAudioPlayer;
+        const spoken = [];
+        audio.lookupRecording = async()=>({});
+        audio.play = (sound, {onState})=>{ spoken.push(sound); onState({state:'playing'}); };
+        await new Promise(resolve=>setImmediate(resolve));
+        state.updateAnswer({choice_id:'a'});
+        assert.deepEqual(spoken, []);
+        state.updateAnswer({choice_id:'b'});
+        assert.deepEqual(spoken, []);
+        assert.equal(state.graded, false);
+        await state.submit();
+        assert.equal(spoken.length, 1);
+        assert.equal(spoken[0].text, 'Bonjour !');
+        assert.equal(spoken[0].asset_id, choices[0].text_lang === 'ru' ? 'greeting' : undefined);
+        await state.submit();
+        assert.equal(spoken.length, 1);
+      } finally { app.unmount(); }
+    }
+    const loading = await render('GuestPractice', {levels:[]});
+    assert.match(loading, /lang="ru"[^>]*>Загружаем ваш прогресс…/);
+    assert.match(loading, /lang="fr"[^>]*>Chargement de votre progression…/);
     const resumedReview = await render('ReviewSuggestionCard', {resume:true,store:{}});
     assert.match(resumedReview, /Продолжить повторение/);
     assert.doesNotMatch(resumedReview, /Не сегодня/);
     const dictionary = await render('VocabularyPanel', {});
     assert.match(dictionary, /Тест по словам/);
+    assert.match(dictionary, /aria-label="Короткое повторение" aria-busy="true"/);
+    assert.match(dictionary.replace(/<!--.*?-->/gs, ''), /<button[^>]*\bdisabled\b[^>]*>Повторить изученное<\/button>/);
+    assert.match(dictionary, /lang="ru">Загружаем слова…/);
+    assert.match(dictionary, /lang="fr">Chargement des mots…/);
+    assert.doesNotMatch(dictionary, /В этом списке пока нет выражений/);
     assert.doesNotMatch(dictionary, /К результату занятия/);
     const addedInRun = 'a34f28d5-1c87-402f-8352-6a87a3c7d71f';
     for (const [authUser, route] of [[{ id: 7 }, 'run'], [null, 'guest']]) {
       const addedWords = await render('VocabularyPanel', { authUser, addedInRun });
+      assert.match(addedWords, /Повторить изученное/);
+      assert.match(addedWords, /Загружаем слова…/);
+      assert.doesNotMatch(addedWords, /В этой выборке нет новых выражений/);
       assert.ok(addedWords.includes(`href="/daily/${route}/${addedInRun}"`));
       assert.match(addedWords, /К результату занятия/);
     }
@@ -164,7 +258,7 @@ test('player and all task components render on the server without browser global
       assert.match(display, /role="note"/);
       assert.match(display, /Учебный маршрут недоступен/);
       assert.match(display, /Сервер временно недоступен/);
-      assert.doesNotMatch(display, /Загружаем учебный маршрут|<button\b/);
+      assert.doesNotMatch(display, /practice-loading|<button\b/);
 
       accountTransport.today = async () => ({
         profile: { owner_user_id: 7, revision: 1, timezone: 'UTC' },

@@ -6,7 +6,7 @@
 <div class="practice-content">
 <h1 class="practice-heading {{ $catalog['kind'] === 'index' ? 'sr-only' : '' }}">{{ $catalog['title'] }}</h1>
 @if($catalog['kind'] === 'index')
-<p role="status">Загружаем учебный маршрут…</p>
+@include('practice.loading')
 @else
 <div class="practice-body">
 @if($catalog['kind'] !== 'index')

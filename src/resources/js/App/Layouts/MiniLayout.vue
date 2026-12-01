@@ -40,7 +40,7 @@ const props = defineProps({
   @apply flex flex-1 w-[1440px] mx-auto bg-sky-50 max-w-full;
 }
 
-.mini-layout--focused { padding-top: 0; }
+.mini-layout--focused { min-height: 100dvh; padding-top: 0; }
 .mini-layout.practice-layout .mini-layout-container { background: var(--practice-bg); }
 
 .content-container{

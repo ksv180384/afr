@@ -3,15 +3,17 @@ import { computed, ref, watch } from 'vue';
 import { presentationOrder } from '@/App/Learning/presentationOrder.js';
 import FrenchText from '../FrenchText.vue';
 const props = defineProps({ task: { type: Object, required: true }, modelValue: { type: Object, required: true }, disabled: Boolean, showTranscription: { type: Boolean, default: true }, uid: { type: String, required: true } });
-const emit = defineEmits(['update:modelValue']);
+const emit = defineEmits(['update:modelValue', 'pronounce']);
 const rightItems = computed(() => presentationOrder(props.task.right_items, props.uid + ':pairs'));
 const pending = ref(null);
 const announcement = ref('');
 const pairIndex = (side, id) => props.modelValue.pairs.findIndex(pair => pair[side + '_id'] === id);
 const selected = (side, id) => pending.value?.side === side && pending.value.id === id;
-const choose = (side, id) => {
+const choose = (side, item) => {
   if (props.disabled) return;
+  const id = item.id;
   if (selected(side, id)) { pending.value = null; return; }
+  if (item.text_lang === 'fr') emit('pronounce', item.text);
   if (!pending.value || pending.value.side === side) { pending.value = { side, id }; return; }
   const left = side === 'left' ? id : pending.value.id;
   const right = side === 'right' ? id : pending.value.id;
@@ -27,13 +29,13 @@ const label = (side, item) => item.text + (pairIndex(side, item.id) >= 0 ? `, п
 </script>
 <template>
   <fieldset :disabled="disabled" class="matching-task">
-    <legend class="pair-instructions">Выберите две карточки, которые подходят друг к другу. Можно начать с любой стороны.</legend>
+    <legend class="sr-only">Пары карточек</legend>
     <div class="pair-grid">
       <template v-for="(left, index) in task.left_items" :key="left.id">
         <template v-for="entry in [{ side: 'left', item: left }, { side: 'right', item: rightItems[index] }].filter(entry => entry.item)" :key="entry.side">
           <button type="button" class="pair-tile" :class="{ selected: selected(entry.side, entry.item.id), paired: pairIndex(entry.side, entry.item.id) >= 0 }"
             :disabled="disabled" :aria-pressed="selected(entry.side, entry.item.id)" :aria-label="label(entry.side, entry.item)"
-            @click="choose(entry.side, entry.item.id)">
+            @click="choose(entry.side, entry.item)">
             <span v-if="pairIndex(entry.side, entry.item.id) >= 0" class="pair-number filled" aria-hidden="true">{{ pairIndex(entry.side, entry.item.id) + 1 }}</span>
             <french-text v-if="entry.item.text_lang === 'fr'" :show-transcription="showTranscription" :text="entry.item.text" :transcription-ru="entry.item.transcription_ru" compact />
             <span v-else>{{ entry.item.text }}</span>
@@ -50,7 +52,6 @@ const label = (side, item) => item.text + (pairIndex(side, item.id) >= 0 ? `, п
 </template>
 <style scoped>
 fieldset { min-width: 0; }
-.pair-instructions { color: #64748b; font-size: .9rem; margin-bottom: 1rem; }
 .pair-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .65rem 1rem; }
 .pair-tile { position: relative; display: flex; align-items: center; min-width: 0; min-height: 64px; padding: .7rem 2.3rem .7rem .85rem; border: 2px solid #dce5ed; border-radius: .75rem; background: #fff; text-align: left; line-height: 1.4; box-shadow: 0 2px 0 #e5ebf1; }
 .pair-tile:not(:disabled):hover { border-color: #9cb9d6; background: #f7faff; }

@@ -69,6 +69,7 @@ final class AccountRunView
             'task' => $task, 'presentation' => $presentation ? ['presentation_id' => $presentation->id, 'status' => $presentation->status,
                 'help_used' => $presentation->help_used, 'answer' => $answer, 'first_result' => $first, 'last_result' => $last] : null,
             'position' => $run->cursor_position, 'total' => $finished ? ($run->result['total_steps'] ?? 0) : $presentations->count(),
+            'review_word_count' => $run->kind === 'review' ? count($snapshot['reviewed_items'] ?? $snapshot['vocabulary'] ?? []) : null,
             'mistakes_count' => $run->result['mistakes_count'] ?? ($corrections ? ($corrections['initial_total'] ?? count($corrections['positions'])) : count($mistakePositions)),
             'mistake_positions' => $mistakePositions,
             'corrections' => $corrections ? [
