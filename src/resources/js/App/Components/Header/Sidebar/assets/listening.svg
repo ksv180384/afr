@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56" fill="none">
+  <rect x=".5" y=".5" width="55" height="55" rx="14" fill="#fcf1e4" stroke="#efdfca"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Headband and ear cushions -->
+    <path d="M10 31v-4a18 18 0 0 1 36 0v4h-4v-4a14 14 0 0 0-28 0v4Z"
+      fill="#dca25c" stroke="#3b5055" stroke-width="1.8"/>
+    <path d="M17 15c5.8-5.2 13.7-5.7 20-1.2" stroke="#ffe0a2" stroke-width="1.6"/>
+    <rect x="8" y="28" width="8.5" height="13" rx="4" transform="rotate(-8 12 34.5)"
+      fill="#397479" stroke="#28494e" stroke-width="1.8"/>
+    <rect x="39.5" y="28" width="8.5" height="13" rx="4" transform="rotate(8 44 34.5)"
+      fill="#397479" stroke="#28494e" stroke-width="1.8"/>
+    <path d="m11 31 .8 5m33.4-5-.8 5" stroke="#8dbdb8" stroke-width="1.7"/>
+    <!-- Answer bubble -->
+    <path d="M23 23h10a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-4l-6.4 4.2.7-4.2H23a5 5 0 0 1-5-5v-8a5 5 0 0 1 5-5Z"
+      fill="#fffdf3" stroke="#396b69" stroke-width="1.8"/>
+    <path d="m23.1 31.7 3.2 3.2 6.7-7.1" stroke="#278478" stroke-width="2.8"/>
+  </g>
+</svg>

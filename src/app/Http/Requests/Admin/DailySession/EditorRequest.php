@@ -28,6 +28,13 @@ class EditorRequest extends ContentOperationRequest
             ]],
             'storeMedia' => ['file' => ['required', 'file', 'max:10240', 'mimetypes:audio/wav,audio/x-wav,audio/vnd.wave']],
             'approveMedia' => ['confirmed' => ['required', 'accepted']],
+            'saveDialogue' => [
+                'expected_revision' => ['present', 'nullable', 'uuid'], 'remove' => ['sometimes', 'boolean'],
+                'media_id' => ['required_unless:remove,true', 'uuid'],
+                'text' => ['required_unless:remove,true', 'string', 'max:16000'],
+                'word_starts_ms' => ['sometimes', 'array', 'list', 'max:1000'],
+                'word_starts_ms.*' => ['integer', 'min:0'],
+            ],
             'storeReport' => ['version_id' => ['required', 'integer', 'min:1'], 'task_id' => ['nullable', 'string', 'max:128'], 'text' => ['required', 'string', 'max:10000']],
             'updateReport' => ['status' => ['required', Rule::in(['open', 'in_review', 'resolved', 'dismissed'])], 'editor_notes' => ['nullable', 'string', 'max:10000']],
             'preview' => ['frame' => ['nullable', 'boolean'], 'scenario' => ['nullable', Rule::in(['session', 'load_error', 'empty', 'exhausted', 'save'])]],

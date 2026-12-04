@@ -11,6 +11,7 @@ import AfrWordItem from './AfrWordItem.vue';
 
 provide('practiceAudioPlayer', createAudioPlayer());
 
+const emit = defineEmits(['dictionary']);
 const questions = ref([]);
 const index = ref(0);
 const current = computed(() => questions.value[index.value]);
@@ -26,7 +27,8 @@ async function loadRound() {
   loading.value = true;
   error.value = '';
   try {
-    const { words } = await api.word.getWordsTestYourself();
+    const { words, dictionary } = await api.word.getWordsTestYourself();
+    emit('dictionary', dictionary);
     if (words?.length) {
       questions.value = words;
       index.value = 0;

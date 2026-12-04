@@ -67,8 +67,9 @@ Route::get('song/search-hints', [\App\Http\Controllers\App\Song\SongController::
 Route::get('song/show/{id}', [\App\Http\Controllers\App\Song\SongController::class, 'show'])->name('song.show');
 
 // Search  word
-Route::get('word/learning-write', [\App\Http\Controllers\App\Word\WordController::class, 'randomList']);
-Route::get('word/test-yourself', [\App\Http\Controllers\App\Word\WordController::class, 'testYourSelf']);
+Route::get('word/learning-write', [\App\Http\Controllers\App\Word\WordController::class, 'exercise'])->defaults('mode', 'writing');
+Route::get('word/test-yourself', [\App\Http\Controllers\App\Word\WordController::class, 'exercise'])->defaults('mode', 'listening');
+Route::put('word/exercise-dictionary', [\App\Http\Controllers\App\Word\WordController::class, 'updateExerciseDictionary'])->middleware('auth');
 Route::get('word/search', [\App\Http\Controllers\App\Word\WordController::class, 'search'])->name('word.search');
 
 // User
@@ -109,6 +110,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 // Admin
 Route::middleware(['auth', 'verified', 'is-admin'])->group(function () {
     Route::get('/admin', [\App\Http\Controllers\Admin\IndexController::class, 'index'])->name('admin.index');
+
+    Route::controller(\App\Http\Controllers\Admin\DailyPostcardController::class)
+        ->prefix('admin/daily-postcards')->name('admin.daily-postcards.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->name('store');
+        });
 
     Route::get('/admin/migrations', [\App\Http\Controllers\Admin\System\MigrationController::class, 'index'])->name('admin.migrations');
     Route::post('/admin/migrations/run', [\App\Http\Controllers\Admin\System\MigrationController::class, 'run'])->name('admin.migrations.run');

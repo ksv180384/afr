@@ -1,0 +1,78 @@
+[
+  {
+    "instruction": "Соберите вопрос о человеке, который выполняет действие.",
+    "explanation": "Когда спрашивают о человеке в роли подлежащего, qui занимает его место. Сразу за qui идёт глагол.",
+    "hint": "Замените имя в начале ответа вопросительным словом.",
+    "examples": [
+      {"prompt": "Paul parle. → ?", "answer": "Qui parle ?", "pieces": ["Qui", "parle ?"]},
+      {"prompt": "Nina arrive. → ?", "answer": "Qui arrive ?", "pieces": ["Qui", "arrive ?"]}
+    ]
+  },
+  {
+    "instruction": "Соберите вопрос о том, кого видит или слушает Поль.",
+    "explanation": "Здесь Paul остаётся подлежащим. О человеке в роли прямого дополнения спрашивают с помощью qui est-ce que.",
+    "examples": [
+      {"prompt": "Paul regarde Marie. → ?", "answer": "Qui est-ce que Paul regarde ?", "pieces": ["Qui", "est-ce que", "Paul", "regarde ?"]},
+      {"prompt": "Paul écoute Léa. → ?", "answer": "Qui est-ce que Paul écoute ?", "pieces": ["Qui", "est-ce que", "Paul", "écoute ?"]}
+    ]
+  },
+  {
+    "instruction": "Спросите о предмете. Выберите полное начало вопроса.",
+    "explanation": "У вопроса уже есть подлежащее tu. Чтобы спросить о предмете в роли прямого дополнения, употребляют qu’est-ce que.",
+    "choices": ["Qu’est-ce que","Qu’est-ce qui","Qui est-ce qui"],
+    "examples": [
+      {"prompt": "Tu lis un roman. → ___ tu lis ?", "answer": "Qu’est-ce que"},
+      {"prompt": "Tu cherches ton sac. → ___ tu cherches ?", "answer": "Qu’est-ce que"}
+    ]
+  },
+  {
+    "instruction": "Закончите вопрос о человеке после предлога.",
+    "explanation": "Если вопрос относится к человеку после à или avec, предлог сохраняется и за ним ставится qui.",
+    "examples": [
+      {"prompt": "Je parle à Marc. → À ___ parles-tu ?", "answer": "qui"},
+      {"prompt": "Je viens avec Nina. → Avec ___ viens-tu ?", "answer": "qui"}
+    ]
+  },
+  {
+    "instruction": "Закончите вопрос о предмете после предлога.",
+    "explanation": "После предлога о предмете спрашивают ударной формой quoi.",
+    "examples": [
+      {"prompt": "Je pense à mon voyage. → À ___ penses-tu ?", "answer": "quoi"},
+      {"prompt": "Nous parlons du projet. → De ___ parlez-vous ?", "answer": "quoi"}
+    ]
+  },
+  {
+    "instruction": "Спросите, что именно выполняет действие. Выберите начало вопроса.",
+    "explanation": "Когда неизвестное подлежащее обозначает предмет, событие или явление, вопрос начинается с qu’est-ce qui.",
+    "choices": ["Qu’est-ce qui","Qu’est-ce que","Qui est-ce qui"],
+    "examples": [
+      {"prompt": "Le vent fait ce bruit. → ___ fait ce bruit ?", "answer": "Qu’est-ce qui"},
+      {"prompt": "Le réveil sonne. → ___ sonne ?", "answer": "Qu’est-ce qui"},
+      {"prompt": "Un incident bloque la route. → ___ bloque la route ?", "answer": "Qu’est-ce qui"},
+      {"prompt": "La pluie tombe sur le toit. → ___ tombe sur le toit ?", "answer": "Qu’est-ce qui"},
+      {"prompt": "La musique te réveille. → ___ te réveille ?", "answer": "Qu’est-ce qui"}
+    ]
+  },
+  {
+    "instruction": "Спросите о предмете с помощью инверсии. Вставьте одно вопросительное слово.",
+    "explanation": "В вопросе с инверсией о прямом дополнении, обозначающем предмет, перед глаголом употребляется que.",
+    "examples": [
+      {"prompt": "Je lis un journal. → ___ lisez-vous ?", "answer": "Que"},
+      {"prompt": "Nous faisons un gâteau. → ___ faites-vous ?", "answer": "Que"},
+      {"prompt": "Je cherche ma montre. → ___ cherchez-vous ?", "answer": "Que"},
+      {"prompt": "J’écris un poème. → ___ rédigez-vous ?", "answer": "Que"},
+      {"prompt": "Je prends un café. → ___ prenez-vous ?", "answer": "Que"}
+    ]
+  },
+  {
+    "instruction": "Соберите развёрнутый вопрос о человеке, который выполняет действие.",
+    "explanation": "О человеке в роли подлежащего можно спросить конструкцией qui est-ce qui. После неё идёт глагол.",
+    "examples": [
+      {"prompt": "Nina danse. → ?", "answer": "Qui est-ce qui danse ?", "pieces": ["Qui", "est-ce qui", "danse ?"]},
+      {"prompt": "Paul travaille ici. → ?", "answer": "Qui est-ce qui travaille ici ?", "pieces": ["Qui", "est-ce qui", "travaille", "ici ?"]},
+      {"prompt": "Léa frappe à la porte. → ?", "answer": "Qui est-ce qui frappe à la porte ?", "pieces": ["Qui", "est-ce qui", "frappe", "à la porte ?"]},
+      {"prompt": "Marc conduit le bus. → ?", "answer": "Qui est-ce qui conduit le bus ?", "pieces": ["Qui", "est-ce qui", "conduit", "le bus ?"]},
+      {"prompt": "Emma prépare le dîner. → ?", "answer": "Qui est-ce qui prépare le dîner ?", "pieces": ["Qui", "est-ce qui", "prépare", "le dîner ?"]}
+    ]
+  }
+]

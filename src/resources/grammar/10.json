@@ -1,0 +1,79 @@
+[
+  {
+    "instruction": "Смените лицо и вставьте возвратное местоимение.",
+    "explanation": "В первом лице единственного числа действие направлено на самого говорящего. Перед согласной ставится me.",
+    "choices": ["me","te","se"],
+    "hint": "Подлежащее и возвратное местоимение относятся к одному человеку.",
+    "examples": [
+      {"prompt": "Elle se lave. → Je ___ lave.", "answer": "me"},
+      {"prompt": "Il se prépare. → Je ___ prépare.", "answer": "me"}
+    ]
+  },
+  {
+    "instruction": "Дополните фразу, обращённую к одному собеседнику на tu.",
+    "explanation": "Возвратная форма для tu перед согласной — te.",
+    "choices": ["me","te","se"],
+    "examples": [
+      {"prompt": "Je me réveille tôt. → Tu ___ réveilles tôt.", "answer": "te"},
+      {"prompt": "Je me couche tard. → Tu ___ couches tard.", "answer": "te"}
+    ]
+  },
+  {
+    "instruction": "Смените подлежащее на nous.",
+    "explanation": "При nous возвратное местоимение тоже имеет форму nous. Первое nous — подлежащее, второе относится к действию.",
+    "examples": [
+      {"prompt": "Je me lève à sept heures. → Nous ___ levons à sept heures.", "answer": "nous"},
+      {"prompt": "Je me prépare. → Nous ___ préparons.", "answer": "nous"}
+    ]
+  },
+  {
+    "instruction": "Дополните возвратный глагол в третьем лице.",
+    "explanation": "При il, elle, ils и elles перед согласной ставится se. Число подлежащего эту форму не меняет.",
+    "examples": [
+      {"prompt": "Je me repose. → Ils ___ reposent.", "answer": "se"},
+      {"prompt": "Tu te promènes. → Elle ___ promène.", "answer": "se"}
+    ]
+  },
+  {
+    "instruction": "Вставьте самостоятельное местоимение со значением «у себя».",
+    "explanation": "Когда речь идёт о любом человеке (on, chacun), после chez употребляется ударное возвратное местоимение soi.",
+    "examples": [
+      {"prompt": "On aime être chez ___.", "answer": "soi"},
+      {"prompt": "Après la fête, chacun rentre chez ___.", "answer": "soi"}
+    ]
+  },
+  {
+    "instruction": "Дополните возвратный глагол, обращаясь на vous.",
+    "explanation": "Подлежащее vous и возвратное местоимение vous пишутся одинаково. Это верно и для вежливого обращения к одному человеку.",
+    "examples": [
+      {"prompt": "Madame, vous ___ levez tôt ?", "answer": "vous"},
+      {"prompt": "Les enfants, vous ___ réveillez à quelle heure ?", "answer": "vous"},
+      {"prompt": "Monsieur, vous ___ reposez ici ?", "answer": "vous"},
+      {"prompt": "Et vous, comment vous ___ appelez ?", "answer": "vous"},
+      {"prompt": "Vous ___ promenez ensemble le dimanche ?", "answer": "vous"}
+    ]
+  },
+  {
+    "instruction": "Выберите сокращённую форму перед гласной или немым h.",
+    "explanation": "Перед гласной или немым h формы me, te и se сокращаются до m’, t’ и s’. Выбирайте форму по подлежащему.",
+    "choices": ["m’","t’","s’"],
+    "examples": [
+      {"prompt": "Je ___habille avant le déjeuner.", "answer": "m’"},
+      {"prompt": "Tu ___installes près de la fenêtre.", "answer": "t’"},
+      {"prompt": "Elle ___appelle Lucie.", "answer": "s’"},
+      {"prompt": "Ils ___arrêtent devant la gare.", "answer": "s’"},
+      {"prompt": "Je ___amuse beaucoup ici.", "answer": "m’"}
+    ]
+  },
+  {
+    "instruction": "Сохраните возвратное местоимение при отрицании.",
+    "explanation": "При отрицании возвратное местоимение остаётся перед глаголом, сразу после ne. Его форма определяется подлежащим.",
+    "examples": [
+      {"prompt": "Je me couche tard. → Je ne ___ couche pas tard.", "answer": "me"},
+      {"prompt": "Tu te lèves tôt. → Tu ne ___ lèves pas tôt.", "answer": "te"},
+      {"prompt": "Nous nous pressons. → Nous ne ___ pressons pas.", "answer": "nous"},
+      {"prompt": "Elles se connaissent. → Elles ne ___ connaissent pas.", "answer": "se"},
+      {"prompt": "Vous vous reposez. → Vous ne ___ reposez pas.", "answer": "vous"}
+    ]
+  }
+]

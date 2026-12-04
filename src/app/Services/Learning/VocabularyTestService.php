@@ -99,6 +99,21 @@ class VocabularyTestService
         return $this->query($actor)->get();
     }
 
+    public function randomExerciseWords(User $actor, int $count): array
+    {
+        return $this->query($actor)->inRandomOrder()->limit($count)->get()
+            ->map(function (PersonalVocabulary $word) {
+                $entry = $this->source($word);
+
+                return [
+                    'id' => $word->id,
+                    'word' => $entry['fr'],
+                    'translation' => implode(' / ', $entry['ru']),
+                    'transcription' => $entry['transcription_ru'] ?? null,
+                ];
+            })->all();
+    }
+
     public function source(PersonalVocabulary $word): array
     {
         $sources = $word->sources->sort(function ($a, $b) {

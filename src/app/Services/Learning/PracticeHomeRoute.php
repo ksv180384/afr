@@ -37,6 +37,7 @@ final class PracticeHomeRoute
         $lessonCard = function ($session) use ($startedLessons, $access) {
             $state = $access['sessions'][$session['id']] ?? null;
             return [...$this->card($session, $state),
+                ...(! empty($session['has_dialogue']) ? ['has_dialogue' => true] : []),
                 'started' => isset($startedLessons[$session['id']]),
                 'completed' => $state['completed'] ?? false, 'review_only' => $state['review_only'] ?? false, 'run_id' => null];
         };

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, nextTick, useAttrs } from 'vue';
+import { ref, computed, nextTick, useAttrs, useId } from 'vue';
 
 defineOptions({ inheritAttrs: false });
 const attrs = useAttrs();
@@ -23,12 +23,15 @@ const props = defineProps({
   },
   label: { type: String, default: null },
   placeholder: { type: String, default: '' },
+  inlineHint: { type: String, default: '' },
   readonly: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
 });
 const emits = defineEmits(['update:modelValue']);
 
 const refInput = ref(null);
+const hintId = useId();
+const scrollLeft = ref(0);
 const classSize = computed(() => `size-${props.size}`);
 const onInput = (e) => {
   emits('update:modelValue', e.target.value);
@@ -55,7 +58,7 @@ defineExpose({
     <template v-if="label">
       <label :for="attrs.id">{{ label }}</label>
     </template>
-    <div class="afr-input" :class="[classSize]">
+    <div class="afr-input" :class="[classSize, { 'with-hint': inlineHint }]">
       <input
         v-bind="inputAttrs()"
         ref="refInput"
@@ -64,8 +67,13 @@ defineExpose({
         :value="modelValue"
         :readonly="readonly"
         :disabled="disabled"
+        :aria-describedby="[attrs['aria-describedby'], inlineHint && hintId].filter(Boolean).join(' ') || undefined"
+        @scroll="scrollLeft = $event.target.scrollLeft"
         @input="onInput"
       />
+      <div v-if="inlineHint" class="input-hint" :lang="attrs.lang">
+        <span class="hint-line" :style="{ transform: 'translateX(' + -scrollLeft + 'px)' }"><span class="invisible">{{ modelValue }}</span><span :id="hintId">{{ inlineHint }}</span></span>
+      </div>
       <div v-if="$slots.suffix" class="afr-input-suffix">
         <slot name="suffix" />
       </div>
@@ -103,6 +111,12 @@ defineExpose({
 .afr-input input{
   @apply min-w-0 flex-1 px-3 py-1;
 }
+
+.afr-input.with-hint { @apply grid grid-cols-[minmax(0,1fr)_auto]; }
+.with-hint input, .input-hint { grid-area: 1 / 1; }
+.with-hint .afr-input-suffix { grid-area: 1 / 2; }
+.input-hint { @apply pointer-events-none mx-3 select-none overflow-hidden text-slate-500; }
+.hint-line { @apply block whitespace-pre; }
 
 .is-prepend .afr-mixed-prepend .afr-input{
   @apply rounded-r-none border-r-0;

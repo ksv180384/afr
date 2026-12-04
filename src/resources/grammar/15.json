@@ -1,0 +1,80 @@
+[
+  {
+    "instruction": "Замените место назначения коротким местоимением.",
+    "explanation": "Aller à указывает, куда направляется человек. Место с à заменяется на y перед глаголом.",
+    "choices": ["y","en","lui"],
+    "hint": "Сравните вопрос «куда?» с вопросом «откуда?».",
+    "examples": [
+      {"prompt": "Tu vas à Lyon ? — Oui, j’___ vais.", "answer": "y"},
+      {"prompt": "Tu vas au musée ? — Oui, j’___ vais.", "answer": "y"}
+    ]
+  },
+  {
+    "instruction": "Замените место, откуда возвращаются.",
+    "explanation": "Revenir de указывает на исходную точку. Место с de заменяется на en.",
+    "choices": ["y","en","le"],
+    "examples": [
+      {"prompt": "Tu reviens de Lyon ? — Oui, j’___ reviens.", "answer": "en"},
+      {"prompt": "Tu reviens du marché ? — Oui, j’___ reviens.", "answer": "en"}
+    ]
+  },
+  {
+    "instruction": "Вставьте местоимение, сохранив количество.",
+    "explanation": "En заменяет названные предметы, а числительное остаётся в ответе.",
+    "examples": [
+      {"prompt": "Tu as trois billets ? — Oui, j’___ ai trois.", "answer": "en"},
+      {"prompt": "Tu achètes deux pommes ? — Oui, j’___ achète deux.", "answer": "en"}
+    ]
+  },
+  {
+    "instruction": "Замените предмет мысли местоимением.",
+    "explanation": "Penser à quelque chose требует à. Когда речь о предмете или идее, группу с à можно заменить на y.",
+    "examples": [
+      {"prompt": "Tu penses à ce projet ? — Oui, j’___ pense.", "answer": "y"},
+      {"prompt": "Tu penses aux vacances ? — Oui, j’___ pense.", "answer": "y"}
+    ]
+  },
+  {
+    "instruction": "Ответьте о продукте с частичным артиклем.",
+    "explanation": "En заменяет продукт, количество которого не уточняется. Оно ставится перед спрягаемым глаголом.",
+    "examples": [
+      {"prompt": "Tu prends du pain ? — Oui, j’___ prends.", "answer": "en"},
+      {"prompt": "Tu bois du lait ? — Oui, j’___ bois.", "answer": "en"}
+    ]
+  },
+  {
+    "instruction": "Замените дополнение с de в ответе.",
+    "explanation": "В оборотах parler de и avoir besoin de дополнение, обозначающее предмет или тему, заменяется местоимением en перед глаголом.",
+    "examples": [
+      {"prompt": "Vous parlez du match ? — Oui, nous ___ parlons.", "answer": "en"},
+      {"prompt": "Elle a besoin de ce plan ? — Oui, elle ___ a besoin.", "answer": "en"},
+      {"prompt": "Ils parlent de leurs vacances ? — Oui, ils ___ parlent.", "answer": "en"},
+      {"prompt": "Tu as besoin de farine ? — Oui, j’___ ai besoin.", "answer": "en"},
+      {"prompt": "Paul parle du livre ? — Oui, il ___ parle.", "answer": "en"}
+    ]
+  },
+  {
+    "instruction": "Вставьте местоимение в отрицательный ответ.",
+    "explanation": "En заменяет дополнение с de, а y — место назначения или дополнение с à, обозначающее предмет. В отрицании местоимение ставится между n’ и глаголом.",
+    "choices": ["en","y"],
+    "examples": [
+      {"prompt": "Tu vas au concert ? — Non, je n’___ vais pas.", "answer": "y"},
+      {"prompt": "Elle revient du travail ? — Non, elle n’___ revient pas.", "answer": "en"},
+      {"prompt": "Vous pensez à ce problème ? — Non, nous n’___ pensons pas.", "answer": "y"},
+      {"prompt": "Ils parlent de la fête ? — Non, ils n’___ parlent pas.", "answer": "en"},
+      {"prompt": "Il reste à la maison ? — Non, il n’___ reste pas.", "answer": "y"}
+    ]
+  },
+  {
+    "instruction": "Сократите команду с помощью en или y. Дефис уже дан.",
+    "explanation": "В утвердительном повелительном наклонении en и y ставятся после глагола и присоединяются дефисом. En заменяет продукт или группу с de, y — место или группу с à.",
+    "choices": ["en","y"],
+    "examples": [
+      {"prompt": "Prenez du pain ! → Prenez-___ !", "answer": "en"},
+      {"prompt": "Allez à la gare ! → Allez-___ !", "answer": "y"},
+      {"prompt": "Parlez de ce projet ! → Parlez-___ !", "answer": "en"},
+      {"prompt": "Pensez à ce rendez-vous ! → Pensez-___ !", "answer": "y"},
+      {"prompt": "Restez dans le jardin ! → Restez-___ !", "answer": "y"}
+    ]
+  }
+]

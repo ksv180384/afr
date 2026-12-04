@@ -1,0 +1,79 @@
+[
+  {
+    "instruction": "Согласуйте прилагательное с существительным.",
+    "explanation": "Robe и jupe — слова женского рода. У petit форма женского рода petite.",
+    "choices": ["petit","petite","petits"],
+    "hint": "Проверьте сначала род существительного, затем число.",
+    "examples": [
+      {"prompt": "un petit sac → une ___ robe", "answer": "petite"},
+      {"prompt": "un petit sac → une ___ jupe", "answer": "petite"}
+    ]
+  },
+  {
+    "instruction": "Выберите форму для нескольких предметов.",
+    "explanation": "Существительное мужского рода стоит во множественном числе. К прилагательному bleu прибавляется -s.",
+    "choices": ["bleu","bleus","bleues"],
+    "examples": [
+      {"prompt": "un cahier bleu → deux cahiers ___", "answer": "bleus"},
+      {"prompt": "un stylo bleu → trois stylos ___", "answer": "bleus"}
+    ]
+  },
+  {
+    "instruction": "Запишите форму blanc с учётом рода и числа.",
+    "explanation": "У blanc форма женского рода blanche. Во множественном числе к ней прибавляется -s.",
+    "examples": [
+      {"prompt": "un sac blanc → deux chemises ___", "answer": "blanches"},
+      {"prompt": "un chat blanc → trois chattes ___", "answer": "blanches"}
+    ]
+  },
+  {
+    "instruction": "Согласуйте прилагательное с elle.",
+    "explanation": "У прилагательных на -if в женском роде окончание меняется на -ive.",
+    "examples": [
+      {"prompt": "Il est sportif. Elle est ___.", "answer": "sportive"},
+      {"prompt": "Il est actif. Elle est ___.", "answer": "active"}
+    ]
+  },
+  {
+    "instruction": "Поставьте прилагательное в женский род.",
+    "explanation": "У этих прилагательных на -eux форма женского рода оканчивается на -euse.",
+    "examples": [
+      {"prompt": "Il est heureux. Elle est ___.", "answer": "heureuse"},
+      {"prompt": "Il est sérieux. Elle est ___.", "answer": "sérieuse"}
+    ]
+  },
+  {
+    "instruction": "Согласуйте прилагательное на -e со словом женского рода.",
+    "explanation": "Если форма мужского рода уже оканчивается на немое -e, в этих прилагательных женская форма пишется так же.",
+    "examples": [
+      {"prompt": "un garçon calme → une fille ___", "answer": "calme"},
+      {"prompt": "un sac rouge → une robe ___", "answer": "rouge"},
+      {"prompt": "un exercice facile → une question ___", "answer": "facile"},
+      {"prompt": "un collègue jeune → une collègue ___", "answer": "jeune"},
+      {"prompt": "un chemin tranquille → une rue ___", "answer": "tranquille"}
+    ]
+  },
+  {
+    "instruction": "Образуйте форму женского рода от прилагательного на -er.",
+    "explanation": "В этих прилагательных окончание мужского рода -er переходит в -ère. Над e появляется accent grave.",
+    "examples": [
+      {"prompt": "un manteau cher → une veste ___", "answer": "chère"},
+      {"prompt": "le dernier train → la ___ rame", "answer": "dernière"},
+      {"prompt": "un sac léger → une boîte ___", "answer": "légère"},
+      {"prompt": "un accent étranger → une langue ___", "answer": "étrangère"},
+      {"prompt": "le premier jour → la ___ nuit", "answer": "première"}
+    ]
+  },
+  {
+    "instruction": "Выберите слово, которое выражает сравнение по указанному знаку.",
+    "explanation": "Перед прилагательным знак > передаётся словом plus, знак < — moins, а равенство — aussi. Второй участник сравнения вводится через que.",
+    "choices": ["plus","moins","aussi"],
+    "examples": [
+      {"prompt": "Léa (1,70 m) > Nina (1,60 m). Léa est ___ grande que Nina.", "answer": "plus"},
+      {"prompt": "Marc (1,65 m) < Paul (1,80 m). Marc est ___ grand que Paul.", "answer": "moins"},
+      {"prompt": "Sac A (2 kg) = sac B (2 kg). Le sac A est ___ lourd que le sac B.", "answer": "aussi"},
+      {"prompt": "Train (200 km/h) > bus (80 km/h). Le train est ___ rapide que le bus.", "answer": "plus"},
+      {"prompt": "Rue A (80 m) < rue B (100 m). La rue A est ___ longue que la rue B.", "answer": "moins"}
+    ]
+  }
+]

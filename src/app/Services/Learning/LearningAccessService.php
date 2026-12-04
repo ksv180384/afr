@@ -17,6 +17,7 @@ final class LearningAccessService
             ->orderBy('sort_order')->orderBy('external_id')->get();
         $sessions = LearningSession::query()->published()
             ->select('id', 'unit_id', 'external_id', 'slug', 'content_title', 'content_prerequisites')
+            ->withExists(['dialogue' => fn ($query) => $query->available()])
             ->orderBy('sort_order')->orderBy('external_id')->get()->groupBy('unit_id');
 
         return LearningLevel::query()->whereNull('archived_at')->orderBy('sort_order')->get()->map(fn ($level) => [
@@ -27,6 +28,7 @@ final class LearningAccessService
                 'background_url' => $unit->background_url,
                 'sessions' => ($sessions[$unit->id] ?? collect())->map(fn ($session) => [
                     'id' => $session->external_id, 'title' => $session->content_title,
+                    ...($session->dialogue_exists ? ['has_dialogue' => true] : []),
                     'path' => $session->slug ? PracticeUrls::unit($unit).'/'.$session->slug : null,
                     'prerequisite_ids' => json_decode($session->content_prerequisites, true) ?? [],
                 ])->all(),

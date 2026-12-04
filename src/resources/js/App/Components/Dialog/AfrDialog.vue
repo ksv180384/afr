@@ -90,7 +90,10 @@ onBeforeUnmount(() => {
           <div v-if="$slots.header" :id="titleId" class="dialog-title">
             <slot name="header" />
           </div>
-          <afr-close-btn class="dialog-close" size="large" @click="close" />
+          <div class="dialog-actions">
+            <slot name="header-actions" />
+            <afr-close-btn class="dialog-close" size="large" @click="close" />
+          </div>
         </div>
         <div class="dialog-content">
           <div v-if="scrollBody" class="dialog-scroll"><slot /></div>
@@ -145,8 +148,10 @@ onBeforeUnmount(() => {
   @apply min-w-0 break-words text-lg font-bold leading-snug text-sky-950;
 }
 
+.dialog-actions { @apply col-start-2 row-start-1 flex items-center gap-1.5; }
+
 .afr-dialog .dialog-close {
-  @apply col-start-2 row-start-1 rounded-lg text-sky-700 hover:bg-sky-100 hover:text-sky-900
+  @apply rounded-lg text-sky-700 hover:bg-sky-100 hover:text-sky-900
     focus-visible:-outline-offset-2;
 }
 

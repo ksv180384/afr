@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56" fill="none">
+  <rect x=".5" y=".5" width="55" height="55" rx="14" fill="#eaf3fb" stroke="#d4e5f2"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Spiral notebook -->
+    <g transform="rotate(-8 25 29)">
+      <rect x="10" y="12" width="29" height="34" rx="3.5" fill="#6398c0" stroke="#284b67" stroke-width="1.7"/>
+      <rect x="10" y="10" width="27" height="32" rx="3" fill="#fffdf3" stroke="#284b67" stroke-width="1.7"/>
+      <path d="M15.5 9v4m7-4v4m7-4v4" stroke="#284b67" stroke-width="2.4"/>
+      <path d="M15 20h15m-15 5h11m-11 5h6" stroke="#94b7ca" stroke-width="1.6"/>
+      <path d="M15 36c1.6-2.8 2.8-3.6 3.2-1.9.4 2.1 1.1 2.2 3.7.7" stroke="#365d83" stroke-width="1.65"/>
+    </g>
+    <!-- Pencil -->
+    <g transform="translate(24 37) rotate(39)">
+      <path d="M-3.6-24.5h7.2v18.4L0 0l-3.6-6.1Z" fill="#f3bd56" stroke="#634c39" stroke-width="1.55"/>
+      <path d="M.8-24h1.9v17H.8Z" fill="#d8953f"/>
+      <path d="M-3.4-6.2h6.8L0 0Z" fill="#f6dec0" stroke="#634c39" stroke-width="1.3"/>
+      <path d="m-1.7-2.8 3.4 0L0 0Z" fill="#2c4862"/>
+      <path d="M-3.6-24v-2.6a2.1 2.1 0 0 1 2.1-2.1h3a2.1 2.1 0 0 1 2.1 2.1v2.6Z" fill="#ed917c" stroke="#634c39" stroke-width="1.45"/>
+      <path d="M-3.5-23.6h7v3h-7Z" fill="#dce8e7" stroke="#634c39" stroke-width="1.1"/>
+    </g>
+  </g>
+</svg>

@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\DB;
 use LogicException;
 
@@ -156,6 +157,11 @@ class LearningSession extends Model
     public function runs(): HasMany
     {
         return $this->hasMany(LearningRun::class, 'session_id');
+    }
+
+    public function dialogue(): HasOne
+    {
+        return $this->hasOne(LearningSessionDialogue::class, 'session_id');
     }
 
     public function vocabularySources(): HasMany

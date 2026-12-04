@@ -17,6 +17,7 @@ import { practiceReturnDestination } from '@/App/Learning/practiceRunNavigation.
 import PracticeReport from './PracticeReport.vue';
 import PracticeErrorNotice from './PracticeErrorNotice.vue';
 import PracticeLoading from './PracticeLoading.vue';
+import LessonDialogueButton from './LessonDialogueButton.vue';
 import PracticeScrollPane from './PracticeScrollPane.vue';
 import ReviewSuggestionCard from './ReviewSuggestionCard.vue';
 import { reviewWordCount } from '@/App/Learning/shortReview.js';
@@ -466,6 +467,7 @@ onBeforeUnmount(() => { disposed=true; unsubscribeCancellation?.(); audio.stop()
           <span>Правильные ответы с первой попытки без подсказок</span>
         </p>
         <p v-else class="result-score">Самостоятельно: {{ view.summary.independent_correct_steps }} из {{ view.summary.total_steps }}</p>
+        <lesson-dialogue-button v-if="lessonFinished && view.session?.id" :key="view.session.id" :lesson-id="view.session.id" :title="view.session.title" discover />
         <p v-if="corrections">Исправлено заданий · {{ view.mistakes_count }}</p>
         <p v-if="view.summary.technical_skips">Технических пропусков: {{ view.summary.technical_skips }}. Они не являются языковыми ошибками.</p>
         <p v-if="!lessonFinished && (view.finished_at || view.activity_date)">Завершено <practice-date :value="view.finished_at || view.activity_date" :timezone="timezone || view.timezone" /></p>
@@ -643,7 +645,7 @@ onBeforeUnmount(() => { disposed=true; unsubscribeCancellation?.(); audio.stop()
   </section>
 </template>
 <style scoped>
-.session-player { --practice-transcription: #c2410c; max-width: 820px; margin: 0 auto; padding: var(--player-padding, 1rem); color: var(--practice-ink, #1e293b); overflow-wrap: anywhere; }
+.session-player { --practice-transcription: var(--afr-transcription-color); max-width: 820px; margin: 0 auto; padding: var(--player-padding, 1rem); color: var(--practice-ink, #1e293b); overflow-wrap: anywhere; }
 .correction-intro {
   display: grid;
   justify-items: center;

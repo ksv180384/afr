@@ -7,11 +7,12 @@ import Shell from './Shell.vue';
 import Issues from './Issues.vue';
 import TaskFields from './TaskFields.vue';
 import TrainingEditor from './TrainingEditor.vue';
+import LessonDialogueEditor from './LessonDialogueEditor.vue';
 import { useOperation } from './useOperation';
 import { sessionStatuses, statusLabel } from './editorUi';
 import PublicSessionContent from '@/App/Components/Learning/PublicSessionContent.vue';
 
-const props = defineProps({ authUser: Object, version: Object, validation: Object, publicMeta: Object, audioUrls: Object });
+const props = defineProps({ authUser: Object, version: Object, validation: Object, publicMeta: Object, audioUrls: Object, dialogue: Object });
 const draft = ref(JSON.parse(JSON.stringify(props.version.payload)));
 const raw = ref('');
 const advanced = ref(false);
@@ -47,6 +48,8 @@ const rename = () => run(() => api.dailyPractice.action('sessions/' + props.vers
       </el-form>
       <div class="actions"><el-button type="primary" :loading="busy" :disabled="busy" @click="saveContent">Сохранить занятие</el-button><el-button type="danger" :disabled="busy" @click="remove">Удалить полностью</el-button></div>
     </el-card>
+    <lesson-dialogue-editor :key="version.id" :lesson-id="version.id" :lesson-code="version.external_id"
+      :local-generation="$page.props.local_pronunciation" :initial="dialogue" />
     <el-card class="panel" shadow="never">
       <template #header>Статус занятия</template>
       <el-form label-position="top" @submit.prevent="saveStatus">

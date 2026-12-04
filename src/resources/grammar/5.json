@@ -1,0 +1,78 @@
+[
+  {
+    "instruction": "Посмотрите на порядок финиша. Какое место заняла участница?",
+    "explanation": "Для женщины на первом месте употребляется première. Форма premier относится к мужскому роду.",
+    "choices": ["premier","première","troisième"],
+    "hint": "Первое имя в списке — победитель. Учитывайте род.",
+    "examples": [
+      {"prompt": "Léa est arrivée ___.", "answer": "première", "lineup": ["Léa", "Paul", "Nina"]},
+      {"prompt": "Nina est arrivée ___.", "answer": "première", "lineup": ["Nina", "Léa", "Paul"]}
+    ]
+  },
+  {
+    "instruction": "Дополните фразу о победителе.",
+    "explanation": "Для мужчины на первом месте нужна форма premier.",
+    "choices": ["premier","première","troisième"],
+    "examples": [
+      {"prompt": "Paul est arrivé ___.", "answer": "premier", "lineup": ["Paul", "Zoé", "Marc"]},
+      {"prompt": "Marc est arrivé ___.", "answer": "premier", "lineup": ["Marc", "Paul", "Zoé"]}
+    ]
+  },
+  {
+    "instruction": "Укажите третье место словами.",
+    "explanation": "От trois образуется troisième. У этого числительного одна форма для мужского и женского рода.",
+    "examples": [
+      {"prompt": "Zoé est arrivée ___.", "answer": "troisième", "lineup": ["Paul", "Marc", "Zoé"]},
+      {"prompt": "Marc est arrivé ___.", "answer": "troisième", "lineup": ["Zoé", "Paul", "Marc"]}
+    ]
+  },
+  {
+    "instruction": "Заполните пропуск по номеру.",
+    "explanation": "У quatre отбрасывают конечное -e перед суффиксом -ième. Получается quatrième.",
+    "examples": [
+      {"prompt": "étage 4 → le ___ étage", "answer": "quatrième"},
+      {"prompt": "page 4 → la ___ page", "answer": "quatrième"}
+    ]
+  },
+  {
+    "instruction": "Напишите порядковое числительное.",
+    "explanation": "У cinq перед -ième появляется буква u, чтобы сохранить звук [k].",
+    "examples": [
+      {"prompt": "chapitre 5 → le ___ chapitre", "answer": "cinquième"},
+      {"prompt": "ligne 5 → la ___ ligne", "answer": "cinquième"}
+    ]
+  },
+  {
+    "instruction": "Прочитайте дату. Запишите день месяца словом.",
+    "explanation": "Для первого числа месяца употребляется порядковое premier. Для остальных дат нужны количественные числительные.",
+    "examples": [
+      {"prompt": "1/05 → le ___ mai", "answer": "premier"},
+      {"prompt": "3/04 → le ___ avril", "answer": "trois"},
+      {"prompt": "7/09 → le ___ septembre", "answer": "sept"},
+      {"prompt": "10/06 → le ___ juin", "answer": "dix"},
+      {"prompt": "15/08 → le ___ août", "answer": "quinze"}
+    ]
+  },
+  {
+    "instruction": "Напишите порядковое числительное для указанного номера.",
+    "explanation": "К основе числительного прибавляют -ième. Так образуются, например, шестой (sixième) и десятый (dixième).",
+    "examples": [
+      {"prompt": "chapitre 6 → le ___ chapitre", "answer": "sixième"},
+      {"prompt": "rue 7 → la ___ rue", "answer": "septième"},
+      {"prompt": "jour 8 → le ___ jour", "answer": "huitième"},
+      {"prompt": "page 10 → la ___ page", "answer": "dixième"},
+      {"prompt": "étage 11 → le ___ étage", "answer": "onzième"}
+    ]
+  },
+  {
+    "instruction": "Укажите место сразу после первого. Используйте форму от deux.",
+    "explanation": "При порядковом счёте к deux прибавляется -ième. Форма deuxième подходит и для мужского, и для женского рода.",
+    "examples": [
+      {"prompt": "Après la première page, je lis la ___ page.", "answer": "deuxième"},
+      {"prompt": "Après le premier arrêt, je descends au ___ arrêt.", "answer": "deuxième"},
+      {"prompt": "Après le premier essai, elle réussit au ___ essai.", "answer": "deuxième"},
+      {"prompt": "Après la première scène commence la ___ scène.", "answer": "deuxième"},
+      {"prompt": "Après la première manche, on joue la ___ manche.", "answer": "deuxième"}
+    ]
+  }
+]

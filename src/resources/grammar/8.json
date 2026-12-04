@@ -1,0 +1,80 @@
+[
+  {
+    "instruction": "Выберите указательное прилагательное.",
+    "explanation": "Перед существительным мужского рода в единственном числе, начинающимся с согласной, ставится ce.",
+    "choices": ["ce","cet","cette","ces"],
+    "hint": "Учитывайте род, число и первый звук существительного.",
+    "examples": [
+      {"prompt": "Regarde ___ livre.", "answer": "ce"},
+      {"prompt": "Regarde ___ jardin.", "answer": "ce"}
+    ]
+  },
+  {
+    "instruction": "Укажите на один предмет перед гласной.",
+    "explanation": "Перед существительным мужского рода, начинающимся с гласной, форма ce меняется на cet.",
+    "choices": ["ce","cet","cette","ces"],
+    "examples": [
+      {"prompt": "Regarde ___ arbre.", "answer": "cet"},
+      {"prompt": "Regarde ___ avion.", "answer": "cet"}
+    ]
+  },
+  {
+    "instruction": "Укажите на один предмет женского рода.",
+    "explanation": "В единственном числе перед существительным женского рода употребляется cette, в том числе перед гласной.",
+    "examples": [
+      {"prompt": "Regarde ___ école.", "answer": "cette"},
+      {"prompt": "Regarde ___ affiche.", "answer": "cette"}
+    ]
+  },
+  {
+    "instruction": "Вставьте форму для нескольких предметов.",
+    "explanation": "Во множественном числе для обоих родов употребляется ces.",
+    "examples": [
+      {"prompt": "Regarde ___ livres.", "answer": "ces"},
+      {"prompt": "Regarde ___ maisons.", "answer": "ces"}
+    ]
+  },
+  {
+    "instruction": "Выберите на письме форму перед немым h.",
+    "explanation": "H в hôtel и hôpital немое. Перед этими существительными мужского рода употребляется cet, как перед гласной.",
+    "examples": [
+      {"prompt": "Regarde ___ hôtel.", "answer": "cet"},
+      {"prompt": "Regarde ___ hôpital.", "answer": "cet"}
+    ]
+  },
+  {
+    "instruction": "Смените число и укажите на один предмет.",
+    "explanation": "Во множественном числе ces одинаково для обоих родов. Возвращаясь к единственному числу, выберите ce, cet или cette по роду и первому звуку.",
+    "choices": ["ce","cet","cette","ces"],
+    "examples": [
+      {"prompt": "ces stylos → ___ stylo", "answer": "ce"},
+      {"prompt": "ces ordinateurs → ___ ordinateur", "answer": "cet"},
+      {"prompt": "ces équipes → ___ équipe", "answer": "cette"},
+      {"prompt": "ces magasins → ___ magasin", "answer": "ce"},
+      {"prompt": "ces hommes → ___ homme", "answer": "cet"}
+    ]
+  },
+  {
+    "instruction": "Укажите на несколько предметов, сохранив значение «эти».",
+    "explanation": "Во множественном числе ce, cet и cette переходят в ces независимо от первого звука следующего слова.",
+    "examples": [
+      {"prompt": "cet oiseau → ___ oiseaux", "answer": "ces"},
+      {"prompt": "cette fenêtre → ___ fenêtres", "answer": "ces"},
+      {"prompt": "ce bateau → ___ bateaux", "answer": "ces"},
+      {"prompt": "cet immeuble → ___ immeubles", "answer": "ces"},
+      {"prompt": "cette île → ___ îles", "answer": "ces"}
+    ]
+  },
+  {
+    "instruction": "Выберите форму перед прилагательным в группе мужского рода.",
+    "explanation": "В единственном числе перед согласным звуком употребляется ce, а перед гласным — cet. Смотрите на слово, которое идёт сразу после пропуска.",
+    "choices": ["ce","cet","cette"],
+    "examples": [
+      {"prompt": "Regarde ___ petit avion.", "answer": "ce"},
+      {"prompt": "J’aime ___ ancien théâtre.", "answer": "cet"},
+      {"prompt": "Prends ___ nouveau livre.", "answer": "ce"},
+      {"prompt": "Il visite ___ immense jardin.", "answer": "cet"},
+      {"prompt": "Écoute ___ jeune artiste. Il chante bien.", "answer": "ce"}
+    ]
+  }
+]

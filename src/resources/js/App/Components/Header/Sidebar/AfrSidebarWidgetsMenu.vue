@@ -1,71 +1,32 @@
 <script setup>
-import { Link, usePage } from '@inertiajs/vue3';
+import AfrButton from '@/App/Components/Form/AfrButton.vue';
+import DailyPracticeIcon from '@/App/Components/Learning/DailyPracticeIcon.vue';
+import widgets from '@/App/Store/widgetsMenu.js';
 
-import AfrSidebarAvatar from '@/App/Components/Header/Sidebar/AfrSidebarAvatar.vue';
-
-const props = defineProps({
-  user: { type: Object, default: null },
-  menu: { type: Array, default: [] },
-});
-
-const page = usePage();
-
-const goToProfile = () => {
-  router.visit(route('profile.edit'));
-}
+defineEmits(['open-widget']);
 </script>
 
 <template>
-<div class="afr-sidebar-menu">
-  <div class="py-8 flex-1">
-    <template v-if="user">
-      <afr-sidebar-avatar
-        class="mx-auto"
-        :avatar="user.avatar_link"
-        @click="goToProfile"
-      />
-      <div class="text-center font-bold text-md mt-2">
-        {{ user.name }}
-      </div>
-    </template>
-  </div>
-
-  <div class="p-4">
-    <nav class="sidebar-nav">
-      <ul>
-        <template v-for="menuItem in menu">
-          <li :class="{ 'active': route().current(menuItem.name) }">
-            <Link :href="route(menuItem.name)">{{ menuItem.title }}</Link>
-          </li>
-        </template>
-      </ul>
-    </nav>
-  </div>
-</div>
+  <ul class="grid gap-3">
+    <li v-for="widget in widgets" :key="widget.name">
+      <afr-button class="widget-card" aria-haspopup="dialog" @click="$emit('open-widget', widget)">
+        <img :src="widget.icon" alt="" width="48" height="48" />
+        <span class="min-w-0">
+          <span class="block font-semibold text-sky-950">{{ widget.title }}</span>
+          <span class="mt-1 block text-sm leading-snug text-slate-600">{{ widget.description }}</span>
+        </span>
+        <daily-practice-icon name="chevron" class="widget-arrow" />
+      </afr-button>
+    </li>
+  </ul>
 </template>
 
 <style scoped>
-.afr-sidebar-menu{
-  @apply flex flex-col h-full;
+button.widget-card {
+  @apply grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 whitespace-normal rounded-xl
+    border-sky-200 bg-white p-3 text-left shadow-sm hover:border-sky-400 hover:bg-sky-50
+    focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700;
+  overflow-wrap: anywhere;
 }
-
-.sidebar-nav{
-  @apply pb-10;
-}
-
-.sidebar-nav li{
-  @apply text-xl;
-}
-
-.sidebar-nav li.active{
-  @apply bg-blue-200;
-}
-
-:deep(.sidebar-nav li a){
-  @apply py-3 flex w-full justify-center text-sky-800 border-b border-blue-200;
-}
-
-:deep(.sidebar-nav li:last-child a){
-  @apply border-b-0;
-}
+.widget-card .widget-arrow { @apply m-0 size-4 text-sky-700; }
 </style>

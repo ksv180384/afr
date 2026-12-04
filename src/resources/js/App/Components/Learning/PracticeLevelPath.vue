@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, toRaw, watch } from 'vue';
 import PracticeTopicPicker from './PracticeTopicPicker.vue';
 import PracticePathIcon from './PracticePathIcon.vue';
+import LessonDialogueButton from './LessonDialogueButton.vue';
 import {
   practiceTopicFromHash, rememberPracticeTrailScroll, restorePracticeScroll, restorePracticeTrailOnMount,
 } from '@/App/Learning/practiceRunNavigation.js';
@@ -177,6 +178,7 @@ onBeforeUnmount(() => {
               <practice-path-icon :illustration="state(lesson).illustration" :badge="state(lesson).badge" />
             </button>
             <span class="lesson-title">{{ lesson.title }}</span>
+            <lesson-dialogue-button v-if="lesson.completed && lesson.has_dialogue" :lesson-id="lesson.id" :title="lesson.title" />
             <svg
               v-if="index < topic.lessons.length - 1"
               class="lesson-connector"

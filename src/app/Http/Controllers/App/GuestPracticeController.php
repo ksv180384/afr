@@ -7,6 +7,7 @@ use App\Enums\Learning\PracticeErrorCode;
 use App\Http\Controllers\Controller;
 use App\Models\Learning\LearningMedia;
 use App\Models\Learning\LearningSession;
+use App\Models\Learning\LearningSessionDialogue;
 use App\Services\Learning\AccountRunView;
 use App\Services\Learning\AnswerCheckingException;
 use App\Services\Learning\AvailableLevels;
@@ -98,6 +99,27 @@ class GuestPracticeController extends Controller
             'level' => $session->getRawOriginal('level'), 'goal' => $session->content_goal, 'session_version_id' => $session->id,
             'prerequisite_ids' => json_decode($session->content_prerequisites, true),
         ])], options: JSON_UNESCAPED_UNICODE);
+    }
+
+    private function publishedDialogue(string $session): ?LearningSessionDialogue
+    {
+        $lesson = $this->published()->without('unit')->where('learning_sessions.external_id', $session)
+            ->select('learning_sessions.id')->firstOrFail();
+        return $lesson->dialogue()->available()->with('media')->first();
+    }
+
+    public function dialogue(string $session)
+    {
+        $dialogue = $this->publishedDialogue($session);
+        return response()->json(['dialogue' => $dialogue?->forPlayer(route('daily.content.dialogue.audio', [$session, $dialogue->media_id], false))]);
+    }
+
+    public function dialogueAudio(string $session, string $media, MediaLibraryService $library)
+    {
+        $dialogue = $this->publishedDialogue($session);
+        abort_unless($dialogue && $dialogue->media_id === $media, 404);
+        return response()->file($library->file($dialogue->media), ['Content-Type' => $dialogue->media->mime_type,
+            'X-Content-Type-Options' => 'nosniff'])->setContentDisposition('inline', basename($dialogue->media->path));
     }
 
     public function show(string $session, AccountRunView $view, \App\Services\Learning\SessionContentCache $cache)

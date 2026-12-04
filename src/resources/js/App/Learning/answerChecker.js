@@ -26,12 +26,14 @@ const keys = (value, expected) => {
   }
 };
 
-export const normalizeSurface = (value) => {
+export const normalizeSurfacePrefix = (value) => {
   if (typeof value !== 'string' || /[\uD800-\uDFFF]/u.test(value)) invalid('Требуется корректный текст UTF-8.');
   return value.replaceAll('\u2019', "'").normalize('NFC')
     .replace(/[\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]+/gu, ' ')
-    .replace(/^ +| +$/g, '');
+    .replace(/^ +/, '');
 };
+
+export const normalizeSurface = (value) => normalizeSurfacePrefix(value).replace(/ +$/, '');
 
 export const normalizeAnswer = (value) => normalizeSurface(value).toLowerCase().replace(/^[\p{P} ]+|[\p{P} ]+$/gu, '');
 

@@ -5,17 +5,18 @@ defineProps({
   position: { type: Number, required: true },
   total: { type: Number, required: true },
   score: { type: Number, default: null },
+  label: { type: String, default: 'Слово' },
 });
 </script>
 
 <template>
   <div class="word-progress">
-    <span>Слово <strong>{{ position }}</strong> из {{ total }}</span>
+    <span>{{ label }} <strong>{{ position }}</strong> из {{ total }}</span>
     <span v-if="score !== null" class="word-score">
       <daily-practice-icon name="star" />
       Баллы <strong>{{ score }}</strong>
     </span>
-    <progress :value="position" :max="total" aria-label="Текущее слово" />
+    <progress :value="position" :max="total" :aria-label="label" />
   </div>
 </template>
 

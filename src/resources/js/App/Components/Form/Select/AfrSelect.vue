@@ -9,6 +9,7 @@ const props = defineProps({
   placeholder: { type:String, default:'' },
   loading: { type:Boolean, default:false },
   native: { type:Boolean, default:false },
+  compact: { type:Boolean, default:false },
   searchable: { type:Boolean, default:false },
   searchPlaceholder: { type:String, default:'Поиск по списку…' },
   disabled: { type:Boolean, default:false },
@@ -102,7 +103,7 @@ const clickSelectOption = event => {
 if (!props.native || props.searchable) useClickOutside(refOptionsList,() => props.searchable ? closeSearch() : (isShowOptionsList.value=false),refActiveItem);
 </script>
 <template>
-  <div class="afr-select max-w-full" :class="{ 'is-native':native && !searchable, 'is-searchable':searchable, 'is-disabled':blocked }" :title="title" :id="native || searchable ? undefined : id">
+  <div class="afr-select max-w-full" :class="{ 'is-native':native && !searchable, 'is-compact':compact, 'is-searchable':searchable, 'is-disabled':blocked }" :title="title" :id="native || searchable ? undefined : id">
     <div v-if="searchable" ref="refActiveItem" class="afr-search-control">
       <input :id="id || instanceId" role="combobox" :aria-label="ariaLabel" aria-autocomplete="list" :aria-expanded="isShowOptionsList" :aria-controls="listId" :aria-activedescendant="isShowOptionsList && activeIndex>=0 ? listId+'-'+activeIndex : undefined"
         :value="isShowOptionsList ? query : activeItem" :placeholder="isShowOptionsList ? searchPlaceholder : placeholder" :disabled="blocked" autocomplete="off" :spellcheck="false"
@@ -146,6 +147,8 @@ if (!props.native || props.searchable) useClickOutside(refOptionsList,() => prop
 .afr-native-arrow { @apply absolute right-2 top-1/2 w-4 h-4 -translate-y-1/2 pointer-events-none; }
 .afr-select.is-native:focus-within,.afr-select.is-searchable:focus-within { @apply border-blue-400 ring-1 ring-blue-200; }
 .afr-select.is-disabled { @apply opacity-70; }
+.afr-select.is-native.is-compact { @apply w-fit rounded-full border-sky-200 bg-white text-sky-800; }
+.is-compact .afr-native-select select { @apply min-h-8 cursor-pointer rounded-full pl-3 text-sm font-medium; }
 .afr-search-options { @apply rounded border border-gray-300 bg-white shadow-lg overflow-y-auto; z-index:50; overscroll-behavior:contain; }
 .afr-search-options ul { margin:0; padding:4px; list-style:none; }
 .afr-search-options li { padding:6px 8px; border-radius:3px; font-size:14px; line-height:1.45; cursor:pointer; overflow-wrap:anywhere; }

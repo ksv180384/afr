@@ -9,10 +9,17 @@ Route::prefix('admin/daily-practice')->name('admin.daily-practice.')->middleware
     Route::post('manage/{kind}/{id}/delete', [\App\Http\Controllers\Admin\DailySession\MaintenanceController::class, 'delete'])->whereIn('kind', ['sessions','units','levels','curricula']);
     Route::get('/', [EditorController::class, 'index'])->name('index');
     Route::post('sessions/{session}/rename', [EditorController::class, 'renameSession'])->whereNumber('session')->name('sessions.rename');
+    Route::post('sessions/{session}/dialogue', [EditorController::class, 'saveDialogue'])->whereNumber('session')->name('sessions.dialogue');
+    Route::post('sessions/{session}/dialogue/media', [EditorController::class, 'storeMedia'])->whereNumber('session')->name('sessions.dialogue.media');
     Route::post('units/{unit}/rename', [EditorController::class, 'renameUnit'])->whereNumber('unit')->name('units.rename');
     Route::post('units/{unit}/background', [EditorController::class, 'uploadUnitBackground'])
         ->whereNumber('unit')->name('units.background');
     if (app()->environment('local')) {
+        Route::controller(\App\Http\Controllers\Admin\DailySession\DialogueRecordingController::class)
+            ->prefix('sessions/{session}/dialogue')->whereNumber('session')->group(function (): void {
+                Route::post('generate', 'generate');
+                Route::post('status', 'status');
+            });
         Route::controller(\App\Http\Controllers\Admin\DailySession\PronunciationController::class)
             ->prefix('pronunciation')->name('pronunciation.')->group(function (): void {
                 Route::get('/', 'index')->name('index');

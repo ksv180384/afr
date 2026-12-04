@@ -1,10 +1,8 @@
 <script setup>
 import AfrWordExerciseDialog from './Dialog/AfrWordExerciseDialog.vue';
-import AfrWritingQuiz from './Words/AfrWritingQuiz.vue';
+import { writingWidget } from '@/App/Store/widgetsMenu.js';
 </script>
 
 <template>
-  <afr-word-exercise-dialog title="Учимся писать">
-    <afr-writing-quiz />
-  </afr-word-exercise-dialog>
+  <afr-word-exercise-dialog :title="writingWidget.title" :exercise="writingWidget.exercise" />
 </template>

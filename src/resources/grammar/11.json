@@ -1,0 +1,79 @@
+[
+  {
+    "instruction": "Выберите форму вопросительного прилагательного.",
+    "explanation": "Livre и film — существительные мужского рода в единственном числе. С ними согласуется quel.",
+    "choices": ["quel","quelle","quels","quelles"],
+    "hint": "Форма quel зависит от рода и числа существительного в вопросе.",
+    "examples": [
+      {"prompt": "___ livre lis-tu ?", "answer": "Quel"},
+      {"prompt": "___ film regardes-tu ?", "answer": "Quel"}
+    ]
+  },
+  {
+    "instruction": "Выберите форму перед словом женского рода.",
+    "explanation": "Robe и chanson стоят в единственном числе. В женском роде пишется quelle с двумя l и конечной e.",
+    "choices": ["quel","quelle","quels","quelles"],
+    "examples": [
+      {"prompt": "___ robe préfères-tu ?", "answer": "Quelle"},
+      {"prompt": "___ chanson écoutes-tu ?", "answer": "Quelle"}
+    ]
+  },
+  {
+    "instruction": "Напишите форму для нескольких предметов мужского рода.",
+    "explanation": "Journaux и livres — мужской род, множественное число. К quel прибавляется -s.",
+    "examples": [
+      {"prompt": "___ journaux lisez-vous ?", "answer": "Quels"},
+      {"prompt": "___ livres cherchez-vous ?", "answer": "Quels"}
+    ]
+  },
+  {
+    "instruction": "Напишите форму для нескольких предметов женского рода.",
+    "explanation": "Langues и villes — женский род, множественное число. Форма quelle получает окончание -s.",
+    "examples": [
+      {"prompt": "___ langues parlez-vous ?", "answer": "Quelles"},
+      {"prompt": "___ villes visitez-vous ?", "answer": "Quelles"}
+    ]
+  },
+  {
+    "instruction": "Дополните вопрос с глаголом être.",
+    "explanation": "Даже когда между вопросительным словом и существительным стоит est, форма согласуется с существительным. Adresse и profession — женского рода.",
+    "examples": [
+      {"prompt": "___ est votre adresse ?", "answer": "Quelle"},
+      {"prompt": "___ est sa profession ?", "answer": "Quelle"}
+    ]
+  },
+  {
+    "instruction": "Подберите вопросительное прилагательное к существительному.",
+    "explanation": "Quel согласуется с существительным: quel — мужской род, quelle — женский, quels и quelles — соответствующие формы множественного числа.",
+    "choices": ["quel","quelle","quels","quelles"],
+    "examples": [
+      {"prompt": "___ train part à huit heures ?", "answer": "Quel"},
+      {"prompt": "___ couleur choisissez-vous ?", "answer": "Quelle"},
+      {"prompt": "___ exercices sont difficiles ?", "answer": "Quels"},
+      {"prompt": "___ places sont libres ?", "answer": "Quelles"},
+      {"prompt": "___ métier exerce-t-il ?", "answer": "Quel"}
+    ]
+  },
+  {
+    "instruction": "Спросите о времени, месте или человеке после предлога.",
+    "explanation": "Предлог перед вопросительным прилагательным сохраняется. Форму quel после него определяют род и число существительного.",
+    "examples": [
+      {"prompt": "À ___ heure commence le film ?", "answer": "quelle"},
+      {"prompt": "Dans ___ quartier habitez-vous ?", "answer": "quel"},
+      {"prompt": "Avec ___ collègues partez-vous ? (deux hommes)", "answer": "quels"},
+      {"prompt": "Pour ___ raisons changez-vous de train ?", "answer": "quelles"},
+      {"prompt": "À ___ étage se trouve la salle ?", "answer": "quel"}
+    ]
+  },
+  {
+    "instruction": "Превратите вопрос об одном предмете в вопрос о нескольких.",
+    "explanation": "В мужском роде quel меняется на quels, а в женском quelle — на quelles. Обе формы множественного числа заканчиваются на -s.",
+    "examples": [
+      {"prompt": "Quelle leçon révisez-vous ? → ___ leçons révisez-vous ?", "answer": "Quelles"},
+      {"prompt": "Quel musée visitez-vous ? → ___ musées visitez-vous ?", "answer": "Quels"},
+      {"prompt": "Quelle photo gardes-tu ? → ___ photos gardes-tu ?", "answer": "Quelles"},
+      {"prompt": "Quel gâteau préparez-vous ? → ___ gâteaux préparez-vous ?", "answer": "Quels"},
+      {"prompt": "Quelle fenêtre est ouverte ? → ___ fenêtres sont ouvertes ?", "answer": "Quelles"}
+    ]
+  }
+]

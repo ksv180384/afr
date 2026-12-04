@@ -71,7 +71,7 @@ final class MediaLibraryService
         return $duration;
     }
 
-    public function upload(User $actor, UploadedFile $file): LearningMedia
+    public function upload(User $actor, UploadedFile $file, ?string $lessonCode = null, ?string $mediaId = null): LearningMedia
     {
         app(ContentAccess::class)->check($actor);
         $bytes = file_get_contents($file->getRealPath());
@@ -79,16 +79,19 @@ final class MediaLibraryService
             $this->invalid();
         }
         $duration = $this->inspect($bytes);
-        $id = (string) Str::uuid();
-        $path = 'media/'.$id.'.wav';
+        $id = $mediaId ?? (string) Str::uuid();
+        abort_if($lessonCode !== null && ! preg_match('/\A[A-Za-z0-9_-]+\z/', $lessonCode), 422, 'Некорректный код занятия.');
+        $path = 'media/'.$id.($lessonCode === null ? '' : '/'.$lessonCode).'.wav';
         if (! Storage::disk('learning_private')->put($path, $bytes)) {
             throw new ContentOperationException(\App\Enums\Learning\PracticeErrorCode::Unavailable, 'Не удалось сохранить аудиофайл. Повторите загрузку.');
         }
         try {
-            return DB::transaction(function () use ($actor, $bytes, $duration, $path) {
-                $media = LearningMedia::create(['disk' => 'learning_private', 'path' => $path, 'mime_type' => 'audio/wav',
+            return DB::transaction(function () use ($actor, $bytes, $duration, $path, $id) {
+                $media = new LearningMedia(['disk' => 'learning_private', 'path' => $path, 'mime_type' => 'audio/wav',
                     'size' => strlen($bytes), 'duration_ms' => $duration, 'checksum' => hash('sha256', $bytes), 'created_by' => $actor->id, 'review_status' => 'pending']);
 
+                $media->id = $id;
+                $media->save();
                 return $media;
             });
         } catch (\Throwable $error) {

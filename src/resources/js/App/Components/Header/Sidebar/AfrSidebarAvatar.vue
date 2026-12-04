@@ -6,13 +6,13 @@ defineProps({
 
 <template>
   <div class="afr-sidebar-avatar">
-    <img :src="avatar" alt="аватар" />
+    <img v-if="avatar" :src="avatar" alt="" width="44" height="44" />
   </div>
 </template>
 
 <style scoped>
 .afr-sidebar-avatar{
-  @apply w-[180px] h-[240px] rounded-lg overflow-hidden;
+  @apply size-11 shrink-0 overflow-hidden rounded-full bg-sky-100;
 }
 
 .afr-sidebar-avatar img{

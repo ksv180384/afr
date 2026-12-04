@@ -6,6 +6,7 @@
 /public/hot
 /public/storage
 /public/practice-audio
+/public/grammar-audio
 /storage/*.key
 /vendor
 .env

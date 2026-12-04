@@ -10,6 +10,7 @@ use App\Models\Learning\LearningContentReport;
 use App\Models\Learning\LearningMedia;
 use App\Models\Learning\LearningSession;
 use App\Services\Learning\ContentEditorService;
+use App\Services\Learning\LessonDialogueService;
 use App\Services\Learning\MediaLibraryService;
 use App\Services\Learning\SessionExportService;
 use App\Services\Learning\SessionPackageValidator;
@@ -21,6 +22,11 @@ use Inertia\Response;
 
 class EditorController extends Controller
 {
+    public function saveDialogue(EditorRequest $request, int $session, LessonDialogueService $dialogues): JsonResponse
+    {
+        return response()->json(['dialogue' => $dialogues->save($request->user(), $session, $request->validated())]);
+    }
+
     public function renameSession(EditorRequest $request, int $session, \App\Services\Learning\PracticeUrls $urls)
     {
         return response()->json($urls->rename($request->user(), 'session', $session, $request->validated()));
@@ -102,9 +108,10 @@ class EditorController extends Controller
         return redirect()->route('admin.daily-practice.index');
     }
 
-    public function storeMedia(EditorRequest $request, MediaLibraryService $library): \Illuminate\Http\JsonResponse
+    public function storeMedia(EditorRequest $request, MediaLibraryService $library, ?int $session = null): \Illuminate\Http\JsonResponse
     {
-        return response()->json($library->upload($request->user(), $request->file('file')), 201);
+        $code = $session === null ? null : LearningSession::findOrFail($session, ['external_id'])->external_id;
+        return response()->json($library->upload($request->user(), $request->file('file'), $code), 201);
     }
 
     public function approveMedia(EditorRequest $request, string $media, MediaLibraryService $library): \Illuminate\Http\JsonResponse
@@ -116,6 +123,7 @@ class EditorController extends Controller
     {
         $asset = LearningMedia::query()->findOrFail($media);
 
-        return response()->file($library->file($asset), ['Content-Type' => $asset->mime_type, 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
+        return response()->file($library->file($asset), ['Content-Type' => $asset->mime_type, 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff'])
+            ->setContentDisposition('inline', basename($asset->path));
     }
 }

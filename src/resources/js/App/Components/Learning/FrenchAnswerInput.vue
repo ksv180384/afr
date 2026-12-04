@@ -9,6 +9,7 @@ defineProps({
   readonly: Boolean,
   id: { type: String, required: true },
   label: { type: String, default: 'Ваш ответ по-французски' },
+  inlineHint: { type: String, default: '' },
   french: { type: Boolean, default: true },
   spacious: Boolean,
 });
@@ -31,6 +32,7 @@ const insert = async (character) => {
       ref="input"
       class="answer-input"
       :label="label"
+      :inline-hint="inlineHint"
       :lang="french ? 'fr' : 'ru'"
       :model-value="modelValue"
       :disabled="disabled"
@@ -41,7 +43,9 @@ const insert = async (character) => {
       :spellcheck="false"
       maxlength="20000"
       @update:model-value="emit('update:modelValue', $event)"
-    />
+    >
+      <template v-if="$slots.suffix" #suffix><slot name="suffix" /></template>
+    </afr-input>
     <div v-if="french" class="character-bar" role="group" aria-label="Французские символы">
       <afr-button
         v-for="character in characters"

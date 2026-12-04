@@ -18,7 +18,7 @@ const changeTab = (tabName) => {
 <template>
 <div class="afr-tabs" :class="{ 'afr-tabs--bottom': position === 'bottom' }">
   <div v-if="position === 'top'" class="afr-tabs-header" role="group" aria-label="Разделы">
-    <template v-for="tab in slotsDefault">
+    <template v-for="tab in slotsDefault" :key="tab.props.name">
       <button
         type="button" class="afr-tabs-header-btn"
         :class="{ 'is-active-tab': tab.props.name === model }"
@@ -37,7 +37,7 @@ const changeTab = (tabName) => {
     />
   </template>
   <div v-if="position === 'bottom'" class="afr-tabs-footer" role="group" aria-label="Разделы">
-    <template v-for="tab in slotsDefault">
+    <template v-for="tab in slotsDefault" :key="tab.props.name">
       <button
         type="button" class="afr-tabs-header-btn"
         :class="{ 'is-active-tab': tab.props.name === model }"
@@ -79,6 +79,15 @@ const changeTab = (tabName) => {
 .afr-tabs--bottom :deep(.afr-tab-plane) { flex:1; min-height:0; height:auto; }
 
 .afr-tabs-footer{
-  @apply flex;
+  @apply mx-4 mb-3 mt-2 flex shrink-0 gap-1 rounded-xl bg-slate-100 p-1;
+}
+.afr-tabs-footer .afr-tabs-header-btn {
+  @apply rounded-lg border-0 bg-transparent px-1 text-sm font-medium leading-tight text-slate-600 hover:bg-white/70;
+}
+.afr-tabs-footer .is-active-tab {
+  @apply bg-white font-semibold text-sky-900 shadow-sm ring-1 ring-inset ring-sky-200;
+}
+@media (prefers-reduced-motion: reduce) {
+  .afr-tabs-header-btn { transition: none; }
 }
 </style>

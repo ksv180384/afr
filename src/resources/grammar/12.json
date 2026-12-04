@@ -1,0 +1,80 @@
+[
+  {
+    "instruction": "Соедините две фразы. Кто выполняет действие во второй?",
+    "explanation": "Заменяемое слово служит подлежащим придаточного предложения. Эту роль обозначает qui.",
+    "choices": ["qui","que","dont"],
+    "hint": "Попробуйте найти подлежащее и дополнение во второй фразе.",
+    "examples": [
+      {"prompt": "Voici une voisine. Elle chante. → Voici une voisine ___ chante.", "answer": "qui"},
+      {"prompt": "Voilà le bus. Il arrive. → Voilà le bus ___ arrive.", "answer": "qui"}
+    ]
+  },
+  {
+    "instruction": "Соедините фразы с прямым дополнением.",
+    "explanation": "Во второй части уже есть подлежащее (tu или nous). Слово, которое мы заменяем, отвечает на вопрос «что?» после глагола без предлога, поэтому нужно que.",
+    "choices": ["qui","que","dont"],
+    "examples": [
+      {"prompt": "Voici le film. Tu regardes ce film. → Voici le film ___ tu regardes.", "answer": "que"},
+      {"prompt": "Voilà le livre. Nous lisons ce livre. → Voilà le livre ___ nous lisons.", "answer": "que"}
+    ]
+  },
+  {
+    "instruction": "Соедините фразы с parler de.",
+    "explanation": "Parler de quelque chose требует de. Местоимение dont заменяет всю группу с этим предлогом.",
+    "examples": [
+      {"prompt": "Voici le livre. Je parle de ce livre. → Voici le livre ___ je parle.", "answer": "dont"},
+      {"prompt": "Voilà le film. Tu parles de ce film. → Voilà le film ___ tu parles.", "answer": "dont"}
+    ]
+  },
+  {
+    "instruction": "Соедините фразы с avoir besoin de.",
+    "explanation": "В выражении avoir besoin de предлог de входит в оборот. При объединении фраз дополнение с de заменяется на dont.",
+    "examples": [
+      {"prompt": "Voici la clé. J’ai besoin de cette clé. → Voici la clé ___ j’ai besoin.", "answer": "dont"},
+      {"prompt": "Voilà les outils. Nous avons besoin de ces outils. → Voilà les outils ___ nous avons besoin.", "answer": "dont"}
+    ]
+  },
+  {
+    "instruction": "Вставьте местоимение перед глаголом, начинающимся с гласной.",
+    "explanation": "Это подлежащее придаточного. Местоимение qui сохраняет i даже перед гласной.",
+    "examples": [
+      {"prompt": "J’entends la fille ___ appelle Paul.", "answer": "qui"},
+      {"prompt": "Voici le voisin ___ habite en face.", "answer": "qui"}
+    ]
+  },
+  {
+    "instruction": "Соедините фразы. Определите роль заменяемого слова.",
+    "explanation": "Qui занимает место подлежащего. Que занимает место прямого дополнения, когда у придаточного уже есть своё подлежащее.",
+    "choices": ["qui","que","dont"],
+    "examples": [
+      {"prompt": "Je vois un enfant. Il court. → Je vois un enfant ___ court.", "answer": "qui"},
+      {"prompt": "Il porte un pull. Sa mère a tricoté ce pull. → Il porte un pull ___ sa mère a tricoté.", "answer": "que"},
+      {"prompt": "J’aime cette chanson. Tu chantes cette chanson. → J’aime cette chanson ___ tu chantes.", "answer": "que"},
+      {"prompt": "C’est une horloge. Elle sonne à midi. → C’est une horloge ___ sonne à midi.", "answer": "qui"},
+      {"prompt": "Voici la lettre. Paul attend cette lettre. → Voici la lettre ___ Paul attend.", "answer": "que"}
+    ]
+  },
+  {
+    "instruction": "Выберите форму прямого дополнения перед гласной.",
+    "explanation": "Местоимение que перед гласной сокращается до qu’. Во всех этих придаточных подлежащее уже есть.",
+    "choices": ["qui","qu’","dont"],
+    "examples": [
+      {"prompt": "Voici la chanson ___elle écoute.", "answer": "qu’"},
+      {"prompt": "C’est le roman ___il préfère.", "answer": "qu’"},
+      {"prompt": "Je retrouve les photos ___on cherchait.", "answer": "qu’"},
+      {"prompt": "Voilà la maison ___ils vendent.", "answer": "qu’"},
+      {"prompt": "Elle lit le message ___Anne a envoyé.", "answer": "qu’"}
+    ]
+  },
+  {
+    "instruction": "Соедините две фразы, указав, кому или чему что-то принадлежит.",
+    "explanation": "Dont может заменять дополнение с de при существительном: le toit de la maison становится la maison dont le toit…",
+    "examples": [
+      {"prompt": "Je vois la maison. Le toit de la maison est rouge. → Je vois la maison ___ le toit est rouge.", "answer": "dont"},
+      {"prompt": "Je connais un auteur. Les romans de cet auteur sont traduits. → Je connais un auteur ___ les romans sont traduits.", "answer": "dont"},
+      {"prompt": "Voici ma voisine. La fille de ma voisine est médecin. → Voici ma voisine ___ la fille est médecin.", "answer": "dont"},
+      {"prompt": "Il répare un vélo. La roue de ce vélo est cassée. → Il répare un vélo ___ la roue est cassée.", "answer": "dont"},
+      {"prompt": "C’est un film. La fin de ce film est surprenante. → C’est un film ___ la fin est surprenante.", "answer": "dont"}
+    ]
+  }
+]

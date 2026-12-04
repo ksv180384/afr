@@ -67,6 +67,7 @@ final class ContentEditorService
 
         return ['version' => [...$this->versionRow($version), 'payload' => $version->payload, 'editor_notes' => $version->editor_notes,
             'import_batch_id' => $version->import_batch_id, 'review_checks' => $version->review_checks, 'checksum' => $version->checksum],
+            'dialogue' => $version->dialogue?->forEditor(),
             'validation' => $report,
             'audioUrls' => $audioUrls, 'publicMeta' => ['canonical' => url($path), 'path' => $path, 'session_slug' => $version->slug, 'unit_id' => $version->unit_id, 'unit_slug' => $version->unit->slug, 'missing' => $missing,
                 'breadcrumbs' => ['Практика', $version->getRawOriginal('level'), $unit['title'], $version->payload['title']]]];

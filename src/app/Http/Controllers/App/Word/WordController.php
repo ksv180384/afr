@@ -4,14 +4,15 @@ namespace App\Http\Controllers\App\Word;
 
 use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Api\V1\Word\WordResource;
-use App\Http\Resources\Api\V1\Word\WordTestResource;
 use App\Http\Resources\App\SearchWordResource;
 use App\Http\Resources\PaginateResource;
+use App\Models\Learning\PersonalVocabulary;
 use App\Services\App\ProverbService;
 use App\Services\App\WordService;
+use App\Services\Learning\VocabularyTestService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 
@@ -36,29 +37,30 @@ class WordController extends Controller
         ]);
     }
 
-    /**
-     * @param WordService $wordService
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function randomList(WordService $wordService): JsonResponse
+    public function exercise(Request $request, WordService $wordService, VocabularyTestService $vocabulary, string $mode): JsonResponse
     {
-        $words = $wordService->wordsRandom(['id', 'word', 'translation', 'transcription']);
+        $user = $request->user();
+        $hasPersonal = $user && PersonalVocabulary::where('user_id', $user->id)->exists();
+        $usePersonal = $hasPersonal && $user->word_exercise_dictionary !== 'site';
+        $listening = $mode === 'listening';
+        $count = $listening ? 50 : 10;
+        $words = $usePersonal
+            ? $vocabulary->randomExerciseWords($user, $count)
+            : $wordService->wordsRandom(['id', 'word', 'translation', 'transcription'], $count)->toArray();
 
         return response()->json([
-            'words' => WordResource::collection($words),
-        ]);
+            'dictionary' => ['source' => $usePersonal ? 'personal' : 'site', 'has_personal' => $hasPersonal],
+            'words' => $listening ? $wordService->wordsListToWordsTestYourSelf($words) : $words,
+        ])->header('Cache-Control', 'private, no-store');
     }
 
-    /**
-     * @param WordService $wordService
-     * @return JsonResponse
-     */
-    public function testYourSelf(WordService $wordService): JsonResponse
+    public function updateExerciseDictionary(Request $request): Response
     {
+        $data = $request->validate(['source' => ['required', 'in:site,personal']]);
+        $user = $request->user();
+        $user->word_exercise_dictionary = $data['source'];
+        $user->save();
 
-        $wordsList = $wordService->wordsRandom(['id', 'word', 'translation', 'transcription'], 50);
-        $testWords = $wordService->wordsListToWordsTestYourSelf($wordsList->toArray());
-
-        return response()->json(['words' => WordTestResource::collection($testWords)]);
+        return response()->noContent();
     }
 }

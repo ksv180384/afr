@@ -5,7 +5,7 @@ import PronunciationNotes from './PronunciationNotes.vue';
 import AudioControl from './AudioControl.vue';
 import DailyPracticeIcon from './DailyPracticeIcon.vue';
 import { normalizeSurface } from '@/App/Learning/answerChecker.js';
-const props = defineProps({ task: { type: Object, required: true }, result: { type: Object, required: true }, hideHeading: Boolean });
+const props = defineProps({ task: { type: Object, required: true }, result: { type: Object, required: true }, hideHeading: Boolean, showTranscription: { type: Boolean, default: true } });
 const solution = computed(() => props.result.solution ?? {});
 const choice = computed(() => props.task.choices?.find(({ id }) => id === solution.value.choice_id));
 const notes = computed(() => solution.value.pronunciation_notes ?? []);
@@ -24,13 +24,13 @@ const item = (side, id) => props.task[side].find((entry) => entry.id === id);
     <pronunciation-notes :notes="result.feedback?.pronunciation_notes ?? []" />
     <div v-if="solution.completed_phrases?.length" class="solutions">
       <div v-for="(phrase, index) in solution.completed_phrases" :key="index" class="spoken-solution">
-        <french-text :text="phrase.fr" :transcription-ru="phrase.transcription_ru" />
+        <french-text :text="phrase.fr" :transcription-ru="phrase.transcription_ru" :show-transcription="showTranscription" />
         <audio-control compact :audio="{ text: phrase.fr, lang: 'fr-FR', asset_id: null }" label="Прослушать ответ" />
       </div>
     </div>
     <div v-else-if="choice" class="solutions">
       <div v-if="choice.text_lang === 'fr'" class="spoken-solution">
-        <french-text :text="choice.text" :transcription-ru="choice.transcription_ru" />
+        <french-text :text="choice.text" :transcription-ru="choice.transcription_ru" :show-transcription="showTranscription" />
         <audio-control compact :audio="{ text: choice.text, lang: 'fr-FR', asset_id: null }" label="Прослушать ответ" />
       </div>
       <p v-else>{{ choice.text }}</p>
@@ -48,7 +48,7 @@ const item = (side, id) => props.task[side].find((entry) => entry.id === id);
     <div v-else-if="solution.accepted_answers" class="solutions">
       <div v-for="answer in solution.accepted_answers" :key="answer">
         <div v-if="task.answer_lang === 'fr'" class="spoken-solution">
-          <french-text :text="answer" :transcription-ru="transcription(answer)" />
+          <french-text :text="answer" :transcription-ru="transcription(answer)" :show-transcription="showTranscription" />
           <audio-control compact :audio="{ text: answer, lang: 'fr-FR', asset_id: null }" label="Прослушать ответ" />
         </div>
         <p v-else>{{ answer }}</p>

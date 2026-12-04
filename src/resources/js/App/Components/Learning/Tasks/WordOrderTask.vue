@@ -46,7 +46,7 @@ const locateDrop = (x, y, id) => {
 const scrollWhileDragging = () => {
   const state = drag.value;
   if (!state?.active) return;
-  const pane = state.target.closest?.('.question-pane');
+  const pane = state.target.closest?.('.question-pane, .dialog-scroll');
   if (pane) {
     const rect = pane.getBoundingClientRect();
     const distance = state.y < rect.top + 48 ? -10 : state.y > rect.bottom - 48 ? 10 : 0;
@@ -130,7 +130,7 @@ onBeforeUnmount(() => { cancelDrag(); observer?.disconnect(); clearTimeout(click
     </div>
     <button type="button" class="clear-order" :disabled="disabled || !modelValue.token_ids.length" @click="update([])">Очистить фразу</button>
     <span class="sr-only" role="status">{{ announcement }}</span>
-    <Teleport to="body">
+    <Teleport :to="bank?.closest?.('dialog') ?? 'body'">
       <div v-if="drag?.active" class="word-drag-ghost" :style="{ left: drag.x + 'px', top: drag.y + 'px' }" aria-hidden="true">
         <french-text :show-transcription="showTranscription" :text="token(drag.id).text" :transcription-ru="token(drag.id).transcription_ru" compact />
       </div>

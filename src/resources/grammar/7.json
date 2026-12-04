@@ -1,0 +1,79 @@
+[
+  {
+    "instruction": "Замените повтор притяжательным местоимением.",
+    "explanation": "Ton указывает на собеседника. Для одного предмета мужского рода полная форма местоимения — le tien.",
+    "choices": ["le tien","la tienne","les tiens"],
+    "hint": "Местоимение включает артикль и согласуется с заменяемым предметом.",
+    "examples": [
+      {"prompt": "Mon vélo est bleu. Ton vélo est rouge. → ___ est rouge.", "answer": "Le tien"},
+      {"prompt": "Mon sac est noir. Ton sac est gris. → ___ est gris.", "answer": "Le tien"}
+    ]
+  },
+  {
+    "instruction": "Скажите «моя», сохранив род предмета.",
+    "explanation": "Ma указывает на говорящего, а заменяемое слово женского рода. Вместе с артиклем получается la mienne.",
+    "choices": ["le mien","la mienne","les miennes"],
+    "examples": [
+      {"prompt": "Ta veste est neuve. Ma veste est grise. → ___ est grise.", "answer": "La mienne"},
+      {"prompt": "Ta voiture est rouge. Ma voiture est bleue. → ___ est bleue.", "answer": "La mienne"}
+    ]
+  },
+  {
+    "instruction": "Вставьте местоимение вместе с артиклем вместо ses livres или ses cahiers.",
+    "explanation": "Владелец один, а заменяемые существительные мужского рода стоят во множественном числе. Нужна форма les siens.",
+    "examples": [
+      {"prompt": "Mes livres sont ici. Ses livres sont là. → ___ sont là.", "answer": "Les siens"},
+      {"prompt": "Mes cahiers sont ici. Ses cahiers sont là. → ___ sont là.", "answer": "Les siens"}
+    ]
+  },
+  {
+    "instruction": "Замените notre и существительное одним местоимением с артиклем.",
+    "explanation": "Для одного нашего предмета женского рода нужна форма la nôtre. В местоимении над ô ставится знак циркумфлекса.",
+    "examples": [
+      {"prompt": "Votre salle est petite. Notre salle est grande. → ___ est grande.", "answer": "La nôtre"},
+      {"prompt": "Votre table est ronde. Notre table est carrée. → ___ est carrée.", "answer": "La nôtre"}
+    ]
+  },
+  {
+    "instruction": "Замените leurs и существительное местоимением с артиклем.",
+    "explanation": "Предметов и владельцев несколько. И для мужского, и для женского рода употребляется les leurs.",
+    "examples": [
+      {"prompt": "Nos valises sont ici. Leurs valises sont là. → ___ sont là.", "answer": "Les leurs"},
+      {"prompt": "Nos vélos sont ici. Leurs vélos sont là. → ___ sont là.", "answer": "Les leurs"}
+    ]
+  },
+  {
+    "instruction": "Замените mon, ma или mes и существительное местоимением с артиклем.",
+    "explanation": "Для одного владельца je выбирают le mien, la mienne, les miens или les miennes по роду и числу заменяемого существительного.",
+    "examples": [
+      {"prompt": "Ton téléphone est ici. Mon téléphone est là. → ___ est là.", "answer": "Le mien"},
+      {"prompt": "Tes clés sont ici. Mes clés sont là. → ___ sont là.", "answer": "Les miennes"},
+      {"prompt": "Ton idée est intéressante. Mon idée est différente. → ___ est différente.", "answer": "La mienne"},
+      {"prompt": "Tes gants sont gris. Mes gants sont noirs. → ___ sont noirs.", "answer": "Les miens"},
+      {"prompt": "Tes photos sont récentes. Mes photos sont anciennes. → ___ sont anciennes.", "answer": "Les miennes"}
+    ]
+  },
+  {
+    "instruction": "Замените votre или vos с существительным местоимением с артиклем.",
+    "explanation": "Для владельца vous употребляются le vôtre, la vôtre и les vôtres. Запомните ô в самостоятельном местоимении.",
+    "choices": ["le vôtre","la vôtre","les vôtres"],
+    "examples": [
+      {"prompt": "Notre bureau est clair. Votre bureau est sombre. → ___ est sombre.", "answer": "Le vôtre"},
+      {"prompt": "Notre maison est petite. Votre maison est grande. → ___ est grande.", "answer": "La vôtre"},
+      {"prompt": "Nos valises sont là. Vos valises sont ici. → ___ sont ici.", "answer": "Les vôtres"},
+      {"prompt": "Notre jardin fleurit. Votre jardin aussi. → ___ aussi.", "answer": "Le vôtre"},
+      {"prompt": "Notre équipe arrive demain. Votre équipe arrive ce soir. → ___ arrive ce soir.", "answer": "La vôtre"}
+    ]
+  },
+  {
+    "instruction": "Один человек владеет предметом или предметами. Замените sa, son или ses с существительным.",
+    "explanation": "Для владельца il или elle формы le sien, la sienne, les siens и les siennes согласуются с заменяемым предметом.",
+    "examples": [
+      {"prompt": "Ma moto est neuve. Sa moto est ancienne. → ___ est ancienne.", "answer": "La sienne"},
+      {"prompt": "Mon manteau est gris. Son manteau est noir. → ___ est noir.", "answer": "Le sien"},
+      {"prompt": "Mes bottes sont sèches. Ses bottes sont mouillées. → ___ sont mouillées.", "answer": "Les siennes"},
+      {"prompt": "Mes billets sont ici. Ses billets sont là. → ___ sont là.", "answer": "Les siens"},
+      {"prompt": "Ma montre avance. Sa montre retarde. → ___ retarde.", "answer": "La sienne"}
+    ]
+  }
+]

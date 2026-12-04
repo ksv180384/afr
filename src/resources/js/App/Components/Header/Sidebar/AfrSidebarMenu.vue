@@ -1,14 +1,16 @@
 <script setup>
 import { Link, router, usePage } from '@inertiajs/vue3';
-
 import { ref } from 'vue';
 import { prepareGuestAuthentication } from '@/App/Learning/guestSyncState.js';
 import { isMenuItemActive } from '@/App/Store/menu.js';
-import AfrSidebarAvatar from '@/App/Components/Header/Sidebar/AfrSidebarAvatar.vue';
+import AfrMenuFullPage from '@/App/Components/Menu/MenuFullPage/AfrMenuFullPage.vue';
+import AfrMenuFullPageItem from '@/App/Components/Menu/MenuFullPage/AfrMenuFullPageItem.vue';
+import DailyPracticeIcon from '@/App/Components/Learning/DailyPracticeIcon.vue';
+import AfrSidebarAvatar from './AfrSidebarAvatar.vue';
 
-const props = defineProps({
+defineProps({
   user: { type: Object, default: null },
-  menu: { type: Array, default: [] },
+  menu: { type: Array, required: true },
 });
 
 const page = usePage();
@@ -18,74 +20,42 @@ const authenticate = async (path) => {
   try { router.visit(path + (await prepareGuestAuthentication() ? '?practice=1' : '')); }
   catch (failure) { error.value = failure.message; }
 };
-
-const goToProfile = () => {
-  router.visit(route('profile.edit'));
-}
 </script>
 
 <template>
-<div class="afr-sidebar-menu">
-  <div class="py-8 flex-1">
-    <template v-if="user">
-      <afr-sidebar-avatar
-        class="mx-auto"
-        :avatar="user.avatar_link"
-        @click="goToProfile"
-      />
-      <div class="text-center font-bold text-md mt-2">
-        {{ user.name }}
-      </div>
-    </template>
-    <template v-else>
-      <div class="flex">
-        <div class="flex-1 text-center">
-          <a :href="route('login')" class="link" @click.prevent="authenticate('/login')">Вход</a>
-        </div>
-        <div class="flex-1 text-center">
-          <a :href="route('register')" class="link" @click.prevent="authenticate('/register')">Регистрация</a>
-        </div>
-      </div>
-    </template>
-  </div>
+  <nav class="site-links" aria-label="Разделы сайта">
+    <afr-menu-full-page variant="contents">
+      <afr-menu-full-page-item v-for="item in menu" :key="item.name"
+        :href="route(item.name)" :is-active="isMenuItemActive(page.url, item)">
+        <daily-practice-icon :name="item.icon" />
+        {{ item.title }}
+      </afr-menu-full-page-item>
+    </afr-menu-full-page>
+  </nav>
 
-  <p v-if="error" role="alert">{{ error }}</p>
-  <div class="p-4">
-    <nav class="sidebar-nav">
-      <ul>
-        <template v-for="menuItem in menu">
-          <li :class="{ 'active': isMenuItemActive(page.url, menuItem) }">
-            <Link :href="route(menuItem.name)" :aria-current="isMenuItemActive(page.url, menuItem) ? 'page' : null">{{ menuItem.title }}</Link>
-          </li>
-        </template>
-      </ul>
-    </nav>
+  <div class="account">
+    <Link v-if="user" class="profile-link" :href="route('profile.edit')">
+      <afr-sidebar-avatar :avatar="user.avatar_link" />
+      <span class="min-w-0"><span class="block font-semibold">{{ user.name }}</span><span class="text-sm text-slate-600">Профиль</span></span>
+      <daily-practice-icon name="chevron" class="ml-auto" />
+    </Link>
+    <div v-else class="guest-links">
+      <a :href="route('login')" @click.prevent="authenticate('/login')">Вход</a>
+      <a :href="route('register')" @click.prevent="authenticate('/register')">Регистрация</a>
+    </div>
+    <p v-if="error" class="mt-2 text-sm text-red-700" role="alert">{{ error }}</p>
   </div>
-</div>
 </template>
 
 <style scoped>
-.afr-sidebar-menu{
-  @apply flex flex-col h-full;
+.site-links :deep(a) { @apply min-h-12 gap-3 text-base; }
+.site-links :deep(svg) { @apply text-sky-700; }
+.account { @apply mt-4 border-t border-slate-200 pt-4; overflow-wrap: anywhere; }
+.profile-link { @apply flex items-center gap-3 rounded-xl bg-sky-50 p-3 text-sky-950; }
+.guest-links { @apply grid grid-cols-2 gap-2; }
+.guest-links a {
+  @apply flex min-h-11 items-center justify-center rounded-lg border border-sky-200 px-2 py-2 text-sm font-semibold text-sky-900 hover:bg-sky-50;
 }
-
-.sidebar-nav{
-  @apply pb-8;
-}
-
-.sidebar-nav li{
-  @apply text-xl;
-}
-
-.sidebar-nav li.active{
-  @apply bg-blue-200;
-}
-
-:deep(.sidebar-nav li a){
-  @apply py-3 flex w-full justify-center text-sky-800 border-b border-blue-200;
-}
-
-:deep(.sidebar-nav li:last-child a){
-  @apply border-b-0;
-}
+.guest-links a:first-child { @apply border-sky-800 bg-sky-800 text-white hover:bg-sky-900; }
+.account a:focus-visible { @apply outline outline-2 outline-offset-2 outline-sky-700; }
 </style>

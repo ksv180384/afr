@@ -6,6 +6,11 @@ export default [
     title: 'Задания на сегодня'
   },
   {
+    path: '/admin/daily-postcards',
+    name: 'admin.daily-postcards.index',
+    title: 'Открытки дня'
+  },
+  {
     path: '/admin',
     name: 'admin.index',
     title: 'Информация'

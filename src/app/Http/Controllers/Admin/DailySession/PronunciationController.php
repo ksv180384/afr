@@ -6,9 +6,8 @@ use App\Helpers\Helper;
 use App\Http\Requests\Admin\DailySession\EditorRequest;
 use App\Services\Learning\PronunciationCatalog;
 use App\Services\Learning\PronunciationRecordings;
-use Illuminate\Http\Client\ConnectionException;
+use App\Services\Learning\LocalPronunciationWorker;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Http;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -48,14 +47,14 @@ final class PronunciationController
             }
         }
 
-        return response()->json($this->worker('post', ['items' => $items, 'replace' => $replace]), 202);
+        return response()->json(LocalPronunciationWorker::request('post', 'jobs', ['items' => $items, 'replace' => $replace]), 202);
     }
 
     public function status(EditorRequest $request, PronunciationCatalog $catalog): JsonResponse
     {
         abort_unless(app()->environment('local'), 404);
         $keys = $request->validate(['keys' => 'sometimes|array|max:50', 'keys.*' => ['string', 'regex:/\A[a-f0-9]{64}\z/']])['keys'] ?? [];
-        $queue = $this->worker('get', ['keys' => implode(',', $keys)]);
+        $queue = LocalPronunciationWorker::request('get', 'jobs', ['keys' => implode(',', $keys)]);
         $files = [];
         foreach ($keys as $key) {
             $files[$key] = PronunciationRecordings::files($key);
@@ -74,15 +73,4 @@ final class PronunciationController
         return response()->json($queue + ['files' => $files, 'coverage' => ['ready' => $ready, 'total' => count($catalogKeys)]]);
     }
 
-    private function worker(string $method, array $data): array
-    {
-        try {
-            $result = Http::connectTimeout(2)->timeout(15)->$method('http://pronunciation:8080/jobs', $data);
-        } catch (ConnectionException) {
-            abort(503, 'Генератор недоступен. Запустите локальный сервис командой docker compose --profile audio up -d pronunciation.');
-        }
-        abort_unless($result->successful(), 503, 'Локальный генератор не смог обработать запрос.');
-
-        return $result->json();
-    }
 }

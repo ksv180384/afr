@@ -1,0 +1,81 @@
+[
+  {
+    "instruction": "Прослушайте число и введите его цифрами.",
+    "explanation": "Soixante означает шестьдесят. Прибавьте число, которое следует за ним.",
+    "mode": "listen",
+    "hint": "Сначала определите десяток, затем прибавьте единицы.",
+    "examples": [
+      {"prompt": "soixante-deux", "answer": "62", "recording": "62.mp3"},
+      {"prompt": "soixante-quatre", "answer": "64", "recording": "64.mp3"}
+    ]
+  },
+  {
+    "instruction": "Прослушайте число и введите его цифрами.",
+    "explanation": "После soixante стоит число второго десятка. Так, 60 + 12 даёт 72, а 60 + 13 даёт 73.",
+    "mode": "listen",
+    "examples": [
+      {"prompt": "soixante-douze", "answer": "72", "recording": "72.mp3"},
+      {"prompt": "soixante-treize", "answer": "73", "recording": "73.mp3"}
+    ]
+  },
+  {
+    "instruction": "Прослушайте число и введите его цифрами.",
+    "explanation": "Quatre-vingt даёт основу 80. Прибавьте к ней douze (12) или quatorze (14).",
+    "mode": "listen",
+    "examples": [
+      {"prompt": "quatre-vingt-douze", "answer": "92", "recording": "92.mp3"},
+      {"prompt": "quatre-vingt-quatorze", "answer": "94", "recording": "94.mp3"}
+    ]
+  },
+  {
+    "instruction": "Выберите французскую запись числа.",
+    "explanation": "В числах от 81 до 89 после quatre-vingt называют единицы. Внутри такого числа у vingt нет окончания -s.",
+    "choices": ["quatre-vingt-deux","quatre-vingt-cinq","soixante-douze","quatre-vingt-douze"],
+    "examples": [
+      {"prompt": "82", "answer": "quatre-vingt-deux"},
+      {"prompt": "85", "answer": "quatre-vingt-cinq"}
+    ]
+  },
+  {
+    "instruction": "Напишите число словами по-французски.",
+    "explanation": "В 21 и 31 между десятком и un ставится et. Допустимы написание с пробелами и написание через дефисы.",
+    "examples": [
+      {"prompt": "21", "answer": "vingt et un", "also": ["vingt-et-un"]},
+      {"prompt": "31", "answer": "trente et un", "also": ["trente-et-un"]}
+    ]
+  },
+  {
+    "instruction": "Прослушайте число второго десятка и запишите его цифрами.",
+    "explanation": "Это самостоятельные названия чисел от 11 до 16. Например, douze означает 12, а seize — 16.",
+    "mode": "listen",
+    "examples": [
+      {"prompt": "onze", "answer": "11", "recording": "11.mp3"},
+      {"prompt": "douze", "answer": "12", "recording": "12.mp3"},
+      {"prompt": "treize", "answer": "13", "recording": "13.mp3"},
+      {"prompt": "quinze", "answer": "15", "recording": "15.mp3"},
+      {"prompt": "seize", "answer": "16", "recording": "16.mp3"}
+    ]
+  },
+  {
+    "instruction": "Назовите круглое число словами.",
+    "explanation": "Trente, quarante, cinquante и soixante называют отдельные десятки. В самостоятельном числе 80 слово vingts получает -s.",
+    "examples": [
+      {"prompt": "30", "answer": "trente"},
+      {"prompt": "40", "answer": "quarante"},
+      {"prompt": "50", "answer": "cinquante"},
+      {"prompt": "60", "answer": "soixante"},
+      {"prompt": "80", "answer": "quatre-vingts"}
+    ]
+  },
+  {
+    "instruction": "Запишите цену словами. Слово euros уже дано.",
+    "explanation": "В этих числах десяток и единицы соединяются дефисом. Для 90 к quatre-vingt прибавляется dix.",
+    "examples": [
+      {"prompt": "23 € → ___ euros", "answer": "vingt-trois"},
+      {"prompt": "36 € → ___ euros", "answer": "trente-six"},
+      {"prompt": "48 € → ___ euros", "answer": "quarante-huit"},
+      {"prompt": "59 € → ___ euros", "answer": "cinquante-neuf"},
+      {"prompt": "90 € → ___ euros", "answer": "quatre-vingt-dix"}
+    ]
+  }
+]

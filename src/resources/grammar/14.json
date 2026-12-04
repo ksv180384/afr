@@ -1,0 +1,79 @@
+[
+  {
+    "instruction": "Вы заглянули в комнату. Она пуста. Ответьте одним словом.",
+    "explanation": "Qui спрашивает о людях. Короткий отрицательный ответ «никто» по-французски — personne.",
+    "choices": ["Personne","Rien","Tout"],
+    "hint": "Сначала определите, о ком или о чём спрашивают.",
+    "examples": [
+      {"prompt": "Qui est dans la salle ? — ___.", "answer": "Personne"},
+      {"prompt": "Qui est dans la cuisine ? — ___.", "answer": "Personne"}
+    ]
+  },
+  {
+    "instruction": "Коробка пуста. Ответьте одним словом.",
+    "explanation": "Вопрос относится к содержимому коробки. Короткий ответ «ничего» — rien.",
+    "choices": ["Personne","Rien","Tous"],
+    "examples": [
+      {"prompt": "Qu’est-ce qu’il y a dans la boîte ? — ___.", "answer": "Rien"},
+      {"prompt": "Qu’est-ce que tu vois dans cette boîte ? — ___.", "answer": "Rien"}
+    ]
+  },
+  {
+    "instruction": "Дополните фразу со значением «никого».",
+    "explanation": "В отрицательном предложении о людях ne вместе с personne означает «никого». Pas здесь не добавляют.",
+    "examples": [
+      {"prompt": "La salle est vide. Je ne vois ___.", "answer": "personne"},
+      {"prompt": "La rue est déserte. Je ne rencontre ___.", "answer": "personne"}
+    ]
+  },
+  {
+    "instruction": "Дополните фразу со значением «ничего».",
+    "explanation": "В сочетании ne … rien слово rien занимает место прямого дополнения и обозначает отсутствие вещей или действий.",
+    "examples": [
+      {"prompt": "Mon panier est vide. Je n’achète ___.", "answer": "rien"},
+      {"prompt": "Il fait noir. Je ne distingue ___.", "answer": "rien"}
+    ]
+  },
+  {
+    "instruction": "Передайте значение «всё» одним словом.",
+    "explanation": "Когда имеется в виду всё целиком, употребляют нейтральное местоимение tout.",
+    "examples": [
+      {"prompt": "J’ai compris chaque détail. J’ai ___ compris.", "answer": "tout"},
+      {"prompt": "J’ai lu le texte en entier. J’ai ___ lu.", "answer": "tout"}
+    ]
+  },
+  {
+    "instruction": "Скажите, что никто не выполняет действие. Впишите подлежащее.",
+    "explanation": "В роли подлежащего personne ставится перед ne. Глагол употребляется в третьем лице единственного числа.",
+    "examples": [
+      {"prompt": "La salle est vide. ___ ne parle.", "answer": "Personne"},
+      {"prompt": "Tout le monde dort. ___ ne répond.", "answer": "Personne"},
+      {"prompt": "Le magasin est fermé. ___ ne travaille aujourd’hui.", "answer": "Personne"},
+      {"prompt": "Le quai est désert. ___ n’attend le train.", "answer": "Personne"},
+      {"prompt": "La maison est vide. ___ n’ouvre la porte.", "answer": "Personne"}
+    ]
+  },
+  {
+    "instruction": "Скажите, что ничего не происходит или ничего не осталось. Впишите подлежащее.",
+    "explanation": "Rien в роли подлежащего означает «ничто». В отрицательной фразе за ним ставится ne или n’ перед гласной.",
+    "examples": [
+      {"prompt": "Tout est immobile. ___ ne bouge.", "answer": "Rien"},
+      {"prompt": "Après le feu, ___ ne reste de la cabane.", "answer": "Rien"},
+      {"prompt": "La pièce est silencieuse. ___ ne fait de bruit.", "answer": "Rien"},
+      {"prompt": "Dans ce village, ___ ne change.", "answer": "Rien"},
+      {"prompt": "Le tiroir est vide. ___ ne s’y trouve.", "answer": "Rien"}
+    ]
+  },
+  {
+    "instruction": "Передайте значение «весь» или «вся» перед названием или существительным.",
+    "explanation": "Перед существительным формы tout и toute согласуются с ним в роде: tout для мужского рода, toute для женского.",
+    "choices": ["tout","toute","rien"],
+    "examples": [
+      {"prompt": "Elle traverse ___ la ville.", "answer": "toute"},
+      {"prompt": "Il parcourt ___ le pays.", "answer": "tout"},
+      {"prompt": "Nous visitons ___ la région.", "answer": "toute"},
+      {"prompt": "Tu passes ___ le mois à Lyon.", "answer": "tout"},
+      {"prompt": "Elle connaît ___ cette île.", "answer": "toute"}
+    ]
+  }
+]

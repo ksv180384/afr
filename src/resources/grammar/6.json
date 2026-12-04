@@ -1,0 +1,80 @@
+[
+  {
+    "instruction": "Выберите форму для одного предмета. Владелец — я.",
+    "explanation": "Livre и sac — существительные мужского рода. Для одного такого предмета, который принадлежит говорящему, нужна форма mon.",
+    "choices": ["mon","ma","mes"],
+    "hint": "Посмотрите на предмет после пропуска.",
+    "examples": [
+      {"prompt": "C’est à moi. C’est ___ livre.", "answer": "mon"},
+      {"prompt": "C’est à moi. C’est ___ sac.", "answer": "mon"}
+    ]
+  },
+  {
+    "instruction": "Выберите форму для нескольких предметов. Владелец — ты.",
+    "explanation": "Для нескольких предметов одного собеседника употребляется tes независимо от рода существительного.",
+    "choices": ["ton","ta","tes"],
+    "examples": [
+      {"prompt": "Ces clés sont à toi. Ce sont ___ clés.", "answer": "tes"},
+      {"prompt": "Ces stylos sont à toi. Ce sont ___ stylos.", "answer": "tes"}
+    ]
+  },
+  {
+    "instruction": "Мари говорит о своём. Вставьте притяжательную форму.",
+    "explanation": "École и amie — слова женского рода. Перед гласной употребляется son, чтобы избежать стечения гласных.",
+    "examples": [
+      {"prompt": "Marie aime ___ école.", "answer": "son"},
+      {"prompt": "Marie présente ___ amie.", "answer": "son"}
+    ]
+  },
+  {
+    "instruction": "Один предмет принадлежит нескольким людям. Заполните пропуск.",
+    "explanation": "Владельцев несколько, а предмет один. Перед существительным в единственном числе употребляется leur без -s.",
+    "examples": [
+      {"prompt": "Ce vélo est à Paul et Léa. C’est ___ vélo.", "answer": "leur"},
+      {"prompt": "Ce chat est à mes voisins. C’est ___ chat.", "answer": "leur"}
+    ]
+  },
+  {
+    "instruction": "Укажите, что предметы принадлежат нам.",
+    "explanation": "При владельце nous и нескольких предметах ставится nos. Notre употребляется с одним предметом.",
+    "examples": [
+      {"prompt": "Ces valises sont à nous. Ce sont ___ valises.", "answer": "nos"},
+      {"prompt": "Ces billets sont à nous. Ce sont ___ billets.", "answer": "nos"}
+    ]
+  },
+  {
+    "instruction": "Укажите, что предмет принадлежит говорящему.",
+    "explanation": "Для одного предмета употребляются mon и ma в зависимости от рода, а для нескольких — mes. Перед гласной в единственном числе употребляется mon.",
+    "choices": ["mon","ma","mes"],
+    "examples": [
+      {"prompt": "Cette chambre est à moi. C’est ___ chambre.", "answer": "ma"},
+      {"prompt": "Ces photos sont à moi. Ce sont ___ photos.", "answer": "mes"},
+      {"prompt": "Ce manteau est à moi. C’est ___ manteau.", "answer": "mon"},
+      {"prompt": "Cette adresse est la mienne. C’est ___ adresse.", "answer": "mon"},
+      {"prompt": "Ces gants sont à moi. Ce sont ___ gants.", "answer": "mes"}
+    ]
+  },
+  {
+    "instruction": "Обратитесь к собеседнику на vous и дополните фразу.",
+    "explanation": "Перед одним предметом владельца vous ставится votre для обоих родов, а перед несколькими — vos.",
+    "choices": ["votre","vos","leurs"],
+    "examples": [
+      {"prompt": "Madame, voici ___ billet de train.", "answer": "votre"},
+      {"prompt": "Monsieur, où sont ___ bagages ?", "answer": "vos"},
+      {"prompt": "Madame, signez ___ lettre ici.", "answer": "votre"},
+      {"prompt": "Monsieur, prenez ___ lunettes.", "answer": "vos"},
+      {"prompt": "Docteur, j’ai trouvé ___ stylo.", "answer": "votre"}
+    ]
+  },
+  {
+    "instruction": "Скажите, что предметы принадлежат нескольким названным людям.",
+    "explanation": "Для нескольких владельцев ставят leur перед одним предметом и leurs перед несколькими. Окончание зависит от числа предметов.",
+    "examples": [
+      {"prompt": "Les enfants rangent chacun plusieurs livres. Ils rangent ___ livres.", "answer": "leurs"},
+      {"prompt": "Marc et Zoé ont une fille. Voici ___ fille.", "answer": "leur"},
+      {"prompt": "Mes amis ont deux chats. Voici ___ chats.", "answer": "leurs"},
+      {"prompt": "Les sœurs partagent une chambre. Voici ___ chambre.", "answer": "leur"},
+      {"prompt": "Nos voisins possèdent trois vélos. Voilà ___ vélos.", "answer": "leurs"}
+    ]
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "instruction": "Дополните пару формой женского рода.",
+    "explanation": "В этих названиях национальностей к форме мужского рода прибавляется -e.",
+    "choices": ["Française","Français","Anglaise","Anglais"],
+    "hint": "Артикль une указывает на одну женщину.",
+    "examples": [
+      {"prompt": "un Français → une ___", "answer": "Française"},
+      {"prompt": "un Anglais → une ___", "answer": "Anglaise"}
+    ]
+  },
+  {
+    "instruction": "Назовите женщину той же профессии.",
+    "explanation": "В этих названиях профессий мужское окончание -er меняется на женское -ère.",
+    "choices": ["boulangère","boulanger","fermière","fermier"],
+    "examples": [
+      {"prompt": "un boulanger → une ___", "answer": "boulangère"},
+      {"prompt": "un fermier → une ___", "answer": "fermière"}
+    ]
+  },
+  {
+    "instruction": "Напишите существительное во множественном числе.",
+    "explanation": "У этих существительных множественное число образуется прибавлением -s.",
+    "examples": [
+      {"prompt": "une lampe → des ___", "answer": "lampes"},
+      {"prompt": "une porte → des ___", "answer": "portes"}
+    ]
+  },
+  {
+    "instruction": "Поставьте существительное на -al во множественное число.",
+    "explanation": "У journal и cheval окончание -al во множественном числе меняется на -aux.",
+    "examples": [
+      {"prompt": "un journal → des ___", "answer": "journaux"},
+      {"prompt": "un cheval → des ___", "answer": "chevaux"}
+    ]
+  },
+  {
+    "instruction": "Запишите форму после des.",
+    "explanation": "Слово уже оканчивается на -s или -x. Во множественном числе его написание сохраняется.",
+    "examples": [
+      {"prompt": "un bras → des ___", "answer": "bras"},
+      {"prompt": "une voix → des ___", "answer": "voix"}
+    ]
+  },
+  {
+    "instruction": "Дополните пару формой женского рода после une.",
+    "explanation": "У этих существительных на немое -e форма одинакова для обоих родов. Меняется артикль.",
+    "examples": [
+      {"prompt": "un élève → une ___", "answer": "élève"},
+      {"prompt": "un artiste → une ___", "answer": "artiste"},
+      {"prompt": "un journaliste → une ___", "answer": "journaliste"},
+      {"prompt": "un pianiste → une ___", "answer": "pianiste"},
+      {"prompt": "un collègue → une ___", "answer": "collègue"}
+    ]
+  },
+  {
+    "instruction": "Образуйте форму женского рода от названия человека.",
+    "explanation": "В окончаниях -ien и -on перед женским -e конечная согласная n удваивается. Получаются -ienne и -onne.",
+    "examples": [
+      {"prompt": "un musicien → une ___", "answer": "musicienne"},
+      {"prompt": "un Italien → une ___", "answer": "Italienne"},
+      {"prompt": "un gardien → une ___", "answer": "gardienne"},
+      {"prompt": "un champion → une ___", "answer": "championne"},
+      {"prompt": "un Breton → une ___", "answer": "Bretonne"}
+    ]
+  },
+  {
+    "instruction": "Поставьте существительное на -eau или -eu во множественное число.",
+    "explanation": "В этих словах к форме единственного числа добавляют -x. Предшествующие гласные сохраняются.",
+    "examples": [
+      {"prompt": "un bateau → des ___", "answer": "bateaux"},
+      {"prompt": "un bureau → des ___", "answer": "bureaux"},
+      {"prompt": "un cadeau → des ___", "answer": "cadeaux"},
+      {"prompt": "un jeu → des ___", "answer": "jeux"},
+      {"prompt": "un feu → des ___", "answer": "feux"}
+    ]
+  }
+]

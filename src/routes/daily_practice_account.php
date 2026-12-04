@@ -23,6 +23,8 @@ Route::prefix('daily/api/content')->name('daily.content.')->middleware([DailyApi
     Route::post('recordings', \App\Http\Controllers\App\PronunciationLookupController::class)->name('recordings');
     Route::post('dictionary-updates', [GuestPracticeController::class, 'dictionaryUpdates'])->name('dictionary-updates');
     Route::get('{session}', [GuestPracticeController::class, 'show'])->where('session', '[A-Za-z0-9_-]+')->name('show');
+    Route::get('{session}/dialogue', [GuestPracticeController::class, 'dialogue'])->where('session', '[A-Za-z0-9_-]+')->name('dialogue');
+    Route::get('{session}/dialogue/{media}', [GuestPracticeController::class, 'dialogueAudio'])->where('session', '[A-Za-z0-9_-]+')->whereUuid('media')->name('dialogue.audio');
     Route::get('{session}/media/{media}', [GuestPracticeController::class, 'media'])->where('session', '[A-Za-z0-9_-]+')->whereUuid('media')->name('media');
 });
 Route::prefix('daily/api')->name('daily.api.')->middleware([DailyApiMiddleware::class, 'auth', 'throttle:120,1'])->group(function (): void {

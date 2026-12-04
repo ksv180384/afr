@@ -1,10 +1,8 @@
 <script setup>
 import AfrWordExerciseDialog from '@/App/Components/Dialog/AfrWordExerciseDialog.vue';
-import AfrListeningQuiz from './AfrListeningQuiz.vue';
+import { listeningWidget } from '@/App/Store/widgetsMenu.js';
 </script>
 
 <template>
-  <afr-word-exercise-dialog title="Проверь себя">
-    <afr-listening-quiz />
-  </afr-word-exercise-dialog>
+  <afr-word-exercise-dialog :title="listeningWidget.title" :exercise="listeningWidget.exercise" />
 </template>

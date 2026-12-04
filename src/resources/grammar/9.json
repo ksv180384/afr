@@ -1,0 +1,80 @@
+[
+  {
+    "instruction": "Замените имя после parler à местоимением.",
+    "explanation": "Parler à quelqu’un требует косвенного дополнения. Для одного человека употребляется lui перед глаголом.",
+    "choices": ["la","lui","leur"],
+    "hint": "Посмотрите, есть ли между глаголом и именем предлог à.",
+    "examples": [
+      {"prompt": "Je parle à Léa. → Je ___ parle.", "answer": "lui"},
+      {"prompt": "Je parle à Marc. → Je ___ parle.", "answer": "lui"}
+    ]
+  },
+  {
+    "instruction": "Замените имя после regarder местоимением.",
+    "explanation": "Regarder quelqu’un присоединяет прямое дополнение без предлога. Одну женщину здесь заменяет la.",
+    "choices": ["la","lui","leur"],
+    "examples": [
+      {"prompt": "Je regarde Léa. → Je ___ regarde.", "answer": "la"},
+      {"prompt": "Paul regarde Nina. → Paul ___ regarde.", "answer": "la"}
+    ]
+  },
+  {
+    "instruction": "Замените нескольких адресатов местоимением.",
+    "explanation": "После écrire à или téléphoner à несколько адресатов заменяются косвенным местоимением leur перед глаголом.",
+    "examples": [
+      {"prompt": "Je téléphone à mes parents. → Je ___ téléphone.", "answer": "leur"},
+      {"prompt": "Il écrit à ses amis. → Il ___ écrit.", "answer": "leur"}
+    ]
+  },
+  {
+    "instruction": "Замените прямое дополнение во множественном числе.",
+    "explanation": "Глагол стоит без предлога. Несколько людей или предметов в роли прямого дополнения заменяются на les.",
+    "examples": [
+      {"prompt": "Je connais ces voisins. → Je ___ connais.", "answer": "les"},
+      {"prompt": "Elle lit ces journaux. → Elle ___ lit.", "answer": "les"}
+    ]
+  },
+  {
+    "instruction": "Замените имя местоимением после avec.",
+    "explanation": "После предлога avec нужна самостоятельная ударная форма. Для одного мужчины это lui.",
+    "examples": [
+      {"prompt": "Je viens avec Paul. → Je viens avec ___.", "answer": "lui"},
+      {"prompt": "Léa part avec Marc. → Léa part avec ___.", "answer": "lui"}
+    ]
+  },
+  {
+    "instruction": "Замените прямое дополнение в ответе.",
+    "explanation": "Regarder, prendre, lire и fermer присоединяют прямое дополнение. Для единственного числа выбирают le или la по роду, для множественного — les.",
+    "choices": ["le","la","les","lui"],
+    "examples": [
+      {"prompt": "Tu lis le journal ? — Oui, je ___ lis.", "answer": "le"},
+      {"prompt": "Tu fermes la porte ? — Oui, je ___ ferme.", "answer": "la"},
+      {"prompt": "Tu prends les clés ? — Oui, je ___ prends.", "answer": "les"},
+      {"prompt": "Tu regardes le match ? — Oui, je ___ regarde.", "answer": "le"},
+      {"prompt": "Tu prends la valise ? — Oui, je ___ prends.", "answer": "la"}
+    ]
+  },
+  {
+    "instruction": "Замените адресата действия местоимением перед глаголом.",
+    "explanation": "В конструкции с адресатом à quelqu’un один человек заменяется на lui, несколько человек — на leur. Род адресата на форму не влияет.",
+    "choices": ["lui","leur","les"],
+    "examples": [
+      {"prompt": "J’écris à ma sœur. → Je ___ écris.", "answer": "lui"},
+      {"prompt": "Tu souris aux enfants. → Tu ___ souris.", "answer": "leur"},
+      {"prompt": "Nous répondons au client. → Nous ___ répondons.", "answer": "lui"},
+      {"prompt": "Il téléphone aux voisins. → Il ___ téléphone.", "answer": "leur"},
+      {"prompt": "Vous parlez à la directrice. → Vous ___ parlez.", "answer": "lui"}
+    ]
+  },
+  {
+    "instruction": "Вставьте ударную форму местоимения после предлога.",
+    "explanation": "После avec, pour и chez употребляется самостоятельная форма местоимения. Так, je соответствует moi, tu — toi, ils — eux, elles — elles.",
+    "examples": [
+      {"prompt": "C’est pour ___ ! (je)", "answer": "moi"},
+      {"prompt": "Je viens avec ___. (tu)", "answer": "toi"},
+      {"prompt": "Nous allons chez ___. (ils)", "answer": "eux"},
+      {"prompt": "Il déjeune avec ___. (elles)", "answer": "elles"},
+      {"prompt": "Le colis est pour ___. (elle)", "answer": "elle"}
+    ]
+  }
+]

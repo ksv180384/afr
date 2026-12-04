@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --afr-transcription-color: #c2410c;
+}
+
 body {
     @apply min-h-screen text-gray-800;
     margin: 0 !important;

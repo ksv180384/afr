@@ -1,0 +1,80 @@
+[
+  {
+    "instruction": "Предмет упоминается впервые. Вставьте артикль.",
+    "explanation": "Один новый предмет мужского рода вводят артиклем un.",
+    "choices": ["un","une","des"],
+    "hint": "Посмотрите на род и число предмета.",
+    "examples": [
+      {"prompt": "Dans mon sac, il y a ___ livre.", "answer": "un"},
+      {"prompt": "Sur la table, il y a ___ journal.", "answer": "un"}
+    ]
+  },
+  {
+    "instruction": "Укажите на тот же предмет во второй фразе.",
+    "explanation": "Предмет уже назван. Для существительного женского рода в единственном числе нужен определённый артикль la.",
+    "choices": ["un","une","la"],
+    "examples": [
+      {"prompt": "J’achète une lampe. ___ lampe coûte dix euros.", "answer": "La"},
+      {"prompt": "Je vois une maison. ___ maison est bleue.", "answer": "La"}
+    ]
+  },
+  {
+    "instruction": "Дополните фразу о пункте назначения. Соедините à и le.",
+    "explanation": "Предлог à и артикль le сливаются в au.",
+    "examples": [
+      {"prompt": "Je vais ___ cinéma.", "answer": "au"},
+      {"prompt": "Nous allons ___ musée.", "answer": "au"}
+    ]
+  },
+  {
+    "instruction": "Соедините предлог de и артикль les.",
+    "explanation": "Предлог de и артикль множественного числа les сливаются в des.",
+    "examples": [
+      {"prompt": "Voici les cahiers ___ élèves.", "answer": "des"},
+      {"prompt": "La porte ___ toilettes est fermée.", "answer": "des"}
+    ]
+  },
+  {
+    "instruction": "Вставьте частичный артикль.",
+    "explanation": "Речь о некотором количестве продукта. Перед словом мужского рода, начинающимся с согласной, ставят du.",
+    "examples": [
+      {"prompt": "Au petit déjeuner, je prends ___ pain.", "answer": "du"},
+      {"prompt": "Dans ma soupe, je mets ___ poivre.", "answer": "du"}
+    ]
+  },
+  {
+    "instruction": "Дополните первое упоминание предмета или предметов.",
+    "explanation": "Для одного нового предмета выбирают un или une по роду существительного. Перед несколькими предметами ставят des.",
+    "choices": ["un","une","des"],
+    "examples": [
+      {"prompt": "Dans le couloir, je vois ___ chaise.", "answer": "une"},
+      {"prompt": "Au marché, elle achète ___ oranges.", "answer": "des"},
+      {"prompt": "On m’a offert ___ dictionnaire.", "answer": "un"},
+      {"prompt": "Dans cette rue, il y a ___ boulangerie.", "answer": "une"},
+      {"prompt": "En classe, nous utilisons ___ crayons.", "answer": "des"}
+    ]
+  },
+  {
+    "instruction": "Соедините à с определённым артиклем.",
+    "explanation": "Перед существительным мужского рода à + le даёт au. Во множественном числе à + les даёт aux. Перед женским родом à la сохраняется.",
+    "choices": ["au","aux","à la"],
+    "examples": [
+      {"prompt": "Elle parle ___ clients.", "answer": "aux"},
+      {"prompt": "Nous allons ___ piscine.", "answer": "à la"},
+      {"prompt": "Il téléphone ___ directeur.", "answer": "au"},
+      {"prompt": "Tu distribues les cahiers ___ enfants.", "answer": "aux"},
+      {"prompt": "Je vais ___ gare.", "answer": "à la"}
+    ]
+  },
+  {
+    "instruction": "Сделайте фразу отрицательной. Впишите пропущенную форму артикля.",
+    "explanation": "После отрицания ne … pas неопределённый или частичный артикль при прямом дополнении обычно переходит в de, а перед гласной — в d’.",
+    "examples": [
+      {"prompt": "J’achète du fromage. → Je n’achète pas ___ fromage.", "answer": "de"},
+      {"prompt": "Elle a des frères. → Elle n’a pas ___ frères.", "answer": "de"},
+      {"prompt": "Nous buvons du lait. → Nous ne buvons pas ___ lait.", "answer": "de"},
+      {"prompt": "Tu prends une salade. → Tu ne prends pas ___ salade.", "answer": "de"},
+      {"prompt": "Ils ont des billets. → Ils n’ont pas ___ billets.", "answer": "de"}
+    ]
+  }
+]

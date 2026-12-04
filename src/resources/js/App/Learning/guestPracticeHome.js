@@ -28,6 +28,7 @@ function routeView(outline, access, profileLevel, selection, candidate, startedL
     const state = access.sessions[session.id];
     return {
       ...card(session, state),
+      ...(session.has_dialogue && {has_dialogue: true}),
       completed: state?.completed ?? false,
       review_only: state?.review_only ?? false,
       started: startedLessons.has(session.id),
