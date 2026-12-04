@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DailySession\ContentController;
 use App\Http\Controllers\Admin\DailySession\EditorController;
+use App\Http\Controllers\Admin\DailySession\PronunciationController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin/daily-practice')->name('admin.daily-practice.')->middleware(['auth', 'verified', 'is-admin', 'throttle:120,1'])->group(function (): void {
@@ -14,15 +15,15 @@ Route::prefix('admin/daily-practice')->name('admin.daily-practice.')->middleware
     Route::post('units/{unit}/rename', [EditorController::class, 'renameUnit'])->whereNumber('unit')->name('units.rename');
     Route::post('units/{unit}/background', [EditorController::class, 'uploadUnitBackground'])
         ->whereNumber('unit')->name('units.background');
+    Route::get('pronunciation', [PronunciationController::class, 'index'])->name('pronunciation.index');
     if (app()->environment('local')) {
         Route::controller(\App\Http\Controllers\Admin\DailySession\DialogueRecordingController::class)
             ->prefix('sessions/{session}/dialogue')->whereNumber('session')->group(function (): void {
                 Route::post('generate', 'generate');
                 Route::post('status', 'status');
             });
-        Route::controller(\App\Http\Controllers\Admin\DailySession\PronunciationController::class)
+        Route::controller(PronunciationController::class)
             ->prefix('pronunciation')->name('pronunciation.')->group(function (): void {
-                Route::get('/', 'index')->name('index');
                 Route::post('generate', 'generate')->name('generate');
                 Route::post('status', 'status')->name('status');
             });

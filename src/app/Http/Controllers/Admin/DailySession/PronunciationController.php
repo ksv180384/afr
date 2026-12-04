@@ -15,8 +15,6 @@ final class PronunciationController
 {
     public function index(EditorRequest $request, PronunciationCatalog $catalog): Response
     {
-        abort_unless(app()->environment('local'), 404);
-
         return Inertia::render('DailySession/Pronunciation', [
             'authUser' => Helper::getUserData(),
             'rows' => fn () => array_values(array_map(fn ($row) => $row + ['files' => PronunciationRecordings::files($row['key'])], $catalog->rows())),

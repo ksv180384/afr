@@ -105,11 +105,31 @@ it('counts recordings outside the requested page while the bulk queue is still r
     }
 });
 
-it('does not expose local generation routes outside local development', function () {
-    Http::preventStrayRequests();
-    foreach (['generate', 'status'] as $action) {
-        $this->postJson('/admin/daily-practice/pronunciation/'.$action)->assertNotFound();
+it('shows administrators the files on the host and keeps generation local', function () {
+    Http::fake();
+    $route = '/admin/daily-practice/pronunciation';
+    $this->getJson($route)->assertUnauthorized();
+    $rank = \App\Models\User\Rang::firstOrCreate(['alias' => 'administrator'], ['title' => 'Администратор']);
+    $this->actingAs(\App\Models\User\User::factory()->create(['rang_id' => $rank->id]));
+    $this->withoutVite();
+    $word = ['id' => 'merci', 'lexeme_key' => 'fr:merci', 'fr' => 'merci', 'ru' => ['спасибо']];
+    LearningSession::factory()->withContent(['vocabulary' => [$word]])->create();
+
+    $public = sys_get_temp_dir().'/afr-hosted-recordings-'.Str::uuid();
+    app()->usePublicPath($public);
+    $key = PronunciationRecordings::key('merci');
+    $path = '/practice-audio/'.substr($key, 0, 2).'/'.$key.'-lea.mp3';
+    File::ensureDirectoryExists(dirname($public.$path));
+    try {
+        File::put($public.$path, 'existing');
+        $this->get($route)->assertOk()->assertInertia(fn ($page) => $page->component('DailySession/Pronunciation')
+            ->where('local_pronunciation', false)->where('rows.0.text', 'merci')
+            ->where('rows.0.files.lea', fn ($url) => str_starts_with($url, $path.'?v='))
+            ->missing('rows.0.files.paul'));
+        $this->postJson($route.'/generate', ['mode' => 'missing'])->assertNotFound();
+        $this->postJson($route.'/status')->assertNotFound();
+        Http::assertNothingSent();
+    } finally {
+        File::deleteDirectory($public);
     }
-    $this->get('/admin/daily-practice/pronunciation')->assertNotFound();
-    Http::assertNothingSent();
 });

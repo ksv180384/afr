@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { router } from '@inertiajs/vue3';
-import { Clock, Headset, Microphone, Plus, Refresh, Search, VideoPause, VideoPlay, Warning } from '@element-plus/icons-vue';
+import { Clock, Headset, Microphone, Minus, Plus, Refresh, Search, VideoPause, VideoPlay, Warning } from '@element-plus/icons-vue';
 import { ElMessage } from 'element-plus';
 import api from '@/Admin/Services/Api';
 import AdminInfo from './AdminInfo.vue';
@@ -9,7 +9,7 @@ import Issues from './Issues.vue';
 import RowActions from './RowActions.vue';
 import Shell from './Shell.vue';
 
-const props = defineProps({ authUser: Object, rows: Array });
+const props = defineProps({ authUser: Object, rows: Array, local_pronunciation: Boolean });
 const voices = { lea: 'Lea', paul: 'Paul' };
 const size = 30;
 const page = ref(1);
@@ -60,7 +60,7 @@ function voiceStatus(row, voice) {
   if (task?.error) return 'Ошибка записи';
   if (task) return task.running ? 'Создаётся…' : 'В очереди';
   if (!files(row)[voice]) return 'Нет записи';
-  return isPlaying(row, voice) ? 'Играет' : 'Слушать';
+  return isPlaying(row, voice) ? 'Играет' : 'Есть запись';
 }
 function listen(row, voice) {
   const player = audio.value;
@@ -118,7 +118,7 @@ async function refresh() {
   }
 }
 async function generate(row, mode, voice) {
-  if (generating.value) return;
+  if (!props.local_pronunciation || generating.value) return;
   generating.value = true;
   try {
     const result = await api.dailyPractice.action('pronunciation/generate', row ? { key: row.key, mode, voice } : { mode });
@@ -131,12 +131,14 @@ async function generate(row, mode, voice) {
 
 watch([search, filter], () => { page.value = 1; });
 watch(() => filtered.value.length, length => { page.value = Math.min(page.value, Math.max(1, Math.ceil(length / size))); });
-watch(() => visible.value.map(row => row.key).join(','), () => {
-  clearTimeout(timer);
-  ++sequence;
-  timer = setTimeout(refresh, 200);
-});
-onMounted(refresh);
+if (props.local_pronunciation) {
+  watch(() => visible.value.map(row => row.key).join(','), () => {
+    clearTimeout(timer);
+    ++sequence;
+    timer = setTimeout(refresh, 200);
+  });
+  onMounted(refresh);
+}
 onBeforeUnmount(() => { ++sequence; ++playAttempt; clearTimeout(timer); audio.value?.pause(); });
 </script>
 
@@ -148,7 +150,7 @@ onBeforeUnmount(() => { ++sequence; ++playAttempt; clearTimeout(timer); audio.va
           <div class="panel-heading">
             <h2>Озвучено обоими голосами</h2>
             <div class="status-actions">
-              <el-button circle text :icon="Refresh" aria-label="Обновить статус" title="Обновить статус" @click="reloadFiles(refresh)" />
+              <el-button circle text :icon="Refresh" aria-label="Обновить статус" title="Обновить статус" @click="reloadFiles(local_pronunciation ? refresh : undefined)" />
               <admin-info label="Как перенести записи на хостинг">
                 Скопируйте папку <code>public/practice-audio</code> вместе с подпапками в публичный каталог сайта.
               </admin-info>
@@ -158,7 +160,7 @@ onBeforeUnmount(() => { ++sequence; ++playAttempt; clearTimeout(timer); audio.va
             <strong>{{ formatCount(ready) }}</strong><span>из {{ formatCount(total) }}</span>
           </div>
           <el-progress :percentage="total ? 100 * ready / total : 0" :show-text="false" :stroke-width="5" aria-label="Доля полностью озвученных слов и фраз" />
-          <div class="queue-state" role="status">
+          <div v-if="local_pronunciation" class="queue-state" role="status">
             <span><i :class="{ pending: status.pending }" />{{ status.pending ? 'В очереди: ' + formatCount(status.pending) : 'Очередь пуста' }}</span>
             <span v-if="status.failed" class="error-text">Ошибок: {{ formatCount(status.failed) }}</span>
           </div>
@@ -180,7 +182,7 @@ onBeforeUnmount(() => { ++sequence; ++playAttempt; clearTimeout(timer); audio.va
       <el-card shadow="never" class="catalog">
         <div class="catalog-header">
           <h2>Слова и фразы</h2>
-          <el-button type="primary" :icon="Microphone" :disabled="generating || !missing" @click="generate(null, 'missing')">Создать недостающие</el-button>
+          <el-button v-if="local_pronunciation" type="primary" :icon="Microphone" :disabled="generating || !missing" @click="generate(null, 'missing')">Создать недостающие</el-button>
         </div>
         <div class="catalog-filters">
           <el-input v-model="search" clearable :prefix-icon="Search" aria-label="Поиск по слову, фразе или переводу" placeholder="Слово, фраза или перевод" />
@@ -198,20 +200,26 @@ onBeforeUnmount(() => { ++sequence; ++playAttempt; clearTimeout(timer); audio.va
               <div>{{ row.ru.join(' · ') }}</div>
             </div>
             <div class="voices">
-              <button v-for="(name, voice) in voices" :key="voice" type="button" class="voice"
-                :class="{ recorded: files(row)[voice], current: isPlaying(row, voice) }"
-                :disabled="!files(row)[voice] && (generating || queued(row, voice))"
-                :title="voiceAction(row, voice) + ' · ' + name"
-                :aria-label="voiceAction(row, voice) + ' · ' + name + ' · ' + row.text"
-                @click="files(row)[voice] ? listen(row, voice) : generate(row, 'missing', voice)">
-                <el-icon class="voice-icon">
-                  <VideoPause v-if="isPlaying(row, voice)" /><VideoPlay v-else-if="files(row)[voice]" />
-                  <Clock v-else-if="queued(row, voice)" /><Plus v-else />
-                </el-icon>
-                <span><b>{{ name }}</b><small>{{ voiceStatus(row, voice) }}</small></span>
-              </button>
+              <template v-for="(name, voice) in voices" :key="voice">
+                <span v-if="!local_pronunciation && !files(row)[voice]" class="voice">
+                  <el-icon class="voice-icon"><Minus /></el-icon>
+                  <span><b>{{ name }}</b><small>Нет записи</small></span>
+                </span>
+                <button v-else type="button" class="voice"
+                  :class="{ recorded: files(row)[voice], current: isPlaying(row, voice) }"
+                  :disabled="!files(row)[voice] && (generating || queued(row, voice))"
+                  :title="voiceAction(row, voice) + ' · ' + name"
+                  :aria-label="voiceAction(row, voice) + ' · ' + name + ' · ' + row.text"
+                  @click="files(row)[voice] ? listen(row, voice) : generate(row, 'missing', voice)">
+                  <el-icon class="voice-icon">
+                    <VideoPause v-if="isPlaying(row, voice)" /><VideoPlay v-else-if="files(row)[voice]" />
+                    <Clock v-else-if="queued(row, voice)" /><Plus v-else />
+                  </el-icon>
+                  <span><b>{{ name }}</b><small>{{ voiceStatus(row, voice) }}</small></span>
+                </button>
+              </template>
             </div>
-            <div class="entry-actions">
+            <div v-if="local_pronunciation" class="entry-actions">
               <row-actions :label="'Действия для «' + row.text + '»'" :disabled="generating">
                 <el-dropdown-item v-for="(name, voice) in voices" :key="voice"
                   :icon="files(row)[voice] ? Refresh : Plus" :disabled="queued(row, voice)"
@@ -270,7 +278,8 @@ onBeforeUnmount(() => { ++sequence; ++playAttempt; clearTimeout(timer); audio.va
 .catalog-filters { padding: 4px 18px 16px; flex-wrap: wrap; }
 .catalog-filters .el-input { flex: 1 1 190px; }
 .entries { padding: 0; list-style: none; margin: 0; }
-.entry { display: grid; grid-template-columns: minmax(0, 1fr) 226px 32px; align-items: center; gap: 8px 12px; padding: 11px 18px; border-top: 1px solid var(--el-border-color-lighter); }
+.entry { display: grid; grid-template-columns: minmax(0, 1fr) 226px; grid-auto-columns: 32px; align-items: center; gap: 8px 12px; padding: 11px 18px; border-top: 1px solid var(--el-border-color-lighter); }
+.entry-actions { grid-row: 1; grid-column: 3; }
 .entry:hover, .entry:focus-within { background: var(--el-fill-color-extra-light); }
 .word { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
 .word strong { font-size: 15px; font-weight: 600; }
@@ -307,9 +316,10 @@ onBeforeUnmount(() => { ++sequence; ++playAttempt; clearTimeout(timer); audio.va
   .monitor audio { grid-row: 1 / 3; grid-column: 2; }
   .catalog-header, .catalog-filters { padding-inline: 12px; }
   .catalog-filters .el-input { flex-basis: 100%; }
-  .entry { grid-template-columns: minmax(0, 1fr) 32px; padding: 10px 12px; }
+  .entry { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; }
   .entry-actions { grid-row: 1; grid-column: 2; }
-  .voices { grid-row: 2; grid-column: 1 / -1; }
+  .voices { grid-row: 2; grid-column: 1; }
+  .entry:has(.entry-actions) .voices { grid-column: 1 / 3; }
   .voice { min-height: 44px; }
   .catalog-footer { padding-inline: 12px; }
 }
