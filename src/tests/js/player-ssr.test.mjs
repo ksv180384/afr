@@ -65,6 +65,32 @@ test('player and all task components render on the server without browser global
       assert.equal(state.referenceOpen, false);
       assert.equal(helpCalls, 0);
     } finally { mounted.unmount(); }
+    const recallIntro = {id: 'I01', text: 'Попробуйте ответить по памяти.', vocabulary_ids: []};
+    const phrase = {id: 'ca-va', fr: 'Ça va ?', ru: ['Как дела?'], transcription_ru: 'са ва?'};
+    const renderIntroductions = introductions => renderToString(createSSRApp({
+      ...SessionPlayer,
+      setup(props, context) {
+        const state = SessionPlayer.setup(props, context);
+        state.view.value = {...savedView, introductions, introduction_seen: false, vocabulary: [phrase],
+          task: {type: 'single_choice', instruction: 'Как представиться?', choices: [{id: 'a', text: 'Je m’appelle Paul.', text_lang: 'fr'}]}};
+        state.draft.value = {choice_id: ''};
+        return state;
+      },
+    }, {adapter: restoredAdapter}));
+    const recall = await renderIntroductions([recallIntro]);
+    assert.ok(recall.includes(recallIntro.text));
+    assert.match(recall, /Je m’appelle Paul\./);
+    assert.match(recall, /Справка и перевод/);
+    assert.doesNotMatch(recall, /Познакомимся с выражениями|К вопросу/);
+    for (const material of [
+      {vocabulary_ids: [phrase.id]},
+      {audio: {text: phrase.fr, lang: 'fr-FR'}},
+      {pronunciation_notes: [{fr: phrase.fr, transcription_ru: phrase.transcription_ru}]},
+    ]) {
+      const card = await renderIntroductions([{...recallIntro, ...material}]);
+      assert.match(card, /К вопросу/);
+      assert.doesNotMatch(card, /Je m’appelle Paul\./);
+    }
     const wordView = {...savedView, local_draft:{token_ids:['a','b']}, task:{
       type:'word_order', prompt:{text:'Да, спасибо. Начните с «Oui,».',text_lang:'ru'},
       tokens:[{id:'a',text:'Oui,'},{id:'b',text:'merci'}], pronunciation_notes:[{fr:'Oui',transcription_ru:'уи'}],

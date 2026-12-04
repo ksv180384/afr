@@ -193,7 +193,10 @@ const resultTitle = computed(() => result.value?.technical_skip ? 'Шаг про
   ? (corrections.value ? 'Исправлено' : result.value.first_independent_success ? 'Верно' : 'Верно с помощью') : 'Неверно');
 watch(graded, value => { feedbackOpen.value = value; });
 watch(correcting, value => { if (value) feedbackOpen.value = false; });
-const introductory = computed(() => !corrections.value && view.value?.started && !view.value.introduction_seen && view.value.introductions.length > 0);
+const pendingIntroductions = computed(() => !corrections.value && view.value?.started && !view.value.introduction_seen
+  ? view.value.introductions ?? [] : []);
+const showIntroductionCards = computed(() => pendingIntroductions.value.some(intro =>
+  intro.vocabulary_ids?.length || intro.audio || intro.pronunciation_notes?.length));
 const component = computed(() => ({ single_choice: SingleChoiceTask, matching_pairs: MatchingPairsTask, fill_blank: FillBlankTask, word_order: WordOrderTask, short_answer: ShortAnswerTask })[task.value?.type]);
 const ready = computed(() => answerComplete(task.value, draft.value));
 const listening = computed(() => isListeningTask(task.value));
@@ -568,8 +571,8 @@ onBeforeUnmount(() => { disposed=true; unsubscribeCancellation?.(); audio.stop()
         </afr-button>
       </section>
       <template v-else>
-        <practice-scroll-pane v-if="introductory" ref="lessonPane" :key="view.presentation.presentation_id" class="introduction-pane question-enter">
-          <introduction-cards class="lesson-introduction" :introductions="view.introductions" :vocabulary="view.vocabulary"
+        <practice-scroll-pane v-if="showIntroductionCards" ref="lessonPane" :key="view.presentation.presentation_id" class="introduction-pane question-enter">
+          <introduction-cards class="lesson-introduction" :introductions="pendingIntroductions" :vocabulary="view.vocabulary"
             :busy="busy" :initial-page="introPage" @page-change="rememberIntroPage" @complete="continueIntroduction" />
         </practice-scroll-pane>
         <form v-else class="exercise-form" @submit.prevent="submit">
@@ -583,6 +586,7 @@ onBeforeUnmount(() => { disposed=true; unsubscribeCancellation?.(); audio.stop()
                 <p v-if="directions.controls">{{ directions.controls }}</p>
               </afr-help-popover>
             </div>
+            <p v-for="intro in pendingIntroductions" :key="intro.id" class="question-introduction">{{ intro.text }}</p>
             <p v-if="listening && listeningCue && !directions.prompt" class="listening-cue">{{ listeningCue }}</p>
             <div v-if="showWrittenPrompt || task.prompt?.audio || (listening && listeningText)" class="prompt-row" :class="{ 'listening-prompt': listening }">
               <div v-if="showWrittenPrompt" class="question-prompt">
@@ -691,6 +695,7 @@ h2 { font-size: 1.25rem; font-weight: bold; line-height: 1.5; }
 .question-heading { min-width: 0; scroll-margin-top: 1rem; }
 .question-header :deep(.help-popover) { margin-block: -.3rem; margin-inline-end: -.3rem; }
 .question-header p + p { margin-top: .375rem; }
+.question-introduction { margin-bottom: .75rem; color: var(--practice-muted, #475569); white-space: pre-line; }
 .question-prompt p { white-space: pre-line; }
 .prompt-row { display: flex; align-items: flex-start; gap: .75rem; }
 .question-prompt { display: grid; gap: .75rem; min-width: 0; }
