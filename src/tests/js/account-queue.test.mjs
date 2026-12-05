@@ -357,14 +357,68 @@ test('simultaneous recovery calls share a single delivery',async()=>{
   assert.equal(s.effects(),1); assert.equal(s.calls.length,1);
 });
 
+test('a stale CSRF cookie on a cached lesson start is renewed before retrying the same event', async () => {
+  const s = setup();
+  const input = {client_event_id:'idle-start', kind:'extra', session_id:'PRE_A1-U01-L01', expected_revision:1};
+  s.fail(error(419));
+  let refreshes = 0;
+  s.transport.profile = async () => {
+    refreshes++;
+    s.fail(null);
+    return {owner_user_id:1};
+  };
+  await startAccountRun({...s.options, input, profile:{owner_user_id:1}});
+  assert.equal(refreshes, 1);
+  assert.equal(s.calls.length, 2);
+  assert.deepEqual(s.calls[0], s.calls[1]);
+  assert.equal(s.calls[1].request.client_event_id, input.client_event_id);
+  assert.equal(s.effects(), 1);
+  assert.deepEqual(await s.repository.pending(1, null), []);
+  assert.ok(!s.statuses.some(status => status.kind === 'auth'));
+});
+
+test('a failed profile refresh leaves the rejected start in the queue', async () => {
+  const s = setup();
+  s.fail(error(419));
+  s.transport.profile = async () => { throw error(404); };
+  const input = {client_event_id:'pending-start', kind:'daily', expected_revision:1};
+  await assert.rejects(startAccountRun({...s.options, input, profile:{owner_user_id:1}}));
+  assert.equal(s.statuses.at(-1).kind, 'pending');
+  assert.equal(s.calls.length, 1);
+  assert.equal((await s.repository.pending(1, null))[0].client_event_id, input.client_event_id);
+});
+
+for (const session of ['signed out', 'another account']) {
+  test('a saved start waits for its owner when the refreshed session is ' + session, async () => {
+    const s = setup();
+    const input = {client_event_id:'saved-start', kind:'daily', expected_revision:1};
+    s.fail(error(419));
+    s.transport.profile = async () => {
+      if (session === 'signed out') throw error(401);
+      return {owner_user_id:2};
+    };
+    await assert.rejects(startAccountRun({...s.options, input, profile:{owner_user_id:1}}),
+      failure => failure.response.status === 401);
+    assert.equal(s.statuses.at(-1).kind, 'auth');
+    assert.equal(s.calls.length, 1);
+    assert.equal((await s.repository.pending(1, null)).length, 1);
+    s.fail(null);
+    s.transport.profile = async () => ({owner_user_id:1});
+    await deliverAccountQueue({...s.options, runId:null});
+    assert.deepEqual(s.calls[0], s.calls[1]);
+    assert.equal(s.effects(), 1);
+  });
+}
+
 for(const status of [401,419]) {
   test('session failure '+status+' retains queue and retries original ID after recovery',async()=>{
     const s=setup(); await s.adapter.load();
     const input={client_event_id:'a1',presentation_id:'p1',answer:{choice_id:'b'}};
     s.fail(error(status)); await assert.rejects(s.adapter.answer(input));
-    assert.equal(s.statuses.at(-1).kind,'auth');
+    assert.equal(s.statuses.at(-1).kind, status === 401 ? 'auth' : 'pending');
+    assert.equal(s.calls.length, status === 401 ? 1 : 2);
     s.fail(null); await s.adapter.answer(input);
-    assert.deepEqual(s.calls[0].request,s.calls[1].request);
+    assert.deepEqual(s.calls[0].request,s.calls.at(-1).request);
   });
 }
 

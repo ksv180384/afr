@@ -26,6 +26,8 @@ const previewError = ref('');
 let playAttempt = 0;
 let timer;
 let sequence = 0;
+let followQueue = false;
+let disposed = false;
 
 const files = row => changes.value[row.key] ?? row.files;
 const incomplete = row => !files(row).lea || !files(row).paul;
@@ -99,29 +101,36 @@ function reloadFiles(onFinish) {
   });
 }
 async function refresh() {
+  if (disposed) return;
   clearTimeout(timer);
   const revision = ++sequence;
   try {
-    const next = await api.dailyPractice.action('pronunciation/status', { keys: visible.value.map(row => row.key) });
+    const next = await api.dailyPractice.pronunciationStatus(visible.value.map(row => row.key));
     if (revision !== sequence) return;
     const wasPending = status.value.pending;
     status.value = next;
+    followQueue = next.pending > 0;
     changes.value = { ...changes.value, ...next.files };
     failure.value = null;
     if (!next.pending && (wasPending || next.coverage.ready !== listedReady.value || next.coverage.total !== props.rows.length)) {
       reloadFiles();
     }
   } catch (error) {
-    if (revision === sequence) failure.value = errorReport(error);
+    if (revision === sequence) {
+      failure.value = errorReport(error);
+      if ([401, 403].includes(error.response?.status)) followQueue = false;
+    }
   } finally {
-    if (revision === sequence && status.value.pending) timer = setTimeout(refresh, 4000);
+    if (revision === sequence && followQueue) timer = setTimeout(refresh, 4000);
   }
 }
 async function generate(row, mode, voice) {
   if (!props.local_pronunciation || generating.value) return;
   generating.value = true;
   try {
-    const result = await api.dailyPractice.action('pronunciation/generate', row ? { key: row.key, mode, voice } : { mode });
+    const result = await api.dailyPractice.generatePronunciation(row ? { key: row.key, mode, voice } : { mode });
+    if (disposed) return;
+    followQueue = true;
     ElMessage.success(result.added ? 'Добавлено в очередь: ' + formatCount(result.added) : 'Новых заданий для очереди нет.');
     await refresh();
   } catch (error) {
@@ -139,7 +148,7 @@ if (props.local_pronunciation) {
   });
   onMounted(refresh);
 }
-onBeforeUnmount(() => { ++sequence; ++playAttempt; clearTimeout(timer); audio.value?.pause(); });
+onBeforeUnmount(() => { disposed = true; ++sequence; ++playAttempt; clearTimeout(timer); audio.value?.pause(); });
 </script>
 
 <template>
@@ -220,13 +229,13 @@ onBeforeUnmount(() => { ++sequence; ++playAttempt; clearTimeout(timer); audio.va
               </template>
             </div>
             <div v-if="local_pronunciation" class="entry-actions">
-              <row-actions :label="'Действия для «' + row.text + '»'" :disabled="generating">
+              <row-actions :label="'Действия для «' + row.text + '»'">
                 <el-dropdown-item v-for="(name, voice) in voices" :key="voice"
-                  :icon="files(row)[voice] ? Refresh : Plus" :disabled="queued(row, voice)"
+                  :icon="files(row)[voice] ? Refresh : Plus" :disabled="generating || queued(row, voice)"
                   @click="generate(row, files(row)[voice] ? 'replace' : 'missing', voice)">
                   {{ files(row)[voice] ? 'Перезаписать' : 'Создать запись' }} · {{ name }}
                 </el-dropdown-item>
-                <el-dropdown-item divided :icon="Microphone" :disabled="queued(row)" @click="generate(row, incomplete(row) ? 'missing' : 'replace')">
+                <el-dropdown-item divided :icon="Microphone" :disabled="generating || queued(row)" @click="generate(row, incomplete(row) ? 'missing' : 'replace')">
                   {{ incomplete(row) ? 'Создать недостающие' : 'Пересоздать оба голоса' }}
                 </el-dropdown-item>
               </row-actions>

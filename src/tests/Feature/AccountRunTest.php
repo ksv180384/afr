@@ -193,6 +193,22 @@ it('returns JSON for unauthenticated missing invalid disabled and CSRF expired r
     $this->get('/daily/api/today')->assertStatus(503)->assertJsonPath('code', 'disabled');
 });
 
+it('accepts a rejected start with the CSRF cookie refreshed by reading the profile', function () {
+    $this->app->detectEnvironment(fn () => 'local');
+    $input = accountInput(1, ['kind' => 'daily', 'expected_owner_user_id' => $this->learner->id]);
+    $this->postJson('/daily/api/runs', $input)->assertStatus(419);
+    $this->assertDatabaseCount('learning_runs', 0);
+
+    $profile = $this->getJson('/daily/api/profile')->assertOk()->assertJsonPath('owner_user_id', $this->learner->id);
+    $sessionCookie = config('session.cookie');
+    $this->withCredentials()->withUnencryptedCookie($sessionCookie, $profile->getCookie($sessionCookie, false)->getValue())
+        ->postJson('/daily/api/runs', $input, [
+            'X-XSRF-TOKEN' => $profile->getCookie('XSRF-TOKEN', false)->getValue(),
+            'X-Practice-Owner' => (string) $this->learner->id,
+        ])->assertOk()->assertJsonPath('accepted_event_id', $input['client_event_id']);
+    $this->assertDatabaseCount('learning_runs', 1);
+});
+
 it('hides another owners run before replay and rejects future presentations', function () {
     $state = accountStart($this);
     $future = LearningRun::find($state['run_id'])->presentations()->where('position', 2)->first();

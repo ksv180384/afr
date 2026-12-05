@@ -67,7 +67,7 @@ return Application::configure(basePath: dirname(__DIR__))
                         401 => 'unauthenticated', 403 => 'forbidden', 404 => 'not_found', 409 => 'revision_conflict', 419 => 'session_expired', 422 => 'validation_failed', 429 => 'rate_limited', default => 'unavailable'
                     };
                     $message = match ($status) {
-                        401 => 'Войдите в тот же аккаунт, чтобы отправить очередь.', 419 => 'Сессия истекла. Восстановите вход; очередь сохранена на устройстве.', 404 => 'Данные не найдены.', 429 => 'Слишком много запросов. Повторите позже.', default => 'Не удалось выполнить запрос. Повторите позже.'
+                        401 => 'Войдите в тот же аккаунт, чтобы отправить очередь.', 419 => 'Не удалось подтвердить сессию. Обновите страницу и повторите действие.', 404 => 'Данные не найдены.', 429 => 'Слишком много запросов. Повторите позже.', default => 'Не удалось выполнить запрос. Повторите позже.'
                     };
                     $retryHeaders = array_intersect_key($response->headers->all(), array_flip(['retry-after', 'x-ratelimit-limit', 'x-ratelimit-remaining', 'x-ratelimit-reset']));
                     $response = response()->json(['code' => $code, 'message' => $message], $status >= 500 ? 503 : $status, $retryHeaders);
@@ -90,6 +90,10 @@ return Application::configure(basePath: dirname(__DIR__))
                     ->toResponse($request)
                     ->setStatusCode($status);
             } elseif ($status === 419) {
+                if ($request->is('admin/daily-practice/*') && $request->expectsJson()) {
+                    return response()->json(['code' => 'session_expired', 'message' => 'Сессия истекла. Обновите страницу и повторите действие.'], 419);
+                }
+
                 return back()->with([
                     'message' => 'The page expired, please try again.',
                 ]);

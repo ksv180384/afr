@@ -34,12 +34,32 @@ const canRetryRejected = (row, state) => {
   return ['answer','help'].includes(row.action) && !state.presentation.first_result;
 };
 
+const sendQueuedAction = async (transport, ownerUserId, row) => {
+  const options = {headers: {'X-Practice-Owner': String(ownerUserId)}};
+  if (row.prediction) options.timeout = 15000;
+  const send = () => transport.call(row.action, row.run_id, row.request, options);
+  try {
+    return await send();
+  } catch (error) {
+    if (error.response?.status !== 419) throw error;
+    // The authenticated GET refreshes the CSRF cookie before we retry the sealed event.
+    const profile = await transport.profile().catch(failure => {
+      // Only a rejection of the event itself can dismiss it or trigger conflict resolution.
+      if ([404, 409, 422].includes(failure.response?.status)) {
+        throw statusError('Не удалось проверить аккаунт. Повторите попытку.', 503, 'unavailable');
+      }
+      throw failure;
+    });
+    if (profile.owner_user_id !== ownerUserId) throw statusError('Войдите в исходный аккаунт.', 401, 'owner_changed');
+    return send();
+  }
+};
+
 const deliverQueue = async ({ ownerUserId, runId, repository, transport, state = null, profile: checkedProfile = null, onMutation = () => {}, onStatus = () => {}, idFactory = id }) => {
   let rows;
   try { rows = await repository.pending(ownerUserId, runId); }
   catch (error) { onStatus({kind:'storage',message:localFailure(error).message}); throw localFailure(error); }
   if (!rows.length) { onStatus({kind:'idle',message:''}); return state; }
-  const runOptions = runId === null ? undefined : {headers:{'X-Practice-Owner':String(ownerUserId)}};
   let activeRow;
   try {
     if (checkedProfile && checkedProfile.owner_user_id !== ownerUserId) throw statusError('Войдите в исходный аккаунт.',401,'owner_changed');
@@ -63,7 +83,7 @@ const deliverQueue = async ({ ownerUserId, runId, repository, transport, state =
         onStatus({kind:'sending',message:'Сохраняем на сервере…'});
         activeRow = sealed;
         let receipt;
-        try { receipt = await transport.call(sealed.action, sealed.run_id, sealed.request, sealed.prediction ? {...runOptions,timeout:15000} : runOptions); }
+        try { receipt = await sendQueuedAction(transport, ownerUserId, sealed); }
         catch (error) {
           if (sealed.prediction && [404,409,422].includes(error.response?.status)) throw playbackConflict();
           if (error.response?.status !== 409 || !['revision_conflict','stale_presentation'].includes(error.response.data?.code)) throw error;
@@ -134,8 +154,10 @@ const deliverQueue = async ({ ownerUserId, runId, repository, transport, state =
         const pending = await repository.pending(ownerUserId,runId);
         for (const row of pending.filter(row => row.prediction)) await repository.mark(ownerUserId,row.local_id,'conflict');
       } catch (failure) { onStatus({kind:'storage',message:localFailure(failure).message}); throw localFailure(failure); }
-    } else if ([401,419,403].includes(status)) {
-      onStatus({kind:'auth',message:'Войдите в свой аккаунт, чтобы продолжить. Ответ сохранён на этом устройстве.'});
+    } else if (status === 419) {
+      onStatus({kind:'pending',message});
+    } else if ([401,403].includes(status)) {
+      onStatus({kind:'auth',message:'Войдите в тот же аккаунт, чтобы продолжить. Действие сохранено на этом устройстве.'});
     } else if ([404,422].includes(status)) {
       if (runId === null) {
         if (activeRow) await repository.mark(ownerUserId,activeRow.local_id,'dismissed');

@@ -73,7 +73,10 @@ const focused = computed(() => props.enabled && !!(props.authUser ? props.runId 
 const pageTitle = computed(() => props.screen === 'progress' ? 'Мой прогресс' : props.runId || props.guestRunId ? 'Занятие' : 'Практика');
 const selectedRun = computed(() => home.value?.route.lessons.find(lesson => lesson.id === props.selectedSession?.id)?.run_id);
 const loadHome = () => homeStore.load(owner.value, 1, {selection: props.routeSelection ?? {}});
-const loadError = failure => practiceErrorMessage(failure, 'Не удалось загрузить практику.');
+const reportFailure = (failure, fallback = 'Не удалось загрузить практику.') => {
+  if (failure.response?.status === 401) onStatus({kind:'auth',message:''});
+  error.value = practiceErrorMessage(failure, fallback);
+};
 const refreshSuggestion = () => perform(() => loadHome());
 const openRun = id => visitPracticeRun('/daily/run/' + id, props.routeSelection);
 const openState = state => state?.run_id && !disposed ? openRun(state.run_id) : undefined;
@@ -104,7 +107,7 @@ const reconnect = async () => {
   try {
     const rows = await repository.pending(actor);
     if (currentActor(actor) && !rows.length && !props.runId) onStatus({kind:'idle',message:''});
-    const queues = [...new Set(rows.map(row => row.run_id))].filter(id => id !== props.runId);
+    const queues = [...new Set(rows.map(row => row.run_id))].filter(id => id === null || id !== props.runId);
     for (const runId of queues) {
       if (actor !== owner.value || disposed) break;
       queueRun = runId;
@@ -113,7 +116,7 @@ const reconnect = async () => {
     }
   } catch (failure) {
     if (currentActor(actor) && !props.runId && failure.response?.data?.code === 'playback_conflict') conflictingRun.value = queueRun;
-    else if (currentActor(actor)) error.value = practiceErrorMessage(failure, 'Не удалось отправить сохранённое действие.');
+    else if (currentActor(actor)) reportFailure(failure, 'Не удалось отправить сохранённое действие.');
   } finally {
     await updatePending(actor);
     try {
@@ -121,7 +124,7 @@ const reconnect = async () => {
     } catch (failure) {
       if (currentActor(actor)) {
         if ([401, 403, 419].includes(failure.response?.status)) previousTrail.value = null;
-        error.value ||= loadError(failure);
+        if (!error.value) reportFailure(failure);
       }
     }
     if (currentActor(actor)) syncing.value = false;
@@ -136,7 +139,7 @@ const perform = async operation => {
   }
   catch (failure) {
     if (!currentActor(actor)) return;
-    error.value = practiceErrorMessage(failure, 'Не удалось выполнить действие.');
+    reportFailure(failure, 'Не удалось выполнить действие.');
   } finally {
     await updatePending(actor);
     if (currentActor(actor)) busy.value = false;
@@ -183,7 +186,7 @@ watch(() => props.routeSelection, () => {
   previousTrail.value = null;
   if (owner.value && props.enabled && !props.runId) {
     error.value = '';
-    loadHome().catch(failure => { error.value = loadError(failure); });
+    loadHome().catch(failure => reportFailure(failure));
   }
 });
 onMounted(() => { reconnect(); window.addEventListener('online',onOnline); });
@@ -198,7 +201,8 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('online',onO
       <p v-else-if="runId && !authUser" role="status"><Link href="/login?practice=1">Войдите в аккаунт</Link>, чтобы открыть сохранённое занятие.</p>
       <guest-practice v-else-if="!authUser" :run-id="guestRunId" :selected-session="selectedSession" :route-selection="routeSelection" :levels="levels" :progress-only="screen==='progress'" :trail="embedded" />
       <template v-else>
-        <p v-if="saving.kind === 'auth'" class="muted"><Link href="/login?practice=1">Войти в аккаунт</Link>, чтобы продолжить занятие. Ваш ответ сохранён.</p>
+        <p v-if="saving.kind === 'auth'" class="muted"><Link href="/login?practice=1">Войдите в тот же аккаунт</Link>, чтобы продолжить практику.</p>
+        <afr-button v-else-if="pendingStart && saving.kind === 'pending'" :disabled="busy || syncing" @click="reconnect">Повторить запуск занятия</afr-button>
         <p v-if="!error && saving.message && !feedback.enabled" role="status">{{ saving.message }}</p>
         <practice-error-notice v-if="error && !feedback.enabled && (adapter || home || previousTrail)" :message="error" />
         <div v-if="saving.kind === 'conflict' && (adapter || conflictingRun)" class="actions">

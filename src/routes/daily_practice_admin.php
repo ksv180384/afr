@@ -25,7 +25,7 @@ Route::prefix('admin/daily-practice')->name('admin.daily-practice.')->middleware
         Route::controller(PronunciationController::class)
             ->prefix('pronunciation')->name('pronunciation.')->group(function (): void {
                 Route::post('generate', 'generate')->name('generate');
-                Route::post('status', 'status')->name('status');
+                Route::match(['get', 'post'], 'status', 'status')->name('status');
             });
     }
     Route::get('catalog', [EditorController::class, 'catalog'])->name('catalog');

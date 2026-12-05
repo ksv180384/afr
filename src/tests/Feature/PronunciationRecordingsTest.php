@@ -67,6 +67,27 @@ it('queues only missing voices in bulk and can regenerate a single selected take
     }
 });
 
+it('can poll the queue and renew an expired CSRF token before retrying generation', function () {
+    app()->instance('env', 'local');
+    \Illuminate\Support\Facades\Route::middleware('web')->group(base_path('routes/daily_practice_admin.php'));
+    $route = '/admin/daily-practice/pronunciation';
+    Http::fake(fn ($request) => $request->method() === 'GET'
+        ? Http::response(['pending' => 0, 'failed' => 0, 'jobs' => []])
+        : Http::response(['added' => 0], 202));
+    $this->getJson($route.'/status')->assertUnauthorized();
+    $rank = \App\Models\User\Rang::firstOrCreate(['alias' => 'administrator'], ['title' => 'Администратор']);
+    $this->actingAs(\App\Models\User\User::factory()->create(['rang_id' => $rank->id]));
+
+    $this->postJson($route.'/generate', ['mode' => 'missing'], ['X-XSRF-TOKEN' => 'expired'])
+        ->assertStatus(419)->assertJsonPath('code', 'session_expired');
+    Http::assertNothingSent();
+    $status = $this->getJson($route.'/status')->assertOk()->assertJsonPath('jobs', [])->assertCookie('XSRF-TOKEN');
+    $token = $status->getCookie('XSRF-TOKEN', decrypt: false)->getValue();
+    $this->postJson($route.'/generate', ['mode' => 'missing'], ['X-XSRF-TOKEN' => $token])
+        ->assertAccepted()->assertJsonPath('added', 0);
+    Http::assertSentCount(2);
+});
+
 it('counts recordings outside the requested page while the bulk queue is still running', function () {
     app()->instance('env', 'local');
     \Illuminate\Support\Facades\Route::middleware('web')->group(base_path('routes/daily_practice_admin.php'));
@@ -88,7 +109,7 @@ it('counts recordings outside the requested page while the bulk queue is still r
     $url = '/admin/daily-practice/pronunciation/status';
     try {
         File::put($prefix.'-lea.mp3', 'test fixture');
-        $this->postJson($url, ['keys' => [$visible]])->assertOk()
+        $this->getJson($url.'?'.http_build_query(['keys' => [$visible]]))->assertOk()
             ->assertJsonPath('pending', 2)
             ->assertJsonPath('coverage', ['ready' => 0, 'total' => 2]);
 
@@ -128,6 +149,7 @@ it('shows administrators the files on the host and keeps generation local', func
             ->missing('rows.0.files.paul'));
         $this->postJson($route.'/generate', ['mode' => 'missing'])->assertNotFound();
         $this->postJson($route.'/status')->assertNotFound();
+        $this->getJson($route.'/status')->assertNotFound();
         Http::assertNothingSent();
     } finally {
         File::deleteDirectory($public);

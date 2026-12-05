@@ -84,6 +84,41 @@ const navigationServer = async (context, cacheName) => {
   return server;
 };
 
+test('returning from login to /daily opens the pending start for the same account', async context => {
+  const server = await navigationServer(context, 'practice-login-return');
+  const {default: daily} = await server.ssrLoadModule('/resources/js/App/Pages/Daily/Index.vue');
+  const {usePracticeHome} = await server.ssrLoadModule('/resources/js/App/Learning/practiceHome.js');
+  const {accountTransport} = await server.ssrLoadModule('/resources/js/App/Services/Api/daily_practice.js');
+  globalThis.window = Object.assign(new EventTarget(), {location: new URL('http://localhost:5000/daily')});
+  const store = usePracticeHome();
+  context.after(() => { store.guestRepository.channel?.close(); delete globalThis.window; });
+  const request = {client_event_id:'saved-start', kind:'daily', expected_revision:1};
+  const row = {local_id:1, run_id:null, action:'start', client_event_id:request.client_event_id, request};
+  let pending = [row];
+  context.mock.method(store.accountRepository, 'pending', async () => pending);
+  context.mock.method(store.accountRepository, 'seal', async () => row);
+  context.mock.method(store.accountRepository, 'mark', async () => { pending = []; });
+  context.mock.method(store, 'load', async () => {});
+  context.mock.method(accountTransport, 'profile', async () => ({owner_user_id:7}));
+  context.mock.method(accountTransport, 'call', async (action, runId, input, options) => {
+    assert.equal(action, 'start');
+    assert.deepEqual(input, request);
+    assert.equal(options.headers['X-Practice-Owner'], '7');
+    return {accepted_event_id:input.client_event_id, state:{owner_user_id:7, run_id:'dcba'}};
+  });
+  const visits = [];
+  context.mock.method(router, 'visit', (path, options) => { visits.push(path); options.onFinish(); });
+  const renderer = createRenderer({createElement: () => ({}), insert() {}, remove() {}});
+  const app = renderer.createApp({...daily, render: () => h('div')}, {enabled:true, authUser:{id:7}, runId:null});
+  app.provide(ssrContextKey, {});
+  app.mount({});
+  try {
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(visits, ['/daily/run/dcba']);
+    assert.deepEqual(pending, []);
+  } finally { app.unmount(); }
+});
+
 test('returning focus to the same mobile practice control preserves the reading position', async context => {
   const server = await navigationServer(context, 'practice-layout-focus');
   const {default: layout} = await server.ssrLoadModule('/resources/js/App/Layouts/PracticeLayout.vue');
