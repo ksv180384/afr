@@ -4,26 +4,31 @@ namespace App\Services\App;
 
 use App\Models\User\User;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
 
-class UserService {
-
-    public function getUsersPagination($paginate)
+class UserService
+{
+    public function getUsersPagination(int $paginate, string $search = ''): LengthAwarePaginator
     {
-        $users = User::query()
+        $query = User::query()
             ->select([
                 'id',
                 'name',
                 'rang_id',
                 'avatar',
             ])
-            ->with(['gender', 'rang'])
-            ->paginate($paginate);
+            ->with('rang');
 
-        return $users;
+        if ($search !== '') {
+            $literal = strtr($search, ['!' => '!!', '%' => '!%', '_' => '!_']);
+            $query->whereRaw("name LIKE ? ESCAPE '!'", ['%'.$literal.'%']);
+        }
+
+        return $query->orderBy('id')->paginate($paginate);
     }
 
     public function update(User $user, array $userData, array $userInfoData = [], ?array $userConfigData = [])

@@ -17,6 +17,7 @@ class UserResource extends JsonResource
         $result = [
             'id' => $this->id,
             'avatar_link' => $this->avatar_link,
+            'has_avatar' => ! empty($this->avatar),
             'name' => $this->name,
             'rang' => $this->rang,
             'is_ban' => $this->is_ban,

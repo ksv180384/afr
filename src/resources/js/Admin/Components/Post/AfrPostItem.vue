@@ -39,7 +39,7 @@ const onChangeStatus = () => {
 
           <div class="flex flex-col ">
             <a
-              :href="route('user.show', { id: post.user.id })"
+              :href="route('admin.user.show', { id: post.user.id })"
             >
               {{ post.user.name }}
             </a>

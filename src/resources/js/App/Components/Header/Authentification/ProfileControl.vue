@@ -37,9 +37,6 @@ defineProps({
         <DropdownLink :href="route('profile.edit')" icon="tabler:user">
           Профиль
         </DropdownLink>
-        <DropdownLink :href="route('users')" icon="tabler:users">
-          Пользователи
-        </DropdownLink>
         <DropdownLink v-if="user.is_admin" :href="route('admin.index')" icon="tabler:shield" full-reload>
           Панель администратора
         </DropdownLink>

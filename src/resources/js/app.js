@@ -32,7 +32,7 @@ createInertiaApp({
     resolve: (name) =>
         resolvePageComponent(
             `./App/Pages/${name}.vue`,
-            import.meta.glob('./App/Pages/**/*.vue'),
+            import.meta.glob(['./App/Pages/**/*.vue', '!./App/Pages/User/**']),
         ),
     setup({ el, App, props, plugin }) {
         const practiceNotifications = createPracticeNotifications();

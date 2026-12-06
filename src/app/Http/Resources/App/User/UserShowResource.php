@@ -2,8 +2,8 @@
 
 namespace App\Http\Resources\App\User;
 
-use App\Support\ViewerTime;
 use App\Helpers\Helper;
+use App\Support\ViewerTime;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -17,48 +17,49 @@ class UserShowResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-//        dd(data_get($this, 'config.email.alias'));
+        //        dd(data_get($this, 'config.email.alias'));
 
         $createdAt = $this['created_at'];
         $result = [
             'id' => $this['id'],
             'avatar_link' => $this['avatar_link'],
+            'has_avatar' => ! empty($this['avatar']),
             'name' => $this['name'],
             'rang' => $this['rang'],
             'created_at' => ViewerTime::format($createdAt ? Carbon::parse($createdAt) : null, $request, 'd.m.Y'),
         ];
 
-        if(Helper::isShowInfoUser(data_get($this, 'config.sex.alias'))){
+        if (Helper::isShowInfoUser(data_get($this, 'config.sex.alias'))) {
             $result['gender'] = $this['gender'];
         }
-        if(Helper::isShowInfoUser(data_get($this, 'config.email.alias'))){
+        if (Helper::isShowInfoUser(data_get($this, 'config.email.alias'))) {
             $result['email'] = $this['email'];
         }
-        if(Helper::isShowInfoUser(data_get($this, 'config.info.alias'))){
+        if (Helper::isShowInfoUser(data_get($this, 'config.info.alias'))) {
             $result['info'] = $this['info'];
         }
-        if(Helper::isShowInfoUser(data_get($this, 'config.facebook.alias'))){
+        if (Helper::isShowInfoUser(data_get($this, 'config.facebook.alias'))) {
             $result['facebook'] = data_get($this, 'infos.facebook');
         }
-        if(Helper::isShowInfoUser(data_get($this, 'config.instagram.alias'))){
+        if (Helper::isShowInfoUser(data_get($this, 'config.instagram.alias'))) {
             $result['instagram'] = data_get($this, 'infos.instagram');
         }
-        if(Helper::isShowInfoUser(data_get($this, 'config.odnoklassniki.alias'))){
+        if (Helper::isShowInfoUser(data_get($this, 'config.odnoklassniki.alias'))) {
             $result['ok'] = data_get($this, 'infos.odnoklassniki');
         }
-        if(Helper::isShowInfoUser(data_get($this, 'config.telegram.alias'))){
+        if (Helper::isShowInfoUser(data_get($this, 'config.telegram.alias'))) {
             $result['telegram'] = data_get($this, 'infos.telegram');
         }
-        if(Helper::isShowInfoUser(data_get($this, 'config.twitter.alias'))){
+        if (Helper::isShowInfoUser(data_get($this, 'config.twitter.alias'))) {
             $result['twitter'] = data_get($this, 'infos.twitter');
         }
-        if(Helper::isShowInfoUser(data_get($this, 'config.viber.alias'))){
+        if (Helper::isShowInfoUser(data_get($this, 'config.viber.alias'))) {
             $result['viber'] = data_get($this, 'infos.viber');
         }
-        if(Helper::isShowInfoUser(data_get($this, 'config.vk.alias'))){
+        if (Helper::isShowInfoUser(data_get($this, 'config.vk.alias'))) {
             $result['vk'] = data_get($this, 'infos.vk');
         }
-        if(Helper::isShowInfoUser(data_get($this, 'config.youtube.alias'))){
+        if (Helper::isShowInfoUser(data_get($this, 'config.youtube.alias'))) {
             $result['youtube'] = data_get($this, 'infos.youtube');
         }
 

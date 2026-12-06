@@ -196,7 +196,7 @@ watch(correcting, value => { if (value) feedbackOpen.value = false; });
 const pendingIntroductions = computed(() => !corrections.value && view.value?.started && !view.value.introduction_seen
   ? view.value.introductions ?? [] : []);
 const showIntroductionCards = computed(() => pendingIntroductions.value.some(intro =>
-  intro.vocabulary_ids?.length || intro.audio || intro.pronunciation_notes?.length));
+  intro.vocabulary_ids?.length || intro.audio || intro.pronunciation_notes?.length || intro.details));
 const component = computed(() => ({ single_choice: SingleChoiceTask, matching_pairs: MatchingPairsTask, fill_blank: FillBlankTask, word_order: WordOrderTask, short_answer: ShortAnswerTask })[task.value?.type]);
 const ready = computed(() => answerComplete(task.value, draft.value));
 const listening = computed(() => isListeningTask(task.value));

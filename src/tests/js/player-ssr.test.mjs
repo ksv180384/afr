@@ -82,6 +82,13 @@ test('player and all task components render on the server without browser global
     assert.match(recall, /Je m’appelle Paul\./);
     assert.match(recall, /Справка и перевод/);
     assert.doesNotMatch(recall, /Познакомимся с выражениями|К вопросу/);
+    const explained = {...recallIntro, details: 'Так можно спросить знакомого о самочувствии.'};
+    const lessonCard = await renderIntroductions([explained]);
+    const referenceCard = await render('IntroductionCards', {introductions: [explained], vocabulary: [], reference: true});
+    assert.ok(lessonCard.includes(explained.text) && lessonCard.includes(explained.details));
+    assert.match(lessonCard, /<details\b(?![^>]*\bopen\b)[^>]*>/);
+    assert.match(referenceCard, /<details\b[^>]*\bopen\b[^>]*>/);
+    assert.ok(referenceCard.includes(explained.details));
     for (const material of [
       {vocabulary_ids: [phrase.id]},
       {audio: {text: phrase.fr, lang: 'fr-FR'}},

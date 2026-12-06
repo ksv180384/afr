@@ -1,6 +1,4 @@
 <script setup>
-import { Link } from '@inertiajs/vue3';
-
 const props = defineProps({
   user: { type: Object, required: true },
   comment: { type: Object, required: true },
@@ -12,9 +10,7 @@ const props = defineProps({
     <div class="flex items-center gap-2 mb-2 p-2">
       <img :src="user.avatar_link" class="w-[42px] h-[42px] object-cover rounded-full" :alt="user.name" loading="lazy">
       <div class="font-semibold">
-        <Link :href="route('user.show', { id: user.id })">
-          {{ user.name }}
-        </Link>
+        {{ user.name }}
         <div class="text-xs font-normal text-gray-500" :title="comment.created_at">
           {{ comment.created }}
         </div>

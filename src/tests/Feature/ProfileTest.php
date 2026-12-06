@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Resources\App\User\UserShowResource;
 use App\Models\Learning\LearningProfile;
 use App\Models\Proverb;
 use App\Models\User\Rang;
 use App\Models\User\User;
 use App\Models\User\UserConfigsView;
+use App\Services\App\UserService;
 use Database\Seeders\Learning\LearningLevelSeeder;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -37,10 +39,12 @@ test('retired profile details stay private and are ignored on update', function 
     $user->infos()->update([...$contacts, 'telegram' => 'bonjour']);
     $user->config()->update([...$visibility, 'telegram' => $public->id]);
 
-    $this->get(route('user.show', $user->id))->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->where('user.telegram', 'bonjour')
-            ->missing('user.birthday')->missing('user.day_birthday')->missing('user.yar_birthday')
-            ->missing('user.residence')->missing('user.whatsapp')->missing('user.skype'));
+    $profileUser = app(UserService::class)->getById($user->id);
+    $publicProfile = UserShowResource::make($profileUser->toArray())->resolve(request());
+    expect($publicProfile)->toHaveKey('telegram', 'bonjour');
+    foreach (['birthday', 'day_birthday', 'yar_birthday', 'residence', 'whatsapp', 'skype'] as $field) {
+        expect($publicProfile)->not->toHaveKey($field);
+    }
 
     $assertDetailsHidden = function (Assert $page) {
         return $page->missing('user.birthday')->missing('user.residence')

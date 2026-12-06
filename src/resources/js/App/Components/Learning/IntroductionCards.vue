@@ -26,7 +26,12 @@ watch(() => pages.value.length, count => { index.value = Math.min(index.value, M
     <h2 v-if="!hideHeading" ref="heading" tabindex="-1">{{ reference ? 'Справка к вопросу' : 'Познакомимся с выражениями' }}</h2>
     <template v-if="page">
       <div v-if="page.showText" class="introduction-phrase"><p class="introduction-text">{{ page.text }}</p><audio-control v-if="page.audio" :audio="page.audio" compact /></div>
-      <pronunciation-notes v-if="page.showText" :notes="page.pronunciation_notes ?? []" />
+      <details v-if="page.showText && page.details" :key="page.id" class="introduction-details" :open="reference">
+        <summary>Подробнее</summary>
+        <p class="introduction-text">{{ page.details }}</p>
+        <pronunciation-notes :notes="page.pronunciation_notes ?? []" />
+      </details>
+      <pronunciation-notes v-else-if="page.showText" :notes="page.pronunciation_notes ?? []" />
       <ul class="introduction-words">
         <li v-for="word in page.words" :key="word.id">
           <french-text :text="word.fr" :transcription-ru="word.transcription_ru" :translation="word.ru" />
@@ -41,12 +46,14 @@ watch(() => pages.value.length, count => { index.value = Math.min(index.value, M
       <afr-button v-else-if="!reference" class="practice-primary" type="primary" :loading="busy" @click="emit('complete')">К вопросу</afr-button>
       <afr-button v-if="reference && !hideHeading" @click="emit('close')">Вернуться к вопросу</afr-button>
     </div>
-    <p v-if="!reference" class="introduction-caption">Это знакомство с материалом перед вопросом — самостоятельный балл сохраняется.</p>
+    <p v-if="!reference" class="introduction-caption">Просмотр карточки не влияет на балл.</p>
   </section>
 </template>
 <style scoped>
 h2 { font-size: 1.25rem; font-weight: bold; }
 .introduction-text { margin-top: .75rem; line-height: 1.65; white-space: pre-line; }
+.introduction-details { margin-top: .5rem; }
+.introduction-details summary { width: fit-content; padding: .5rem 0; color: var(--practice-blue, #165ca7); cursor: pointer; }
 .introduction-words { display: grid; gap: 1rem; margin-top: 1rem; }
 .introduction-phrase, .introduction-words li { display: flex; align-items: flex-start; justify-content: space-between; gap: .65rem; }
 .introduction-phrase { align-items: center; }

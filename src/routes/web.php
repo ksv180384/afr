@@ -72,9 +72,6 @@ Route::get('word/test-yourself', [\App\Http\Controllers\App\Word\WordController:
 Route::put('word/exercise-dictionary', [\App\Http\Controllers\App\Word\WordController::class, 'updateExerciseDictionary'])->middleware('auth');
 Route::get('word/search', [\App\Http\Controllers\App\Word\WordController::class, 'search'])->name('word.search');
 
-// User
-Route::get('/user/show/{id}', [\App\Http\Controllers\App\User\UserController::class, 'show'])->name('user.show');
-
 // Post
 Route::get('/post/show/{id}', [\App\Http\Controllers\App\PostController::class, 'show'])->whereNumber('id')->name('post.show');
 
@@ -93,7 +90,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::post('profile/avatar-upload', [ProfileController::class, 'uploadAvatar']);
     Route::post('profile/avatar-remove', [ProfileController::class, 'removeAvatar']);
-    Route::get('/users', [\App\Http\Controllers\App\User\UserController::class, 'index'])->name('users');
     Route::get('/user/posts', [\App\Http\Controllers\App\User\UserPostController::class, 'index'])->name('user.posts');
     Route::get('/user/post/edit/{id}', [\App\Http\Controllers\App\User\UserPostController::class, 'edit'])->whereNumber('id')->name('user.post.edit');
     Route::post('/user/post/update/{id}', [\App\Http\Controllers\App\User\UserPostController::class, 'update'])->middleware(['is-user-ban', 'throttle:post-write'])->whereNumber('id')->name('user.post.update');

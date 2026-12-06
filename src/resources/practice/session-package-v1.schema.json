@@ -356,6 +356,9 @@
         "text": {
           "$ref": "#/$defs/text"
         },
+        "details": {
+          "$ref": "#/$defs/text"
+        },
         "vocabulary_ids": {
           "type": "array",
           "items": {

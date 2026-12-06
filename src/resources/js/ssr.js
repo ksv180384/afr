@@ -24,7 +24,7 @@ createServer((page) =>
         resolve: (name) =>
             resolvePageComponent(
                 `./App/Pages/${name}.vue`,
-                import.meta.glob('./App/Pages/**/*.vue'),
+                import.meta.glob(['./App/Pages/**/*.vue', '!./App/Pages/User/**']),
             ),
         setup({ App, props, plugin }) {
             return createSSRApp({ render: () => h(App, props) })

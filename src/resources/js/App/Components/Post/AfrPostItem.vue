@@ -29,7 +29,7 @@ defineProps({
           </h2>
           <div class="post-byline">
             <div class="author-date">
-              <Link :href="route('user.show', { id: post.user.id })">{{ post.user.name }}</Link>
+              <span class="author-name">{{ post.user.name }}</span>
               <span class="header-info-date" :title="post.created_at">{{ post.created }}</span>
             </div>
             <post-tags :tags="post.tags" inline route-name="index" />
@@ -91,7 +91,7 @@ defineProps({
 
 .post-byline { @apply mt-1 flex flex-wrap items-center gap-x-4 text-[13px] leading-6; }
 .author-date { @apply flex min-w-0 flex-wrap items-baseline gap-x-2; }
-.author-date a { @apply break-words font-semibold text-sky-900; overflow-wrap: anywhere; }
+.author-name { @apply break-words font-semibold text-sky-900; overflow-wrap: anywhere; }
 .header-info-date { @apply text-slate-600; }
 .header-info-date::before { content: '·'; @apply mr-2 text-slate-400; }
 @media (max-width: 640px) {

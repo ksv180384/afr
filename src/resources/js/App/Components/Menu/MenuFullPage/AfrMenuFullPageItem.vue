@@ -5,14 +5,23 @@ defineProps({
   href: { type: String, default: '' },
   title: { type: String, default: '' },
   isActive: Boolean,
+  external: Boolean,
+  target: { type: String, default: null },
 });
 </script>
 
 <template>
 <li>
-  <Link :href="href" :title="title" :aria-current="isActive ? 'page' : undefined">
+  <component
+    :is="external ? 'a' : Link"
+    :href="href"
+    :title="title"
+    :aria-current="isActive ? 'page' : undefined"
+    :target="target"
+    :rel="external ? 'nofollow noopener noreferrer' : undefined"
+  >
     <slot/>
-  </Link>
+  </component>
 </li>
 </template>
 

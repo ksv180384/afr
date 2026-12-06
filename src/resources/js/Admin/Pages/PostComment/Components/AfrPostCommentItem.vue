@@ -26,9 +26,9 @@ const onToggleShow = () => {
       <div class="flex items-center gap-2 flex-1">
         <img :src="comment.user.avatar_link" class="w-[32px] h-[32px] object-cover rounded-full" :alt="comment.user.name">
         <div class="font-semibold">
-          <a :href="route('user.show', { id: comment.user.id })">
+          <Link :href="route('admin.user.show', { id: comment.user.id })">
             {{ comment.user.name }}
-          </a>
+          </Link>
           <div class="text-sm font-normal" :title="comment.created_at">
             {{ comment.created }}
           </div>

@@ -1,7 +1,7 @@
 <script setup>
 import PostTags from '@/App/Components/Post/PostTags.vue';
 import { computed } from 'vue';
-import { Link, useForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
 
 import DefaultLayout from '@/App/Layouts/DefaultLayout.vue';
 import SeoHead from '@/App/Components/Seo/SeoHead.vue';
@@ -96,11 +96,7 @@ const submitComment = () => {
           <div class="header-info">
             <div class="header-info-user">
               <img :src="post.user.avatar_link" :alt="post.user.name" loading="lazy" />
-              <Link
-                :href="route('user.show', { id: post.user.id })"
-              >
-                {{ post.user.name }}
-              </Link>
+              <span class="font-semibold">{{ post.user.name }}</span>
             </div>
             <div class="header-info-date" :title="post.created_at">
               {{ post.created }}
@@ -165,7 +161,4 @@ const submitComment = () => {
   @apply rounded-full w-[36px] h-[36px] object-cover object-center;
 }
 
-.header-info-user a{
-  @apply font-semibold text-sm;
-}
 </style>

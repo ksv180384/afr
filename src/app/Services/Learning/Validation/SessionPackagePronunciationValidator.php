@@ -55,6 +55,9 @@ final class SessionPackagePronunciationValidator
             }
             if (isset($value['before_task_id']) && is_string($value['text'] ?? null)) {
                 $mixed[] = $value['text'];
+                if (is_string($value['details'] ?? null)) {
+                    $mixed[] = $value['details'];
+                }
             }
             if (isset($value['prompt']) && is_array($value['prompt']) && ($value['prompt']['text_lang'] ?? null) === 'ru' && is_string($value['prompt']['text'] ?? null)) {
                 $mixed[] = $value['prompt']['text'];

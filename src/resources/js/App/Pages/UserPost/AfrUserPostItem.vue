@@ -28,11 +28,7 @@ defineProps({
               </Link>
             </h2>
             <div class="flex flex-row gap-4">
-              <Link
-                :href="route('user.show', { id: post.user.id })"
-              >
-                {{ post.user.name }}
-              </Link>
+              <span class="font-semibold">{{ post.user.name }}</span>
 
               <div class="header-info-date" :title="post.created_at">
                 {{ post.created }}

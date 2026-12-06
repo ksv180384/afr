@@ -45,6 +45,22 @@ it('validates additional training questions independently of the main path lengt
     packageHasIssue(packageCheck($package), 'reference_not_found', '/sessions/0/training_tasks/recall/0/vocabulary_ids/0');
 });
 
+it('checks French examples in optional introduction details', function () {
+    $package = packageData();
+    $intro = &$package['sessions'][0]['introductions'][0];
+    $intro['text'] = 'Поздоровайтесь с гостем.';
+    $intro['details'] = 'Bienvenue ! — «Добро пожаловать!»';
+    unset($intro['pronunciation_notes']);
+    $coverageWarnings = fn ($report) => collect($report->toArray()['warnings'])
+        ->where('code', 'pronunciation_coverage_review')->where('path', '/sessions/0/introductions/0');
+    expect($coverageWarnings(packageCheck($package)))->toHaveCount(1);
+    $intro['pronunciation_notes'] = [['fr' => 'Bienvenue !', 'transcription_ru' => 'бьенвеню́']];
+    $report = packageCheck($package);
+    expect($report->isValid())->toBeTrue()
+        ->and($report->package()['sessions'][0]['introductions'][0]['details'])->toBe($intro['details'])
+        ->and($coverageWarnings($report))->toBeEmpty();
+});
+
 function packageHasIssue(PackageValidationReport $report, string $code, string $path): void
 {
     $issues = $report->toArray()['errors'];
