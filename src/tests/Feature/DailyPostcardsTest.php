@@ -4,6 +4,7 @@ use App\Models\DailyPostcard;
 use App\Models\User\Rang;
 use App\Models\User\User;
 use Carbon\CarbonImmutable;
+use Illuminate\Http\UploadedFile;
 use Inertia\Testing\AssertableInertia;
 
 function postcardAdmin(): User
@@ -60,8 +61,87 @@ test('editing and importing replace by annual date while independent valid rows 
 test('the calendar and all writes require an administrator', function () {
     $url = route('admin.daily-postcards.store');
     $this->postJson($url)->assertUnauthorized();
+    $this->postJson(route('admin.daily-postcards.import'))->assertUnauthorized();
+    $this->getJson(route('admin.daily-postcards.export'))->assertUnauthorized();
     $this->actingAs(User::factory()->create())->get(route('admin.daily-postcards.index'))->assertRedirect(route('index'));
     $this->postJson($url)->assertRedirect(route('index'));
+    $this->postJson(route('admin.daily-postcards.import'))->assertRedirect(route('index'));
+    $this->getJson(route('admin.daily-postcards.export'))->assertRedirect(route('index'));
+});
+
+test('the exported calendar includes saved edits and imports back without changes', function () {
+    $this->actingAs(postcardAdmin());
+    $edit = [
+        'day_key' => '02-29', 'category' => 'Загадка', 'french' => "Qui suis-je ?\nJe reviens en février.",
+        'transcription' => "Ки сюи-ж?\nЖё рёвьен ан февриэ.", 'translation' => "Кто я?\nЯ возвращаюсь в феврале.",
+        'answer' => 'Le 29 février — 29 февраля.',
+    ];
+    $this->postJson(route('admin.daily-postcards.store'), ['cards' => [$edit]])
+        ->assertOk()->assertJsonPath('results.02-29.created', false);
+
+    $expected = DailyPostcard::orderBy('day_key')->get()->toArray();
+    $download = $this->get(route('admin.daily-postcards.export'))->assertOk()
+        ->assertDownload('daily_postcards.json')->assertHeader('Content-Type', 'application/json')
+        ->assertJsonCount(366);
+    expect($download->json())->toBe($expected)
+        ->and(collect($download->json())->firstWhere('day_key', '02-29'))->toBe($edit);
+
+    DailyPostcard::whereKey('02-29')->delete();
+    DailyPostcard::whereKey('12-31')->update(['translation' => 'Другой перевод.']);
+    $file = UploadedFile::fake()->createWithContent('daily_postcards.json', $download->getContent());
+    $this->post(route('admin.daily-postcards.import'), ['calendar' => $file], ['Accept' => 'application/json'])
+        ->assertOk()->assertJsonPath('created', 1)->assertJsonPath('updated', 365);
+    expect(DailyPostcard::orderBy('day_key')->get()->toArray())->toBe($expected);
+});
+
+test('one JSON upload restores the complete calendar and can be repeated', function () {
+    $this->actingAs(postcardAdmin());
+    $json = file_get_contents(database_path('data/daily_postcards.json'));
+    $expected = collect(json_decode($json, true))->keyBy('day_key');
+    DailyPostcard::whereKey('02-29')->delete();
+    DailyPostcard::whereKey('01-01')->update(['french' => 'Ancienne carte', 'answer' => 'Ancienne réponse']);
+
+    foreach ([1, 0] as $created) {
+        $file = UploadedFile::fake()->createWithContent('daily_postcards.json', "\xEF\xBB\xBF".$json);
+        $this->post(route('admin.daily-postcards.import'), ['calendar' => $file], ['Accept' => 'application/json'])
+            ->assertOk()->assertJsonCount(366, 'days')->assertJsonPath('created', $created)
+            ->assertJsonPath('updated', 366 - $created);
+    }
+    $this->assertDatabaseCount('daily_postcards', 366);
+    foreach ($expected as $card) {
+        $this->assertDatabaseHas('daily_postcards', $card);
+    }
+});
+
+test('a partial JSON calendar overwrites matching dates in file order', function () {
+    $this->actingAs(postcardAdmin());
+    $other = DailyPostcard::findOrFail('12-31');
+    $original = DailyPostcard::findOrFail('01-02')->getAttributes();
+    $last = [...$original, 'translation' => 'Новый перевод.', 'transcription' => '[Бон анэ!]'];
+    unset($last['answer'], $last['category']);
+    $file = UploadedFile::fake()->createWithContent('calendar.json', json_encode([$original, $last]));
+    $this->post(route('admin.daily-postcards.import'), ['calendar' => $file], ['Accept' => 'application/json'])
+        ->assertOk()->assertExactJson(['days' => ['01-02'], 'created' => 0, 'updated' => 1]);
+    $this->getJson(route('postcards.show', '01-02'))->assertJsonPath('postcard.translation', 'Новый перевод.')
+        ->assertJsonPath('postcard.transcription', 'Бон анэ!')->assertJsonPath('postcard.answer', null)
+        ->assertJsonPath('postcard.category', null);
+    expect($other->fresh()->getAttributes())->toBe($other->getAttributes());
+});
+
+test('invalid JSON or an invalid card rejects the whole upload', function () {
+    $this->actingAs(postcardAdmin());
+    $original = DailyPostcard::findOrFail('01-01');
+    $first = [...$original->getAttributes(), 'translation' => 'Черновик'];
+    foreach (['{', '{}', '[]', json_encode([$first, null]),
+        json_encode([$first, [...$first, 'day_key' => '02-30']]),
+        json_encode([$first, [...$first, 'day_key' => '02-29', 'transcription' => '[/]']]),
+        json_encode([$first, [...$first, 'day_key' => '12-31', 'translation' => (object) []]]),
+    ] as $invalid) {
+        $file = UploadedFile::fake()->createWithContent('calendar.json', $invalid);
+        $this->post(route('admin.daily-postcards.import'), ['calendar' => $file], ['Accept' => 'application/json'])
+            ->assertUnprocessable()->assertJsonValidationErrors('calendar');
+        expect($original->fresh()->getAttributes())->toBe($original->getAttributes());
+    }
 });
 
 test('new year postcards span the ten days before midnight and the first five days of January', function () {
@@ -96,12 +176,18 @@ test('the calendar upgrade changes original content and preserves editorial chan
         'translation' => 'Семейная версия.',
     ]);
     $customStory = $custom->getAttributes();
+    $olderEdition = DailyPostcard::findOrFail('01-25');
+    $olderEdition->update([
+        'french' => 'Donne un nom précis à une petite envie.',
+        'transcription' => 'дон э(н) но(н) прэси а юн пётит а(н)ви',
+    ]);
     $migration = require database_path('migrations/2026_12_02_000003_update_daily_postcard_holidays_and_readings.php');
     $migration->up();
     expect($countdown->fresh()->getAttributes())->toBe($newStory)
         ->and($ordinary->fresh()->transcription)->toBe($newReading)
         ->and($ordinary->fresh()->translation)->toBe('Редакторский перевод.')
-        ->and($custom->fresh()->getAttributes())->toBe($customStory);
+        ->and($custom->fresh()->getAttributes())->toBe($customStory)
+        ->and($olderEdition->fresh()->transcription)->toBe($olderEdition->transcription);
 
     $ordinary->update(['transcription' => 'Моя запись!']);
     $migration->up();

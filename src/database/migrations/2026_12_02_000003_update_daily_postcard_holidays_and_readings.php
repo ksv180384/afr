@@ -20,6 +20,10 @@ return new class extends Migration {
 
                 // Holiday stories replace the whole card. On other dates an edited translation can stay.
                 $holiday = isset($original['holidays'][$day]);
+                if (! $holiday && $card['french'] !== $row->french) {
+                    // This update only replaces the reading. A later edition may have a different French text.
+                    continue;
+                }
                 $fields = $holiday ? ['category', 'french', 'transcription', 'translation', 'answer'] : ['french', 'transcription'];
                 $values = array_map(fn ($field) => $row->$field, $fields);
                 $hash = hash('sha256', json_encode($values, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));

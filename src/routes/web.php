@@ -111,6 +111,8 @@ Route::middleware(['auth', 'verified', 'is-admin'])->group(function () {
         ->prefix('admin/daily-postcards')->name('admin.daily-postcards.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('/', 'store')->name('store');
+            Route::post('/import', 'import')->name('import');
+            Route::get('/export', 'export')->name('export');
         });
 
     Route::get('/admin/migrations', [\App\Http\Controllers\Admin\System\MigrationController::class, 'index'])->name('admin.migrations');
