@@ -24,7 +24,7 @@ onMounted(async () => {
 </script>
 <template>
   <seo-head :title="catalog.seo.title" :description="catalog.seo.description" :canonical-url="catalog.seo.canonicalUrl" :no-index="catalog.seo.noIndex" :robots="catalog.seo.noIndex?'noindex, follow':'index, follow'" :json-ld="catalog.seo.jsonLd" />
-  <practice-layout :auth-user="authUser" :title="catalog.kind === 'index' ? 'Практика' : catalog.title" active="learn" :hide-heading="catalog.kind === 'index'">
+  <practice-layout :auth-user="authUser" :title="catalog.heading ?? catalog.title" active="learn" :hide-heading="catalog.kind === 'index'">
     <daily-practice v-if="catalog.kind === 'index'" :auth-user="authUser" :route-selection="routeSelection" :levels="levels" enabled embedded />
     <div v-if="catalog.kind !== 'index'" class="practice-body" :class="{ 'practice-public-catalog': catalog.kind === 'index' }">
       <h2 v-if="catalog.kind === 'index'">{{ catalog.title }}</h2>

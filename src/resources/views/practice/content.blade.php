@@ -4,7 +4,7 @@
   <a href="/daily/progress">Мой прогресс</a>
 </nav>
 <div class="practice-content">
-<h1 class="practice-heading {{ $catalog['kind'] === 'index' ? 'sr-only' : '' }}">{{ $catalog['title'] }}</h1>
+<h1 class="practice-heading {{ $catalog['kind'] === 'index' ? 'sr-only' : '' }}">{{ $catalog['heading'] ?? $catalog['title'] }}</h1>
 @if($catalog['kind'] === 'index')
 @include('practice.loading')
 @else

@@ -10,6 +10,7 @@ use App\Http\Resources\PaginateResource;
 use App\Services\App\WordService;
 use App\Services\App\WordsPartOfSpeechService;
 use App\Services\Learning\PronunciationRecordings;
+use App\Support\InertiaSeoMeta;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -39,7 +40,7 @@ class DictionaryController extends Controller
             : DictionaryWordsFrResource::collection($dictionaryWordsList->items());
 
 
-        return Inertia::render('Dictionary/Dictionary', [
+        return InertiaSeoMeta::render('Dictionary/Dictionary', [
             'authUser' => $authUser,
             'dictionaryWords' => $dictionaryWords,
             'partOfSpeechList' => $partOfSpeechList,

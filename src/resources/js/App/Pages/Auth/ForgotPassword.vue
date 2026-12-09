@@ -1,9 +1,10 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
-import { Head, useForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
 import { useVuelidate } from '@vuelidate/core';
 import { required, email, helpers } from '@vuelidate/validators';
 
+import SeoHead from '@/App/Components/Seo/SeoHead.vue';
 import AfrAuthLayout from '@/App/Layouts/AfrAuthLayout.vue';
 import AfrAuthCard from '@/App/Components/Card/AfrAuthCard.vue';
 import AfrInputLabel from '@/App/Components/Form/AfrInputLabel.vue';
@@ -12,6 +13,7 @@ import AfrInputErrorMessage from '@/App/Components/Form/AfrInputErrorMessage.vue
 import AfrNotification from '@/App/Components/Notification/AfrNotification.vue';
 
 const props = defineProps({
+  pageSeo: { type: Object, required: true },
   status: { type: String, },
 });
 
@@ -71,9 +73,9 @@ watch(
 
 <template>
   <afr-auth-layout>
-    <Head title="Забыли пароль" />
+    <SeoHead v-bind="pageSeo.head" />
 
-    <afr-auth-card title="Изменить пароль" class="w-[400px]">
+    <afr-auth-card :title="pageSeo.h1" class="w-[400px]">
       <div class="mb-4 text-sm text-gray-600">
         Забыли свой пароль? Сообщите нам свой адрес электронной почты,
         и мы вышлем вам по электронной почте ссылку для сброса пароля, которая позволит

@@ -1,5 +1,5 @@
 @php
-    $grammarTitle = data_get($grammarContent, 'title');
+    $grammarTitle = $seo['h1'] ?? data_get($grammarContent, 'title');
     $grammarDescription = data_get($grammarContent, 'description');
     $grammarBody = data_get($grammarContent, 'content');
 @endphp

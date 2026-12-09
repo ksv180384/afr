@@ -12,6 +12,7 @@ import DictionarySearch from '@/App/Components/Words/DictionarySearch.vue';
 import DailyPracticeIcon from '@/App/Components/Learning/DailyPracticeIcon.vue';
 
 const props = defineProps({
+  pageSeo: { type: Object, required: true },
   authUser: { type: Object, default: null },
   partOfSpeechList: { type: Array, required: true },
   dictionaryWords: { type: Array, required: true },
@@ -20,7 +21,6 @@ const props = defineProps({
   query: { type: Object, required: true },
 });
 
-const title = computed(() => props.lang === 'ru' ? 'Русско-французский словарь' : 'Французско-русский словарь');
 const formattedTotal = computed(() => {
   const total = props.pagination.total;
   const forms = { one: 'слово', few: 'слова', many: 'слов' };
@@ -51,7 +51,7 @@ function applyFilters(replace = false) {
   busy.value = true;
   let token;
   router.get(route('dictionary'), params, {
-    only: ['dictionaryWords', 'pagination', 'lang', 'query'],
+    only: ['dictionaryWords', 'pagination', 'lang', 'query', 'pageSeo'],
     preserveState: true,
     preserveScroll: true,
     replace,
@@ -93,13 +93,12 @@ onBeforeUnmount(() => {
 
 <template>
   <MiniLayout :auth-user="authUser">
-    <SeoHead :title="title" :description="title + ' с переводом, транскрипцией, произношением и примерами.'"
-      :no-index="Boolean(query.text || query.parts_of_speech || query.page || query.lang)" />
+    <SeoHead v-bind="pageSeo.head" />
 
     <main class="dictionary">
       <section class="search-panel" aria-labelledby="dictionary-title">
         <div class="dictionary-cover">
-          <h1 id="dictionary-title">{{ title }}</h1>
+          <h1 id="dictionary-title">{{ pageSeo.h1 }}</h1>
           <DictionarySearch :model-value="searchText" @update:model-value="editSearch" @submit="applyFilters()" />
         </div>
         <div class="dictionary-filters">

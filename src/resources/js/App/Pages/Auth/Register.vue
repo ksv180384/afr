@@ -1,9 +1,10 @@
 <script setup>
 import { ref, computed } from 'vue';
-import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
+import { Link, useForm, usePage } from '@inertiajs/vue3';
 import { useVuelidate } from '@vuelidate/core';
 import { required, email, sameAs, helpers } from '@vuelidate/validators';
 
+import SeoHead from '@/App/Components/Seo/SeoHead.vue';
 import AfrAuthLayout from '@/App/Layouts/AfrAuthLayout.vue';
 import AfrInputLabel from '@/App/Components/Form/AfrInputLabel.vue';
 import AfrLegalAgreements from '@/App/Components/Form/AfrLegalAgreements.vue';
@@ -78,14 +79,15 @@ const submit = async (e) => {
     }
   });
 }
+defineProps({ pageSeo: { type: Object, required: true } });
 </script>
 
 <template>
   <afr-auth-layout class="registration-page">
 
-    <Head title="Регистрация" />
+    <SeoHead v-bind="pageSeo.head" />
 
-    <afr-auth-card title="Регистрация" class="w-[400px] max-w-full">
+    <afr-auth-card :title="pageSeo.h1" class="w-[400px] max-w-full">
       <form @submit.prevent="submit">
         <div>
           <div class="">

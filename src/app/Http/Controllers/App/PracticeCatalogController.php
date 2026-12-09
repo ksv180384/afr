@@ -56,12 +56,24 @@ class PracticeCatalogController extends Controller
                 $data['seo']['canonicalUrl'] .= '?'.http_build_query($canonicalQueries);
             }
         }
-        $outline = app(\App\Services\Learning\LearningAccessService::class)->outline();
         $accessService = app(\App\Services\Learning\LearningAccessService::class);
+        $outline = $accessService->outline();
         $states = $accessService->states($outline, $request->user() ? $accessService->completed($request->user()) : [], $request->user() ? $accessService->profileLevel($request->user()) : 'PRE_A1');
         $data = $accessService->decorate($data, $states);
         if ($request->user() && $data['access']['locked']) {
             return redirect('/practice')->with('practice_access_notice', $data['access']['reason']);
+        }
+        $copy = config('public_page_copy')[$data['path']] ?? null;
+        $publicAccess = $data['access'];
+        if ($copy && $data['kind'] === 'level' && $request->user()) {
+            $guestLevels = $accessService->states($outline, [])['levels'];
+            $publicAccess = collect($guestLevels)->firstWhere('path', $data['path']);
+        }
+
+        if ($copy && $data['indexable'] && ! ($publicAccess['locked'] ?? true)) {
+            $data['heading'] = $copy['h1'];
+            $data['seo']['title'] = $copy['title'];
+            $data['seo']['description'] = $copy['description'];
         }
         $authUser = Helper::getUserData();
 

@@ -1,5 +1,5 @@
 @php
-    $lessonTitle = data_get($lessonContent, 'title');
+    $lessonTitle = $seo['h1'] ?? data_get($lessonContent, 'title');
     $lessonDescription = data_get($lessonContent, 'description');
     $lessonBody = data_get($lessonContent, 'content');
 @endphp

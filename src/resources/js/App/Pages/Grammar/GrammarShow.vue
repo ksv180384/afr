@@ -9,6 +9,7 @@ import AfrMenuFullPageItem from '@/App/Components/Menu/MenuFullPage/AfrMenuFullP
 import GrammarPractice from '@/App/Components/Grammar/GrammarPractice.vue';
 
 const props = defineProps({
+  pageSeo: { type: Object, required: true },
   authUser: { type: Object, default: null },
   menu: { type: Array, default: [] },
   grammarContent: { type: Object, default: {} },
@@ -20,37 +21,6 @@ const subMenu = computed(() => props.menu.map(item => ({
   href: route('grammar.show', { id: item.id }),
   is_active: route().current('grammar.show', { id: item.id })
 })));
-
-const titlePage = computed(() => `${props.grammarContent.title} - грамматика французского языка`);
-const currentUrl = computed(() => typeof window === 'undefined' ? 'https://apprendrefr.ru' : window.location.href);
-
-const jsonLd = computed(() => [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    '@id': `${currentUrl.value}#article`,
-    'headline': props.grammarContent.title,
-    'description': props.grammarContent.description,
-    'inLanguage': 'ru',
-    'mainEntityOfPage': currentUrl.value,
-    'url': currentUrl.value,
-    'isPartOf': {
-      '@type': 'WebSite',
-      'name': 'ApprendreFr',
-      'url': 'https://apprendrefr.ru',
-    },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    '@id': `${currentUrl.value}#breadcrumbs`,
-    'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Главная', 'item': 'https://apprendrefr.ru' },
-      { '@type': 'ListItem', 'position': 2, 'name': 'Грамматика', 'item': 'https://apprendrefr.ru/grammar' },
-      { '@type': 'ListItem', 'position': 3, 'name': props.grammarContent.title, 'item': currentUrl.value },
-    ],
-  },
-]);
 </script>
 
 <template>
@@ -58,11 +28,7 @@ const jsonLd = computed(() => [
     :auth-user="authUser"
     :sub-menu="subMenu"
   >
-    <seo-head
-      :title="titlePage"
-      :description="grammarContent.description"
-      :json-ld="jsonLd"
-    />
+    <SeoHead v-bind="pageSeo.head" />
 
     <main class="grammar-reader">
       <nav class="grammar-menu" aria-label="Темы грамматики">
@@ -82,7 +48,7 @@ const jsonLd = computed(() => [
       <article class="grammar-article">
         <header class="grammar-heading">
           <Link class="grammar-back" :href="route('grammar')">Грамматика</Link>
-          <h1>{{ grammarContent.title }}</h1>
+          <h1>{{ pageSeo.h1 }}</h1>
         </header>
         <div class="grammar-prose" v-html="grammarContent.content"></div>
         <grammar-practice

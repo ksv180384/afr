@@ -1,14 +1,11 @@
 <?php
 
-use App\Jobs\SendTelegramLogJob;
 use App\Models\Post\Post;
 use App\Models\Post\PostStatus;
 use App\Models\User\Rang;
 use App\Models\User\User;
-use Illuminate\Support\Facades\Bus;
 
 beforeEach(function () {
-    Bus::fake([SendTelegramLogJob::class]);
     $this->withoutVite();
     $this->author = User::factory()->create();
     $this->draft = PostStatus::firstOrCreate(['alias' => 'draft'], ['title' => 'Черновик']);

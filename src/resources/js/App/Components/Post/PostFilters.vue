@@ -10,6 +10,7 @@ const props = defineProps({
   tags: { type: Array, required: true },
   selected: { type: Array, required: true },
   routeName: { type: String, required: true },
+  heading: { type: String, default: 'Публикации' },
   feed: { type: Boolean, default: false },
 });
 const page = usePage();
@@ -42,7 +43,7 @@ function apply() {
 
 <template>
   <section v-if="feed || tags.length || selected.length" aria-label="Фильтрация постов" class="post-filters" :class="{ 'post-filters--feed': feed }">
-    <h1 v-if="feed" class="feed-heading">Публикации</h1>
+    <h1 v-if="feed" class="feed-heading">{{ heading }}</h1>
     <div v-if="tags.length || selected.length" class="filter-controls">
       <p v-if="selected.length" class="filter-summary" aria-live="polite">
         <span v-if="firstSelected" class="truncate" :title="firstSelected.title">{{ firstSelected.title }}</span>

@@ -288,7 +288,6 @@ it('never resurrects a protected old guest error when an unfinished imported run
 
 it('keeps the active guest lesson and imports prior progress when the learner registers', function () {
     \Illuminate\Support\Facades\Event::fake([\Illuminate\Auth\Events\Registered::class]);
-    \Illuminate\Support\Facades\Bus::fake([\App\Jobs\SendTelegramLogJob::class]);
     auth()->logout();
     $active = syncFixture($this, false, 2);
     $completed = syncFixture($this, true, 4);

@@ -44,11 +44,14 @@
     <!-- Scripts -->
     @routes
     @vite(['resources/js/app.js', "resources/js/App/Pages/{$page['component']}.vue"])
-    @inertiaHead
+    @unless (isset($page['props']['pageSeo']))
+        @inertiaHead
+    @endunless
 </head>
 <body class="font-sans antialiased">
 @inertia
 
+@if (empty($__inertiaSsrResponse) || ! isset($page['props']['pageSeo']))
 @if ($seo['pageType'] === 'Info/LegalDocument')
     <noscript>
         <article lang="ru" style="max-width:48rem;margin:auto;padding:1rem">
@@ -66,8 +69,8 @@
 @else
 <noscript>
     <div style="max-width:800px;margin:0 auto;padding:40px 20px;font-family:sans-serif">
-        <h1>ApprendreFr — Французский язык онлайн</h1>
-        <p>Изучайте французский язык: грамматика, уроки и словарь с переводом и транскрипцией.</p>
+        <h1>{{ $seo['h1'] ?? 'ApprendreFr — Французский язык онлайн' }}</h1>
+        <p>{{ $seo['description'] }}</p>
         <nav>
             <ul>
                 <li><a href="/">Главная</a></li>
@@ -79,6 +82,7 @@
     </div>
 </noscript>
 
+@endif
 @endif
 </body>
 </html>

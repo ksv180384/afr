@@ -3,17 +3,17 @@
 namespace App\Http\Controllers\App;
 
 use App\Helpers\Helper;
-use App\Models\Post\PostTag;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Post\SavePostRequest;
-use App\Http\Resources\App\Post\PostShowResource;
 use App\Http\Resources\App\PostComment\PostShowCommentResource;
+use App\Http\Resources\App\Post\PostShowResource;
+use App\Models\Post\PostTag;
+use App\Services\App\PostComment\PostCommentService;
 use App\Services\App\Post\PostService;
 use App\Services\App\Post\PostStatusService;
-use App\Services\App\PostComment\PostCommentService;
 use App\Services\App\ProverbService;
 use App\Services\App\WordService;
-use App\Jobs\SendTelegramLogJob;
+use App\Support\InertiaSeoMeta;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
@@ -52,9 +52,7 @@ class PostController extends Controller
      */
     public function store(SavePostRequest $request, PostService $postService): RedirectResponse
     {
-        $post = $postService->create($request->validated());
-
-        SendTelegramLogJob::dispatch('Добавлен новый пост: ' . route('post.show', ['id' => $post->id]))->afterResponse();
+        $postService->create($request->validated());
 
         return Redirect::route('user.posts');
     }
@@ -87,11 +85,7 @@ class PostController extends Controller
      */
     public function update(int $id, SavePostRequest $request, PostService $postService): RedirectResponse
     {
-        $post = $postService->update($id, $request->validated());
-
-        if ($post->wasChanged(['title', 'content', 'status_id'])) {
-            SendTelegramLogJob::dispatch('Обновлен пост: ' . route('post.show', ['id' => $post->id]))->afterResponse();
-        }
+        $postService->update($id, $request->validated());
 
         return Redirect::route('user.posts');
     }
@@ -118,11 +112,11 @@ class PostController extends Controller
         $comments = $postCommentService->getPostComments($post->id);
         $postService->markViewedPost($post->id);
 
-        return Inertia::render('Post/PostShow', [
+        return InertiaSeoMeta::render('Post/PostShow', [
             'authUser' => $authUser,
             'words' => $words,
             'proverb' => $proverb,
-            'post' => PostShowResource::make($post),
+            'post' => PostShowResource::make($post)->resolve(),
             'comments' => PostShowCommentResource::collection($comments),
         ]);
     }

@@ -6,6 +6,7 @@ import AfrPostItem from '@/App/Components/Post/AfrPostItem.vue';
 import SeoHead from '@/App/Components/Seo/SeoHead.vue';
 
 defineProps({
+  pageSeo: { type: Object, required: true },
   availableTags: { type: Array, required: true },
   selectedTags: { type: Array, required: true },
   authUser: { type: Object, default: null },
@@ -14,15 +15,6 @@ defineProps({
   posts: { type: Array, required: true },
   paginate: { type: Object, required: true },
 });
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  'name': 'ApprendreFr',
-  'url': 'https://apprendrefr.ru',
-  'description': 'Изучайте французский язык онлайн: грамматика, уроки, словарь с переводом, транскрипцией и примерами.',
-  'inLanguage': 'ru',
-};
 </script>
 
 <template>
@@ -31,14 +23,10 @@ const jsonLd = {
   :words="words"
   :proverb="proverb"
 >
-  <seo-head
-    title="Французский язык — изучение, переводы, транскрипция"
-    description="Изучайте французский язык онлайн: грамматика, уроки, словарь с переводом, транскрипцией и примерами."
-    :json-ld="jsonLd"
-  />
+  <SeoHead v-bind="pageSeo.head" />
 
   <main class="post-feed">
-    <post-filters feed :tags="availableTags" :selected="selectedTags" route-name="index" />
+    <post-filters feed :heading="pageSeo.h1" :tags="availableTags" :selected="selectedTags" route-name="index" />
     <afr-post-item v-for="post in posts" :key="post.id" :current-user-id="authUser?.id" :post="post" />
     <p v-if="!posts.length" class="feed-empty">
       {{ paginate.current_page > 1 ? 'На этой странице нет постов.' : selectedTags.length ? 'Постов с выбранными тегами пока нет.' : 'Публикаций пока нет.' }}

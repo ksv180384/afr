@@ -12,7 +12,6 @@ use App\Http\Resources\App\Post\PostShowResource;
 use App\Http\Resources\PaginateResource;
 use App\Services\App\Post\PostService;
 use App\Services\App\Post\PostStatusService;
-use App\Jobs\SendTelegramLogJob;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
@@ -70,11 +69,7 @@ class UserPostController extends Controller
      */
     public function update(int $id, SavePostRequest $request, PostService $postService): RedirectResponse
     {
-        $post = $postService->update($id, $request->validated());
-
-        if ($post->wasChanged(['title', 'content', 'status_id'])) {
-            SendTelegramLogJob::dispatch('Обновлен пост: ' . route('post.show', ['id' => $post->id]))->afterResponse();
-        }
+        $postService->update($id, $request->validated());
 
         return Redirect::route('user.posts', $this->listQuery());
     }

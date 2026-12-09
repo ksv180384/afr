@@ -5,7 +5,7 @@ namespace App\Http\Controllers\App;
 use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
 use App\Services\App\LessonService;
-use Inertia\Inertia;
+use App\Support\InertiaSeoMeta;
 
 class LessonsController extends Controller
 {
@@ -14,7 +14,7 @@ class LessonsController extends Controller
         $authUser = Helper::getUserData();
         $lessons = $lessonService->getTitlesList();
 
-        return Inertia::render('Lessons/Lessons', [
+        return InertiaSeoMeta::render('Lessons/Lessons', [
             'authUser' => $authUser,
             'menu' => $lessons,
         ]);
@@ -26,7 +26,7 @@ class LessonsController extends Controller
         $lessons = $lessonService->getTitlesList();
         $lesson = $lessonService->getById($id);
 
-        return Inertia::render('Lessons/LessonShow', [
+        return InertiaSeoMeta::render('Lessons/LessonShow', [
             'authUser' => $authUser,
             'menu' => $lessons,
             'lessonContent' => $lesson,

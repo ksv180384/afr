@@ -1,5 +1,5 @@
 @php
-    $postTitle = data_get($post, 'title');
+    $postTitle = $seo['h1'] ?? data_get($post, 'title');
     $postContent = data_get($post, 'content');
     $postAuthor = data_get($post, 'user.name');
     $postCreatedAt = data_get($post, 'created_at');

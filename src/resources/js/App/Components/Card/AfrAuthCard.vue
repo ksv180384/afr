@@ -30,7 +30,7 @@ const props = defineProps({
         </svg>
       </afr-button-circle-icon>
     </Link>
-    {{ title }}
+    <h1 v-if="title" class="px-14">{{ title }}</h1>
   </div>
   <div class="content">
     <slot></slot>

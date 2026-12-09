@@ -1,6 +1,5 @@
 <script setup>
 import PostTags from '@/App/Components/Post/PostTags.vue';
-import { computed } from 'vue';
 import { useForm } from '@inertiajs/vue3';
 
 import DefaultLayout from '@/App/Layouts/DefaultLayout.vue';
@@ -10,6 +9,7 @@ import AfrCommentItem from '@/App/Components/Comment/AfrCommentItem.vue';
 import AfrInputErrorMessage from '@/App/Components/Form/AfrInputErrorMessage.vue';
 
 const props = defineProps({
+  pageSeo: { type: Object, required: true },
   authUser: { type: Object, default: null },
   words: { type: Array, required: true },
   proverb: { type: Object, required: true },
@@ -22,53 +22,6 @@ const form = useForm({
   comment: '',
   post_id: props.post.id,
 });
-
-const postPlainText = computed(() => {
-  if (typeof document === 'undefined') {
-    return props.post.title;
-  }
-
-  const container = document.createElement('template');
-  container.innerHTML = props.post.content || '';
-
-  return (container.content.textContent || '').replace(/\s+/g, ' ').trim();
-});
-
-const seoDescription = computed(() => {
-  if (!postPlainText.value) {
-    return `${props.post.title} - статья автора ${props.post.user.name} на ApprendreFr о французском языке.`;
-  }
-
-  return postPlainText.value.length > 180
-    ? `${postPlainText.value.slice(0, 177)}...`
-    : postPlainText.value;
-});
-
-const currentUrl = computed(() => typeof window === 'undefined' ? 'https://apprendrefr.ru' : window.location.href);
-const jsonLd = computed(() => [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    '@id': `${currentUrl.value}#article`,
-    'headline': props.post.title,
-    'description': seoDescription.value,
-    'author': { '@type': 'Person', 'name': props.post.user.name },
-    'datePublished': props.post.created_at_iso || props.post.created_at,
-    'dateModified': props.post.updated_at_iso || props.post.updated_at,
-    'inLanguage': 'ru',
-    'mainEntityOfPage': currentUrl.value,
-    'url': currentUrl.value,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    '@id': `${currentUrl.value}#breadcrumbs`,
-    'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Главная', 'item': 'https://apprendrefr.ru' },
-      { '@type': 'ListItem', 'position': 2, 'name': props.post.title, 'item': currentUrl.value },
-    ],
-  },
-]);
 
 const submitComment = () => {
   form.post(route('post-comment.store'), {
@@ -84,11 +37,7 @@ const submitComment = () => {
     :words="words"
     :proverb="proverb"
   >
-    <seo-head
-      :title="post.title"
-      :description="seoDescription"
-      :json-ld="jsonLd"
-    />
+    <SeoHead v-bind="pageSeo.head" />
 
     <div class="flex flex-col gap-0.5 min-h-full bg-sky-50">
       <article class="post-item border-b border-sky-800 !rounded-b-none">
@@ -105,7 +54,7 @@ const submitComment = () => {
         </header>
 
         <h1>
-          {{ post.title }}
+          {{ pageSeo.h1 }}
         </h1>
 
         <post-tags :tags="post.tags" route-name="index" class="mb-3" />

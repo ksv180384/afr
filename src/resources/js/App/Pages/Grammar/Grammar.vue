@@ -5,25 +5,21 @@ import AfrMenuFullPage from '@/App/Components/Menu/MenuFullPage/AfrMenuFullPage.
 import AfrMenuFullPageItem from '@/App/Components/Menu/MenuFullPage/AfrMenuFullPageItem.vue';
 
 defineProps({
+  pageSeo: { type: Object, required: true },
   authUser: { type: Object, default: null },
   menu: { type: Array, default: [] },
 });
-
-const titlePage = `Грамматика Французского языка`;
 </script>
 
 <template>
   <mini-layout
     :auth-user="authUser"
   >
-    <seo-head
-      :title="titlePage"
-      description="Грамматика Французского языка - правила, объяснения, примеры"
-    />
+    <SeoHead v-bind="pageSeo.head" />
 
     <main class="grammar-index">
       <header class="grammar-cover">
-        <h1 id="grammar-title">{{ titlePage }}</h1>
+        <h1 id="grammar-title">{{ pageSeo.h1 }}</h1>
       </header>
 
       <nav aria-labelledby="grammar-title">

@@ -3,16 +3,19 @@ import { Link } from '@inertiajs/vue3';
 import MiniLayout from '@/App/Layouts/MiniLayout.vue';
 import SeoHead from '@/App/Components/Seo/SeoHead.vue';
 
-defineProps({ authUser: { type: Object, default: null } });
+defineProps({
+  pageSeo: { type: Object, required: true },
+  authUser: { type: Object, default: null },
+});
 </script>
 
 <template>
   <mini-layout :auth-user="authUser">
-    <seo-head title="Игры для изучения французского" description="Тренируйте французские слова в коротких обучающих играх." />
+    <SeoHead v-bind="pageSeo.head" />
     <section class="games-page">
       <div>
         <p class="eyebrow">Учиться играя</p>
-        <h1>Игры</h1>
+        <h1>{{ pageSeo.h1 }}</h1>
         <p class="intro">Короткие тренировки, которые помогают быстрее запоминать французские слова.</p>
       </div>
       <article class="game-card">

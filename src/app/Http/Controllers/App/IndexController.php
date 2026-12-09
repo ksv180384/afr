@@ -3,14 +3,14 @@
 namespace App\Http\Controllers\App;
 
 use App\Helpers\Helper;
-use App\Models\Post\PostTag;
-use App\Http\Requests\Post\PostListRequest;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Post\PostListRequest;
 use App\Http\Resources\App\Post\PostResource;
+use App\Models\Post\PostTag;
 use App\Services\App\Post\PostService;
 use App\Services\App\ProverbService;
 use App\Services\App\WordService;
-use Inertia\Inertia;
+use App\Support\InertiaSeoMeta;
 
 class IndexController extends Controller
 {
@@ -27,7 +27,7 @@ class IndexController extends Controller
         $proverb = $proverbService->proverbRandomOne();
         $authUser = Helper::getUserData();
 
-        return Inertia::render('Index/Index', [
+        return InertiaSeoMeta::render('Index/Index', [
             'words' => $words,
             'proverb' => $proverb,
             'authUser' => $authUser,

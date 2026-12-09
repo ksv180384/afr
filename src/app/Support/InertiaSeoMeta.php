@@ -3,16 +3,40 @@
 namespace App\Support;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class InertiaSeoMeta
 {
+    private const BRAND = 'ApprendreFr';
+
+    public static function render(string $component, array $props = []): Response
+    {
+        $meta = self::make(['component' => $component, 'props' => $props]);
+
+        return Inertia::render($component, [
+            ...$props,
+            'pageSeo' => [
+                'h1' => $meta['h1'],
+                'head' => [
+                    'title' => Str::beforeLast($meta['title'], ' | '.self::BRAND),
+                    'description' => $meta['description'],
+                    'canonicalUrl' => $meta['canonicalUrl'],
+                    'noIndex' => $meta['noIndex'],
+                    'jsonLd' => $meta['jsonLd'],
+                ],
+            ],
+        ]);
+    }
+
     public static function make(array $page, ?Request $request = null): array
     {
         $request ??= request();
 
-        $appName = config('app.name', 'ApprendreFr');
         $component = $page['component'] ?? null;
-        $canonicalUrl = url()->current();
+        $canonicalUrl = $request->url();
+        $appName = config('app.name', self::BRAND);
 
         $meta = [
             'title' => $appName,
@@ -22,9 +46,35 @@ class InertiaSeoMeta
             'noIndex' => $request->is('daily', 'daily/*', 'profile', 'profile/*', 'admin', 'admin/*', 'search', 'song/search*', 'word/search'),
             'jsonLd' => null,
             'pageType' => $component,
+            'h1' => null,
         ];
 
-        return match ($component) {
+        if ($pageSeo = data_get($page, 'props.pageSeo')) {
+            return [
+                ...$meta,
+                ...$pageSeo['head'],
+                'title' => $pageSeo['head']['title'].' | '.self::BRAND,
+                'h1' => $pageSeo['h1'],
+            ];
+        }
+
+        $props = $page['props'] ?? [];
+        $copy = config('public_page_copy')['/'.ltrim($request->path(), '/')] ?? null;
+        $content = match ($component) {
+            'Grammar/GrammarShow' => $props['grammarContent'] ?? null,
+            'Lessons/LessonShow' => $props['lessonContent'] ?? null,
+            'Post/PostShow' => $props['post'] ?? null,
+            default => null,
+        };
+        if (isset($copy['source_title']) && $copy['source_title'] !== trim((string) data_get($content, 'title'))) {
+            $copy = null;
+        }
+
+        if ($copy || $content || $component === 'Dictionary/Dictionary') {
+            $appName = self::BRAND;
+        }
+
+        $meta = match ($component) {
             'Info/LegalDocument' => [
                 ...$meta,
                 'title' => $page['props']['title'].' — apprendrefr.ru',
@@ -32,14 +82,32 @@ class InertiaSeoMeta
                 'noIndex' => true,
             ],
             'Grammar/Grammar' => self::grammarIndex($meta, $appName),
-            'Grammar/GrammarShow' => self::grammarShow($meta, $appName, data_get($page, 'props.grammarContent'), $canonicalUrl),
+            'Grammar/GrammarShow' => self::grammarShow($meta, $appName, data_get($page, 'props.grammarContent'), $canonicalUrl, $copy),
             'Lessons/Lessons' => self::lessonsIndex($meta, $appName),
-            'Lessons/LessonShow' => self::lessonShow($meta, $appName, data_get($page, 'props.lessonContent'), $canonicalUrl),
-            'Dictionary/Dictionary' => self::dictionaryIndex($meta, $appName, $request),
+            'Lessons/LessonShow' => self::lessonShow($meta, $appName, data_get($page, 'props.lessonContent'), $canonicalUrl, $copy),
+            'Dictionary/Dictionary' => self::dictionaryIndex($meta, $appName, $request, $props['lang'] ?? null),
             'Dictionary/DictionaryShow' => self::dictionaryShow($meta, $appName, data_get($page, 'props.word')),
-            'Post/PostShow' => self::postShow($meta, $appName, data_get($page, 'props.post'), $canonicalUrl),
+            'Post/PostShow' => self::postShow($meta, $appName, data_get($page, 'props.post'), $canonicalUrl, $copy),
             default => $meta,
         };
+
+        if ($copy && ! $meta['noIndex']) {
+            $meta['title'] = $copy['title'].' | '.self::BRAND;
+            $meta['description'] = $copy['description'];
+            $meta['h1'] = $copy['h1'];
+            if ($component === 'Index/Index') {
+                $meta['jsonLd'] = [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'WebSite',
+                    'name' => self::BRAND,
+                    'url' => $canonicalUrl,
+                    'description' => $copy['description'],
+                    'inLanguage' => 'ru',
+                ];
+            }
+        }
+
+        return $meta;
     }
 
     private static function grammarIndex(array $meta, string $appName): array
@@ -51,21 +119,22 @@ class InertiaSeoMeta
         ];
     }
 
-    private static function grammarShow(array $meta, string $appName, mixed $content, string $canonicalUrl): array
+    private static function grammarShow(array $meta, string $appName, mixed $content, string $canonicalUrl, ?array $copy): array
     {
-        $title = data_get($content, 'title');
+        $title = $copy['h1'] ?? data_get($content, 'title');
 
         if (! $title) {
             return $meta;
         }
 
-        $description = data_get($content, 'description') ?: 'Грамматика французского языка: '.$title.'. Правила, объяснения и примеры.';
+        $description = ($copy['description'] ?? data_get($content, 'description')) ?: 'Грамматика французского языка: '.$title.'. Правила, объяснения и примеры.';
         $articleEntityId = $canonicalUrl.'#article';
         $breadcrumbsEntityId = $canonicalUrl.'#breadcrumbs';
 
         return [
             ...$meta,
             'title' => $title.' - грамматика французского языка | '.$appName,
+            'h1' => $title,
             'description' => $description,
             'jsonLd' => [
                 [
@@ -121,21 +190,22 @@ class InertiaSeoMeta
         ];
     }
 
-    private static function lessonShow(array $meta, string $appName, mixed $content, string $canonicalUrl): array
+    private static function lessonShow(array $meta, string $appName, mixed $content, string $canonicalUrl, ?array $copy): array
     {
-        $title = data_get($content, 'title');
+        $title = $copy['h1'] ?? data_get($content, 'title');
 
         if (! $title) {
             return $meta;
         }
 
-        $description = data_get($content, 'description') ?: 'Урок французского языка: '.$title.'. Слова, примеры и упражнения для начинающих.';
+        $description = ($copy['description'] ?? data_get($content, 'description')) ?: 'Урок французского языка: '.$title.'. Слова, примеры и упражнения для начинающих.';
         $learningEntityId = $canonicalUrl.'#learning-resource';
         $breadcrumbsEntityId = $canonicalUrl.'#breadcrumbs';
 
         return [
             ...$meta,
             'title' => $title.' - урок французского языка | '.$appName,
+            'h1' => $title,
             'description' => $description,
             'jsonLd' => [
                 [
@@ -184,17 +254,18 @@ class InertiaSeoMeta
         ];
     }
 
-    private static function dictionaryIndex(array $meta, string $appName, Request $request): array
+    private static function dictionaryIndex(array $meta, string $appName, Request $request, ?string $lang): array
     {
-        $dictionaryTitle = $request->query('lang') === 'ru'
+        $dictionaryTitle = ($lang ?? $request->query('lang')) === 'ru'
             ? 'Русско-французский словарь'
             : 'Французско-русский словарь';
 
         return [
             ...$meta,
+            'h1' => $dictionaryTitle,
             'title' => $dictionaryTitle.' | '.$appName,
             'description' => $dictionaryTitle.': перевод, транскрипция, произношение и примеры употребления слов.',
-            'noIndex' => $request->hasAny(['parts_of_speech', 'page', 'lang']),
+            'noIndex' => $request->hasAny(['parts_of_speech', 'page', 'lang', 'text']),
         ];
     }
 
@@ -222,22 +293,23 @@ class InertiaSeoMeta
         ];
     }
 
-    private static function postShow(array $meta, string $appName, mixed $post, string $canonicalUrl): array
+    private static function postShow(array $meta, string $appName, mixed $post, string $canonicalUrl, ?array $copy): array
     {
-        $title = data_get($post, 'title');
+        $title = $copy['h1'] ?? data_get($post, 'title');
         $author = data_get($post, 'user.name');
 
         if (! $title) {
             return $meta;
         }
 
-        $description = self::makePostDescription($post, $title, $author);
+        $description = $copy['description'] ?? self::makePostDescription($post, $title, $author);
         $articleEntityId = $canonicalUrl.'#article';
         $breadcrumbsEntityId = $canonicalUrl.'#breadcrumbs';
 
         return [
             ...$meta,
             'title' => $title.' | '.$appName,
+            'h1' => $title,
             'description' => $description,
             'jsonLd' => [
                 [

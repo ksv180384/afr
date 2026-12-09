@@ -10,6 +10,7 @@ import AfrTestRuToFr from '@/App/Pages/Lessons/Components/AfrTestRuToFr.vue';
 import AfrTestFrToRu from '@/App/Pages/Lessons/Components/AfrTestFrToRu.vue';
 
 const props = defineProps({
+  pageSeo: { type: Object, required: true },
   authUser: { type: Object, default: null },
   menu: { type: Array, default: [] },
   lessonContent: { type: Object, default: {} },
@@ -22,39 +23,6 @@ const subMenu = computed(() => props.menu.map(item => ({
   href: route('lesson.show', { id: item.id }),
   is_active: route().current('lesson.show', { id: item.id })
 })));
-
-const titlePage = computed(() => `${props.lessonContent.title} - урок французского языка`);
-const currentUrl = computed(() => typeof window === 'undefined' ? 'https://apprendrefr.ru' : window.location.href);
-
-const jsonLd = computed(() => [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'LearningResource',
-    '@id': `${currentUrl.value}#learning-resource`,
-    'name': props.lessonContent.title,
-    'description': props.lessonContent.description,
-    'educationalLevel': 'beginner',
-    'learningResourceType': 'lesson',
-    'inLanguage': 'ru',
-    'mainEntityOfPage': currentUrl.value,
-    'url': currentUrl.value,
-    'isPartOf': {
-      '@type': 'WebSite',
-      'name': 'ApprendreFr',
-      'url': 'https://apprendrefr.ru',
-    },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    '@id': `${currentUrl.value}#breadcrumbs`,
-    'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Главная', 'item': 'https://apprendrefr.ru' },
-      { '@type': 'ListItem', 'position': 2, 'name': 'Уроки', 'item': 'https://apprendrefr.ru/lessons' },
-      { '@type': 'ListItem', 'position': 3, 'name': props.lessonContent.title, 'item': currentUrl.value },
-    ],
-  },
-]);
 
 onMounted(() => {
   const contentHtmlContainer = document.createElement('div');
@@ -89,11 +57,7 @@ onMounted(() => {
     :auth-user="authUser"
     :sub-menu="subMenu"
   >
-    <seo-head
-      :title="titlePage"
-      :description="lessonContent.description"
-      :json-ld="jsonLd"
-    />
+    <SeoHead v-bind="pageSeo.head" />
 
     <div class="lesson-container">
       <div class="lesson-menu">
@@ -109,7 +73,7 @@ onMounted(() => {
         </afr-menu-left>
       </div>
       <div class="lesson-content">
-        <h1 class="text-center font-bold text-2xl py-4">{{ lessonContent.title }}</h1>
+        <h1 class="text-center font-bold text-2xl py-4">{{ pageSeo.h1 }}</h1>
 
         <div v-if="words.length" class="lesson-words-list">
           <ul>

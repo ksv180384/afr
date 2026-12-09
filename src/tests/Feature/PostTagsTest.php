@@ -1,18 +1,17 @@
 <?php
 
-use App\Jobs\SendTelegramLogJob;
 use App\Models\Post\Post;
 use App\Models\Post\PostStatus;
 use App\Models\Post\PostTag;
 use App\Models\Proverb;
 use App\Models\User\Rang;
 use App\Models\User\User;
-use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Inertia\Testing\AssertableInertia as Assert;
 
 beforeEach(function () {
-    Bus::fake([SendTelegramLogJob::class]);
+    Http::fake();
     $this->withoutVite();
     $this->writer = User::factory()->create();
     $this->grammar = PostTag::create(['title' => 'Грамматика']);
@@ -33,9 +32,10 @@ test('an author assigns catalog tags at creation and invalid selections are reje
     $this->post(route('post.store'), [...$this->fields, 'tag_ids' => [$this->grammar->id, $this->reading->id]])
         ->assertRedirect(route('user.posts'));
     expect(Post::sole()->tags->modelKeys())->toEqualCanonicalizing([$this->grammar->id, $this->reading->id]);
+    Http::assertNothingSent();
 });
 
-test('changing or clearing only tags preserves legacy content, preview, timestamp and notifications', function (string $route) {
+test('changing or clearing only tags preserves legacy content, preview and timestamp', function (string $route) {
     $post = Post::create([
         ...$this->fields, 'user_id' => $this->writer->id,
         'content' => '<p data-legacy="true">Bonjour à tous !</p>', 'preview' => 'Старое превью',
@@ -48,13 +48,12 @@ test('changing or clearing only tags preserves legacy content, preview, timestam
         ->and($post->tags->modelKeys())->toBe([$this->grammar->id]);
     $this->post(route($route, $post), ['tag_ids' => []])->assertRedirect();
     expect($post->refresh()->getRawOriginal())->toBe($original)->and($post->tags)->toBeEmpty();
-    Bus::assertNotDispatchedAfterResponse(SendTelegramLogJob::class);
 
     $post->tags()->attach($this->reading);
     $this->post(route($route, $post), [...$this->fields, 'title' => 'Bonsoir'])->assertRedirect();
     expect($post->refresh()->getRawOriginal('updated_at'))->not->toBe($original['updated_at'])
         ->and($post->tags->modelKeys())->toBe([$this->reading->id]);
-    Bus::assertDispatchedAfterResponse(SendTelegramLogJob::class);
+    Http::assertNothingSent();
 })->with(['post.update', 'user.post.update']);
 
 test('tag filters combine with visibility, ownership and status and survive pagination', function () {
@@ -131,7 +130,7 @@ test('an admin can remove a shared tag without updating posts or removing their 
         ->and($second->refresh()->getRawOriginal())->toBe($secondBefore)
         ->and($first->tags->modelKeys())->toBe([$this->reading->id])
         ->and($second->tags)->toBeEmpty();
-    Bus::assertNotDispatchedAfterResponse(SendTelegramLogJob::class);
+    Http::assertNothingSent();
 
     $this->actingAs($this->writer)->postJson(route('post.update', $first), ['tag_ids' => [$this->grammar->id]])
         ->assertUnprocessable()->assertJsonValidationErrors('tag_ids.0');

@@ -1,13 +1,14 @@
 <script setup>
 import { ref } from 'vue';
-import { Head } from '@inertiajs/vue3';
 
+import SeoHead from '@/App/Components/Seo/SeoHead.vue';
 import AfrAuthLayout from '@/App/Layouts/AfrAuthLayout.vue';
 import AfrAuthCard from '@/App/Components/Card/AfrAuthCard.vue';
 import AfrLoginForm from '@/App/Components/Form/AfrLoginForm.vue';
 import AfrNotification from '@/App/Components/Notification/AfrNotification.vue';
 
 const props = defineProps({
+  pageSeo: { type: Object, required: true },
   canResetPassword: Boolean,
   status: String,
   accountNotice: String,
@@ -19,9 +20,9 @@ const isShowNotification = ref(!!props.status);
 
 <template>
   <afr-auth-layout>
-    <Head title="Авторизация" />
+    <SeoHead v-bind="pageSeo.head" />
 
-    <afr-auth-card title="Авторизация" class="w-[400px] max-w-full">
+    <afr-auth-card :title="pageSeo.h1" class="w-[400px] max-w-full">
       <p v-if="accountNotice" role="alert" class="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">{{ accountNotice }}</p>
       <afr-notification
         v-model="isShowNotification"
