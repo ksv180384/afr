@@ -1,27 +1,28 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
 
-const props = defineProps({
-  words:  { type: Array, required: true },
-});
+defineProps({ words: Array });
 </script>
 
 <template>
-  <div class="flex-1 flex flex-col px-2">
-    <template v-for="word in words" :key="word.id">
-      <div class="flex flex-col px-2 py-3 gap-2 border-b border-gray-300 hover:bg-blue-100">
-        <div class="flex w-full">
-          <span class="font-bold flex-1 text-center">{{ word.word }}</span>
-          <span class="text-orange-600 flex-1 text-center">{{ word.transcription }}</span>
-          <span class="text-green-600 flex-1 text-center">{{ word.translation }}</span>
-        </div>
-        <div v-html="word.example"></div>
-      </div>
-    </template>
-  </div>
+  <section class="section-card" aria-labelledby="matches-heading">
+    <div class="section-toolbar"><h2 id="matches-heading">Похожие записи</h2></div>
+    <ul>
+      <li v-for="word in words" :key="word.id">
+        <Link :href="route('admin.dictionary.edit', word.id)" lang="fr">{{ word.word }}</Link>
+        <span class="muted">{{ word.transcription }}</span>
+        <span>{{ word.translation }}</span>
+        <details v-if="word.example"><summary>Примеры употребления</summary><div v-html="word.example" /></details>
+      </li>
+    </ul>
+  </section>
 </template>
 
 <style scoped>
-
+li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; padding: .6rem 0; border-top: 1px solid var(--practice-border); }
+a { color: var(--practice-blue-hover); font-weight: 650; }
+a:hover { text-decoration: underline; }
+details { flex-basis: 100%; font-size: .85rem; }
+summary { color: var(--practice-muted); cursor: pointer; }
 </style>
 

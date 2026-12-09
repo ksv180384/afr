@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Http;
 
 final class LocalPronunciationWorker
 {
+    public const MODEL_RULE = 'sometimes|required|string|in:qwen3-tts,drama-3';
+
     public static function request(string $method, string $endpoint, array $data): array
     {
         abort_unless(app()->environment('local'), 404);

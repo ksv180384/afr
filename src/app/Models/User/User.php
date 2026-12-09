@@ -10,8 +10,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\ValidationException;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -19,6 +20,9 @@ class User extends Authenticatable implements MustVerifyEmail
     use Notifiable;
 
     const NO_AVATAR = '/img/none_avatar.png';
+    public const BANNED_MESSAGE = 'Ваш аккаунт заблокирован.';
+    public const LEGACY_BANNED_RANK = 'zabanen';
+    public const SESSION_VERSION_KEY = 'auth.account_version';
 
     protected $fillable = [
         'name',
@@ -39,12 +43,15 @@ class User extends Authenticatable implements MustVerifyEmail
     ];
 
     protected $hidden = [
-        'password', 'remember_token', 'birthday', 'residence', 'word_exercise_dictionary',
+        'password', 'remember_token', 'birthday', 'residence', 'word_exercise_dictionary', 'session_version',
+        'practice_retention_since', 'practice_reset_version',
     ];
 
 
     protected $casts = [
         'email_verified_at' => 'datetime:d.m.Y H:i:s',
+        'banned_at' => 'datetime',
+        'session_version' => 'integer',
     ];
 
     protected $appends = [
@@ -72,25 +79,19 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasOne(UserConfig::class, 'user_id', 'id');
     }
 
-    public function getIsAdminAttribute(){
-        if(empty($this->rang)){
-            throw ValidationException::withMessages(['message' => 'Невозможно определить права пользователя.']);
-        }
-        return $this->rang?->alias == 'administrator';
+    public function getIsAdminAttribute(): bool
+    {
+        return ! $this->is_ban && $this->rang?->alias === 'administrator';
     }
 
-    public function getIsModeratorAttribute(){
-        if(empty($this->rang)){
-            throw ValidationException::withMessages(['message' => 'Невозможно определить права пользователя.']);
-        }
-        return $this->rang->alias == 'moderator';
+    public function getIsModeratorAttribute(): bool
+    {
+        return ! $this->is_ban && $this->rang?->alias === 'moderator';
     }
 
-    public function getIsBanAttribute(){
-        if(empty($this->rang)){
-            throw ValidationException::withMessages(['message' => 'Невозможно определить права пользователя.']);
-        }
-        return $this->rang->alias == 'zabanen';
+    public function getIsBanAttribute(): bool
+    {
+        return $this->banned_at !== null || $this->rang?->alias === self::LEGACY_BANNED_RANK;
     }
 
     public function getAvatarLinkAttribute(): string
@@ -101,6 +102,25 @@ class User extends Authenticatable implements MustVerifyEmail
 
         $fileName = basename($this->avatar);
         return Storage::url($this->getAvatarDir() . $fileName);
+    }
+
+    public function recordSiteVisit(): void
+    {
+        // Administrators must still be able to sign in and open the migration page during deployment.
+        if (! array_key_exists('practice_retention_since', $this->getAttributes()) && ! Schema::hasColumn('users', 'practice_retention_since')) {
+            return;
+        }
+
+        $now = now('UTC')->toDateTimeString();
+        if ($this->practice_retention_since >= $now) {
+            return;
+        }
+
+        DB::table('users')->where('id', $this->id)
+            ->where(fn ($query) => $query->whereNull('practice_retention_since')->orWhere('practice_retention_since', '<', $now))
+            ->update(['practice_retention_since' => $now]);
+        $this->practice_retention_since = $now;
+        $this->syncOriginalAttribute('practice_retention_since');
     }
 
     /**

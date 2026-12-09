@@ -6,6 +6,8 @@ use App\Models\User\Rang;
 use App\Models\User\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class UserService
 {
@@ -46,22 +48,25 @@ class UserService
                 'users.email_verified_at',
                 'users.created_at',
                 'users.rang_id',
+                'users.banned_at',
                 'users.avatar',
             ])
             ->with(['rang'])
             ->leftJoin('rangs', 'rangs.id', '=', 'users.rang_id')
-            ->when($search, function ($query) use ($search) {
-                $query->where(function ($query) use ($search) {
-                    $query
-                        ->where('users.name', 'like', "%{$search}%")
-                        ->orWhere('users.email', 'like', "%{$search}%");
-                });
+            ->when($search !== null && $search !== '', function ($query) use ($search) {
+                $pattern = '%'.strtr($search, ['!' => '!!', '%' => '!%', '_' => '!_']).'%';
+                $query->whereRaw("(users.name LIKE ? ESCAPE '!' OR users.email LIKE ? ESCAPE '!')", [$pattern, $pattern]);
             })
+            ->when(($filters['status'] ?? '') === 'blocked', fn ($query) => $query->where(fn ($q) =>
+                $q->whereNotNull('users.banned_at')->orWhere('rangs.alias', User::LEGACY_BANNED_RANK)))
+            ->when(($filters['status'] ?? '') === 'active', fn ($query) => $query->whereNull('users.banned_at')
+                ->where(fn ($q) => $q->whereNull('rangs.alias')->orWhere('rangs.alias', '!=', User::LEGACY_BANNED_RANK)))
             ->when($sort === 'rang', function ($query) use ($direction) {
                 $query->orderBy('rangs.title', $direction);
             }, function ($query) use ($sort, $direction) {
                 $query->orderBy("users.{$sort}", $direction);
             })
+            ->orderBy('users.id', $direction)
             ->paginate($paginate);
 
         return $users;
@@ -91,18 +96,21 @@ class UserService
 
     public function ban(int $userId, bool $ban): User
     {
-        if ($ban){
-            $rang = Rang::query()->where('alias', 'zabanen')->first();
-        }
-        else{
-            $rang = Rang::query()->where('alias', 'polzovatel')->first();
-        }
+        return DB::transaction(function () use ($userId, $ban) {
+            $user = User::with('rang')->lockForUpdate()->findOrFail($userId);
+            if ($user->is_ban !== $ban) {
+                if (! $ban && $user->rang?->alias === User::LEGACY_BANNED_RANK) {
+                    // Older bans overwrote the original rank.
+                    $user->rang()->associate(Rang::where('alias', 'polzovatel')->firstOrFail());
+                }
+                $user->banned_at = $ban ? now() : null;
+                $user->session_version++;
+                $user->setRememberToken(Str::random(60));
+                $user->save();
+            }
 
-        $user = User::query()->findOrFail($userId);
-        $user->rang_id = $rang->id;
-        $user->save();
-
-        return $user;
+            return $this->getUser($userId);
+        });
     }
 
     public function toggleEmailVerification(int $userId, bool $verified): User

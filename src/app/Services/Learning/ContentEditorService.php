@@ -18,7 +18,16 @@ final class ContentEditorService
     public function versions(array $filters): LengthAwarePaginator
     {
         $query = LearningSession::query()->whereNotNull('payload')->with('unit:id,external_id')
-            ->select('id', 'external_id', 'level', 'unit_id', 'status', 'archived_at', 'created_at', 'content_title', 'task_count');
+            ->select('id', 'external_id', 'level', 'unit_id', 'status', 'archived_at', 'created_at', 'content_title', 'task_count')
+            ->withDialoguePresence();
+        $dialogue = $filters['dialogue'] ?? null;
+        if (in_array($dialogue, ['missing_text', 'missing_both'], true)) {
+            $query->whereRaw("coalesce(dialogue_draft_text, '') = ''")
+                ->whereDoesntHave('dialogue', fn ($q) => $q->where('text', '<>', ''));
+        }
+        if (in_array($dialogue, ['missing_audio', 'missing_both'], true)) {
+            $query->whereDoesntHave('dialogue', fn ($q) => $q->available());
+        }
         foreach (['status'] as $field) {
             if (! empty($filters[$field])) {
                 $query->where($field, $filters[$field]);
@@ -49,13 +58,15 @@ final class ContentEditorService
     {
         return ['id' => $version->id, 'session_id' => $version->id, 'external_id' => $version->external_id, 'title' => $version->content_title ?? $version->payload['title'],
             'level' => $version->getRawOriginal('level'), 'unit' => $version->unit->external_id,
+            'has_dialogue_text' => $version->has_dialogue_draft || $version->has_recorded_text,
+            'has_dialogue_audio' => (bool) $version->dialogue_ready,
             'version' => 1, 'status' => $version->status->value, 'steps' => (int) ($version->task_count ?? count($version->payload['tasks'] ?? [])),
             'created_at' => $version->created_at->toIso8601String(), 'active' => $version->status->value === 'published' && $version->archived_at === null];
     }
 
     public function detail(User $actor, int $id, SessionPackageValidator $validator, SessionExportService $export): array
     {
-        $version = LearningSession::query()->with('unit')->findOrFail($id);
+        $version = LearningSession::select('learning_sessions.*')->withDialoguePresence()->with('unit')->findOrFail($id);
         $package = $export->version($actor, $id);
         $report = $validator->validate(CanonicalJson::encode($package))->toArray();
         $unit = $package['units'][0];
@@ -68,6 +79,7 @@ final class ContentEditorService
         return ['version' => [...$this->versionRow($version), 'payload' => $version->payload, 'editor_notes' => $version->editor_notes,
             'import_batch_id' => $version->import_batch_id, 'review_checks' => $version->review_checks, 'checksum' => $version->checksum],
             'dialogue' => $version->dialogue?->forEditor(),
+            'dialogueDraftText' => $version->dialogue_draft_text,
             'validation' => $report,
             'audioUrls' => $audioUrls, 'publicMeta' => ['canonical' => url($path), 'path' => $path, 'session_slug' => $version->slug, 'unit_id' => $version->unit_id, 'unit_slug' => $version->unit->slug, 'missing' => $missing,
                 'breadcrumbs' => ['Практика', $version->getRawOriginal('level'), $unit['title'], $version->payload['title']]]];

@@ -41,8 +41,8 @@ function apply() {
 </script>
 
 <template>
-  <section v-if="feed || tags.length || selected.length" aria-label="Фильтрация постов" class="post-filters">
-    <h1 v-if="feed" class="feed-heading">Посты</h1>
+  <section v-if="feed || tags.length || selected.length" aria-label="Фильтрация постов" class="post-filters" :class="{ 'post-filters--feed': feed }">
+    <h1 v-if="feed" class="feed-heading">Публикации</h1>
     <div v-if="tags.length || selected.length" class="filter-controls">
       <p v-if="selected.length" class="filter-summary" aria-live="polite">
         <span v-if="firstSelected" class="truncate" :title="firstSelected.title">{{ firstSelected.title }}</span>
@@ -71,13 +71,16 @@ function apply() {
 
 <style scoped>
 .post-filters { @apply flex min-w-0 items-center gap-3 rounded border-b border-sky-200 bg-sky-50 px-3 py-1.5 sm:px-4; }
-.feed-heading { @apply shrink-0 text-lg font-bold leading-tight text-sky-950; }
+.post-filters--feed { @apply flex-wrap gap-y-1 rounded-sm border border-sky-100 bg-blue-100 px-3 sm:px-5; }
+.feed-heading { @apply text-xl font-bold leading-tight text-sky-950 sm:text-2xl; }
 .filter-controls { @apply ml-auto flex min-w-0 items-center justify-end gap-2 sm:gap-3; }
 .filter-summary { @apply flex min-w-0 max-w-[22rem] items-center gap-1 text-xs font-medium text-slate-600; }
 .filter-controls .filter-trigger {
   @apply min-h-9 shrink-0 gap-1.5 rounded-lg border-sky-200 bg-white px-3 text-sm font-semibold text-sky-800 hover:border-sky-400 hover:bg-sky-50;
 }
 .filter-controls .filter-trigger.active { @apply border-sky-600 bg-sky-100 text-sky-950; }
+.post-filters--feed .filter-trigger { @apply rounded; }
+.post-filters--feed .filter-trigger:not(.active) { @apply border-blue-200 bg-blue-50 hover:border-sky-400 hover:bg-white; }
 .filter-trigger :deep(svg) { @apply m-0 h-4 w-4; }
 .filter-actions { @apply flex items-center justify-between gap-3; }
 .filter-actions .apply-filters { @apply min-h-11 rounded-lg border-sky-800 bg-sky-800 px-4 font-semibold text-white hover:bg-sky-900; }

@@ -90,41 +90,40 @@ const showDiff = async (row) => {
 };
 </script>
 <template>
-  <shell :auth-user="authUser" title="Уровни, темы и программы" compact-heading>
+  <shell :auth-user="authUser" title="Уровни, темы и программы" heading="Уровни, темы и программы">
+    <template #summary>
+      <div class="section-stat"><span>Уровней в списке</span><strong>{{ filteredLevels.length }}</strong></div>
+      <div class="section-stat"><span>Тем в списке</span><strong>{{ filteredTopics.length }}</strong></div>
+    </template>
+    <div class="section-card">
     <el-form class="filters catalog-filter">
       <el-form-item label="Уровень"><el-select :model-value="filters.level || ''" clearable placeholder="Все уровни" @change="value => router.get('/admin/daily-practice/catalog', value ? { level: value } : {}, { preserveState: true, preserveScroll: true })"><el-option v-for="level in levels" :key="level.code" :value="level.code" :label="level.code + ' · ' + level.title" /></el-select></el-form-item>
     </el-form>
     <issues :report="failure" />
     <input ref="backgroundInput" type="file" accept="image/jpeg,image/png,image/webp" hidden @change="uploadBackground" />
-    <el-tabs v-model="tab">
+    <el-tabs v-model="tab" class="section-tabs">
       <el-tab-pane lazy label="Уровни" name="levels">
-        <el-table :data="filteredLevels" row-key="id" border stripe>
-          <el-table-column prop="code" label="Уровень" width="100" />
-          <el-table-column prop="title" label="Название" min-width="200" />
-          <el-table-column prop="summary" label="Описание" min-width="300" />
-          <el-table-column label="Статус" width="180">
-            <template #default="{ row }">
-              <el-tag :type="publicationStatus(row).type">{{ publicationStatus(row).label }}</el-tag>
-            </template>
-          </el-table-column>
-          <el-table-column fixed="right" width="58" align="center">
-            <template #default="{ row }">
+        <div v-if="filteredLevels.length" class="level-grid">
+          <article v-for="row in filteredLevels" :key="row.id" class="level-card">
+            <div class="level-heading">
+              <strong class="level-code">{{ row.code === 'PRE_A1' ? 'С нуля' : row.code }}</strong>
               <row-actions :label="'Действия для ' + row.title" :disabled="busy">
                 <el-dropdown-item v-if="row.published_at" @click="setVisibility('levels', row)" :icon="row.archived_at ? View : Hide">
                   {{ row.archived_at ? 'Вернуть в публикацию' : 'Снять с публикации' }}
                 </el-dropdown-item>
-                <el-dropdown-item @click="remove('levels', row.code, row.title)" :icon="Delete" divided class="delete-action">
-                  Удалить
-                </el-dropdown-item>
+                <el-dropdown-item @click="remove('levels', row.code, row.title)" :icon="Delete" divided class="delete-action">Удалить</el-dropdown-item>
               </row-actions>
-            </template>
-          </el-table-column>
-        </el-table>
+            </div>
+            <h2>{{ row.title }}</h2>
+            <p v-if="row.summary">{{ row.summary }}</p>
+            <el-tag :type="publicationStatus(row).type" round>{{ publicationStatus(row).label }}</el-tag>
+          </article>
+        </div>
+        <p v-else class="muted">Уровни по выбранным условиям не найдены.</p>
       </el-tab-pane>
       <el-tab-pane lazy label="Темы" name="topics">
-        <el-table :data="visibleTopics" row-key="id" border stripe>
-          <el-table-column prop="external_id" label="ID" />
-          <el-table-column prop="title" label="Название" />
+        <el-table :data="visibleTopics" row-key="id">
+          <el-table-column label="Тема" min-width="200"><template #default="{ row }"><strong>{{ row.title }}</strong><div class="topic-id">{{ row.external_id }}</div></template></el-table-column>
           <el-table-column prop="level" label="Уровень" width="100" />
           <el-table-column label="Статус" width="220">
             <template #default="{ row }">
@@ -165,7 +164,7 @@ const showDiff = async (row) => {
       </el-tab-pane>
       <el-tab-pane lazy label="Редакции" name="revisions">
         <p class="muted">Редакции импортируются в JSON. Опубликуйте уровень, затем тему. Отдельные чек-листы не требуются.</p>
-        <el-table ref="revisionTable" :data="revisions.data" border stripe row-key="id" empty-text="Редакций пока нет. Загрузите JSON с описаниями уровней и тем.">
+        <el-table ref="revisionTable" :data="revisions.data" row-key="id" empty-text="Редакций пока нет. Загрузите JSON с описаниями уровней и тем.">
           <el-table-column type="expand"><template #default="{ row }">
             <div class="revision-detail">
               <p>{{ row.content.summary }}</p><ul><li v-for="outcome in row.content.learning_outcomes ?? []" :key="outcome">{{ outcome }}</li></ul><pronunciation-notes :notes="row.content.pronunciation_notes ?? []" />
@@ -196,7 +195,7 @@ const showDiff = async (row) => {
       </el-tab-pane>
       <el-tab-pane lazy label="Программы" name="curricula">
         <el-alert type="info" :closable="false" :title="'Опубликовано занятий: ' + coverage.published_sessions + '. Целей в опубликованных вопросах: ' + coverage.published_objectives" />
-        <el-table :data="curricula.data" border stripe empty-text="Программы пока не импортированы. Автоматическое повышение уровня недоступно.">
+        <el-table :data="curricula.data" empty-text="Программы пока не импортированы. Автоматическое повышение уровня недоступно.">
           <el-table-column type="expand"><template #default="{ row }"><div class="revision-detail">
             <el-table :data="row.coverage" border><el-table-column prop="objective_id" label="Обязательная цель" min-width="200" /><el-table-column prop="published_tasks" label="Опубликовано вопросов" width="200" /></el-table>
             <p>Контроли: {{ row.checkpoint_session_ids.join(', ') || 'Не заданы' }}</p><ul><li v-for="checkpoint in row.checkpoints" :key="checkpoint.id">{{ checkpoint.id }} — {{ checkpoint.ready ? 'Опубликован' : 'Не готов' }}</li></ul>
@@ -223,10 +222,19 @@ const showDiff = async (row) => {
         <pager :page="curricula" page-param="curricula_page" />
       </el-tab-pane>
     </el-tabs>
+    </div>
   </shell>
 </template>
 <style scoped>
-.catalog-filter.filters { margin: 0 0 .5rem; }
+.catalog-filter.filters { margin: 0 0 .85rem; }
+.level-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; }
+.level-card { display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; padding: 1rem; border: 1px solid var(--practice-border); border-radius: .75rem; background: linear-gradient(140deg, var(--practice-bg), white 65%); }
+.level-heading { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.level-code { padding: .2rem .55rem; border-radius: .45rem; color: var(--practice-blue); background: var(--practice-accent); font-size: .88rem; }
+.level-card h2 { font-size: 1rem; font-weight: 650; }
+.level-card p { margin: 0; color: var(--practice-muted); font-size: .86rem; line-height: 1.5; }
+.level-card .el-tag { margin-top: auto; }
+.topic-id { color: var(--practice-muted); font-size: .76rem; }
 .delete-action { color: var(--el-color-danger); }
 .el-alert { margin-bottom: .75rem; }
 .revision-detail { padding: 1rem; }

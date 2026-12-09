@@ -24,7 +24,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->convertEmptyStringsToNull(except: [$preservePayload]);
         $middleware->web(append: [
             //            \App\Http\Middleware\PrerenderIfCrawler::class,
+            \App\Http\Middleware\CheckBannedUserMiddleware::class,
             \App\Http\Middleware\CheckRememberedAgreements::class,
+            \App\Http\Middleware\RecordSiteVisit::class,
             HandleInertiaRequests::class,
             \App\Http\Middleware\PracticeRobots::class,
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
@@ -33,7 +35,6 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'is-admin' => \App\Http\Middleware\AdminMiddleware::class,
-            'is-user-ban' => \App\Http\Middleware\CheckBannedUserMiddleware::class,
         ]);
 
         //

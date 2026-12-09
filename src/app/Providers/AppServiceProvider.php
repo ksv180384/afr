@@ -2,11 +2,14 @@
 
 namespace App\Providers;
 
+use App\Models\User\User;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
@@ -29,6 +32,13 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Vite::prefetch(concurrency: 3);
+
+        Event::listen(Login::class, function (Login $event) {
+            if ($event->guard === 'web' && request()->hasSession()) {
+                request()->session()->put(User::SESSION_VERSION_KEY, (int) $event->user->session_version);
+                $event->user->recordSiteVisit();
+            }
+        });
 
         RateLimiter::for('post-write', fn (Request $request) => Limit::perMinute(12)
             ->by($request->user()->getAuthIdentifier())

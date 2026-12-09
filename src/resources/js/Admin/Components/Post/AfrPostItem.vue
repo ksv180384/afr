@@ -1,140 +1,76 @@
 <script setup>
+import { computed } from 'vue';
+import { Link } from '@inertiajs/vue3';
+import { ChatDotRound, View } from '@element-plus/icons-vue';
 import PostTags from '@/App/Components/Post/PostTags.vue';
-import { ref } from 'vue';
-import { Icon } from '@iconify/vue';
-
-import AfrPostInfoItem from '@/App/Components/Post/AfrPostInfoItem.vue';
 
 const props = defineProps({
-  post: { type: Object, default: {} },
-  postStatuses: { type: Array, default: [] },
-  isUpdatingStatus: { type: Boolean, default: false },
+  post: { type: Object, required: true }, postStatuses: Array, statusFilter: String,
+  viewerId: Number, disabled: Boolean, saving: Boolean, error: String,
 });
-const emits = defineEmits(['changeStatus']);
-
-const statusId = ref(props.post.status.id);
-
-const onChangeStatus = () => {
-  emits('changeStatus', props.post.id, { status_id: statusId.value })
-}
+defineEmits(['changeStatus']);
+const canOpen = computed(() => props.post.status?.alias === 'published'
+  || (props.post.status?.alias === 'draft' && props.post.user?.id === props.viewerId));
 </script>
 
 <template>
-<article class="post-item">
-  <header>
-    <div class="header-info">
-      <div class="header-info-user">
-        <img :src="post.user.avatar_link" :alt="post.user.name" />
-        <div class="flex flex-col gap-1 w-full">
-          <div class="flex flex-row justify-between items-center w-full">
-            <h2>
-              <a
-                :href="route('post.show', { id: post.id })"
-                class="text-sky-800"
-              >
-                {{ post.title }}
-              </a>
-            </h2>
-          </div>
-
-          <div class="flex flex-col ">
-            <a
-              :href="route('admin.user.show', { id: post.user.id })"
-            >
-              {{ post.user.name }}
-            </a>
-            <div class="text-xs">
-              {{ post.user.rang.title }}
-            </div>
-          </div>
-        </div>
-
-        <div class="header-info-date">
-          <div class="text-nowrap" :title="post.updated_at">
-            Обновлено: {{ post.updated }}
-          </div>
-          <div class="text-nowrap" :title="post.created_at">
-            Добавлено: {{ post.created }}
-          </div>
+  <article class="post-row">
+    <header class="post-heading">
+      <img v-if="post.user?.avatar_link" :src="post.user.avatar_link" alt="" width="44" height="44" loading="lazy" />
+      <div class="identity">
+        <h3><a v-if="canOpen" :href="route('post.show', post.id)">{{ post.title }}</a><template v-else>{{ post.title }}</template></h3>
+        <div v-if="post.user" class="byline">
+          <Link :href="route('admin.user.show', post.user.id)">{{ post.user.name }}</Link>
+          <span v-if="post.user.rang">· {{ post.user.rang.title }}</span>
         </div>
       </div>
-    </div>
-  </header>
-
-  <post-tags :tags="post.tags" route-name="admin.posts" class="mb-3" />
-  <div v-html="post.preview" class="post-content"></div>
-
-  <div class="post-footer">
-    <div class="flex gap-5 text-sky-800">
-      <afr-post-info-item>
-        <Icon icon="mdi:show" width="18" height="18" /> {{ post.views_count }}
-      </afr-post-info-item>
-
-      <afr-post-info-item>
-        <Icon icon="mdi:comments-text-outline" width="18" height="18" /> {{ post.comments_count }}
-      </afr-post-info-item>
-    </div>
-    <div class="inline-block">
-      <div class="flex flex-row min-w-[240px]">
-        <el-button text :loading="isUpdatingStatus"></el-button>
-        <el-select
-          v-model="statusId"
-          class="flex-1"
-          placeholder="Статус"
-          :disabled="isUpdatingStatus"
-          @change="onChangeStatus"
-        >
-          <el-option
-            v-for="status in postStatuses"
-            :key="status.id"
-            :label="status.title"
-            :value="status.id"
-          />
+      <div class="moderation">
+        <label :for="'post-status-' + post.id">Статус поста</label>
+        <el-select :id="'post-status-' + post.id" :model-value="post.status?.id" :aria-label="'Статус поста «' + post.title + '»'"
+          :disabled="disabled" :loading="saving" @change="$emit('changeStatus', post.id, $event)">
+          <el-option v-for="status in postStatuses" :key="status.id" :label="status.title" :value="status.id" />
         </el-select>
+        <span v-if="error" role="alert" class="error">{{ error }}</span>
       </div>
-    </div>
-  </div>
-</article>
+    </header>
+    <PostTags :tags="post.tags" route-name="admin.posts" :status="statusFilter" inline />
+    <div v-if="post.preview" class="post-content" v-html="post.preview"></div>
+    <footer>
+      <div class="counts">
+        <span><el-icon aria-hidden="true"><View /></el-icon><span class="sr-only">Просмотры: </span>{{ post.views_count }}</span>
+        <span><el-icon aria-hidden="true"><ChatDotRound /></el-icon><span class="sr-only">Комментарии: </span>{{ post.comments_count }}</span>
+      </div>
+      <div class="dates">
+        <span :title="post.created_at">Добавлено {{ post.created }}</span>
+        <span :title="post.updated_at">Обновлено {{ post.updated }}</span>
+      </div>
+    </footer>
+  </article>
 </template>
 
 <style scoped>
-.post-item{
-  @apply bg-sky-50 rounded p-2 shadow-lg;
-}
-
-.post-item header{
-  @apply mb-4;
-}
-
-.post-item header h2{
-
-}
-
-.post-item header h2 a{
-  @apply text-2xl;
-}
-
-.header-info{
-  @apply flex items-center gap-5 text-sm;
-}
-
-.header-info-user{
-  @apply flex items-center gap-4 flex-1;
-}
-
-.header-info-user img{
-  @apply rounded-md w-[52px] h-[68px] object-cover object-center;
-}
-
-.header-info-user a{
-  @apply font-semibold text-sm;
-}
-
-.header-info-date{
-  @apply flex flex-col gap-2;
-}
-
-.post-footer{
-  @apply flex justify-between border-t border-blue-200 pt-2 mt-2;
+.post-row { display: grid; gap: .65rem; min-width: 0; padding: 1.1rem 0; border-top: 1px solid var(--practice-border); }
+.post-heading, .byline, footer, .dates, .counts, .counts > span { display: flex; align-items: center; }
+.post-heading { gap: .75rem; }
+.post-heading img { flex: none; width: 44px; height: 44px; border-radius: .65rem; object-fit: cover; background: var(--practice-accent); }
+.identity { min-width: 0; flex: 1; }
+h3 { margin: 0; color: var(--practice-ink); font-size: 1.13rem; font-weight: 650; line-height: 1.35; }
+h3 a { color: var(--practice-blue-hover); }
+a:hover, a:focus-visible { text-decoration: underline; }
+.byline { flex-wrap: wrap; gap: .3rem; margin-top: .2rem; color: var(--practice-muted); font-size: .82rem; }
+.byline a { color: var(--practice-blue); }
+.moderation { flex: 0 1 14rem; min-width: 0; }
+.moderation label { display: block; margin-bottom: .15rem; color: var(--practice-muted); font-size: .77rem; }
+.error { color: var(--el-color-danger-dark-2); font-size: .85rem; }
+.post-content { color: var(--practice-ink); line-height: 1.55; }
+.post-content :deep(p) { margin: 0; padding: .2rem 0; }
+footer { justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; color: var(--practice-muted); font-size: .78rem; }
+.counts, .dates { flex-wrap: wrap; gap: .25rem .9rem; }
+.counts > span { gap: .35rem; }
+.counts .el-icon { color: var(--practice-blue); font-size: 1rem; }
+@container (max-width: 580px) {
+  .post-heading { flex-wrap: wrap; }
+  .moderation { flex-basis: 100%; }
+  .post-row { padding-block: .9rem; }
 }
 </style>

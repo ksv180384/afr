@@ -97,6 +97,174 @@ function adminWav(): string
     return 'RIFF'.pack('V', 36 + strlen($pcm)).'WAVEfmt '.pack('VvvVVvv', 16, 1, 1, 8000, 16000, 2, 16).'data'.pack('V', strlen($pcm)).$pcm;
 }
 
+function adminDialogueMp3(): string
+{
+    return str_repeat("\xff\xf3\x84\xc4".str_repeat("\0", 188), 42);
+}
+
+it('saves text without generation, filters text and audio separately and removes recordings while keeping the latest texts', function () {
+    config(['daily_practice.enabled' => true]);
+    adminImport($this);
+    Http::fake();
+    [$draft, $recorded] = LearningSession::orderBy('id')->get()->all();
+    $base = '/admin/daily-practice';
+    $draftUrl = $base.'/sessions/'.$draft->id.'/dialogue';
+    $recordedUrl = $base.'/sessions/'.$recorded->id.'/dialogue';
+    $this->postJson($draftUrl.'/text', ['text' => 'Salut !', 'expected_revision' => null])->assertOk();
+    Http::assertNothingSent();
+    $list = fn ($filter) => $this->get($base.'?dialogue='.$filter);
+    foreach (['missing_text', 'missing_both'] as $filter) {
+        $list($filter)->assertInertia(fn (Assert $p) => $p->has('versions', 1)->where('versions.0.id', $recorded->id)
+            ->where('versions.0.has_dialogue_text', false)->where('versions.0.has_dialogue_audio', false));
+    }
+    $list('missing_audio')->assertInertia(fn (Assert $p) => $p->has('versions', 2));
+    $upload = fn ($lesson) => $this->post($base.'/imports/dialogues/'.$lesson->id, [
+        'code' => $lesson->external_id, 'text' => 'Bonjour', 'expected_revision' => null, 'word_starts_ms' => '[50]',
+        'file' => UploadedFile::fake()->createWithContent('clip.mp3', adminDialogueMp3()),
+    ], ['Accept' => 'application/json'])->assertCreated()->json('revision');
+    $revision = $upload($recorded);
+    $asset = $recorded->fresh()->dialogue->media;
+    expect($asset->mime_type)->toBe('audio/mpeg')->and($asset->duration_ms)->toBe(1008);
+    $file = route('admin.daily-practice.media.file', $asset);
+    $this->get($file)->assertOk()->assertHeader('Content-Type', 'audio/mpeg');
+    $download = $this->get($file.'?download=1')->assertOk()->streamedContent();
+    expect($download)->toStartWith("ID3\x03")->toContain('afr.dialogue')->toEndWith(adminDialogueMp3());
+    $recorded->levelDefinition()->update(['published_at' => now()]);
+    $recorded->unit()->update(['published_at' => now()]);
+    $recorded->update(['status' => 'published', 'published_at' => now()]);
+    auth()->logout();
+    $public = route('daily.content.dialogue', $recorded->external_id, false);
+    $player = $this->getJson($public)->assertOk()->assertJsonPath('dialogue.word_starts_ms', [50])->json('dialogue.audio_url');
+    $this->get($player, ['Range' => 'bytes=0-191'])->assertStatus(206)->assertHeader('Content-Type', 'audio/mpeg');
+    $this->actingAs($this->admin);
+    $list('missing_audio')->assertInertia(fn (Assert $p) => $p->has('versions', 1)->where('versions.0.id', $draft->id)
+        ->where('versions.0.has_dialogue_text', true)->where('versions.0.has_dialogue_audio', false));
+    $this->postJson($recordedUrl.'/text', ['text' => 'Bonsoir', 'expected_revision' => $revision])->assertOk();
+    $this->postJson($recordedUrl.'/remove-audio', ['expected_revision' => $revision])
+        ->assertOk()->assertJsonPath('removed', 1)->assertJsonPath('draft_text', 'Bonsoir');
+    expect($asset->fresh()->archived_at)->not->toBeNull();
+    Storage::disk('learning_private')->assertMissing($asset->path);
+    $this->get($player)->assertNotFound();
+    $upload($draft);
+    $this->postJson($base.'/imports/dialogues/remove-audio', [])->assertUnprocessable();
+    $this->postJson($base.'/imports/dialogues/remove-audio', ['confirmed' => true])->assertOk()->assertJsonPath('removed', 1);
+    expect($draft->fresh()->dialogue_draft_text)->toBe('Bonjour')->and($recorded->fresh()->dialogue_draft_text)->toBe('Bonsoir');
+    $list('missing_both')->assertInertia(fn (Assert $p) => $p->has('versions', 0));
+});
+
+it('keeps dialogue generation unavailable in production even with locally cached routes', function () {
+    $lesson = LearningSession::factory()->create();
+    app()->instance('env', 'local');
+    Route::middleware('web')->group(base_path('routes/daily_practice_admin.php'));
+    app()->instance('env', 'production');
+    $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class);
+    Http::fake();
+    $this->actingAs($this->admin)->postJson('/admin/daily-practice/sessions/'.$lesson->id.'/dialogue/generate',
+        ['text' => 'Bonjour', 'expected_revision' => null, 'model' => 'drama-3'])->assertNotFound();
+    $this->postJson('/admin/daily-practice/imports/dialogues/generate', ['mode' => 'all', 'model' => 'qwen3-tts'])->assertNotFound();
+    expect($lesson->fresh()->dialogue_draft_text)->toBeNull();
+    Http::assertNothingSent();
+});
+
+it('generates all catalogue transcripts or only missing recordings and rejects callbacks from a stopped batch', function () {
+    adminImport($this);
+    app()->instance('env', 'local');
+    Route::middleware('web')->group(base_path('routes/daily_practice_admin.php'));
+    Route::prefix('api/v1')->middleware('api')->group(base_path('routes/api_v1.php'));
+    app('router')->getRoutes()->refreshNameLookups();
+    $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class);
+    [$recorded, $draft] = LearningSession::orderBy('id')->get()->all();
+    $url = '/admin/daily-practice/imports/dialogues';
+    $this->post($url.'/'.$recorded->id, ['text' => 'Encore', 'code' => $recorded->external_id, 'word_starts_ms' => '[]',
+        'expected_revision' => null, 'file' => UploadedFile::fake()->createWithContent('speech.wav', adminWav())],
+        ['Accept' => 'application/json'])->assertCreated();
+    $this->postJson('/admin/daily-practice/sessions/'.$draft->id.'/dialogue/text', ['text' => 'Bonjour', 'expected_revision' => null])->assertOk();
+    $items = [];
+    Http::fake(function ($request) use (&$items) {
+        if ($request->method() === 'GET') return Http::response(['pending' => 0, 'failed' => 0]);
+        if (str_ends_with($request->url(), '/stop')) return Http::response(['stopped' => count($items)]);
+        $items = $request['items'];
+        return Http::response(['added' => array_column($items, 'lesson'), 'errors' => []], 202);
+    });
+    $this->postJson($url.'/generate', ['mode' => 'all', 'model' => 'unknown'])->assertUnprocessable();
+    Http::assertNothingSent();
+    $this->postJson($url.'/generate', ['mode' => 'missing'])->assertAccepted()->assertJsonPath('queued', 1);
+    Http::assertSent(fn ($request) => $request->method() === 'POST' && $request['model'] === 'qwen3-tts');
+    expect(array_column($items, 'lesson'))->toBe([$draft->id]);
+    $stale = $items[0]['callback'];
+    $this->postJson($url.'/stop')->assertOk()->assertJsonPath('stopped', 1);
+    $this->postJson($url.'/generate', ['mode' => 'all', 'model' => 'drama-3'])->assertAccepted()->assertJsonPath('queued', 2);
+    Http::assertSent(fn ($request) => ($request['model'] ?? null) === 'drama-3' && count($request['items']) === 2);
+    expect(array_column($items, 'text'))->toBe(['Encore', 'Bonjour']);
+    $deliver = fn ($callback) => $this->post($callback, ['text' => 'Bonjour', 'file' => UploadedFile::fake()->createWithContent('take.mp3', adminDialogueMp3())],
+        ['Accept' => 'application/json']);
+    $deliver($stale)->assertConflict();
+    $deliver($items[1]['callback'])->assertOk();
+    $this->postJson($url.'/stop')->assertOk();
+    expect($draft->fresh()->dialogue->media->mime_type)->toBe('audio/mpeg')->and($recorded->fresh()->dialogue->media->mime_type)->toBe('audio/wav');
+});
+
+it('imports separate recordings into their matching lessons and protects existing dialogues', function () {
+    adminImport($this);
+    [$first, $second] = LearningSession::orderBy('id')->take(2)->get()->all();
+    $send = fn ($lesson, $code, $text, $marks = [], $revision = null) => $this->post(
+        route('admin.daily-practice.imports.dialogue', $lesson->id),
+        ['code' => $code, 'file' => UploadedFile::fake()->createWithContent('dialogue.wav', adminWav()),
+            'text' => $text, 'expected_revision' => $revision, 'word_starts_ms' => json_encode($marks)],
+        ['Accept' => 'application/json', 'Content-Length' => '314500']);
+    $send($first, $second->external_id, 'Salut')->assertNotFound();
+    $send($first, $first->external_id, 'Salut', [1500])->assertUnprocessable();
+    expect($first->dialogue()->exists())->toBeFalse();
+    $revision = $send($first, $first->external_id, 'Bonjour Paul', [0, 100])->assertCreated()->json('revision');
+    $send($second, $second->external_id, 'Salut')->assertCreated();
+    $send($first, $first->external_id, 'Autre texte')->assertConflict();
+    expect($first->fresh()->dialogue->word_starts_ms)->toBe([0, 100])
+        ->and($second->fresh()->dialogue->text)->toBe('Salut');
+    $this->get('/admin/daily-practice/imports')->assertInertia(fn (Assert $page) => $page
+        ->has('dialogueLessons', 2)->where('dialogueLessons', fn ($lessons) =>
+            collect($lessons)->firstWhere('id', $first->id)['dialogue_revision'] === $revision));
+    $saved = $second->fresh()->dialogue->forEditor();
+    $wav = $this->get($saved['audio_url'].'?download=1')->assertOk()->streamedContent();
+    expect($wav)->toContain('"text":"Salut"');
+    $send($first, $first->external_id, 'Bonsoir', [], $revision)->assertCreated();
+    expect($first->fresh()->dialogue->text)->toBe('Bonsoir');
+});
+
+it('downloads a ZIP of ready recordings by stable lesson code with their text and timings', function () {
+    app()->instance('env', 'local');
+    Route::middleware('web')->group(base_path('routes/daily_practice_admin.php'));
+    app()->instance('env', 'testing');
+    $url = '/admin/daily-practice/imports/dialogues/archive';
+    $this->get($url)->assertRedirect('/login');
+    adminImport($this);
+    $this->get($url)->assertNotFound();
+    $lessons = LearningSession::orderBy('id')->get();
+    foreach ($lessons as $i => $lesson) {
+        $this->post('/admin/daily-practice/imports/dialogues/'.$lesson->id, [
+            'code' => $lesson->external_id, 'text' => $i ? 'Salut' : 'Bonjour ami',
+            'word_starts_ms' => $i ? '[]' : '[0,210]', 'expected_revision' => null,
+            'file' => UploadedFile::fake()->createWithContent($i ? 'clip.mp3' : 'clip.wav', $i ? adminDialogueMp3() : adminWav()),
+        ], ['Accept' => 'application/json'])->assertCreated();
+    }
+    $response = $this->get($url)->assertOk()->assertHeader('Content-Type', 'application/zip');
+    $path = $response->baseResponse->getFile()->getPathname();
+    $zip = new ZipArchive();
+    try {
+        expect($zip->open($path))->toBeTrue();
+        expect($zip->numFiles)->toBe(4);
+        foreach ($lessons as $i => $lesson) {
+            $code = $lesson->external_id;
+            expect($zip->getFromName($code.($i ? '.mp3' : '.wav')))->toBe($i ? adminDialogueMp3() : adminWav())
+                ->and(json_decode($zip->getFromName($code.'.json'), true))->toBe([
+                    'text' => $i ? 'Salut' : 'Bonjour ami', 'word_starts_ms' => $i ? [] : [0, 210],
+                ]);
+        }
+    } finally {
+        $zip->close();
+        unlink($path);
+    }
+});
+
 it('attaches a timed dialogue to a lesson and serves only its published recording', function () {
     config(['daily_practice.enabled' => true]);
     adminImport($this);
@@ -137,6 +305,47 @@ it('attaches a timed dialogue to a lesson and serves only its published recordin
     $this->getJson($public)->assertOk()->assertJsonPath('dialogue', null);
 });
 
+it('recovers a stale session token and keeps the imported transcript visible before audio is ready', function () {
+    adminImport($this);
+    app()->instance('env', 'local');
+    Route::middleware('web')->group(base_path('routes/daily_practice_admin.php'));
+    Route::prefix('api/v1')->middleware('api')->group(base_path('routes/api_v1.php'));
+    app('router')->getRoutes()->refreshNameLookups();
+    $lesson = LearningSession::firstOrFail();
+    $editor = '/admin/daily-practice/sessions/'.$lesson->id;
+    $fields = ['text' => "Paul: Bonjour !\nLéa: Salut !", 'expected_revision' => null];
+    Http::fakeSequence()->push(['queued' => true], 202)->push([], 503);
+    $this->postJson($editor.'/dialogue/generate', $fields, ['X-XSRF-TOKEN' => 'expired'])->assertStatus(419);
+    Http::assertNothingSent();
+    expect($lesson->fresh()->dialogue_draft_text)->toBeNull();
+    $token = $this->getJson('/admin/daily-practice/session-token')->assertOk()->json('token');
+    $this->postJson($editor.'/dialogue/generate', $fields, ['X-CSRF-TOKEN' => $token])->assertAccepted();
+    $this->get($editor)->assertInertia(fn (Assert $p) => $p->where('dialogueDraftText', $fields['text'])->where('dialogue', null));
+    $this->postJson($editor.'/dialogue/generate', $fields, ['X-CSRF-TOKEN' => $token])
+        ->assertStatus(503)->assertJsonPath('text_saved', true);
+    expect($lesson->fresh()->dialogue_draft_text)->toBe($fields['text']);
+});
+
+it('returns the model failure to both dialogue forms and retains the transcript for retry', function () {
+    adminImport($this);
+    app()->instance('env', 'local');
+    Route::middleware('web')->group(base_path('routes/daily_practice_admin.php'));
+    Route::prefix('api/v1')->middleware('api')->group(base_path('routes/api_v1.php'));
+    app('router')->getRoutes()->refreshNameLookups();
+    $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class);
+    $lesson = LearningSession::firstOrFail();
+    $reason = 'ComfyUI не видит узлы ComfyUI-Drama3.';
+    Http::fake(fn ($request) => $request->method() === 'GET'
+        ? Http::response(['pending' => 0, 'failed' => 0])
+        : Http::response(['message' => $reason], 422));
+    $this->postJson('/admin/daily-practice/sessions/'.$lesson->id.'/dialogue/generate', [
+        'text' => 'Paul: Bonjour !', 'expected_revision' => null, 'model' => 'drama-3',
+    ])->assertUnprocessable()->assertJsonPath('text_saved', true)->assertJsonPath('message', 'Текст сохранён в занятии. '.$reason);
+    expect($lesson->fresh()->dialogue_draft_text)->toBe('Paul: Bonjour !');
+    $this->postJson('/admin/daily-practice/imports/dialogues/generate', ['mode' => 'missing', 'model' => 'drama-3'])
+        ->assertUnprocessable()->assertJsonPath('message', $reason);
+});
+
 it('publishes the generated take under its lesson code without a browser session', function () {
     app()->instance('env', 'local');
     Route::middleware('web')->group(base_path('routes/daily_practice_admin.php'));
@@ -152,25 +361,35 @@ it('publishes the generated take under its lesson code without a browser session
         $callbacks[] = $request['callback'];
         return Http::response(['queued' => true], 202);
     });
-    $fields = ['text' => $text, 'expected_revision' => null];
+    $fields = ['text' => $text, 'expected_revision' => null, 'model' => 'drama-3'];
     $this->postJson($editor.'/generate', $fields)->assertUnauthorized();
-    $this->actingAs($this->admin)->postJson($editor.'/generate', $fields)->assertAccepted();
+    $this->actingAs($this->admin)->postJson($editor.'/generate', [...$fields, 'model' => 'unknown'])->assertUnprocessable();
+    $this->postJson($editor.'/generate', $fields)->assertAccepted();
+    Http::assertSent(fn ($request) => $request['model'] === 'drama-3' && $request['lesson'] === $lesson->id);
     // A second take requested against the same revision cannot overwrite the first published file.
     $this->postJson($editor.'/generate', $fields)->assertAccepted();
     auth()->logout();
-    $deliver = fn (string $url, string $transcript) => $this->post($url, ['text' => $transcript,
+    $deliver = fn (string $url, string $transcript) => $this->post($url, ['text' => $transcript, 'word_starts_ms' => '[40,260,500,700]',
         'file' => UploadedFile::fake()->createWithContent('clip.wav', adminWav())], ['Accept' => 'application/json']);
     $deliver(strtok($callbacks[0], '?'), $text)->assertForbidden();
     $deliver($callbacks[0], 'Un autre dialogue.')->assertForbidden();
     $deliver($callbacks[0], $text)->assertOk()->assertJsonPath('saved', true);
+    expect($lesson->fresh()->dialogue_draft_text)->toBeNull();
     $deliver($callbacks[0], $text)->assertOk();
     $deliver($callbacks[1], $text)->assertConflict();
     $asset = $lesson->fresh()->dialogue->media;
     expect($asset->review_status)->toBe('approved')->and(basename($asset->path))->toBe('PRE_A1-U01-L02.wav');
     Storage::disk('learning_private')->assertExists($asset->path);
     $saved = $this->actingAs($this->admin)->postJson($editor.'/status')->assertOk()
-        ->assertJsonPath('dialogue.text', $text)->assertJsonPath('dialogue.filename', 'PRE_A1-U01-L02.wav')->json('dialogue');
+        ->assertJsonPath('dialogue.text', $text)->assertJsonPath('dialogue.word_starts_ms', [40, 260, 500, 700])
+        ->assertJsonPath('dialogue.filename', 'PRE_A1-U01-L02.wav')->json('dialogue');
     $this->get($saved['audio_url'])->assertOk()->assertHeader('Content-Disposition', 'inline; filename=PRE_A1-U01-L02.wav');
+    $download = $this->get($saved['audio_url'].'?download=1')->assertOk()->streamedContent();
+    expect(unpack('V', substr($download, 4, 4))[1])->toBe(strlen($download) - 8);
+    $chunk = substr($download, strlen(adminWav()));
+    expect(substr($chunk, 0, 4))->toBe('afrt');
+    $timing = json_decode(substr($chunk, 8, unpack('V', substr($chunk, 4, 4))[1]), true);
+    expect($timing)->toBe(['text' => $text, 'word_starts_ms' => [40, 260, 500, 700]]);
     $this->postJson($editor.'/generate', $fields)->assertConflict();
     $marked = $this->postJson($editor, ['expected_revision' => $saved['revision'], 'media_id' => $asset->id,
         'text' => "Paul: Bonjour !\nLéa: Salut !", 'word_starts_ms' => [0, 500]])->assertOk()->json('dialogue.revision');

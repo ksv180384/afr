@@ -1,4 +1,6 @@
 import axios from 'axios';
+import { ElMessage } from 'element-plus';
+import { getFirstErrorMessage } from '@/Helpers/helper';
 import { interceptors } from '@/App/Services/interceptors';
 
 // const userToken = '';//localStorage.getItem('user-token-page');
@@ -13,7 +15,9 @@ const query = axios.create({
   //withCredentials: true,
 });
 
-interceptors(query);
+interceptors(query, error => {
+  if (error.config?.notifyValidationError !== false) ElMessage.error(getFirstErrorMessage(error));
+});
 
 export const get = (path, conf = {}) => {
   return query.get(path, conf);

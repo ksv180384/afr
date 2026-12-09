@@ -251,10 +251,12 @@ const search = async () => {
             <practice-status :status="lesson.status" :icon-only="trail" />
             <p v-if="lesson.reason">{{ lesson.reason }}</p>
           </div>
-          <div v-if="canOpen(lesson)" class="route-actions">
-            <lesson-dialogue-button v-if="lesson.completed && lesson.has_dialogue" :lesson-id="lesson.id" :title="lesson.title" />
-            <button type="button" :disabled="busy" @click="openLesson(lesson)">{{ lessonAction(lesson) }}<span class="sr-only"> {{ lesson.title }}</span></button>
-            <button v-if="lesson.path" :id="'practice-details-' + lesson.id" type="button" @click="openPanel('lesson=' + encodeURIComponent(lesson.id), $event)">Подробнее<span class="sr-only"> {{ lesson.title }}</span></button>
+          <div v-if="lesson.has_dialogue || canOpen(lesson)" class="route-actions">
+            <lesson-dialogue-button v-if="lesson.has_dialogue" :lesson-id="lesson.id" :title="lesson.title" />
+            <template v-if="canOpen(lesson)">
+              <button type="button" :disabled="busy" @click="openLesson(lesson)">{{ lessonAction(lesson) }}<span class="sr-only"> {{ lesson.title }}</span></button>
+              <button v-if="lesson.path" :id="'practice-details-' + lesson.id" type="button" @click="openPanel('lesson=' + encodeURIComponent(lesson.id), $event)">Подробнее<span class="sr-only"> {{ lesson.title }}</span></button>
+            </template>
           </div>
         </li>
       </ol>

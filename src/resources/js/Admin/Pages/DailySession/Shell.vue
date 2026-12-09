@@ -4,19 +4,28 @@ import ru from 'element-plus/es/locale/lang/ru';
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import AdminLayout from '@/Admin/Layouts/AdminLayout.vue';
 import { activePracticeSection, practiceSections } from './editorUi';
+import '../../../../css/practice-admin.css';
 
-defineProps({ authUser: Object, fixedHeight: Boolean, compactHeading: Boolean, title: { type: String, default: 'Задания на сегодня' } });
+defineProps({
+  authUser: Object, fixedHeight: Boolean, compactHeading: Boolean, heading: String,
+  title: { type: String, default: 'Задания на сегодня' },
+  showPracticeNav: { type: Boolean, default: true },
+});
 const page = usePage();
 const active = computed(() => activePracticeSection(page.url));
 </script>
 <template>
   <admin-layout :auth-user="authUser" :title="title" :fixed-height="fixedHeight">
     <Head :title="title"><meta name="robots" content="noindex, nofollow" /></Head>
-    <el-config-provider :locale="ru"><section class="daily-admin" :class="{ 'daily-admin--fixed': fixedHeight, 'daily-admin--compact': compactHeading || fixedHeight }">
-      <nav aria-label="Управление практикой">
+    <el-config-provider :locale="ru"><section class="daily-admin" :class="{ 'practice-admin': heading, 'daily-admin--fixed': fixedHeight, 'daily-admin--compact': compactHeading || fixedHeight || heading }">
+      <nav v-if="showPracticeNav" aria-label="Управление практикой">
         <Link v-for="section in practiceSections" :key="section.path" :href="section.path" class="practice-tab" :class="{ active: active === section.path }" :aria-current="active === section.path ? 'page' : undefined">{{ section.label }}</Link>
       </nav>
-      <h1 :class="{ 'sr-only': compactHeading || fixedHeight }">{{ title }}</h1>
+      <header v-if="heading" class="section-banner">
+        <div class="section-intro"><h1>{{ heading }}</h1><slot name="context" /></div>
+        <div v-if="$slots.summary" class="section-summary"><slot name="summary" /></div>
+      </header>
+      <h1 v-else :class="{ 'sr-only': compactHeading || fixedHeight }">{{ title }}</h1>
       <slot />
     </section></el-config-provider>
   </admin-layout>

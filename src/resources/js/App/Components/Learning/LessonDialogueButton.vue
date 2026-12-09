@@ -3,7 +3,8 @@ import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import AfrDialog from '@/App/Components/Dialog/AfrDialog.vue';
 import AfrButton from '@/App/Components/Form/AfrButton.vue';
 import { guestContentTransport } from '@/App/Services/Api/daily_practice.js';
-import DailyPracticeIcon from './DailyPracticeIcon.vue';
+import PracticePathIcon from './PracticePathIcon.vue';
+import listeningIllustration from '@/App/Components/Header/Sidebar/assets/listening.svg';
 import LessonDialoguePlayer from './LessonDialoguePlayer.vue';
 
 const props = defineProps({lessonId:{type:String, required:true}, title:String, discover:Boolean});
@@ -44,9 +45,10 @@ onMounted(() => { if (props.discover) load(); });
 onBeforeUnmount(() => controller.abort());
 </script>
 <template>
-  <afr-button v-if="!discover || data" class="listen-dialogue" size="small" round
+  <afr-button v-if="!discover || data" class="listen-dialogue" size="small"
     aria-haspopup="dialog" :aria-label="'Послушать диалог · ' + title" @click="visited = true; opened = true">
-    <daily-practice-icon name="play" /> Послушать диалог<span v-if="discover && data?.duration_ms"> · {{ Math.ceil(data.duration_ms / 1000) }} сек</span>
+    <practice-path-icon :illustration="listeningIllustration" />
+    <span>Послушать диалог<span v-if="discover && data?.duration_ms"> · {{ Math.ceil(data.duration_ms / 1000) }} сек</span></span>
   </afr-button>
   <afr-dialog v-if="visited" v-model="opened" width="32rem" @opened="listen">
     <template #header>Диалог · {{ title }}</template>
@@ -57,6 +59,37 @@ onBeforeUnmount(() => controller.abort());
   </afr-dialog>
 </template>
 <style scoped>
-.listen-dialogue { max-width: 100%; color: #165c92; background: #f0f7fd; border-color: #bed6e9; white-space: normal; }
-.listen-dialogue .daily-practice-icon { width: 1rem; height: 1rem; }
+button.listen-dialogue {
+  --node-size: 40px;
+  --node-radius: 13px;
+  --node-top: #fff9eb;
+  --node-bottom: #f5dfb8;
+  --node-border: #efdbb8;
+  --node-edge: #c1a477;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 2px .8rem 4px 3px;
+  border: 1px solid #b9d8d0;
+  border-radius: 16px;
+  color: #24574e;
+  background: #f6fcf9;
+  box-shadow: 0 2px 0 #afcdc3;
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: start;
+  text-decoration: none;
+  white-space: normal;
+  transition: background-color .15s, transform .15s;
+}
+.listen-dialogue .path-icon { flex: none; }
+button.listen-dialogue:hover { background: #e8f6ef; transform: translateY(-1px); }
+button.listen-dialogue:active { transform: translateY(1px); }
+button.listen-dialogue:focus-visible { outline: 3px solid #165ca7; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  button.listen-dialogue { transition: none; }
+}
 </style>

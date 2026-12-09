@@ -1,0 +1,78 @@
+@import './practice-palette.css';
+
+.daily-admin.practice-admin, body:has(.practice-admin) :where(.el-popper, .el-overlay, .afr-dialog) {
+  --el-color-primary: var(--practice-blue);
+  --el-color-primary-dark-2: var(--practice-blue-hover);
+  --el-color-primary-light-3: #4283c5;
+  --el-color-primary-light-5: #79a7d6;
+  --el-color-primary-light-7: #abc9e9;
+  --el-color-primary-light-8: #c9dff5;
+  --el-color-primary-light-9: var(--practice-accent);
+  --el-text-color-primary: var(--practice-ink);
+  --el-text-color-regular: var(--practice-muted);
+  --el-border-color: var(--practice-border);
+  --el-border-radius-base: var(--practice-control-radius);
+  --el-font-family: system-ui, sans-serif;
+}
+.daily-admin.practice-admin {
+  container-type: inline-size;
+  min-width: 0;
+  background: var(--practice-bg);
+  color: var(--practice-ink);
+  font-family: var(--el-font-family);
+  font-variant-numeric: tabular-nums;
+}
+.practice-admin .section-banner {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.4rem;
+  margin: .45rem 0 .85rem;
+  padding: clamp(1rem, 3cqw, 1.7rem);
+  border-radius: 1rem;
+  background: linear-gradient(110deg, #123e75, var(--practice-blue));
+  color: white;
+}
+.practice-admin .section-intro h1 { margin: 0; color: white; font-size: clamp(1.45rem, 3.6cqw, 2rem); font-weight: 680; line-height: 1.16; letter-spacing: -.035em; }
+.practice-admin .section-intro > p { margin: .35rem 0 0; color: #e0edfc; font-size: .87rem; }
+.practice-admin .section-summary { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.35rem; }
+.practice-admin .section-stat { display: grid; gap: .2rem; padding-left: .95rem; border-left: 1px solid #ffffff50; color: #e0edfc; font-size: .76rem; }
+.practice-admin .section-stat strong { color: white; font-size: 1.42rem; line-height: 1.1; font-weight: 650; }
+.practice-admin .section-banner .banner-link { padding: .45rem .7rem; border: 1px solid #ffffff70; border-radius: .55rem; color: white; font-size: .85rem; text-decoration: none; }
+.practice-admin .banner-link:hover, .practice-admin .banner-link:focus-visible { background: #ffffff20; text-decoration: underline; }
+.practice-admin .el-card, .practice-admin .section-card { min-width: 0; border: 1px solid var(--practice-border); border-radius: var(--practice-radius); background: white; }
+.practice-admin .section-card { padding: var(--practice-pad); margin-bottom: .85rem; }
+.practice-admin .el-card__header { padding: .85rem 1.1rem; border-color: #dfe9f3; font-weight: 650; }
+.practice-admin .el-card__body { padding: var(--practice-pad); }
+.practice-admin .el-button + .el-button { margin-left: 0; }
+.practice-admin .section-tabs > .el-tabs__header { margin: 0 0 .8rem; }
+.practice-admin .section-tabs > .el-tabs__header .el-tabs__nav-wrap::after, .practice-admin .section-tabs > .el-tabs__header .el-tabs__active-bar { display: none; }
+.practice-admin .section-tabs > .el-tabs__header .el-tabs__nav { gap: .2rem; padding: 3px; border: 1px solid var(--practice-border); border-radius: .75rem; background: #e8f0fa; }
+.practice-admin .section-tabs > .el-tabs__header .el-tabs__item { height: 36px; padding: 0 .9rem; border-radius: .5rem; color: var(--practice-muted); font-weight: 550; }
+.practice-admin .section-tabs > .el-tabs__header .el-tabs__item.is-active { color: var(--practice-blue-hover); background: white; box-shadow: 0 1px 4px #123e7525; }
+.practice-admin .section-tabs > .el-tabs__header .el-tabs__item.is-disabled { color: #8998a9; }
+.practice-admin .section-tabs .panel { margin: 0 0 .85rem; }
+.practice-admin .el-table { --el-table-header-bg-color: var(--practice-accent); --el-table-header-text-color: var(--practice-ink); --el-table-border-color: #dce6f1; --el-table-row-hover-bg-color: #edf5ff; }
+.practice-admin .el-table__header th.el-table__cell { font-weight: 650; }
+.practice-admin .el-table .cell { word-break: normal; overflow-wrap: anywhere; }
+.practice-admin .section-toolbar { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap; margin-bottom: .85rem; }
+.practice-admin .section-toolbar h2, .practice-admin .import-heading { margin: 0; font-size: 1.12rem; line-height: 1.3; font-weight: 650; letter-spacing: -.02em; }
+.practice-admin .import-source { background: var(--practice-bg); border: 1px dashed #a3bddb; border-radius: .7rem; padding: .85rem 1rem; margin-block: .75rem; }
+.practice-admin .import-source .actions { margin: .55rem 0 0; }
+.practice-admin .import-source > p:first-child { margin-top: 0; }
+.practice-admin .import-help { margin-top: .75rem; font-size: .86rem; color: var(--practice-muted); }
+.practice-admin .import-help summary { color: var(--practice-blue); cursor: pointer; font-weight: 550; }
+.practice-admin .el-pagination { max-width: 100%; }
+@container (max-width: 540px) {
+  .practice-admin nav[aria-label="Управление практикой"] { gap: 0 .75rem; }
+  .practice-admin nav .practice-tab { padding-block: .4rem; font-size: .82rem; }
+  .practice-admin .section-banner { gap: .55rem .85rem; margin-block: .25rem .65rem; padding: .85rem 1rem; }
+  .practice-admin .section-stat { padding-left: .6rem; }
+  .practice-admin .section-stat strong { font-size: 1.1rem; }
+  .practice-admin .section-tabs > .el-tabs__header .el-tabs__item { height: 38px; padding-inline: .5rem; font-size: .8rem; }
+  .practice-admin .el-pagination { gap: 2px; --el-pagination-button-width: 28px; }
+  .practice-admin .el-pagination__total { margin-right: .25rem; }
+  .practice-admin .import-source { padding: .75rem; }
+}

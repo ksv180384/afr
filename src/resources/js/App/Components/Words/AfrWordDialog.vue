@@ -10,6 +10,7 @@ const props = defineProps({
   translation: { type: String },
   example: { type: String },
   firstLang: { type: String, default: 'fr' },
+  recordings: [Object, Array],
 });
 
 const model = defineModel();
@@ -23,30 +24,29 @@ const translationText = computed(() => {
 </script>
 
 <template>
-  <afr-dialog
-    v-model="model"
-  >
+  <afr-dialog v-model="model" width="32rem" scroll-body>
     <template #header>
-      <div class="uppercase font-bold">{{ word }}</div>
+      <span class="word" lang="fr">{{ wordText }}</span>
+      <span v-if="transcription" class="transcription">{{ transcription }}</span>
+    </template>
+    <template #header-actions>
+      <afr-player-word class="word-audio" :word="wordText" :recordings="recordings" />
     </template>
 
-    <div class="max-w-[800px]">
-      <div class="flex flex-row">
-        <div class="afr-word-modal-item">
-          <afr-player-word :word="wordText" class="me-3"/> {{ wordText }}
-        </div>
-        <div class="afr-word-modal-item">{{ transcription }}</div>
-        <div class="afr-word-modal-item Pervod">{{ translationText }}</div>
-      </div>
-      <div class="p-4 pt-0">
-        <div v-html="example" class="leading-8"></div>
-      </div>
+    <p class="translation" lang="ru">{{ translationText }}</p>
+    <div v-if="example" class="examples">
+      <h3>Примеры</h3>
+      <div v-html="example"></div>
     </div>
+    <template v-if="$slots.footer" #footer><slot name="footer" /></template>
   </afr-dialog>
 </template>
 
 <style scoped>
-.afr-word-modal-item{
-  @apply flex-grow flex justify-center py-6 px-2 w-1/3;
-}
+.word-audio :deep(button) { @apply size-11 rounded-full bg-white text-sky-800 hover:bg-sky-100; }
+.word { @apply break-words text-xl font-bold text-sky-950; }
+.transcription { @apply mt-0.5 block text-sm font-normal text-slate-500; }
+.translation { @apply break-words text-base text-slate-700; }
+.examples { @apply mt-4 border-t border-sky-100 pt-4 leading-relaxed; overflow-wrap: anywhere; }
+.examples h3 { @apply mb-2 text-sm font-bold text-sky-950; }
 </style>

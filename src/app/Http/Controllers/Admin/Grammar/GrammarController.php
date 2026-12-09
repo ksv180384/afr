@@ -6,11 +6,14 @@ use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Grammar\CreateGrammarRequest;
 use App\Http\Requests\Admin\Grammar\UpdateGrammarRequest;
+use App\Http\Requests\Admin\Grammar\UpdateGrammarExercisesRequest;
 use App\Http\Resources\Admin\Grammar\GrammarEditResource;
 use App\Http\Resources\Admin\Grammar\GrammarResource;
 use App\Services\Admin\Grammar\GrammarService;
+use App\Models\Grammar;
+use App\Services\GrammarPractice;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -71,6 +74,7 @@ class GrammarController extends Controller
         return Inertia::render('Grammar/GrammarEdit', [
             'authUser' => $authUser,
             'grammar' => GrammarEditResource::make($grammar),
+            'recordings' => GrammarPractice::recordings(),
         ]);
     }
 
@@ -86,6 +90,12 @@ class GrammarController extends Controller
         $grammar = $grammarService->update($id, $grammarData);
 
         return Redirect::route('admin.grammars.edit', ['id' => $grammar->id]);
+    }
+
+    public function updateExercises(Grammar $grammar, UpdateGrammarExercisesRequest $request): JsonResponse
+    {
+        $data = $request->validated();
+        return response()->json(['revision' => GrammarPractice::save($grammar, $data['rules'], $data['revision'])]);
     }
 
     public function delete()

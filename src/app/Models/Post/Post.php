@@ -47,6 +47,11 @@ class Post extends Model
         return $tagIds ? $query->whereHas('tags', fn (Builder $tags) => $tags->whereKey($tagIds)) : $query;
     }
 
+    public function scopeWithStatusAlias(Builder $query, string $alias): Builder
+    {
+        return $query->whereHas('status', fn (Builder $statuses) => $statuses->where('alias', $alias));
+    }
+
     public function views()
     {
         return $this->hasMany(PostView::class, 'post_id');

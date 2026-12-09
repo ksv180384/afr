@@ -33,7 +33,7 @@ class UserShowResource extends JsonResource
             'is_admin' => $this->is_admin,
             'is_moderator' => $this->is_moderator,
             'is_ban' => $this->is_ban,
-            'confirm_token' => $this->confirm_token,
+            'has_confirm_token' => filled($this->confirm_token),
             'created_at' => ViewerTime::format($this->created_at, $request),
             'updated_at' => ViewerTime::format($this->updated_at, $request),
             'infos' => [

@@ -178,7 +178,7 @@ onBeforeUnmount(() => {
               <practice-path-icon :illustration="state(lesson).illustration" :badge="state(lesson).badge" />
             </button>
             <span class="lesson-title">{{ lesson.title }}</span>
-            <lesson-dialogue-button v-if="lesson.completed && lesson.has_dialogue" :lesson-id="lesson.id" :title="lesson.title" />
+            <lesson-dialogue-button v-if="lesson.has_dialogue" :lesson-id="lesson.id" :title="lesson.title" />
             <svg
               v-if="index < topic.lessons.length - 1"
               class="lesson-connector"

@@ -9,6 +9,11 @@ const model = defineModel();
   <el-select v-if="field.key === 'level'" v-model="model" clearable :placeholder="field.label" :aria-label="field.label">
     <el-option v-for="level in levels" :key="level.code" :value="level.code" :label="level.title" />
   </el-select>
+  <el-select v-else-if="field.key === 'dialogue'" v-model="model" clearable :placeholder="field.label" :aria-label="field.label">
+    <el-option value="missing_text" label="Нет текста" />
+    <el-option value="missing_audio" label="Нет аудио" />
+    <el-option value="missing_both" label="Нет аудио и текста" />
+  </el-select>
   <el-select v-else-if="field.key === 'status'" v-model="model" clearable :placeholder="field.label" :aria-label="field.label">
     <el-option v-for="status in sessionStatuses" :key="status.value" :value="status.value" :label="status.label" />
   </el-select>

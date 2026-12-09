@@ -22,8 +22,13 @@ class BanRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id' => 'required|exists:users,id',
+            'id' => ['required', 'integer', 'exists:users,id', 'not_in:'.$this->user()->id],
             'ban' => 'required|boolean',
         ];
+    }
+
+    public function messages(): array
+    {
+        return ['id.not_in' => 'Вы не можете заблокировать свой аккаунт.'];
     }
 }

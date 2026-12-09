@@ -4,7 +4,7 @@
 // import { useWordsStore } from '@/Store/words.js';
 import { showErrorNotification } from '@/Helpers/helper';
 
-export const interceptors = (api) => {
+export const interceptors = (api, notifyValidationError = error => showErrorNotification('Ошибка!', error)) => {
   api.interceptors.request.use(
     function (config) {
 
@@ -49,7 +49,7 @@ export const interceptors = (api) => {
     async function (error) { // При ответе сервера с ошибкой
 
       if(error.response?.status === 422){
-        showErrorNotification('Ошибка!', error)
+        notifyValidationError(error);
       }
 
       return Promise.reject(error);

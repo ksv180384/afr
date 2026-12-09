@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class PostStatus extends Model
 {
     public const LOCKED_ALIAS = 'hidden-no-publishing';
+    public const MODERATION_ALIAS = 'under-moderation';
 
     protected $fillable = [
         'title',

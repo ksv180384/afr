@@ -48,6 +48,7 @@
         "@vuelidate/validators": "^2.0.4",
         "@vueuse/components": "^11.1.0",
         "@vueuse/core": "^11.1.0",
+        "@zip.js/zip.js": "2.25.1",
         "dayjs": "^1.11.13",
         "element-plus": "^2.9.3",
         "id3-parser": "^3.0.0",

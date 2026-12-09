@@ -2,7 +2,6 @@
 import menu from '@/App/Store/menu.js';
 
 import Navigation from '@/App/Components/Header/Navigation/Navigation.vue';
-import Search from '@/App/Components/Header/Search/Search.vue';
 import DailyPostcard from '@/App/Components/Header/DailyPostcard.vue';
 import Authentication  from '@/App/Components/Header/Authentification/Authentication.vue';
 import AfrSidebar  from '@/App/Components/Header/Sidebar/AfrSidebar.vue';
@@ -22,7 +21,6 @@ const props = defineProps({
         </div>
 
         <div class="header-actions">
-          <Search class="header-search" />
           <DailyPostcard />
           <Authentication :auth-user="authUser" />
           <afr-sidebar
@@ -48,10 +46,6 @@ header{
 
 .header-actions{
   @apply flex items-center gap-2 lg:gap-5;
-}
-
-.header-search {
-  @apply hidden lg:block;
 }
 
 .navigation{

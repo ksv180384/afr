@@ -92,14 +92,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('profile/avatar-remove', [ProfileController::class, 'removeAvatar']);
     Route::get('/user/posts', [\App\Http\Controllers\App\User\UserPostController::class, 'index'])->name('user.posts');
     Route::get('/user/post/edit/{id}', [\App\Http\Controllers\App\User\UserPostController::class, 'edit'])->whereNumber('id')->name('user.post.edit');
-    Route::post('/user/post/update/{id}', [\App\Http\Controllers\App\User\UserPostController::class, 'update'])->middleware(['is-user-ban', 'throttle:post-write'])->whereNumber('id')->name('user.post.update');
+    Route::post('/user/post/update/{id}', [\App\Http\Controllers\App\User\UserPostController::class, 'update'])->middleware('throttle:post-write')->whereNumber('id')->name('user.post.update');
 
     // Post
     Route::get('/post/create', [\App\Http\Controllers\App\PostController::class, 'create'])->name('post.create');
-    Route::post('/post/store', [\App\Http\Controllers\App\PostController::class, 'store'])->middleware(['is-user-ban', 'throttle:post-write'])->name('post.store');
+    Route::post('/post/store', [\App\Http\Controllers\App\PostController::class, 'store'])->middleware('throttle:post-write')->name('post.store');
     Route::get('/post/edit/{id}', [\App\Http\Controllers\App\PostController::class, 'edit'])->whereNumber('id')->name('post.edit');
-    Route::post('/post/update/{id}', [\App\Http\Controllers\App\PostController::class, 'update'])->middleware(['is-user-ban', 'throttle:post-write'])->whereNumber('id')->name('post.update');
-    Route::post('/post-comment/store', [\App\Http\Controllers\App\PostCommentController::class, 'store'])->middleware(['is-user-ban'])->name('post-comment.store');
+    Route::post('/post/update/{id}', [\App\Http\Controllers\App\PostController::class, 'update'])->middleware('throttle:post-write')->whereNumber('id')->name('post.update');
+    Route::post('/post-comment/store', [\App\Http\Controllers\App\PostCommentController::class, 'store'])->name('post-comment.store');
 
 });
 
@@ -173,6 +173,15 @@ Route::middleware(['auth', 'verified', 'is-admin'])->group(function () {
     Route::get('/admin/songs-undiscovered', [\App\Http\Controllers\Admin\Song\SongUndiscoveredController::class, 'index'])->name('admin.songs-undiscovered');
 
     // dictionary (словарь, слова)
+    Route::prefix('admin/dictionary/pronunciation')->name('admin.dictionary.pronunciation.')
+        ->controller(\App\Http\Controllers\Admin\DailySession\PronunciationController::class)
+        ->middleware('throttle:120,1')->group(function () {
+            Route::get('/', 'index')->name('index');
+            if (app()->environment('local')) {
+                Route::post('generate/{word?}', 'generate')->whereNumber('word')->name('generate');
+                Route::get('status/{word?}', 'status')->whereNumber('word')->name('status');
+            }
+        });
     Route::get('/admin/dictionary/search', [\App\Http\Controllers\Admin\Dictionary\DictionaryController::class, 'search'])->name('admin.dictionary.search');
     Route::get('/admin/dictionary', [\App\Http\Controllers\Admin\Dictionary\DictionaryController::class, 'index'])->name('admin.dictionary');
     Route::get('/admin/dictionary/create', [\App\Http\Controllers\Admin\Dictionary\DictionaryController::class, 'create'])->name('admin.dictionary.create');
@@ -195,6 +204,7 @@ Route::middleware(['auth', 'verified', 'is-admin'])->group(function () {
     Route::post('/admin/grammars/store', [\App\Http\Controllers\Admin\Grammar\GrammarController::class, 'store'])->name('admin.grammars.store');
     Route::get('/admin/grammars/edit/{id}', [\App\Http\Controllers\Admin\Grammar\GrammarController::class, 'edit'])->name('admin.grammars.edit');
     Route::post('/admin/grammars/update/{id}', [\App\Http\Controllers\Admin\Grammar\GrammarController::class, 'update'])->name('admin.grammars.update');
+    Route::put('/admin/grammars/{grammar}/exercises', [\App\Http\Controllers\Admin\Grammar\GrammarController::class, 'updateExercises'])->name('admin.grammars.exercises.update');
     Route::post('/admin/grammars/delete/{id}', [\App\Http\Controllers\Admin\Grammar\GrammarController::class, 'delete'])->name('admin.grammars.delete');
 
     // users

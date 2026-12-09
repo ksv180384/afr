@@ -1,15 +1,17 @@
 import { randomUuid } from './randomUuid.js';
 import { migrateGuestState, newGuestState, guestError } from './guestProgress.js';
 import { browserTimezone } from './practiceTime.js';
+import { applyPracticeReset } from './practiceReset.js';
 
 const copy = (value) => structuredClone(value);
 export const GUEST_DATABASE = 'afr-guest-practice';
-export const GUEST_DATABASE_VERSION = 4;
+export const GUEST_DATABASE_VERSION = 5;
 const migrations = {
   1(db) { db.createObjectStore('progress'); },
   2(db) { db.createObjectStore('sync_receipts', {keyPath:'episode_id'}); },
   3() { /* Vocabulary ledgers migrate atomically with progress/current on initialize. */ },
   4() { /* Sync episodes and sealed batches are added to the progress document. */ },
+  5(db) { db.createObjectStore('resets'); },
 };
 
 export class GuestProgressRepository {
@@ -143,6 +145,21 @@ export class GuestProgressRepository {
       const dataRequest=store.getAll(); dataRequest.onsuccess=()=>{states=dataRequest.result;};
       tx.oncomplete=()=>resolve(keys.filter((key,index)=>key!=='current' && (states[index]?.bound_user_id ?? states[index]?.sync?.owner_user_id)===owner));
       tx.onabort=()=>reject(tx.error); tx.onerror=()=>{};
+    });
+  }
+
+  async clearAfterAccountReset(owner, version) {
+    if (!version) return false;
+    const db = await this.open();
+    return applyPracticeReset(db, owner, version, ['progress'], tx => {
+      const request = tx.objectStore('progress').openCursor();
+      request.onsuccess = () => {
+        const cursor = request.result;
+        if (!cursor) return;
+        const state = cursor.value;
+        if ((state?.bound_user_id ?? state?.sync?.owner_user_id) === owner) cursor.delete();
+        cursor.continue();
+      };
     });
   }
 

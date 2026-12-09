@@ -4,7 +4,7 @@ import { computed, onBeforeUnmount, onMounted, watch } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
 import AfrButton from '@/App/Components/Form/AfrButton.vue';
 import { GuestProgressRepository } from '@/App/Learning/guestRepository.js';
-import { createAccountRepository } from '@/App/Learning/accountRepository.js';
+import { useAccountRepository } from '@/App/Learning/useAccountRepository.js';
 import { hasGuestWork, syncGuestRepository, retryRejectedGuestEvents } from '@/App/Learning/guestSync.js';
 import { guestSyncUi, guestSyncRevision, temporaryGuestState, clearTemporaryGuest, rememberTemporaryGuest } from '@/App/Learning/guestSyncState.js';
 import { accountTransport } from '@/App/Services/Api/daily_practice.js';
@@ -14,7 +14,7 @@ import { browserTimezone } from '@/App/Learning/practiceTime.js';
 const page=usePage();
 const owner=computed(()=>page.props?.auth?.user?.id ?? null);
 const enabled=computed(()=>page.props?.daily_practice_enabled===true && !page.props?.public_practice);
-const accountRepository=createAccountRepository();
+const accountRepository=useAccountRepository();
 let base;
 let currentRepositories=[];
 let stop;
@@ -25,11 +25,19 @@ const status=value=>{
   if(value.kind!==guestSyncUi.value.kind || value.message!==guestSyncUi.value.message) guestSyncUi.value=value;
 };
 const run=async (retryRejected=false)=>{
-  if(running || !owner.value || !enabled.value || disposed) return;
+  if(running || !owner.value || disposed) return;
   const actor=owner.value;
   const lessonRequested = page.props?.query?.guest_run;
   running=true;
   try {
+    const resetVersion = page.props.practiceResetVersion;
+    if (resetVersion) {
+      await accountRepository.prepare(actor);
+      const changed = await base.clearAfterAccountReset(actor, resetVersion);
+      const temporary = temporaryGuestState();
+      if (changed && (temporary?.bound_user_id ?? temporary?.sync?.owner_user_id) === actor) clearTemporaryGuest();
+    }
+    if (!enabled.value || disposed || owner.value !== actor) return;
     await base.archiveBound(actor);
     const keys=['current',...await base.ownerKeys(actor)];
     const sources=keys.map((key)=>new GuestProgressRepository({key}));
@@ -105,9 +113,9 @@ const feedback=usePracticeFeedback({
 onMounted(()=>{
   base=new GuestProgressRepository({timezone:browserTimezone()});
   base.subscribe('sync-'+randomUuid(),()=>{});
-  stop=watch(()=>[owner.value,enabled.value],async()=>{
+  stop=watch(()=>[owner.value,enabled.value,page.props.practiceResetVersion],async()=>{
     status({kind:'idle',message:''});
-    if(!enabled.value) return;
+    if(!enabled.value && !(owner.value && page.props.practiceResetVersion)) return;
     if(owner.value) await run();
     else try { await base.archiveBound(); } catch(error) {status({kind:'error',message:'Не удалось отделить гостевой прогресс от кеша аккаунта. Повторите действие.'});}
   },{immediate:true});

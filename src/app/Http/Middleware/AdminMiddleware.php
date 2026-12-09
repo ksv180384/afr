@@ -31,6 +31,9 @@ class AdminMiddleware
         }
 
         // Если нет, перенаправляем на страницу с ошибкой или другую страницу
+        if ($request->expectsJson() && $request->routeIs('admin.users.ban', 'admin.users.toggle-email-verification')) {
+            return response()->json(['message' => 'У вас нет доступа.'], 403);
+        }
         return redirect()->route('index')->with('error', 'У вас нет доступа.');
     }
 }

@@ -9,6 +9,7 @@ use App\Models\Post\PostStatus;
 use App\Models\Post\PostTag;
 use App\Services\App\HtmlTruncatorService;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -19,13 +20,9 @@ class PostService
 
     const POST_PREVIEW_LENGTH = 400;
 
-    /**
-     * @param int $paginateCount
-     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
-     */
-    public function getPostPaginate(int $paginateCount, array $tagIds = []): LengthAwarePaginator
+    public function getPostPaginate(int $paginateCount, array $tagIds = []): Paginator
     {
-        $post = Post::query()
+        return Post::query()
             ->select([
                 'id',
                 'user_id',
@@ -43,9 +40,8 @@ class PostService
                 $q->where('alias', 'published');
             })
             ->orderByDesc('created_at')
-            ->paginate($paginateCount);
-
-        return $post;
+            ->orderByDesc('id')
+            ->simplePaginate($paginateCount);
     }
 
     public function getPostByUserIdPaginate(int $userId, int $paginateCount, array $tagIds = [], ?string $status = null): LengthAwarePaginator

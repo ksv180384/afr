@@ -1,16 +1,20 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
+import { UploadFilled } from '@element-plus/icons-vue';
 import api from '@/Admin/Services/Api';
 import Shell from './Shell.vue';
 import BulkImport from './BulkImport.vue';
+import DialogueImport from './DialogueImport.vue';
 import Issues from './Issues.vue';
 import { useOperation } from './useOperation';
 
-defineProps({ authUser: Object });
+defineProps({ authUser: Object, dialogueLessons: Array });
 const tab = ref('single');
+onMounted(() => { if (location.hash === '#dialogues') tab.value = 'dialogues'; });
 const { busy: operationBusy, failure, run } = useOperation();
 const bulkBusy = ref(false);
-const busy = computed(() => operationBusy.value || bulkBusy.value);
+const dialogueBusy = ref(false);
+const busy = computed(() => operationBusy.value || bulkBusy.value || dialogueBusy.value);
 const file = ref(null);
 const preview = ref(null);
 const receipt = ref(null);
@@ -27,17 +31,26 @@ const changeStatus = (ids, status) => run(() => api.dailyPractice.action('sessio
 </script>
 
 <template>
-  <shell :auth-user="authUser" title="Импорт" compact-heading>
-    <el-tabs v-model="tab">
-      <el-tab-pane label="Импорт занятий" name="single" :disabled="bulkBusy">
+  <shell :auth-user="authUser" title="Импорт" heading="Импорт материалов">
+    <template #context><p>{{ tab === 'dialogues' ? 'Тексты и записи диалогов для занятий' : 'Загрузка и обновление занятий из JSON' }}</p></template>
+    <template #summary>
+      <a v-if="tab !== 'dialogues'" class="banner-link" href="/admin/daily-practice/templates/pre-a1-u01">Скачать образцы JSON</a>
+      <div v-else class="section-stat"><span>Занятий для импорта</span><strong>{{ dialogueLessons.length.toLocaleString('ru-RU') }}</strong></div>
+    </template>
+    <el-tabs v-model="tab" class="section-tabs">
+      <el-tab-pane label="Один пакет" name="single" :disabled="bulkBusy || dialogueBusy">
         <el-card class="panel" shadow="never">
-          <p class="muted">Загрузите JSON-пакет. Проверка формата выполняется автоматически; новые занятия создаются черновиками, существующие заменяются с сохранением статуса.</p>
+          <h2 class="import-heading">Один пакет занятий</h2>
+          <p class="muted">Проверьте файл перед импортом. Новые занятия появятся в черновиках, существующие сохранят свой статус.</p>
+          <el-upload drag class="package-drop" :auto-upload="false" :show-file-list="false" accept=".json,application/json" :disabled="busy" :on-change="selectFile">
+            <el-icon aria-hidden="true"><UploadFilled /></el-icon>
+            <strong>{{ file?.name || 'Выберите или перетащите JSON-файл' }}</strong>
+            <span v-if="file">Выбрать другой файл</span>
+          </el-upload>
           <div class="actions">
-            <el-upload :auto-upload="false" :show-file-list="false" accept=".json,application/json" :disabled="busy" :on-change="selectFile"><el-button :disabled="busy">Выбрать JSON</el-button></el-upload>
-            <el-text v-if="file">{{ file.name }}</el-text>
             <el-button type="primary" :disabled="!file || busy" :loading="busy" @click="inspect">Проверить файл</el-button>
+            <el-link href="/admin/daily-practice/templates/task-types">Все типы вопросов</el-link><el-link href="/admin/daily-practice/schema">Схема v1</el-link>
           </div>
-          <div class="actions"><el-link href="/admin/daily-practice/templates/pre-a1-u01">Два образца JSON</el-link><el-link href="/admin/daily-practice/templates/task-types">Все типы вопросов</el-link><el-link href="/admin/daily-practice/schema">Схема v1</el-link></div>
           <template v-if="preview">
             <el-table :data="preview.plan.sessions" border stripe empty-text="В пакете нет занятий">
               <el-table-column prop="id" label="Занятие" min-width="200" />
@@ -53,9 +66,18 @@ const changeStatus = (ids, status) => run(() => api.dailyPractice.action('sessio
 
         <issues :report="failure" />
       </el-tab-pane>
-      <el-tab-pane label="Массовый импорт занятий" name="bulk" :disabled="operationBusy">
+      <el-tab-pane label="Несколько пакетов" name="bulk" :disabled="operationBusy || dialogueBusy">
         <bulk-import :disabled="operationBusy" @busy="bulkBusy = $event" />
+      </el-tab-pane>
+      <el-tab-pane label="Диалоги" name="dialogues" :disabled="operationBusy || bulkBusy">
+        <dialogue-import :lessons="dialogueLessons" :visible="tab === 'dialogues'" :local-generation="$page.props.local_pronunciation" @busy="dialogueBusy = $event" />
       </el-tab-pane>
     </el-tabs>
   </shell>
 </template>
+<style scoped>
+.package-drop { margin-top: .8rem; }
+.package-drop :deep(.el-upload-dragger) { display: grid; justify-items: center; gap: .45rem; padding: 1.4rem .8rem; border-radius: .75rem; background: var(--practice-bg); color: var(--practice-blue); }
+.package-drop .el-icon { font-size: 1.7rem; }
+.package-drop span { font-size: .8rem; }
+</style>

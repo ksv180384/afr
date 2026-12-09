@@ -18,7 +18,12 @@ class UserController extends Controller
     public function index(Request $request, UserService $userService)
     {
         $authUser = Helper::getUserData();
-        $filters = $request->only(['search', 'sort', 'direction']);
+        $filters = $request->validate([
+            'search' => ['nullable', 'string'],
+            'status' => ['nullable', 'in:active,blocked'],
+            'sort' => ['nullable', 'string'],
+            'direction' => ['nullable', 'string'],
+        ]);
         $users = $userService->getUsersPagination(UserService::USER_PAGINATE, $filters);
         $pagination = PaginateResource::make($users);
 
@@ -46,7 +51,7 @@ class UserController extends Controller
         $banData = $request->validated();
         $user = $userService->ban($banData['id'], $banData['ban']);
 
-        return response()->json(['user' => UserResource::make($user)]);
+        return response()->json(['user' => UserShowResource::make($user)]);
     }
 
     public function toggleEmailVerification(ToggleEmailVerificationRequest $request, UserService $userService)

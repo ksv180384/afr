@@ -162,7 +162,7 @@ class WordService {
      * @param string $lang
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
      */
-    public function getWordsPaginate(int $partsOfSpeech = null, string $lang = 'fr'): LengthAwarePaginator
+    public function getWordsPaginate(?int $partsOfSpeech = null, string $lang = 'fr', int $perPage = self::PAGINATE): LengthAwarePaginator
     {
 
         $filter = new WordFilters(request());
@@ -186,7 +186,8 @@ class WordService {
             }, function ($q){
                 $q->orderBy('word', 'ASC');
             })
-            ->paginate(self::PAGINATE);
+            ->orderBy('words.id')
+            ->paginate($perPage);
 
         return $words;
     }

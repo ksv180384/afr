@@ -1,3 +1,5 @@
+import { applyPracticeReset } from './practiceReset.js';
+
 const copy = (value) => structuredClone(value);
 const logicalKey = (value) => JSON.stringify(value, (_, item) => item && typeof item === 'object' && !Array.isArray(item)
   ? Object.fromEntries(Object.keys(item).sort().map((key) => [key, item[key]])) : item);
@@ -9,16 +11,19 @@ export const practiceDraftId = (presentationId, corrections) => {
   return round === 1 ? 'correction:' + presentationId : 'correction:' + round + ':' + presentationId;
 };
 
-export const createAccountRepository = ({ indexedDB = () => globalThis.indexedDB, name = 'afr-account-practice-v1' } = {}) => {
+export const createAccountRepository = ({ indexedDB = () => globalThis.indexedDB, name = 'afr-account-practice-v1', resetVersion = () => 0 } = {}) => {
   let connection;
+  const checkedVersions = new Map();
   const open = () => {
     if (connection) return connection;
     connection = new Promise((resolve, reject) => {
       const api = indexedDB();
       if (!api) { reject(new Error('IndexedDB недоступна. Черновик пока только в открытой вкладке.')); return; }
-      const request = api.open(name, 1);
-      request.onupgradeneeded = () => {
+      const request = api.open(name, 2);
+      request.onupgradeneeded = ({ oldVersion }) => {
         const db = request.result;
+        db.createObjectStore('resets');
+        if (oldVersion >= 1) return;
         const drafts = db.createObjectStore('drafts', { keyPath: 'key' });
         drafts.createIndex('owner', 'owner_user_id');
         const events = db.createObjectStore('events', { keyPath: 'local_id', autoIncrement: true });
@@ -35,7 +40,26 @@ export const createAccountRepository = ({ indexedDB = () => globalThis.indexedDB
     }).catch((error) => { connection = null; throw error; });
     return connection;
   };
-  const transact = async (table, mode, operation) => {
+  const prepare = async owner => {
+    const version = resetVersion(owner);
+    if (!version || (checkedVersions.get(owner) ?? 0) >= version) return;
+    const db = await open();
+    await applyPracticeReset(db, owner, version, ['drafts', 'events'], tx => {
+      for (const table of ['drafts', 'events']) {
+        const store = tx.objectStore(table);
+        const request = store.index('owner').openKeyCursor(owner);
+        request.onsuccess = () => {
+          const cursor = request.result;
+          if (!cursor) return;
+          store.delete(cursor.primaryKey);
+          cursor.continue();
+        };
+      }
+    });
+    checkedVersions.set(owner, version);
+  };
+  const transact = async (owner, table, mode, operation) => {
+    await prepare(owner);
     const db = await open();
     return new Promise((resolve, reject) => {
       const transaction = db.transaction(table, mode);
@@ -48,14 +72,15 @@ export const createAccountRepository = ({ indexedDB = () => globalThis.indexedDB
   };
   const draftKey = (owner, run, presentation) => owner + ':' + run + ':' + presentation;
   return {
+    prepare,
     async draft(owner, run, presentation) {
-      return transact('drafts', 'readonly', (store, done) => { const request = store.get(draftKey(owner, run, presentation)); request.onsuccess = () => done(request.result?.answer ?? null); });
+      return transact(owner, 'drafts', 'readonly', (store, done) => { const request = store.get(draftKey(owner, run, presentation)); request.onsuccess = () => done(request.result?.answer ?? null); });
     },
     async saveDraft(owner, run, presentation, answer) {
-      return transact('drafts', 'readwrite', (store, done) => { store.put({ schema_version:1, key:draftKey(owner,run,presentation), owner_user_id:owner, run_id:run, presentation_id:presentation, answer:copy(answer), updated_at:Date.now() }); done(true); });
+      return transact(owner, 'drafts', 'readwrite', (store, done) => { store.put({ schema_version:1, key:draftKey(owner,run,presentation), owner_user_id:owner, run_id:run, presentation_id:presentation, answer:copy(answer), updated_at:Date.now() }); done(true); });
     },
     async enqueue(owner, run, action, logical, requestBody, prediction) {
-      return transact('events', 'readwrite', (store, done) => {
+      return transact(owner, 'events', 'readwrite', (store, done) => {
         const get = store.index('event').get(logical.client_event_id);
         get.onsuccess = () => {
           const previous = get.result;
@@ -74,13 +99,13 @@ export const createAccountRepository = ({ indexedDB = () => globalThis.indexedDB
       });
     },
     async pending(owner, run) {
-      return transact('events', 'readonly', (store, done) => {
+      return transact(owner, 'events', 'readonly', (store, done) => {
         const request = store.index('owner').getAll(owner);
         request.onsuccess = () => done(request.result.filter((row) => (run === undefined || row.run_id === run) && !['acked','dismissed'].includes(row.status)).sort((a,b) => (a.queue_order ?? a.local_id)-(b.queue_order ?? b.local_id)));
       });
     },
     async seal(owner, localId, revision) {
-      return transact('events', 'readwrite', (store, done) => {
+      return transact(owner, 'events', 'readwrite', (store, done) => {
         const get = store.get(localId);
         get.onsuccess = () => {
           const row = get.result;
@@ -93,7 +118,7 @@ export const createAccountRepository = ({ indexedDB = () => globalThis.indexedDB
       });
     },
     async mark(owner, localId, status, receipt) {
-      return transact('events', 'readwrite', (store, done) => {
+      return transact(owner, 'events', 'readwrite', (store, done) => {
         const get = store.get(localId);
         get.onsuccess = () => {
           const row = get.result;
@@ -106,7 +131,7 @@ export const createAccountRepository = ({ indexedDB = () => globalThis.indexedDB
       });
     },
     async replaceRejected(owner, localId, requestBody) {
-      return transact('events', 'readwrite', (store, done) => {
+      return transact(owner, 'events', 'readwrite', (store, done) => {
         const get = store.get(localId);
         get.onsuccess = () => {
           const previous = get.result;

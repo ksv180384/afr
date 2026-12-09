@@ -9,7 +9,7 @@ class GrammarService
 {
     public function getGrammars(): Collection
     {
-        $grammars = Grammar::query()->get(['id', 'title']);
+        $grammars = Grammar::query()->get(['id', 'title', 'practice_rules']);
 
         return  $grammars;
     }

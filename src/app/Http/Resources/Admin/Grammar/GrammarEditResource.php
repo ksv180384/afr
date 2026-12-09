@@ -20,6 +20,8 @@ class GrammarEditResource extends JsonResource
             'description' => $this->description,
             'content' => $this->content,
             'source' => $this->source,
+            'practice_rules' => $this->practice_rules ?? [],
+            'practice_revision' => $this->practice_revision,
         ];
 
         return $result;

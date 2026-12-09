@@ -1,58 +1,17 @@
 <script setup>
-import { ref } from 'vue';
-import { Head } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
+import Shell from '@/Admin/Pages/DailySession/Shell.vue';
+import DictionaryForm from './Components/DictionaryForm.vue';
 
-import AdminLayout from '@/Admin/Layouts/AdminLayout.vue';
-import DictionaryForm from '@/Admin/Pages/Dictionary/Components/DictionaryForm.vue';
-import DictionarySearchList from '@/Admin/Pages/Dictionary/Components/DictionarySearchList.vue';
-
-const props = defineProps({
-  authUser: { type: Object, default: null },
-  partOfSpeeches: { type: Object, default: null },
-  errors: { type: Object, default: {} },
-});
-
-const searchItems = ref([]);
-
-const onSubmitForm = (form) => {
-
-  form.post(route('admin.dictionary.store'), {
-    onFinish: (res) => {
-    },
-  });
-}
-
-const onChangeSearchItems = (items) => {
-  searchItems.value = items;
-}
+defineProps({ authUser: Object, partOfSpeeches: Array });
 </script>
 
 <template>
-  <admin-layout
-    :auth-user="authUser"
-    title="Добавить слово"
-  >
-    <Head>
-      <title>Добавить слово - Панель администратора</title>
-      <meta name="description" content="Добавить слово" />
-      <meta property="og:title" content="Добавить слово" />
-      <meta property="og:description" content="Добавить слово" />
-    </Head>
-
-    <DictionaryForm
-      :part-of-speeches="partOfSpeeches"
-      :errors="errors"
-      @changeSearchItems="onChangeSearchItems"
-      @submit="onSubmitForm"
-    />
-
-    <DictionarySearchList :words="searchItems"/>
-  </admin-layout>
+  <Shell :auth-user="authUser" title="Добавить слово" heading="Добавить слово" :show-practice-nav="false">
+    <template #summary><Link class="banner-link" :href="route('admin.dictionary')">К списку слов</Link></template>
+    <DictionaryForm :part-of-speeches="partOfSpeeches" />
+  </Shell>
 </template>
-
-<style scoped>
-
-</style>
 
 
 

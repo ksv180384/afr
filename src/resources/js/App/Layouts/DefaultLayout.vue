@@ -102,4 +102,13 @@ const dailyVisible=computed(()=>props.showDailyPractice && page.props?.daily_pra
 @media(min-width:1024px) {
   .with-daily { grid-template-columns:280px minmax(0,1fr); grid-template-rows:1fr; }
 }
+.home-layout .layout-two-center { @apply gap-1 p-1 sm:px-2; }
+.home-layout .content-container,
+.home-layout .left-container,
+.home-layout .with-daily .sidebar-container { @apply gap-1; }
+.home-layout .proverb-container {
+  @apply rounded-sm border border-sky-100 bg-sky-50 px-6 py-2 shadow-sm;
+}
+.home-layout .proverb-container :deep(.header) { @apply bg-transparent p-0 text-sky-800; }
+.home-layout .proverb-container :deep(.body) { @apply bg-transparent px-0 pb-0 pt-1.5; }
 </style>

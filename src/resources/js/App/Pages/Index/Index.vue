@@ -5,14 +5,14 @@ import DefaultLayout from '@/App/Layouts/DefaultLayout.vue';
 import AfrPostItem from '@/App/Components/Post/AfrPostItem.vue';
 import SeoHead from '@/App/Components/Seo/SeoHead.vue';
 
-const props = defineProps({
+defineProps({
   availableTags: { type: Array, required: true },
   selectedTags: { type: Array, required: true },
   authUser: { type: Object, default: null },
   words: { type: Array, default: [] },
   proverb: { type: Object, default: {} },
-  posts: { type: Array, default: [] },
-  paginate: { type: Object, default: {} },
+  posts: { type: Array, required: true },
+  paginate: { type: Object, required: true },
 });
 
 const jsonLd = {
@@ -26,7 +26,7 @@ const jsonLd = {
 </script>
 
 <template>
-<default-layout :show-daily-practice="true"
+<default-layout class="home-layout" show-daily-practice
   :auth-user="authUser"
   :words="words"
   :proverb="proverb"
@@ -37,23 +37,18 @@ const jsonLd = {
     :json-ld="jsonLd"
   />
 
-  <div class="flex flex-col gap-1">
+  <main class="post-feed">
     <post-filters feed :tags="availableTags" :selected="selectedTags" route-name="index" />
-    <template v-for="post in posts" :key="post.id">
-      <afr-post-item
-        :current-user-id="authUser?.id"
-        :post="post"
-      />
-    </template>
-    <p v-if="selectedTags.length && !posts.length" class="rounded bg-sky-50 px-4 py-6 text-center text-slate-600">Постов с выбранными тегами пока нет.</p>
-    <div v-if="paginate.last_page > 1" class="flex justify-end">
-      <pagination route-name="index" :current-page="paginate.current_page" :last-page="paginate.last_page"
-        :total="paginate.total" :per-page="paginate.per_page" />
-    </div>
-  </div>
+    <afr-post-item v-for="post in posts" :key="post.id" :current-user-id="authUser?.id" :post="post" />
+    <p v-if="!posts.length" class="feed-empty">
+      {{ paginate.current_page > 1 ? 'На этой странице нет постов.' : selectedTags.length ? 'Постов с выбранными тегами пока нет.' : 'Публикаций пока нет.' }}
+    </p>
+    <pagination route-name="index" :current-page="paginate.current_page" :has-more="paginate.has_more" />
+  </main>
 </default-layout>
 </template>
 
 <style scoped>
-
+.post-feed { @apply grid min-w-0 gap-1; }
+.feed-empty { @apply rounded-sm border border-sky-100 bg-blue-50 px-4 py-8 text-center text-sm text-slate-600; }
 </style>

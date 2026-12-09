@@ -9,6 +9,8 @@ class Grammar extends Model
 {
     use HasFactory;
 
+    protected $casts = ['practice_rules' => 'array', 'practice_revision' => 'integer'];
+
     protected $fillable = [
         'title',
         'description',

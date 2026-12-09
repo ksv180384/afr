@@ -7,13 +7,19 @@ use Illuminate\Database\Eloquent\Builder;
 
 class WordFilters extends Filter
 {
-    protected function text(string $value): Builder
+    public function apply(Builder $builder): Builder
     {
-        if(!Helper::isLatin($value)){
-            return $this->builder->where('translation', 'LIKE', '%' . $value . '%');
+        $text = $this->request->input('text');
+        if (!is_string($text) || trim($text) === '') {
+            return $builder;
         }
-        else{
-            return $this->builder->where('word', 'LIKE', '%' . $value . '%');
-        }
+
+        $text = trim($text);
+        $column = Helper::isLatin($text) ? 'word' : 'translation';
+        $pattern = strtr($text, ['!' => '!!', '%' => '!%', '_' => '!_']);
+
+        return $builder
+            ->whereRaw("$column LIKE ? ESCAPE '!'", ['%'.$pattern.'%'])
+            ->orderByRaw("CASE WHEN $column = ? THEN 0 WHEN $column LIKE ? ESCAPE '!' THEN 1 ELSE 2 END", [$text, $pattern.'%']);
     }
 }

@@ -1,88 +1,35 @@
 <script setup>
-import { ref } from 'vue';
-import { Head, Link } from '@inertiajs/vue3';
-import { isObjectEmpty } from '@/Helpers/helper';
-import api from '@/Admin/Services/Api';
+import { Link } from '@inertiajs/vue3';
+import { Microphone, Plus } from '@element-plus/icons-vue';
+import Shell from '@/Admin/Pages/DailySession/Shell.vue';
+import DictionaryFilter from './Components/DictionaryFilter.vue';
+import DictionaryList from './Components/DictionaryList.vue';
 
-import AdminLayout from '@/Admin/Layouts/AdminLayout.vue';
-import DictionaryList from '@/Admin/Pages/Dictionary/Components/DictionaryList.vue';
-import DictionarySearchList from '@/Admin/Pages/Dictionary/Components/DictionarySearchList.vue';
-import DictionaryFilter from '@/Admin/Pages/Dictionary/Components/DictionaryFilter.vue';
-
-const props = defineProps({
-  authUser: { type: Object, default: null },
-  filter: { type: Object, default: null },
-  words: { type: Array, default: null },
-  pagination: { type: Object, default: null },
-});
-
-const searchItems = ref([]);
-const isLoadingSearch = ref(false);
-
-const filterData = async (data) => {
-  if(isObjectEmpty(data)){
-    searchItems.value = [];
-    return;
-  }
-  isLoadingSearch.value = true;
-  try {
-    const res = await api.dictionary.filter(data);
-    searchItems.value = res.words
-  } catch (e) {
-    console.error(e)
-  } finally {
-    isLoadingSearch.value = false;
-  }
-}
+defineProps({ authUser: Object, filter: Object, words: Array, pagination: Object, query: Object });
 </script>
 
 <template>
-  <admin-layout
-    :auth-user="authUser"
-    title="Словарь"
-  >
-    <Head>
-      <title>Словарь - Панель администратора</title>
-      <meta name="description" content="Тексты песен" />
-      <meta property="og:title" content="Тексты песен" />
-      <meta property="og:description" content="Тексты песен" />
-    </Head>
-
-    <div class="flex px-3 justify-between py-2 sticky top-0 bg-blue-50 shadow">
-      <div class="flex flex-row justify-between w-full">
-
-        <div>
-          <DictionaryFilter
-            :part-of-speeches="filter.part_of_speeches"
-            @change="filterData"
-          />
-        </div>
-
-        <div>
-          <Link :href="route('admin.dictionary.create')">
-            <el-button plain type="success">
-              Добавить слово
-            </el-button>
-          </Link>
+  <Shell :auth-user="authUser" title="Словарь" heading="Словарь" :show-practice-nav="false">
+    <template #summary>
+      <Link class="banner-link" :href="route('dictionary')">Открыть на сайте ↗</Link>
+    </template>
+    <section class="section-card" aria-labelledby="word-list-heading">
+      <div class="section-toolbar">
+        <h2 id="word-list-heading">Каталог слов <span class="count">{{ pagination.total.toLocaleString('ru-RU') }}</span></h2>
+        <div class="catalog-actions">
+          <el-button :tag="Link" :href="route('admin.dictionary.pronunciation.index')" :icon="Microphone">Озвучка словаря</el-button>
+          <el-button :tag="Link" :href="route('admin.dictionary.create')" type="primary" :icon="Plus">Добавить слово</el-button>
         </div>
       </div>
-    </div>
-
-    <template v-if="searchItems.length > 0">
-      <DictionarySearchList :words="searchItems" />
-    </template>
-    <template v-else>
-      <DictionaryList
-        :words="words"
-        :pagination="pagination"
-      />
-    </template>
-
-  </admin-layout>
+      <DictionaryFilter :part-of-speeches="filter.part_of_speeches" :query="query" />
+      <DictionaryList :words="words" :pagination="pagination" />
+    </section>
+  </Shell>
 </template>
 
 <style scoped>
-
+.catalog-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.count { margin-left: .3rem; color: var(--practice-muted); font-size: .85rem; font-weight: 500; }
 </style>
 
 

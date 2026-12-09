@@ -25,5 +25,6 @@ class OldToNewGrammarSeeder extends Seeder
             ]);
 
         }
+        $this->call(\Database\Seeders\GrammarPracticeSeeder::class);
     }
 }

@@ -71,12 +71,13 @@ export const createAudioPlayer = ({ environment = () => globalThis, resolveAsset
     const speech = env.speechSynthesis;
     if (!audio?.text || !speech || !env.SpeechSynthesisUtterance) { failed(); return; }
     const inventory = speech.getVoices();
-    const voices = frenchVoices(inventory);
     const language = (audio.lang || 'fr-FR').replace('_', '-');
+    const primaryLanguage = language.split('-')[0].toLowerCase();
+    const voices = inventory.filter(item => item.lang.split(/[-_]/)[0].toLowerCase() === primaryLanguage);
     const voice = voices.find(item => voiceKey(item) === preferredVoice)
       ?? voices.find(item => item.lang.toLowerCase().replace('_', '-') === language.toLowerCase())
       ?? voices.find(item => item.default) ?? voices[0];
-    const missingVoice = () => finish('error', 'Французский голос недоступен. Проверьте настройки синтеза речи на устройстве.');
+    const missingVoice = () => finish('error', (primaryLanguage === 'fr' ? 'Французский голос недоступен.' : 'Голос для этого языка недоступен.') + ' Проверьте настройки синтеза речи на устройстве.');
     if (inventory.length && !voice) { missingVoice(); return; }
 
     // A mobile browser can require speak() to run during the tap, before voiceschanged.

@@ -42,6 +42,7 @@ class LearningSession extends Model
     use UsesUtcDates;
 
     protected $table = 'learning_sessions';
+    protected $hidden = ['dialogue_draft_text', 'dialogue_audio_epoch', 'dialogue_batch_id'];
 
     protected $fillable = [
         'external_id',
@@ -157,6 +158,14 @@ class LearningSession extends Model
     public function runs(): HasMany
     {
         return $this->hasMany(LearningRun::class, 'session_id');
+    }
+
+    public function scopeWithDialoguePresence(Builder $query): Builder
+    {
+        return $query->selectRaw("coalesce(dialogue_draft_text, '') <> '' as has_dialogue_draft")
+            ->withCasts(['has_dialogue_draft' => 'boolean'])
+            ->withExists(['dialogue as has_recorded_text' => fn ($q) => $q->where('text', '<>', ''),
+                'dialogue as dialogue_ready' => fn ($q) => $q->available()]);
     }
 
     public function dialogue(): HasOne

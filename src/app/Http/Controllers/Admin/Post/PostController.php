@@ -3,16 +3,17 @@
 namespace App\Http\Controllers\Admin\Post;
 
 use App\Helpers\Helper;
+use App\Models\Post\Post;
 use App\Models\Post\PostTag;
 use App\Http\Requests\Post\PostListRequest;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Post\UpdatePostStatusRequest;
-use App\Http\Requests\Post\UpdatePostRequest;
 use App\Http\Resources\Admin\PaginateResource;
 use App\Http\Resources\Admin\Post\PostResource;
 use App\Services\Admin\Post\PostService;
 use App\Services\App\Post\PostStatusService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -23,10 +24,13 @@ class PostController extends Controller
      * @param PostStatusService $postStatusService
      * @return \Inertia\Response
      */
-    public function index(PostListRequest $request, PostService $postService, PostStatusService $postStatusService): Response
+    public function index(PostListRequest $request, PostService $postService, PostStatusService $postStatusService): Response|RedirectResponse
     {
         $authUser = Helper::getUserData();
-        $posts = $postService->getPostPaginate(PostService::POSTS_PAGINATE, $request->tagIds());
+        $posts = $postService->getPostPaginate(PostService::POSTS_PAGINATE, $request->tagIds(), $request->validated('status'));
+        if ($posts->currentPage() > $posts->lastPage()) {
+            return redirect()->to($request->fullUrlWithQuery(['page' => $posts->lastPage()]));
+        }
         $postStatuses = $postStatusService->getPostStatuses();
 
         return Inertia::render('Post/Posts', [
@@ -44,20 +48,12 @@ class PostController extends Controller
 
     }
 
-    /**
-     * @param int $id
-     * @param UpdatePostRequest $request
-     * @param PostService $postService
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function updateStatus(int $id, UpdatePostStatusRequest $request, PostService $postService): JsonResponse
+    public function updateStatus(int $id, UpdatePostStatusRequest $request): JsonResponse|RedirectResponse
     {
-        $post = $postService->update($id, $request->all());
-
-//        logger()
-//            ->channel('telegram')
-//            ->alert('В админке, обновлен статус поста: ' . route('post.show', ['id' => $post->id]));
-
+        Post::findOrFail($id)->update($request->validated());
+        if ($request->header('X-Inertia')) {
+            return back(303);
+        }
 
         return response()->json(['message' => 'Статус поста успешно обновлен']);
     }

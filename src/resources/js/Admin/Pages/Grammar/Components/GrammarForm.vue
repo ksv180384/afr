@@ -1,13 +1,13 @@
 <script setup>
 import { useForm } from '@inertiajs/vue3';
-import {reactive, ref} from "vue";
-import AfrInputErrorMessage from "@/App/Components/Form/AfrInputErrorMessage.vue";
+import { ref } from 'vue';
+import AfrInputErrorMessage from '@/App/Components/Form/AfrInputErrorMessage.vue';
 
 const props = defineProps({
   grammar: { type: Object, default: null },
   errors: { type: Object, default: {} },
 });
-const emits = defineEmits(['submit', 'delete']);
+const emit = defineEmits(['submit']);
 
 const refForm = ref(null);
 const form = useForm({
@@ -16,7 +16,7 @@ const form = useForm({
   content: props.grammar?.content || '',
   source: props.grammar?.source || '',
 });
-const rules = reactive({
+const rules = {
   title: [
     { required: true, message: 'Название не должно быть пустым', trigger: 'blur' },
     { min: 2, message: 'Название должно быть не менее 2-х символов', trigger: 'blur' },
@@ -29,16 +29,13 @@ const rules = reactive({
     { required: true, message: 'Содержимое не должно быть пустым', trigger: 'blur' },
     { min: 2, message: 'Содержимое должно быть не менее 2-х символов', trigger: 'blur' },
   ],
-})
+};
 
-const submit = async () => {
-  const isFormValid = await refForm.value.validate((valid) => valid);
-
-  if(!isFormValid){
-    return true;
-  }
-
-  emits('submit', form);
+function submit() {
+  if (form.processing) return;
+  refForm.value.validate(valid => {
+    if (valid) emit('submit', form);
+  });
 }
 
 </script>
@@ -48,55 +45,31 @@ const submit = async () => {
     ref="refForm"
     :model="form"
     :rules="rules"
-    class="flex flex-col"
+    label-position="top"
     @submit.prevent="submit"
   >
-    <div>
-      <el-form-item label="Название грамматики" label-position="top" prop="title">
-        <el-input
-          v-model="form.title"
-          placeholder="Введите название грамматики"
-        />
-      </el-form-item>
-
-      <el-form-item label="Описание грамматики" label-position="top" prop="description">
-        <el-input
-          v-model="form.description"
-          :rows="2"
-          type="textarea"
-          placeholder="Введите описание грамматики"
-        />
-      </el-form-item>
-
-      <el-form-item label="Текст грамматики" label-position="top" prop="content">
-        <el-input
-          v-model="form.content"
-          :rows="20"
-          type="textarea"
-          placeholder="Введите текст грамматики"
-        />
-      </el-form-item>
-    </div>
-
-    <el-form-item label="Источник" label-position="top" prop="source">
-      <el-input
-        v-model="form.source"
-        :rows="2"
-        type="textarea"
-        placeholder="Введите Источник"
-      />
+    <el-form-item label="Название темы" prop="title" :error="errors.title">
+      <el-input v-model="form.title" />
     </el-form-item>
-
-    <div class="flex flex-row justify-between">
-      <div>
-        <el-button native-type="submit" type="success" plain>Сохранить</el-button>
-      </div>
-    </div>
-
+    <el-form-item label="Описание для поисковых систем" prop="description" :error="errors.description">
+      <el-input v-model="form.description" type="textarea" :rows="2" />
+    </el-form-item>
+    <el-form-item label="Текст статьи (HTML)" prop="content" :error="errors.content">
+      <el-input v-model="form.content" type="textarea" :rows="16" class="article-html" />
+    </el-form-item>
+    <el-form-item label="Источник" prop="source" :error="errors.source">
+      <el-input v-model="form.source" type="textarea" :rows="2" />
+    </el-form-item>
     <afr-input-error-message v-if="errors.error">{{ errors.error }}</afr-input-error-message>
+    <div class="form-actions">
+      <el-button native-type="submit" type="primary" :loading="form.processing">Сохранить</el-button>
+      <span role="status">{{ form.recentlySuccessful ? 'Сохранено' : '' }}</span>
+    </div>
   </el-form>
 </template>
 
 <style scoped>
-
+.article-html :deep(textarea) { font-family: ui-monospace, monospace; line-height: 1.55; }
+.form-actions { display: flex; align-items: center; gap: .75rem; }
+.form-actions span { color: var(--el-text-color-regular); font-size: .85rem; }
 </style>

@@ -8,6 +8,7 @@ use App\Models\Proverb;
 use App\Models\User\Rang;
 use App\Models\User\User;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
 
 beforeEach(function () {
@@ -71,9 +72,20 @@ test('tag filters combine with visibility, ownership and status and survive pagi
     $mine->tags()->attach($this->grammar);
     $ids = [$this->grammar->id, $this->reading->id];
 
+    DB::enableQueryLog();
+    $this->get(route('index', ['tags' => $ids]))->assertOk()->assertInertia(fn (Assert $page) =>
+        $page->has('posts', 10)->where('paginate.current_page', 1)->where('paginate.has_more', true)
+            ->missing('paginate.total')->missing('paginate.last_page'));
     $this->get(route('index', ['tags' => $ids, 'page' => 2]))->assertOk()->assertInertia(fn (Assert $page) =>
-        $page->where('selectedTags', $ids)->where('paginate.total', 12)->has('posts', 2)->has('posts.0.tags'));
-    $this->get(route('index', ['tags' => [99999]]))->assertOk()->assertInertia(fn (Assert $page) => $page->has('posts', 0));
+        $page->where('selectedTags', $ids)->where('paginate.current_page', 2)->where('paginate.has_more', false)
+            ->has('posts', 2)->has('posts.0.tags'));
+    $this->get(route('index', ['tags' => [99999]]))->assertOk()->assertInertia(fn (Assert $page) =>
+        $page->has('posts', 0)->where('paginate.has_more', false));
+    $postCounts = collect(DB::getQueryLog())->pluck('query')->filter(
+        fn (string $sql) => preg_match('/^select count\(\*\) as aggregate from ["`]?posts\b/i', $sql)
+    );
+    DB::disableQueryLog();
+    expect($postCounts)->toBeEmpty();
     $this->actingAs($this->writer)->get(route('user.posts', ['tags' => $ids, 'status' => 'draft']))
         ->assertOk()->assertInertia(fn (Assert $page) => $page->has('posts', 1)->where('posts.0.id', $mine->id));
     $this->get(route('post.show', $mine))->assertOk()->assertInertia(fn (Assert $page) =>

@@ -9,6 +9,7 @@ use App\Http\Resources\App\DictionaryWordsRuResource;
 use App\Http\Resources\PaginateResource;
 use App\Services\App\WordService;
 use App\Services\App\WordsPartOfSpeechService;
+use App\Services\Learning\PronunciationRecordings;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -22,10 +23,14 @@ class DictionaryController extends Controller
     {
         $authUser = Helper::getUserData();
 
-        $partsOfSpeech = $request->parts_of_speech ?? null;
-        $lang = $request->lang ?? 'fr';
+        $partsOfSpeech = $request->integer('parts_of_speech') ?: null;
+        $text = $request->query('text');
+        $text = is_string($text) ? trim($text) : '';
+        $selectedLang = $request->query('lang');
+        $selectedLang = in_array($selectedLang, ['fr', 'ru'], true) ? $selectedLang : null;
+        $lang = $selectedLang ?? ($text === '' || Helper::isLatin($text) ? 'fr' : 'ru');
 
-        $dictionaryWordsList = $wordService->getWordsPaginate($partsOfSpeech, $lang);
+        $dictionaryWordsList = $wordService->getWordsPaginate($partsOfSpeech, $lang, 24);
         $partOfSpeechList = $wordsPartOfSpeechService->getAll();
         $pagination = PaginateResource::make($dictionaryWordsList);
 
@@ -40,7 +45,12 @@ class DictionaryController extends Controller
             'partOfSpeechList' => $partOfSpeechList,
             'lang' => $lang,
             'pagination' => $pagination,
-            'query' => request()->all(),
+            'query' => (object) array_filter([
+                'text' => $text,
+                'lang' => $selectedLang,
+                'parts_of_speech' => $partsOfSpeech,
+                'page' => $request->integer('page') ?: null,
+            ], static fn ($value) => $value !== null && $value !== ''),
         ]);
     }
 
@@ -51,7 +61,7 @@ class DictionaryController extends Controller
 
         return Inertia::render('Dictionary/DictionaryShow', [
             'authUser' => $authUser,
-            'word' => $word,
+            'word' => $word->toArray() + ['recordings' => PronunciationRecordings::forText($word->word)],
         ]);
     }
 }

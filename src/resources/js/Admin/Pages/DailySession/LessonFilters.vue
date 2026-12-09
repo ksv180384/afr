@@ -8,6 +8,7 @@ const props = defineProps({ filters: Object, levels: Array });
 const fields = [
   { key: 'search', label: 'ID или название', width: 185 },
   { key: 'level', label: 'Уровень', width: 140 },
+  { key: 'dialogue', label: 'Диалог', width: 170 },
   { key: 'unit', label: 'ID темы', width: 130 },
   { key: 'status', label: 'Статус', width: 150 },
   { key: 'from', label: 'Создано с', width: 145 },

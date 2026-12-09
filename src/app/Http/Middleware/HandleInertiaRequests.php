@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Post\Post;
+use App\Models\Post\PostStatus;
 use App\Support\LegalDocuments;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -41,9 +43,13 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
+            'pendingPostsCount' => fn () => $request->is('admin', 'admin/*') && $request->user()?->is_admin
+                ? Post::withStatusAlias(PostStatus::MODERATION_ALIAS)->count()
+                : null,
             'legalVersion' => LegalDocuments::VERSION,
             'local_pronunciation' => $request->is('admin/*') && app()->environment('local'),
             'daily_practice_enabled' => (bool) config('daily_practice.enabled'),
+            'practiceResetVersion' => (int) $request->user()?->practice_reset_version,
             'auth' => [
                 'user' => $request->user(),
             ],

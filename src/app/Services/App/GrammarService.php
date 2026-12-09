@@ -11,8 +11,8 @@ class GrammarService
         return Grammar::all(['id', 'title']);
     }
 
-    public function getById(int $id, $fields = ['id', 'title', 'description', 'content'])
+    public function getById(int $id): Grammar
     {
-        return Grammar::findOrFail($id)->only($fields);
+        return Grammar::findOrFail($id, ['id', 'title', 'description', 'content', 'practice_rules']);
     }
 }

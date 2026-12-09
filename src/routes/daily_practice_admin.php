@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\DailySession\ContentController;
+use App\Http\Controllers\Admin\DailySession\DialogueRecordingController;
 use App\Http\Controllers\Admin\DailySession\EditorController;
+use App\Http\Controllers\Admin\DailySession\PracticeRetentionController;
 use App\Http\Controllers\Admin\DailySession\PronunciationController;
 use Illuminate\Support\Facades\Route;
 
@@ -9,14 +11,22 @@ Route::prefix('admin/daily-practice')->name('admin.daily-practice.')->middleware
     Route::post('sessions/{version}/save', [\App\Http\Controllers\Admin\DailySession\MaintenanceController::class, 'save'])->whereNumber('version');
     Route::post('manage/{kind}/{id}/delete', [\App\Http\Controllers\Admin\DailySession\MaintenanceController::class, 'delete'])->whereIn('kind', ['sessions','units','levels','curricula']);
     Route::get('/', [EditorController::class, 'index'])->name('index');
+    Route::get('session-token', [EditorController::class, 'sessionToken'])->name('session-token');
     Route::post('sessions/{session}/rename', [EditorController::class, 'renameSession'])->whereNumber('session')->name('sessions.rename');
     Route::post('sessions/{session}/dialogue', [EditorController::class, 'saveDialogue'])->whereNumber('session')->name('sessions.dialogue');
     Route::post('sessions/{session}/dialogue/media', [EditorController::class, 'storeMedia'])->whereNumber('session')->name('sessions.dialogue.media');
+    Route::post('sessions/{session}/dialogue/text', [EditorController::class, 'saveDialogueText'])->whereNumber('session');
+    Route::post('sessions/{session}/dialogue/remove-audio', [EditorController::class, 'removeAudio'])->whereNumber('session');
+    Route::post('imports/dialogues/remove-audio', [EditorController::class, 'removeAllAudio']);
     Route::post('units/{unit}/rename', [EditorController::class, 'renameUnit'])->whereNumber('unit')->name('units.rename');
     Route::post('units/{unit}/background', [EditorController::class, 'uploadUnitBackground'])
         ->whereNumber('unit')->name('units.background');
     Route::get('pronunciation', [PronunciationController::class, 'index'])->name('pronunciation.index');
     if (app()->environment('local')) {
+        Route::post('imports/dialogues/generate', [DialogueRecordingController::class, 'startBulk']);
+        Route::post('imports/dialogues/status', [DialogueRecordingController::class, 'bulkStatus']);
+        Route::post('imports/dialogues/stop', [DialogueRecordingController::class, 'stopBulk']);
+        Route::get('imports/dialogues/archive', [EditorController::class, 'exportDialogueArchive'])->name('imports.dialogues.archive');
         Route::controller(\App\Http\Controllers\Admin\DailySession\DialogueRecordingController::class)
             ->prefix('sessions/{session}/dialogue')->whereNumber('session')->group(function (): void {
                 Route::post('generate', 'generate');
@@ -25,11 +35,14 @@ Route::prefix('admin/daily-practice')->name('admin.daily-practice.')->middleware
         Route::controller(PronunciationController::class)
             ->prefix('pronunciation')->name('pronunciation.')->group(function (): void {
                 Route::post('generate', 'generate')->name('generate');
+                Route::post('remove-recordings', 'removeRecordings')->name('remove-recordings');
                 Route::match(['get', 'post'], 'status', 'status')->name('status');
             });
     }
     Route::get('catalog', [EditorController::class, 'catalog'])->name('catalog');
     Route::get('reports', [EditorController::class, 'reports'])->name('reports');
+    Route::get('retention', [PracticeRetentionController::class, 'index'])->name('retention');
+    Route::post('retention/reset', [PracticeRetentionController::class, 'reset'])->name('retention.reset');
     Route::post('reports', [EditorController::class, 'storeReport'])->name('reports.store');
     Route::post('reports/{report}', [EditorController::class, 'updateReport'])->whereNumber('report')->name('reports.update');
     Route::get('media', [EditorController::class, 'media'])->name('media');
@@ -41,6 +54,7 @@ Route::prefix('admin/daily-practice')->name('admin.daily-practice.')->middleware
     Route::get('versions/{version}/{action?}', [EditorController::class, 'legacyLesson'])
         ->whereNumber('version')->whereIn('action', ['preview', 'export']);
     Route::get('imports', [EditorController::class, 'imports'])->name('imports');
+    Route::post('imports/dialogues/{session}', [EditorController::class, 'importDialogue'])->whereNumber('session')->name('imports.dialogue');
     Route::post('imports/bulk', [ContentController::class, 'bulk'])->middleware('throttle:60,1,practice-bulk-import')->name('imports.bulk');
     Route::post('imports/preview', [ContentController::class, 'preview'])->middleware('throttle:6,1,practice-import')->name('imports.preview');
     Route::post('imports/{batch}/commit', [ContentController::class, 'commit'])->whereUuid('batch')->name('imports.commit');

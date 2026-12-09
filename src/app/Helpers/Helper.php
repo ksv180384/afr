@@ -62,11 +62,11 @@ class Helper
     /**
      * Определяем написан ли текст латиницей
      * @param string $text
-     * @return string
+     * @return bool
      */
-    public static function isLatin(string $text): string
+    public static function isLatin(string $text): bool
     {
-        return preg_match('/^[a-zA-Z0-9\s.,!?\'"()]+$/', $text);
+        return preg_match('/^[\p{Latin}\p{M}\p{N}\p{P}\p{S}\s]+$/u', $text) === 1;
     }
 
     /**

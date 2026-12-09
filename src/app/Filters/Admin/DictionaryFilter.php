@@ -10,9 +10,9 @@ class DictionaryFilter extends Filter
 {
     protected function text(string $value): Builder
     {
-        return $this->builder
-            ->where('word', 'LIKE', '%' . $value . '%')
-            ->where('example', 'LIKE', '%' . $value . '%');
+        return $this->builder->where(fn ($query) => $query->where('word', 'LIKE', '%'.$value.'%')
+            ->orWhere('translation', 'LIKE', '%'.$value.'%')
+            ->orWhere('example', 'LIKE', '%'.$value.'%'));
     }
 
     protected function partOfSpeeches(int $value): Builder

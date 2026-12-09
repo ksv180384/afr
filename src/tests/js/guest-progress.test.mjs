@@ -82,7 +82,7 @@ test('guest storage migrations preserve snapshots outbox owner binding and recei
   assert.equal(old.storage_schema_version,1);
   assert.throws(()=>migrateGuestState({...old,storage_schema_version:99}),/не поддерживается/);
   assert.equal(GUEST_DATABASE,'afr-guest-practice');
-  assert.equal(GUEST_DATABASE_VERSION,4);
+  assert.equal(GUEST_DATABASE_VERSION,5);
 });
 
 test('explicit temporary mode survives actions in memory and never reports browser persistence', async () => {

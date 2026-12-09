@@ -10,6 +10,7 @@ import AfrNotification from '@/App/Components/Notification/AfrNotification.vue';
 const props = defineProps({
   canResetPassword: Boolean,
   status: String,
+  accountNotice: String,
   registrationUrl: { type: String, required: true },
 });
 
@@ -21,6 +22,7 @@ const isShowNotification = ref(!!props.status);
     <Head title="Авторизация" />
 
     <afr-auth-card title="Авторизация" class="w-[400px] max-w-full">
+      <p v-if="accountNotice" role="alert" class="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">{{ accountNotice }}</p>
       <afr-notification
         v-model="isShowNotification"
         class="mb-4"

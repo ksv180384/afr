@@ -1,0 +1,15 @@
+.practice-layout, .practice-static, .daily-session-card, .practice-loading, .practice-admin,
+body:has(.practice-admin) :where(.el-popper, .el-overlay, .afr-dialog) {
+  --practice-ink: #18344c;
+  --practice-muted: #475f75;
+  --practice-blue: #165ca7;
+  --practice-blue-hover: #114a89;
+  --practice-bg: #f3f7fc;
+  --practice-surface: #fff;
+  --practice-accent: #eaf3ff;
+  --practice-border: #ccdaea;
+  --practice-radius: .85rem;
+  --practice-control-radius: .5rem;
+  --practice-pad: clamp(.85rem, 2.5vw, 1.25rem);
+  --practice-target: 44px;
+}

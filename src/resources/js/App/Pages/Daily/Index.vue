@@ -239,7 +239,9 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('online',onO
               @start="startReview('suggested')" @dismissed="refreshSuggestion" />
           </template>
           <template v-else>
-            <section class="practice-panel"><h2>Ваш прогресс</h2><div class="progress-stats"><p>Уровень <strong>{{ home.profile.current_level === 'PRE_A1' ? 'С нуля' : home.profile.current_level }}</strong></p><p>Занятий завершено <strong>{{ home.progress?.completed_runs || 0 }}</strong></p></div><Link href="/profile">Изменить уровень и часовой пояс</Link></section>
+            <section class="practice-panel"><h2>Ваш прогресс</h2><div class="progress-stats"><p>Уровень <strong>{{ home.profile.current_level === 'PRE_A1' ? 'С нуля' : home.profile.current_level }}</strong></p><p>Занятий завершено <strong>{{ home.progress?.completed_runs || 0 }}</strong></p></div><Link href="/profile">Изменить уровень и часовой пояс</Link>
+              <p class="muted">Если вы больше шести месяцев не заходили на сайт под своим аккаунтом, ваш прогресс и личный словарь могут быть очищены.</p>
+            </section>
             <section v-if="home.progress" class="practice-panel">
               <h2>Следующий уровень</h2>
               <p v-if="home.progress.completion_route?.total && home.progress.completion_route.next_level">Для перехода на {{ home.progress.completion_route.next_level }} завершите опубликованные занятия текущего уровня: {{ home.progress.completion_route.completed }} из {{ home.progress.completion_route.total }}. Уровень в профиле повысится автоматически.</p>

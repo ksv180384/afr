@@ -10,6 +10,7 @@ import useClickOutside from '@/Composables/useClickOutside.js';
 const props = defineProps({
   currentPage: { type: Number, default: 1 },
   lastPage: { type: Number, default: null },
+  hasMore: { type: Boolean, default: null },
   perPage: { type: Number, default: null },
   total: { type: Number, default: null },
   limitLinks: { type: Number, default: 1 },
@@ -24,16 +25,24 @@ const pageUrl = page => route(props.routeName, { ...inertiaPage.props.query, pag
 const mounted = useMounted();
 const smallScreen = useMediaQuery('(max-width: 600px)');
 const mobileLayout = computed(() => mounted.value && smallScreen.value && !props.compact);
+const simple = computed(() => props.hasMore !== null);
 
 const controls = computed(() => {
-  const { currentPage, lastPage, compact, disabled, routeName } = props;
-  if (lastPage < 2) return [];
+  const { currentPage, lastPage, hasMore, compact, disabled, routeName } = props;
+  const lastAvailable = simple.value ? currentPage + Number(hasMore) : lastPage;
+  if (lastAvailable < 2) return [];
 
   const items = [];
   const addPage = (page, key = page, label = page, title = 'Страница ' + page) => {
-    const unavailable = disabled || page < 1 || page > lastPage;
+    const unavailable = disabled || page < 1 || page > lastAvailable;
     items.push({ key, page, label, title, unavailable, href: routeName && !unavailable ? pageUrl(page) : null });
   };
+  if (simple.value) {
+    addPage(currentPage - 1, 'prev', '← Назад', 'Предыдущая страница');
+    items.push({ key: 'current', label: 'Страница ' + currentPage });
+    addPage(currentPage + 1, 'next', 'Дальше →', 'Следующая страница');
+    return items;
+  }
   const addGap = (min, max) => {
     if (min === max) addPage(min);
     else if (min < max) items.push({ key: 'gap-' + min, min, max, title: `Выбрать страницу от ${min} до ${max}` });
@@ -90,7 +99,8 @@ watch(() => [props.currentPage, props.lastPage, props.compact, props.disabled, m
 </script>
 
 <template>
-  <nav v-if="controls.length" ref="nav" class="pagination" :class="{ 'pagination--compact': compact }" aria-label="Страницы">
+  <nav v-if="controls.length" ref="nav" class="pagination"
+    :class="{ 'pagination--compact': compact, 'pagination--simple': simple }" aria-label="Страницы">
     <ul>
       <li v-for="item in controls" :key="item.key" :class="{ 'page-gap': item.min, 'page-gap-open': gap?.key === item.key }">
         <template v-if="item.min">
@@ -107,6 +117,7 @@ watch(() => [props.currentPage, props.lastPage, props.compact, props.disabled, m
             </afr-button>
           </form>
         </template>
+        <span v-else-if="item.key === 'current'" class="page-position" aria-current="page">{{ item.label }}</span>
         <component :is="item.href ? Link : 'button'" v-else class="page-control"
           v-bind="item.href ? { href: item.href } : { type: 'button', disabled: item.unavailable }"
           :aria-label="item.title" :title="item.title" :aria-current="item.key === currentPage ? 'page' : undefined"
@@ -200,4 +211,14 @@ a.page-control:hover { background: #eff6ff; color: #176093; }
   .page-jump .jump-submit:active { background: #10496f; }
   .page-jump .jump-submit:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 }
+.pagination.pagination--simple {
+  @apply w-full rounded-lg border border-sky-100 bg-white p-1.5 text-sm text-sky-900 shadow-sm;
+  background-image: none;
+}
+.pagination--simple ul { @apply justify-between gap-1; }
+.pagination--simple li { text-align: center; }
+.pagination--simple .page-control {
+  @apply min-h-11 rounded-md border-0 px-3 font-semibold;
+}
+.page-position { @apply text-xs text-slate-600; }
 </style>

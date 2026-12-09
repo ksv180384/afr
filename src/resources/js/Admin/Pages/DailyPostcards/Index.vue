@@ -1,8 +1,8 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
-import { Head } from '@inertiajs/vue3';
+import { ArrowLeft, ArrowRight } from '@element-plus/icons-vue';
 import AfrDialog from '@/App/Components/Dialog/AfrDialog.vue';
-import AdminLayout from '@/Admin/Layouts/AdminLayout.vue';
+import Shell from '@/Admin/Pages/DailySession/Shell.vue';
 import { dayKey, dayLabel, readPostcard } from '@/Helpers/dailyPostcards.js';
 import ImportPanel from './ImportPanel.vue';
 import { savePostcards } from './savePostcards.js';
@@ -78,24 +78,22 @@ async function save() {
 </script>
 
 <template>
-  <admin-layout title="Открытки дня">
-    <Head title="Открытки дня — Панель администратора" />
-    <main class="mx-auto grid w-full max-w-3xl gap-4 p-3 sm:p-5">
-      <section class="rounded-xl border border-sky-100 bg-white p-4 sm:p-5">
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h1 class="text-xl font-semibold text-sky-950">Календарь открыток</h1>
-          <span class="text-sm text-slate-500">Заполнено {{ filled.size }} из 366</span>
-        </div>
-        <p class="mt-1 text-sm text-slate-600">Выберите день, чтобы добавить или отредактировать открытку. Даты повторяются каждый год.</p>
-        <div class="my-4 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-1">
-            <button type="button" class="month-step" aria-label="Предыдущий месяц" @click="month = (month + 10) % 12 + 1">‹</button>
-            <select v-model.number="month" aria-label="Месяц" class="rounded-md border-sky-200 py-1.5 pl-3 pr-8 text-sm font-semibold text-sky-950">
-              <option v-for="(label, i) in months" :key="label" :value="i + 1">{{ label }}</option>
-            </select>
-            <button type="button" class="month-step" aria-label="Следующий месяц" @click="month = month % 12 + 1">›</button>
+  <Shell title="Открытки дня" heading="Открытки дня" :show-practice-nav="false">
+    <template #context><p>Календарь повторяется каждый год и включает 29 февраля.</p></template>
+    <template #summary>
+      <div class="section-stat"><span>Дней с открыткой</span><strong>{{ filled.size }} из 366</strong></div>
+    </template>
+    <main>
+      <section class="section-card" aria-labelledby="postcard-calendar">
+        <div class="section-toolbar">
+          <h2 id="postcard-calendar">Календарь открыток</h2>
+          <div class="month-picker">
+            <el-button :icon="ArrowLeft" aria-label="Предыдущий месяц" @click="month = (month + 10) % 12 + 1" />
+            <el-select v-model="month" aria-label="Месяц">
+              <el-option v-for="(label, i) in months" :key="label" :value="i + 1" :label="label" />
+            </el-select>
+            <el-button :icon="ArrowRight" aria-label="Следующий месяц" @click="month = month % 12 + 1" />
           </div>
-          <span class="text-sm text-slate-600">С открыткой {{ monthCount }} из {{ keys.length }}</span>
         </div>
         <div class="calendar-grid">
           <button v-for="(key, index) in keys" :key="key" type="button" class="calendar-day"
@@ -106,6 +104,10 @@ async function save() {
             {{ index + 1 }}
             <span v-if="filled.has(key)" aria-hidden="true" class="day-mark"></span>
           </button>
+        </div>
+        <div class="calendar-footer">
+          <span><i class="legend-mark" aria-hidden="true"></i> Есть открытка</span>
+          <span aria-live="polite">Заполнено за месяц · {{ monthCount }} из {{ keys.length }}</span>
         </div>
         <p v-if="notice" role="status" class="mt-3 text-sm text-emerald-800">{{ notice }}</p>
       </section>
@@ -132,16 +134,19 @@ async function save() {
         </div>
       </template>
     </afr-dialog>
-  </admin-layout>
+  </Shell>
 </template>
 
 <style scoped>
-.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(.25rem, 1vw, .5rem); }
-.month-step { @apply size-9 rounded-md text-xl text-sky-800 hover:bg-sky-50; }
-.calendar-day { @apply relative min-h-11 rounded-md border border-dashed border-slate-300 text-sm text-slate-600; }
-.calendar-day.filled { @apply border-solid border-sky-100 bg-sky-50 text-sky-950; }
-.calendar-day:hover { @apply border-sky-400 bg-sky-100; }
-.calendar-day[aria-current="date"] { @apply border-sky-600 font-bold; }
-.calendar-day:focus-visible, .month-step:focus-visible { @apply outline outline-2 outline-offset-1 outline-sky-600; }
-.day-mark { @apply absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-sky-600; }
+.month-picker { display: flex; align-items: center; gap: .35rem; }
+.month-picker .el-select { width: 8.5rem; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(.2rem, 1cqw, .65rem); }
+.calendar-day { position: relative; min-height: clamp(44px, 7cqw, 62px); border: 1px dashed var(--practice-border); border-radius: .55rem; background: white; color: var(--practice-muted); }
+.calendar-day.filled { border-style: solid; background: var(--practice-accent); color: var(--practice-ink); }
+.calendar-day[aria-current="date"] { border-color: var(--practice-blue); box-shadow: inset 0 0 0 1px var(--practice-blue); font-weight: 700; }
+.calendar-day:enabled:hover, .calendar-day:focus-visible { border-color: var(--practice-blue); color: var(--practice-blue-hover); }
+.day-mark, .legend-mark { width: 5px; height: 5px; border-radius: 50%; background: var(--practice-blue); }
+.day-mark { position: absolute; bottom: .28rem; left: calc(50% - 2.5px); }
+.calendar-footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; color: var(--practice-muted); font-size: .82rem; }
+.calendar-footer > span:first-child { display: inline-flex; align-items: center; gap: .4rem; }
 </style>

@@ -64,7 +64,10 @@ test('a banned author cannot save through either request format', function () {
     $rank = Rang::firstOrCreate(['alias' => 'zabanen'], ['title' => 'Заблокирован']);
     $this->author->rang()->associate($rank)->save();
     $this->actingAs($this->author)->postJson(route('post.store'), $this->fields)->assertForbidden();
-    $this->withHeader('X-Inertia', 'true')->post(route('post.store'), $this->fields)->assertSessionHasErrors('ban');
+    $this->assertGuest();
+    $this->actingAs($this->author)->withHeader('X-Inertia', 'true')->post(route('post.store'), $this->fields)
+        ->assertStatus(409)->assertHeader('X-Inertia-Location', route('login'));
+    $this->assertGuest();
     expect(Post::count())->toBe(0);
 });
 

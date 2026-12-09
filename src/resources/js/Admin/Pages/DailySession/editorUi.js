@@ -11,6 +11,7 @@ export const practiceSections = [
   { path: '/admin/daily-practice/catalog', label: 'Уровни, темы и программы' },
   { path: '/admin/daily-practice/pronunciation', label: 'Озвучка' },
   { path: '/admin/daily-practice/reports', label: 'Обращения' },
+  { path: '/admin/daily-practice/retention', label: 'Очистка практики' },
 ];
 export const activePracticeSection = (url) => {
   const path = url.split(/[?#]/)[0].replace(/\/+$/, '');

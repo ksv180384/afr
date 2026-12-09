@@ -1,59 +1,40 @@
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
-
-import AdminLayout from '@/Admin/Layouts/AdminLayout.vue';
+import { Link } from '@inertiajs/vue3';
+import { ref } from 'vue';
+import Shell from '@/Admin/Pages/DailySession/Shell.vue';
 import GrammarForm from '@/Admin/Pages/Grammar/Components/GrammarForm.vue';
+import GrammarExercises from './Components/GrammarExercises.vue';
 
 const props = defineProps({
   authUser: { type: Object, default: null },
   grammar: { type: Object, default: null },
   errors: { type: Object, default: {} },
+  recordings: { type: Array, required: true },
 });
+const tab = ref('article');
 
-const submit = async (form) => {
-  form.post(route('admin.grammars.update', { id: props.grammar.id }), {
-    onFinish: (res) => {
-      // form.reset('password')
-    },
-  });
-};
+function submit(form) {
+  form.post(route('admin.grammars.update', props.grammar.id), { preserveScroll: true });
+}
 </script>
 
 <template>
-  <admin-layout
-    :auth-user="authUser"
-    title="Добавление грамматики"
-  >
-    <Head>
-      <title>Редактирование - {{ grammar.title }}</title>
-      <meta name="description" :content="`Редактирование - ${props.grammar.title}`" />
-      <meta property="og:title" :content="`Редактирование - ${props.grammar.title}`" />
-      <meta property="og:description" :content="`Редактирование - ${props.grammar.title}`" />
-    </Head>
-
-    <div class="flex flex-col">
-      <div class="flex justify-end px-4 py-2">
-        <Link :href="route('admin.grammars')">
-          <el-button plain>
-            Назад
-          </el-button>
-        </Link>
-      </div>
-      <div class="px-4">
-
-        <GrammarForm
-          :grammar="grammar"
-          :errors="errors"
-          @submit="submit"
-        />
-
-      </div>
-    </div>
-
-  </admin-layout>
+  <Shell :auth-user="authUser" title="Редактирование темы грамматики" :heading="grammar.title" :show-practice-nav="false">
+    <template #summary>
+      <Link class="banner-link" :href="route('admin.grammars')">К списку тем</Link>
+      <a class="banner-link" :href="route('grammar.show', grammar.id)" target="_blank" rel="noopener">Открыть на сайте ↗</a>
+    </template>
+    <el-tabs v-model="tab" class="section-tabs">
+      <el-tab-pane name="article" label="Статья">
+        <section class="section-card" aria-labelledby="editor-heading">
+          <div class="section-toolbar"><h2 id="editor-heading">Редактирование темы</h2></div>
+          <GrammarForm :key="grammar.id" :grammar="grammar" :errors="errors" @submit="submit" />
+        </section>
+      </el-tab-pane>
+      <el-tab-pane name="exercises" label="Упражнения" lazy>
+        <GrammarExercises :key="grammar.id" :grammar="grammar" :recordings="recordings" />
+      </el-tab-pane>
+    </el-tabs>
+  </Shell>
 </template>
-
-<style scoped>
-
-</style>
 

@@ -3,6 +3,7 @@
 namespace App\Services\Learning;
 
 use App\Models\Learning\LearningMedia;
+use App\Models\Learning\LearningSessionDialogue;
 use App\Models\User\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -27,6 +28,24 @@ final class MediaLibraryService
     public function inspect(string $bytes): int
     {
         $size = strlen($bytes);
+        // The dialogue encoder emits untagged MPEG-2 Layer III, mono, 24 kHz, 64 kb/s.
+        // Each frame contains 576 samples and 192 bytes (plus one optional padding byte).
+        if (str_starts_with($bytes, "\xff\xf3")) {
+            $offset = $frames = 0;
+            while ($offset + 4 <= $size) {
+                if (substr($bytes, $offset, 2) !== "\xff\xf3" || (ord($bytes[$offset + 2]) & 0xfc) !== 0x84
+                    || (ord($bytes[$offset + 3]) & 0xc0) !== 0xc0) {
+                    break;
+                }
+                $offset += 192 + ((ord($bytes[$offset + 2]) >> 1) & 1);
+                $frames++;
+            }
+            // LAME adds encoder delay and up to two trailing frames.
+            if ($frames < 2 || $offset !== $size || $frames * 24 > 300072) {
+                throw ValidationException::withMessages(['file' => 'Повреждённая или слишком длинная MP3-запись.']);
+            }
+            return min(300000, $frames * 24);
+        }
         if ($size < 44 || $size > 10 * 1024 * 1024 || substr($bytes, 0, 4) !== 'RIFF' || substr($bytes, 8, 4) !== 'WAVE' || unpack('V', substr($bytes, 4, 4))[1] !== $size - 8) {
             $this->invalid();
         }
@@ -75,19 +94,20 @@ final class MediaLibraryService
     {
         app(ContentAccess::class)->check($actor);
         $bytes = file_get_contents($file->getRealPath());
-        if (! in_array($file->getMimeType(), ['audio/wav', 'audio/x-wav', 'audio/vnd.wave'], true)) {
+        $mp3 = $lessonCode !== null && $file->getMimeType() === 'audio/mpeg' && str_starts_with($bytes, "\xff\xf3");
+        if (! $mp3 && ! in_array($file->getMimeType(), ['audio/wav', 'audio/x-wav', 'audio/vnd.wave'], true)) {
             $this->invalid();
         }
         $duration = $this->inspect($bytes);
         $id = $mediaId ?? (string) Str::uuid();
         abort_if($lessonCode !== null && ! preg_match('/\A[A-Za-z0-9_-]+\z/', $lessonCode), 422, 'Некорректный код занятия.');
-        $path = 'media/'.$id.($lessonCode === null ? '' : '/'.$lessonCode).'.wav';
+        $path = 'media/'.$id.($lessonCode === null ? '' : '/'.$lessonCode).($mp3 ? '.mp3' : '.wav');
         if (! Storage::disk('learning_private')->put($path, $bytes)) {
             throw new ContentOperationException(\App\Enums\Learning\PracticeErrorCode::Unavailable, 'Не удалось сохранить аудиофайл. Повторите загрузку.');
         }
         try {
-            return DB::transaction(function () use ($actor, $bytes, $duration, $path, $id) {
-                $media = new LearningMedia(['disk' => 'learning_private', 'path' => $path, 'mime_type' => 'audio/wav',
+            return DB::transaction(function () use ($actor, $bytes, $duration, $path, $id, $mp3) {
+                $media = new LearningMedia(['disk' => 'learning_private', 'path' => $path, 'mime_type' => $mp3 ? 'audio/mpeg' : 'audio/wav',
                     'size' => strlen($bytes), 'duration_ms' => $duration, 'checksum' => hash('sha256', $bytes), 'created_by' => $actor->id, 'review_status' => 'pending']);
 
                 $media->id = $id;
@@ -97,6 +117,41 @@ final class MediaLibraryService
         } catch (\Throwable $error) {
             Storage::disk('learning_private')->delete($path);
             throw $error;
+        }
+    }
+
+    public function releaseDialogueAudio(array $media): void
+    {
+        $paths = [];
+        foreach ($media as $asset) {
+            if ($asset->disk === 'learning_private' && str_starts_with($asset->path, 'media/'.$asset->id.'/')) {
+                $paths[$asset->id] = $asset->path;
+            }
+        }
+        if (! $paths) {
+            return;
+        }
+        foreach (LearningSessionDialogue::whereIn('media_id', array_keys($paths))->pluck('media_id') as $shared) {
+            unset($paths[$shared]);
+        }
+        // Audio can also be referenced in lesson tasks, vocabulary and saved learner runs.
+        foreach ([['learning_sessions', 'payload', 'id'], ['learning_runs', 'snapshot', 'id'],
+            ['learning_lexemes', 'content', 'lexeme_key'], ['learning_session_lexemes', 'context', 'id']] as [$table, $column, $key]) {
+            if (! $paths) {
+                return;
+            }
+            $pattern = count($paths) === 1 ? '%'.array_key_first($paths).'%' : '%asset_id%';
+            foreach (DB::table($table)->select($key, $column)->where($column, 'like', $pattern)->lazyById(25, $key) as $row) {
+                preg_match_all('/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/i', $row->$column, $ids);
+                foreach ($ids[0] as $id) {
+                    unset($paths[strtolower($id)]);
+                }
+            }
+        }
+        // Keep the UUID as a receipt so a retried generation callback remains idempotent.
+        LearningMedia::whereIn('id', array_keys($paths))->update(['archived_at' => now()]);
+        if ($paths) {
+            DB::afterCommit(fn () => Storage::disk('learning_private')->delete(array_values($paths)));
         }
     }
 

@@ -224,6 +224,14 @@ test('a list with only English voices asks for French rather than using an Engli
   assert.equal(fake.utterances[0].voice.lang, 'fr-FR');
 });
 
+test('Russian dictionary headwords use a Russian voice when a French voice is preferred', () => {
+  const fake = speechEnv([{ voiceURI: 'fr', lang: 'fr-FR' }, { voiceURI: 'ru', lang: 'ru-RU' }]);
+  const player = createAudioPlayer({ environment: () => fake.env });
+  player.configure({ voice: 'fr' });
+  player.play({ text: 'до встречи', lang: 'ru-RU' });
+  assert.equal(fake.utterances[0].voice.voiceURI, 'ru');
+});
+
 test('a browser that cannot select a French voice reports the device setting', () => {
   const fake = speechEnv();
   const states = [];

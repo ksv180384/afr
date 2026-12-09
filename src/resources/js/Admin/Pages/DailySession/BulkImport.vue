@@ -56,13 +56,19 @@ onBeforeUnmount(() => { alive = false; paused.value = true; window.removeEventLi
 </script>
 <template>
   <el-card class="panel" shadow="never">
-    <p>Выберите папку <code>packages</code> целиком или несколько JSON-файлов. Новые занятия добавятся черновиками, существующие обновятся по ID с сохранением статуса.</p>
+    <h2 class="import-heading">Массовый импорт занятий</h2>
+    <p class="muted">Новые занятия появятся в черновиках, существующие обновятся по ID с сохранением статуса. Во время импорта держите страницу открытой.</p>
+    <div class="import-source">
+      <p>Выберите папку <code>packages</code> или несколько JSON-файлов.</p>
+      <div class="actions"><el-button type="primary" :disabled="disabled || running || preparing" :loading="preparing" @click="folderInput.click()">Выбрать папку</el-button><el-button :disabled="disabled || running || preparing" @click="filesInput.click()">Выбрать несколько JSON</el-button></div>
+    </div>
+    <details class="import-help"><summary>Как обрабатываются версии и сопроводительные файлы</summary>
     <p class="muted"><code>*.v1.json</code> — занятия. <code>*.authoring-delta.json</code> — заметки подготовки, <code>*.validation.json</code> — отчёты проверки. Сопроводительные файлы пропускаются автоматически.</p>
     <p class="muted">Среди пакетов с одинаковыми ID занятий выбирается максимальный номер в имени файла: <code>v10</code> новее <code>v2</code>. Старые версии, идентичные копии и фрагменты, покрытые полным пакетом той же или более новой версии, пропускаются. <code>IMPORT_MANIFEST.json</code> не используется.</p>
-    <p class="muted">Файлы отправляются последовательно с учётом зависимостей. Во время импорта держите страницу открытой. После закрытия страницы можно выбрать папку заново: повторный импорт обновит занятия без дубликатов. Импорт не публикует новые занятия автоматически.</p>
+    <p class="muted">Файлы отправляются последовательно с учётом зависимостей. После закрытия страницы можно выбрать папку заново. Повторный импорт обновит занятия без дубликатов.</p>
+    </details>
     <input ref="folderInput" type="file" webkitdirectory multiple hidden @change="select" />
     <input ref="filesInput" type="file" accept=".json,application/json" multiple hidden @change="select" />
-    <div class="actions"><el-button :disabled="disabled || running || preparing" :loading="preparing" @click="folderInput.click()">Выбрать папку</el-button><el-button :disabled="disabled || running || preparing" @click="filesInput.click()">Выбрать несколько JSON</el-button></div>
     <el-alert v-if="notice" :title="notice" type="warning" :closable="false" />
     <template v-if="rows.length">
       <p>Пакетов: {{ total }} · Готово: {{ imported.length }} · Ошибок: {{ failures.length }} · Пропущено файлов: {{ skipped }}</p>

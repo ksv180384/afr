@@ -38,7 +38,7 @@ export const speak = (word, lang = 'fr-FR') => {
 };
 
 export const getErrorsInResponse = (res) => {
-  const errorsResponse = res.response.data?.errors;
+  const errorsResponse = res?.response?.data?.errors;
   const errors = {};
   if(!errorsResponse){
     return errors;
@@ -52,9 +52,9 @@ export const getErrorsInResponse = (res) => {
   return errors;
 }
 
-export const getFirstErrorMessage = (res) => {
-  const messagesList = getErrorsInResponse(res);
-  return Object.values(messagesList)?.[0] || 'Неизвестная ошибка.';
+export const getFirstErrorMessage = (res, fallback = 'Неизвестная ошибка.') => {
+  const messages = [...Object.values(getErrorsInResponse(res)), res?.response?.data?.message];
+  return messages.find(message => typeof message === 'string' && message.trim()) || fallback;
 }
 
 export const showErrorNotification = (title, response) => {

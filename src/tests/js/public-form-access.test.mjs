@@ -18,7 +18,7 @@ test('search and local text and audio activities remain available to guests',asy
   try {
     for (const [path,props,pattern] of [
       ['App/Components/Learning/FrenchAnswerInput',{id:'answer',modelValue:''},/<input/],
-      ['App/Components/Header/Search/Search',{},/<input/],
+      ['App/Components/Words/DictionarySearch',{},/<input[^>]*type="search"/],
       ['App/Components/Player/AfrPlayerSearch',{},/<input/],
       ['App/Components/Learning/VocabularyPanel',{authUser:{id:7}},/<input/],
       ['App/Components/Player/AfrPlayer',{},/type="file"/],

@@ -15,7 +15,7 @@ final class ContentAccess
             throw new ContentOperationException(PracticeErrorCode::Unauthenticated, 'Войдите в аккаунт.');
         }
         $fresh = User::query()->with('rang')->find($actor->id);
-        if (! $fresh || ! $fresh->hasVerifiedEmail() || $fresh->rang?->alias !== 'administrator') {
+        if (! $fresh || ! $fresh->hasVerifiedEmail() || ! $fresh->is_admin) {
             throw new ContentOperationException(PracticeErrorCode::Forbidden, 'Требуется подтверждённый аккаунт администратора.');
         }
 

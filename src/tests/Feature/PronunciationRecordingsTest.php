@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Learning\LearningSession;
+use App\Models\Learning\LearningUnit;
 use App\Services\Learning\PronunciationCatalog;
 use App\Services\Learning\PronunciationRecordings;
 use Illuminate\Support\Facades\File;
@@ -36,12 +37,24 @@ it('includes effective lesson variants and deduplicates spoken examples independ
     expect(array_column($rows, 'text'))->toEqualCanonicalizing(['bonjour', 'Bonjour, Léa !', 'salut']);
 });
 
+it('keeps recordings shared with higher levels out of catalogue mutations', function () {
+    $word = ['id' => 'jour', 'lexeme_key' => 'fr:jour', 'fr' => 'jour', 'ru' => ['день']];
+    LearningSession::factory()->withContent(['vocabulary' => [
+        $word + ['example' => ['fr' => 'Quel jour ?', 'ru' => 'Какой день?']],
+    ]])->create();
+    LearningSession::factory()->withContent(['vocabulary' => [$word]])->create([
+        'level' => 'C1', 'unit_id' => LearningUnit::factory()->state(['level' => 'C1']),
+    ]);
+    expect(array_column((new PronunciationCatalog)->rows(), 'text'))->toBe(['Quel jour ?']);
+});
+
 it('queues only missing voices in bulk and can regenerate a single selected take locally', function () {
     app()->instance('env', 'local');
     \Illuminate\Support\Facades\Route::middleware('web')->group(base_path('routes/daily_practice_admin.php'));
     $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class);
     $route = '/admin/daily-practice/pronunciation';
-    Http::fake(['http://pronunciation:8080/jobs*' => Http::response(['added' => 1], 202)]);
+    Http::fake(['http://pronunciation:8080/jobs/remove-recordings' => Http::response(['removed' => 1]),
+        'http://pronunciation:8080/jobs' => Http::response(['added' => 1], 202)]);
     $this->postJson($route.'/generate', ['mode' => 'missing'])->assertUnauthorized();
     $rank = \App\Models\User\Rang::firstOrCreate(['alias' => 'administrator'], ['title' => 'Администратор']);
     $this->actingAs(\App\Models\User\User::factory()->create(['rang_id' => $rank->id]));
@@ -58,10 +71,16 @@ it('queues only missing voices in bulk and can regenerate a single selected take
     try {
         File::put($folder.'/'.$key.'-lea.mp3', 'existing');
         $this->postJson($route.'/generate', ['mode' => 'missing'])->assertAccepted();
-        Http::assertSent(fn ($r) => $r['items'] === [['text' => 'merci', 'voices' => ['paul']]] && ! $r['replace']);
+        Http::assertSent(fn ($r) => $r['items'] === [['text' => 'merci', 'voices' => ['paul']]] && ! $r['replace'] && $r['model'] === 'qwen3-tts');
         $this->postJson($route.'/generate', ['key' => $key, 'mode' => 'replace', 'voice' => 'lea'])->assertAccepted();
         Http::assertSent(fn ($r) => $r['items'] === [['text' => 'merci', 'voices' => ['lea']]] && $r['replace']);
         $this->postJson($route.'/generate', ['mode' => 'replace'])->assertUnprocessable();
+        $this->postJson($route.'/generate', ['mode' => 'replace', 'confirmed' => true, 'model' => 'unknown'])->assertUnprocessable();
+        $this->postJson($route.'/generate', ['mode' => 'replace', 'confirmed' => true, 'model' => 'drama-3'])->assertAccepted();
+        Http::assertSent(fn ($r) => $r['items'] === [['text' => 'merci', 'voices' => ['lea', 'paul']]] && $r['replace'] && $r['model'] === 'drama-3');
+        $this->postJson($route.'/remove-recordings')->assertUnprocessable();
+        $this->postJson($route.'/remove-recordings', ['confirmed' => true])->assertOk()->assertJsonPath('removed', 1);
+        Http::assertSent(fn ($r) => str_ends_with($r->url(), '/remove-recordings') && $r['keys'] === [$key]);
     } finally {
         File::deleteDirectory($root);
     }
@@ -148,6 +167,7 @@ it('shows administrators the files on the host and keeps generation local', func
             ->where('rows.0.files.lea', fn ($url) => str_starts_with($url, $path.'?v='))
             ->missing('rows.0.files.paul'));
         $this->postJson($route.'/generate', ['mode' => 'missing'])->assertNotFound();
+        $this->postJson($route.'/remove-recordings', ['confirmed' => true])->assertNotFound();
         $this->postJson($route.'/status')->assertNotFound();
         $this->getJson($route.'/status')->assertNotFound();
         Http::assertNothingSent();

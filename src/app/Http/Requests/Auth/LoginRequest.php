@@ -44,7 +44,11 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        $acceptAgreements = function (User $user): bool {
+        $allowLogin = function (User $user): bool {
+            if ($user->is_ban) {
+                RateLimiter::hit($this->throttleKey());
+                throw ValidationException::withMessages(['email' => User::BANNED_MESSAGE]);
+            }
             if (! LegalDocuments::acceptedBy($user)) {
                 Validator::make($this->only(array_keys(LegalDocuments::RULES)), LegalDocuments::RULES, LegalDocuments::MESSAGES)->validate();
                 LegalDocuments::record($user);
@@ -53,7 +57,7 @@ class LoginRequest extends FormRequest
             return true;
         };
 
-        if (! Auth::attemptWhen($this->getCredentials(), $acceptAgreements, $this->boolean('remember'))) {
+        if (! Auth::attemptWhen($this->getCredentials(), $allowLogin, $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([

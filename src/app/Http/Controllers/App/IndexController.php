@@ -7,7 +7,6 @@ use App\Models\Post\PostTag;
 use App\Http\Requests\Post\PostListRequest;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\App\Post\PostResource;
-use App\Http\Resources\PaginateResource;
 use App\Services\App\Post\PostService;
 use App\Services\App\ProverbService;
 use App\Services\App\WordService;
@@ -35,7 +34,10 @@ class IndexController extends Controller
             'posts' => PostResource::collection($posts->items()),
             'availableTags' => PostTag::catalog(),
             'selectedTags' => $request->tagIds(),
-            'paginate' => PaginateResource::make($posts),
+            'paginate' => [
+                'current_page' => $posts->currentPage(),
+                'has_more' => $posts->hasMorePages(),
+            ],
         ]);
     }
 }

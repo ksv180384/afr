@@ -22,8 +22,9 @@ onBeforeUnmount(() => props.notifications.clear());
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path :d="paths[item.type]" /></svg>
       </span>
       <div class="practice-toast-content">
-        <p class="practice-toast-title">{{ titles[item.type] }}</p>
+        <p class="practice-toast-title">{{ item.title || titles[item.type] }}</p>
         <p class="practice-toast-message">{{ item.message }}</p>
+        <slot name="details" :item="item" />
         <div v-if="actionsFor(item).length" class="practice-toast-actions">
           <button v-for="action in actionsFor(item)" :key="action.label" type="button" :disabled="action.disabled" @click="action.run">{{ action.label }}</button>
         </div>

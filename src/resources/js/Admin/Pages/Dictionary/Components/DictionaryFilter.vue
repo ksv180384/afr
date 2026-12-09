@@ -1,82 +1,38 @@
 <script setup>
-import {reactive, watch} from 'vue';
+import { onBeforeUnmount, ref } from 'vue';
+import { router } from '@inertiajs/vue3';
 import { Search } from '@element-plus/icons-vue';
 
-const props = defineProps({
-  partOfSpeeches: { type: Array, default: [] },
-  loading: { type: Boolean, default: false },
-});
-const emits = defineEmits(['change']);
+const props = defineProps({ partOfSpeeches: Array, query: Object });
+const text = ref(props.query.text ?? '');
+const part = ref(Number(props.query.part_of_speeches) || null);
+let timer;
 
-let timeoutSearchId = null;
-const filterForm = reactive({
-  text: '',
-  part_of_speeches: null,
-});
-
-const clearSearchText = () => {
-  emits('change', filterForm);
+function search() {
+  clearTimeout(timer);
+  const filters = {};
+  if (text.value.trim()) filters.text = text.value.trim();
+  if (part.value) filters.part_of_speeches = part.value;
+  router.get(route('admin.dictionary'), filters, { preserveState: true, preserveScroll: true, replace: true });
 }
-
-const handleInputSearch = () => {
-  if (timeoutSearchId) {
-    clearTimeout(timeoutSearchId);
-  }
-  timeoutSearchId = setTimeout(() => {
-    emits('change', filterForm);
-  }, 300); // Задержка в 300 мс
-};
-
-const onChangePartOfSpeeches = () => {
-  emits('change', filterForm);
+function scheduleSearch() {
+  clearTimeout(timer);
+  timer = setTimeout(search, 300);
 }
-
-watch(
-  () => filterForm.text,
-  (newValue) => {
-  if (newValue.length >= 2) { // Подгружаем данные только если введено более 2 символов
-    handleInputSearch();
-  }
-  else{
-    emits('change', { ...filterForm, text: '' });
-  }
-});
+onBeforeUnmount(() => clearTimeout(timer));
 </script>
 
 <template>
-  <div class="flex gap-2">
-    <el-input
-      v-model="filterForm.text"
-      clearable
-      @clear="clearSearchText"
-    >
-      <template #prepend>
-        <el-button
-          :icon="Search"
-          :loading="loading"
-        />
-      </template>
-    </el-input>
-
-    <el-select
-      v-model="filterForm.part_of_speeches"
-      class="w-auto"
-      placeholder="Часть речи"
-      filterable
-      clearable
-      @change="onChangePartOfSpeeches"
-      @clear="onChangePartOfSpeeches"
-    >
-      <el-option
-        v-for="item in partOfSpeeches"
-        :key="item.id"
-        :label="item.title"
-        :value="item.id"
-      />
+  <form class="word-filters" role="search" @submit.prevent="search">
+    <el-input v-model="text" clearable maxlength="255" :prefix-icon="Search" aria-label="Поиск по словарю"
+      placeholder="Слово, перевод или пример" @input="scheduleSearch" />
+    <el-select v-model="part" clearable filterable placeholder="Все части речи" aria-label="Часть речи" @change="search">
+      <el-option v-for="item in partOfSpeeches" :key="item.id" :label="item.title" :value="item.id" />
     </el-select>
-  </div>
+  </form>
 </template>
 
 <style scoped>
-
+.word-filters { display: grid; grid-template-columns: minmax(12rem, 2fr) minmax(9rem, 1fr); gap: .6rem; margin-bottom: 1rem; }
+@container (max-width: 470px) { .word-filters { grid-template-columns: 1fr; } }
 </style>

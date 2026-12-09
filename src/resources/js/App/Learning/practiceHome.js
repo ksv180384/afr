@@ -1,7 +1,7 @@
 import { randomUuid } from './randomUuid.js';
 import { watch } from 'vue';
 import { createPracticeHomeStore } from './practiceHomeStore.js';
-import { createAccountRepository } from './accountRepository.js';
+import { useAccountRepository } from './useAccountRepository.js';
 import { GuestProgressRepository } from './guestRepository.js';
 import { guestSyncRevision } from './guestSyncState.js';
 import { accountTransport, guestContentTransport } from '../Services/Api/daily_practice.js';
@@ -11,7 +11,7 @@ let clientStore;
 const create = () => {
   const timezone=browserTimezone();
   return createPracticeHomeStore({transport:accountTransport,guestTransport:guestContentTransport,
-    guestRepository:new GuestProgressRepository({timezone}),accountRepository:createAccountRepository()});
+    guestRepository:new GuestProgressRepository({timezone}),accountRepository:useAccountRepository()});
 };
 export const usePracticeHome = () => {
   if(typeof window==='undefined') return create();

@@ -18,6 +18,16 @@ final class PronunciationRecordings
         return hash('sha256', self::text($text));
     }
 
+    public static function forText(string $text): array
+    {
+        return self::files(self::key($text));
+    }
+
+    public static function withFiles(array $rows): array
+    {
+        return array_values(array_map(fn ($row) => $row + ['files' => self::files($row['key'])], $rows));
+    }
+
     /** Only internally derived or validated SHA-256 keys reach the filesystem. */
     public static function files(string $key): array
     {
