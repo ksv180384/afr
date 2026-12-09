@@ -138,14 +138,17 @@ test('guest practice restarts lessons on the selected level after switching leve
   await store.changeLevel(null, 'B1');
   const b1Path = await store.start(null);
   assert.equal(store.state.home.candidate.level, 'B1');
+  assert.equal('/daily/guest/' + store.state.home.resume_run.id, b1Path);
 
   await store.changeLevel(null, 'PRE_A1');
   assert.equal(store.state.home.active_run, null);
+  assert.equal(store.state.home.resume_run, null);
   const beginnerPath = await store.start(null);
   assert.notEqual(beginnerPath, b1Path);
   assert.equal(store.state.home.candidate.level, 'PRE_A1');
 
   await store.changeLevel(null, 'B1');
+  assert.equal('/daily/guest/' + store.state.home.resume_run.id, b1Path);
   assert.notEqual(await store.start(null), b1Path);
   assert.equal(Object.keys(store.state.guest.runs).length, 2);
 });

@@ -438,6 +438,7 @@ it('leaves an unfinished extra lesson available to start again', function () {
     $this->getJson('/daily/api/today')->assertOk()
         ->assertJsonPath('run.id', $finished['run_id'])
         ->assertJsonPath('active_run', null)
+        ->assertJsonPath('resume_run.id', $extra['run_id'])
         ->assertJsonPath('route.lessons.0.status', 'completed')
         ->assertJsonPath('route.lessons.1.status', 'available')
         ->assertJsonPath('route.lessons.0.started', false)

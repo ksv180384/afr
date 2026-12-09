@@ -1,47 +1,30 @@
 <script setup>
-import { computed, nextTick, onMounted, provide, ref } from 'vue';
+import { nextTick, onMounted, provide, ref } from 'vue';
 import AfrButton from '@/App/Components/Form/AfrButton.vue';
 import AudioControl from '@/App/Components/Learning/AudioControl.vue';
 import DailyPracticeIcon from '@/App/Components/Learning/DailyPracticeIcon.vue';
 import PracticeErrorNotice from '@/App/Components/Learning/PracticeErrorNotice.vue';
 import AfrWordProgress from '@/App/Components/Words/AfrWordProgress.vue';
 import { createAudioPlayer } from '@/App/Learning/audioPlayer.js';
-import api from '@/App/Services/Api';
+import { useWordRounds } from '@/App/Learning/useWordRounds.js';
 import AfrWordItem from './AfrWordItem.vue';
 
 provide('practiceAudioPlayer', createAudioPlayer());
 
 const emit = defineEmits(['dictionary']);
-const questions = ref([]);
-const index = ref(0);
-const current = computed(() => questions.value[index.value]);
+const props = defineProps({ loadBatch: { type: Function, required: true } });
 const score = ref(0);
 const missed = ref([]);
 const history = ref([]);
-const loading = ref(false);
-const error = ref('');
 const audioUnavailable = ref(false);
 const prompt = ref(null);
 
-async function loadRound() {
-  loading.value = true;
-  error.value = '';
-  try {
-    const { words, dictionary } = await api.word.getWordsTestYourself();
+const { words: questions, index, round, current, loading, error, loadRound, advance } = useWordRounds(
+  () => props.loadBatch('listening'), dictionary => {
     emit('dictionary', dictionary);
-    if (words?.length) {
-      questions.value = words;
-      index.value = 0;
-      score.value = 0;
-    } else {
-      error.value = 'Пока нет слов для тренировки.';
-    }
-  } catch {
-    error.value = 'Не удалось загрузить слова. Попробуйте ещё раз.';
-  } finally {
-    loading.value = false;
-  }
-}
+    score.value = 0;
+  },
+);
 
 async function choose(id) {
   const answer = current.value?.answer;
@@ -57,8 +40,7 @@ async function choose(id) {
   history.value.unshift({ answer, firstTry: missed.value.length === 0 });
   missed.value = [];
   audioUnavailable.value = false;
-  index.value++;
-  if (!current.value) await loadRound();
+  await advance();
   await nextTick();
   prompt.value?.focus({ preventScroll: true });
 }
@@ -85,8 +67,8 @@ onMounted(loadRound);
           <p v-else>Послушайте слово на французском.</p>
         </div>
         <audio-control
-          :key="current.answer.id"
-          :audio="{ text: current.answer.word, lang: 'fr-FR' }"
+          :key="round + '-' + index"
+          :audio="{ text: current.answer.word, lang: 'fr-FR', recordings: current.answer.recordings }"
           label="Прослушать слово"
           compact
           autoplay

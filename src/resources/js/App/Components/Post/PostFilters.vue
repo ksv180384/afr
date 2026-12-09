@@ -51,8 +51,11 @@ function apply() {
         <span v-if="firstSelected && selected.length > 1" class="shrink-0">+{{ selected.length - 1 }}</span>
       </p>
       <afr-button class="filter-trigger" :class="{ active: selected.length }" aria-haspopup="dialog"
+        :aria-label="selected.length ? 'Фильтры, выбрано тегов: ' + selected.length : 'Фильтры'"
         :aria-expanded="open" :disabled="pending" @click="show">
-        <DailyPracticeIcon name="settings" /> Фильтры
+        <span class="filter-icon"><DailyPracticeIcon name="settings" /></span>
+        <span class="filter-label">Фильтры</span>
+        <span v-if="selected.length" class="filter-count" aria-hidden="true">{{ selected.length }}</span>
       </afr-button>
     </div>
     <afr-dialog v-model="open" scroll-body width="32rem">
@@ -83,9 +86,18 @@ function apply() {
 .post-filters--feed .filter-trigger { @apply rounded; }
 .post-filters--feed .filter-trigger:not(.active) { @apply border-blue-200 bg-blue-50 hover:border-sky-400 hover:bg-white; }
 .filter-trigger :deep(svg) { @apply m-0 h-4 w-4; }
+.filter-icon { @apply inline-flex items-center justify-center; }
+.filter-count { @apply hidden; }
 .filter-actions { @apply flex items-center justify-between gap-3; }
 .filter-actions .apply-filters { @apply min-h-11 rounded-lg border-sky-800 bg-sky-800 px-4 font-semibold text-white hover:bg-sky-900; }
-@media (max-width: 640px) {
-  .filter-controls .filter-trigger { @apply min-h-11; }
+@media (max-width: 639px) {
+  .post-filters--feed { @apply flex-nowrap; }
+  .post-filters--feed .feed-heading { @apply min-w-0; }
+  .filter-label, .filter-summary { @apply sr-only; }
+  .filter-controls .filter-trigger,
+  .filter-controls .filter-trigger:not(.active) { @apply relative size-11 rounded-full border-0 bg-transparent p-0 text-sky-900; }
+  .filter-icon { @apply size-8 rounded-full bg-white/80 ring-1 ring-inset ring-sky-900/10; }
+  .active .filter-icon { @apply bg-sky-800 text-white; }
+  .filter-count { @apply absolute right-0 top-0 grid min-w-4 place-items-center rounded-full bg-sky-950 px-1 text-[10px] font-bold leading-4 text-white; }
 }
 </style>

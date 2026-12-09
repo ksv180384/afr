@@ -1,22 +1,42 @@
 <script setup>
-import { ref } from 'vue';
+import { inject, ref } from 'vue';
+import { usePage } from '@inertiajs/vue3';
 import AfrButton from '@/App/Components/Form/AfrButton.vue';
-import AfrSelect from '@/App/Components/Form/Select/AfrSelect.vue';
-import AfrOption from '@/App/Components/Form/Select/AfrOption.vue';
+import AfrWordDictionarySelect from '@/App/Components/Words/AfrWordDictionarySelect.vue';
 import PracticeErrorNotice from '@/App/Components/Learning/PracticeErrorNotice.vue';
 import api from '@/App/Services/Api';
+import { usePracticeHome } from '@/App/Learning/practiceHome.js';
+import { guestWordDictionary, guestWordPreview, listeningQuestions, saveGuestWordSource } from '@/App/Learning/wordTraining.js';
 import AfrDialog from './AfrDialog.vue';
 
 defineProps({
   title: { type: String, required: true },
   exercise: { type: Object, required: true },
   showTrigger: { type: Boolean, default: true },
+  showDictionary: { type: Boolean, default: true },
 });
 const open = defineModel({ type: Boolean, default: false });
 const dictionary = ref(null);
 const pendingSource = ref(null);
 const saveError = ref('');
 const roundKey = ref(0);
+const page = usePage();
+const home = inject('homeWordTraining', null);
+const { guestRepository } = usePracticeHome();
+let guestId = null;
+
+async function loadBatch(mode) {
+  const fetchWords = mode === 'listening' ? api.word.getWordsTestYourself : api.word.getWordsLearningWrite;
+  if (page.props.auth?.user) return fetchWords();
+  const state = await guestRepository.read().catch(() => null);
+  const local = guestWordDictionary(state);
+  guestId = local?.guestId;
+  if (!local) return fetchWords();
+  const dictionary = { source: local.source, has_personal: true };
+  if (local.source === 'site') return { ...await fetchWords(), dictionary };
+  const { words } = guestWordPreview(state);
+  return { dictionary, words: mode === 'listening' ? listeningQuestions(words) : words };
+}
 
 function openExercise() {
   dictionary.value = null;
@@ -25,10 +45,12 @@ function openExercise() {
 }
 
 async function changeDictionary(source) {
+  if (home) return home.changeDictionary(source);
   pendingSource.value = source;
   saveError.value = '';
   try {
-    await api.word.setExerciseDictionary(source);
+    if (page.props.auth?.user) await api.word.setExerciseDictionary(source);
+    else await saveGuestWordSource(guestRepository, guestId, source);
     dictionary.value = { ...dictionary.value, source };
     roundKey.value++;
   } catch {
@@ -48,21 +70,11 @@ async function changeDictionary(source) {
       <template #header>
         <h2 tabindex="-1" autofocus class="outline-none">{{ title }}</h2>
       </template>
-      <template v-if="dictionary?.has_personal" #header-actions>
-        <afr-select
-          aria-label="Словарь для упражнений"
-          :model-value="pendingSource ?? dictionary.source"
-          :disabled="pendingSource !== null"
-          native
-          compact
-          @change="changeDictionary"
-        >
-          <afr-option value="personal" label="Личный словарь" />
-          <afr-option value="site" label="Общий словарь" />
-        </afr-select>
-      </template>
-      <practice-error-notice v-if="saveError" :message="saveError" />
-      <component :is="exercise" :key="roundKey" @dictionary="dictionary = $event" />
+      <afr-word-dictionary-select v-if="showDictionary && dictionary?.has_personal" class="mb-4"
+        :source="home?.source.value ?? pendingSource ?? dictionary.source"
+        :disabled="home?.saving.value || pendingSource !== null" @change="changeDictionary" />
+      <practice-error-notice v-if="showDictionary && (home?.error.value || saveError)" :message="home?.error.value || saveError" />
+      <component :is="exercise" :key="home?.training.value?.dictionary.source ?? roundKey" :load-batch="loadBatch" @dictionary="dictionary = $event" />
     </afr-dialog>
   </div>
 </template>

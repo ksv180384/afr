@@ -3,17 +3,18 @@ import AfrButton from '@/App/Components/Form/AfrButton.vue';
 import DailyPracticeIcon from '@/App/Components/Learning/DailyPracticeIcon.vue';
 import widgets from '@/App/Store/widgetsMenu.js';
 
+defineProps({ compact: Boolean, disabled: Boolean });
 defineEmits(['open-widget']);
 </script>
 
 <template>
-  <ul class="grid gap-3">
+  <ul class="grid" :class="compact ? 'compact gap-2' : 'gap-3'">
     <li v-for="widget in widgets" :key="widget.name">
-      <afr-button class="widget-card" aria-haspopup="dialog" @click="$emit('open-widget', widget)">
+      <afr-button class="widget-card" aria-haspopup="dialog" :disabled="disabled" @click="$emit('open-widget', widget)">
         <img :src="widget.icon" alt="" width="48" height="48" />
         <span class="min-w-0">
           <span class="block font-semibold text-sky-950">{{ widget.title }}</span>
-          <span class="mt-1 block text-sm leading-snug text-slate-600">{{ widget.description }}</span>
+          <span v-if="!compact" class="mt-1 block text-sm leading-snug text-slate-600">{{ widget.description }}</span>
         </span>
         <daily-practice-icon name="chevron" class="widget-arrow" />
       </afr-button>
@@ -29,4 +30,6 @@ button.widget-card {
   overflow-wrap: anywhere;
 }
 .widget-card .widget-arrow { @apply m-0 size-4 text-sky-700; }
+.compact .widget-card { @apply min-h-11 gap-2 rounded-lg px-2.5 py-2 text-sm; }
+.compact .widget-card img { @apply size-7; }
 </style>

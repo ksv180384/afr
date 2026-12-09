@@ -90,6 +90,22 @@ export function activeGuestRun(runs, level, sessionId = null) {
   return ordered.find(run => run.status === 'in_progress') ?? ordered.find(run => run.status === 'paused');
 }
 
+function runSummary(run, sessions) {
+  if (!run) return null;
+  const sessionId = ['daily', 'extra'].includes(run.kind) ? run.snapshot.id : null;
+  return {
+    id: run.id,
+    title: run.snapshot.title,
+    goal: run.snapshot.objectives?.[0]?.title ?? null,
+    level: run.snapshot.level,
+    status: run.status,
+    kind: run.kind,
+    session_id: sessionId,
+    duration_minutes: run.snapshot.duration_minutes,
+    theme: sessions.find(session => session.id === sessionId)?.theme ?? null,
+  };
+}
+
 export function guestPracticeHome(local, catalog, selection, now, contentError = '') {
   const outline = catalog?.access_outline ?? [];
   const access = learningAccess(outline, completedGuestSessions(local), local.current_level);
@@ -107,25 +123,14 @@ export function guestPracticeHome(local, catalog, selection, now, contentError =
     .filter(run => ['daily', 'extra'].includes(run.kind) && ['in_progress', 'paused'].includes(run.status))
     .map(run => run.snapshot.id));
   const vocabularyRuns = runs.filter(run => ['review', 'vocabulary_test'].includes(run.kind));
-  const current = activeGuestRun(vocabularyRuns, local.current_level);
-  const sessionId = current && ['daily', 'extra'].includes(current.kind) ? current.snapshot.id : null;
-  const active = current ? {
-    id: current.id,
-    title: current.snapshot.title,
-    goal: current.snapshot.objectives?.[0]?.title ?? null,
-    level: current.snapshot.level,
-    status: current.status,
-    kind: current.kind,
-    session_id: sessionId,
-    duration_minutes: current.snapshot.duration_minutes,
-    theme: sessions.find(session => session.id === sessionId)?.theme ?? null,
-  } : null;
+  const active = runSummary(activeGuestRun(vocabularyRuns, local.current_level), sessions);
   const date = guestDate(now, local.timezone);
   const review = guestShortReviewPlan(local, now, 'suggested');
   const { selection: ignored, ...suggestion } = review;
   return {
     profile: { current_level: local.current_level, timezone: local.timezone, revision: local.profile_revision },
     active_run: active,
+    resume_run: active ?? runSummary(activeGuestRun(runs, local.current_level), sessions),
     vocabulary_runs: {
       review: activeGuestRun(vocabularyRuns.filter(run => run.kind === 'review'), local.current_level)?.id ?? null,
       vocabulary_test: activeGuestRun(vocabularyRuns.filter(run => run.kind === 'vocabulary_test'), local.current_level)?.id ?? null,

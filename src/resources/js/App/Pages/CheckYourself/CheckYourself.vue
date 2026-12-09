@@ -14,7 +14,7 @@ const props = defineProps({
     :auth-user="authUser"
   >
     <seo-head
-      title="Проверь себя - тест французских слов"
+      title="Узнать на слух — тренировка французских слов"
       description="Проверьте свои знания французских слов"
       :no-index="true"
     />

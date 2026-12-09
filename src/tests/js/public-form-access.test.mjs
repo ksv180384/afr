@@ -28,7 +28,7 @@ test('search and local text and audio activities remain available to guests',asy
       assert.match(await render(path,props,null),pattern);
     }
     for (const [path,label] of [
-      ['App/Components/AfrLearningWrite','Учимся писать'],
+      ['App/Components/AfrLearningWrite','Написать по-французски'],
       ['App/Pages/Lessons/Components/AfrTestFrToRu','Проверка знаний Fr'],
       ['App/Pages/Lessons/Components/AfrTestRuToFr','Проверка знаний Ru'],
       ['App/Components/Song/AfrKaraokePlayer','Караоке'],

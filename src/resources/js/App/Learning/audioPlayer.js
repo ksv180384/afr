@@ -19,6 +19,7 @@ export const createAudioPlayer = ({ environment = () => globalThis, resolveAsset
   let cancel = null;
   let currentPreferences;
   const preferences = () => currentPreferences ??= readPreferences(environment());
+  const recordingUrl = files => files?.[preferences().recordingVoice] ?? files?.lea ?? files?.paul;
   const configure = next => {
     currentPreferences = {...preferences(), ...next};
     try { environment().localStorage?.setItem(preferencesKey, JSON.stringify(currentPreferences)); } catch {}
@@ -31,10 +32,10 @@ export const createAudioPlayer = ({ environment = () => globalThis, resolveAsset
     return () => speech?.removeEventListener?.('voiceschanged', notify);
   };
   const stop = () => { if (cancel) cancel(); cancel = null; };
-  const play = (audio, { slow = false, onState = () => {} } = {}) => {
+  const play = (audio, { slow = false, preparedMedia = null, onState = () => {} } = {}) => {
     stop();
     const env = environment();
-    const {voice: preferredVoice, pace, recordingVoice} = preferences();
+    const {voice: preferredVoice, pace} = preferences();
     const deliberate = pace === 'deliberate';
     let done = false;
     let media;
@@ -44,7 +45,11 @@ export const createAudioPlayer = ({ environment = () => globalThis, resolveAsset
       if (done) return;
       done = true;
       env.clearTimeout(timer);
-      if (media) { media.pause(); media.removeAttribute?.('src'); media.load?.(); }
+      if (media) {
+        media.onplaying = media.onended = media.onerror = media.onwaiting = media.onstalled = null;
+        media.pause();
+        if (media !== preparedMedia) { media.removeAttribute?.('src'); media.load?.(); }
+      }
       if (ownsSpeech) env.speechSynthesis.cancel();
       cancel = null;
       onState({ state, message });
@@ -52,13 +57,17 @@ export const createAudioPlayer = ({ environment = () => globalThis, resolveAsset
     cancel = () => finish('idle');
     onState({ state: 'loading', message: '' });
     const failed = () => finish('error', 'Звук недоступен.');
-    const recordings = audio?.recordings;
-    const recording = recordings?.[recordingVoice] ?? recordings?.lea ?? recordings?.paul;
+    const recording = recordingUrl(audio?.recordings);
     if (audio?.asset_id || recording) {
       const url = audio?.asset_id ? resolveAsset(audio.asset_id) : recording;
       if (!url || !env.Audio) { failed(); return; }
-      media = new env.Audio(url);
-      media.preload = 'none';
+      if (preparedMedia?.getAttribute('src') === url) {
+        media = preparedMedia;
+        if (media.currentTime) media.currentTime = 0;
+      } else {
+        media = new env.Audio(url);
+        media.preload = 'none';
+      }
       media.playbackRate = slow ? (deliberate ? 0.6 : 0.7) : (deliberate ? 0.85 : 1);
       media.onplaying = () => { if (!done) { env.clearTimeout(timer); onState({ state: 'playing', message: '' }); } };
       media.onended = () => finish('idle');
@@ -75,6 +84,8 @@ export const createAudioPlayer = ({ environment = () => globalThis, resolveAsset
     const primaryLanguage = language.split('-')[0].toLowerCase();
     const voices = inventory.filter(item => item.lang.split(/[-_]/)[0].toLowerCase() === primaryLanguage);
     const voice = voices.find(item => voiceKey(item) === preferredVoice)
+      ?? voices.find(item => item.localService && item.lang.toLowerCase().replace('_', '-') === language.toLowerCase())
+      ?? voices.find(item => item.localService)
       ?? voices.find(item => item.lang.toLowerCase().replace('_', '-') === language.toLowerCase())
       ?? voices.find(item => item.default) ?? voices[0];
     const missingVoice = () => finish('error', (primaryLanguage === 'fr' ? 'Французский голос недоступен.' : 'Голос для этого языка недоступен.') + ' Проверьте настройки синтеза речи на устройстве.');
@@ -96,5 +107,5 @@ export const createAudioPlayer = ({ environment = () => globalThis, resolveAsset
     ownsSpeech = true;
     try { speech.speak(utterance); } catch { failed(); }
   };
-  return { play, stop, preferences, configure, watchVoices, lookupRecording };
+  return { play, stop, preferences, configure, watchVoices, lookupRecording, recordingUrl };
 };

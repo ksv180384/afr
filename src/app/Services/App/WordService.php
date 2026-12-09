@@ -202,14 +202,14 @@ class WordService {
     public function wordsListToWordsTestYourSelf(array $words, int $countAnswerOptions = 5): array
     {
         $result = [];
-        $countAnswers = count($words) / $countAnswerOptions;
-        for ($i = 0; $countAnswers > $i; $i++){
-            $answerOptions = array_slice($words, ($i * $countAnswerOptions), $countAnswerOptions);
-            $result[$i] = [
-                'answer' => $answerOptions[0],
-                'answer_options' => $answerOptions,
+        foreach ($words as $answer) {
+            $alternatives = collect($words)->reject(fn ($word) =>
+                $word['word'] === $answer['word'] || $word['translation'] === $answer['translation']
+            )->unique('translation')->shuffle()->take($countAnswerOptions - 1);
+            $result[] = [
+                'answer' => $answer,
+                'answer_options' => $alternatives->push($answer)->shuffle()->values()->all(),
             ];
-            shuffle($result[$i]['answer_options']);
         }
 
         return $result;

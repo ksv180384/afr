@@ -20,7 +20,7 @@ const active = () => ['loading', 'playing'].includes(status.value);
 const play = (slow = false) => {
   message.value = '';
   if (!player) { message.value = 'Озвучивание недоступно.'; emit('unavailable'); return; }
-  player.play({...props.audio, recordings: recordings.value}, { slow, onState: (next) => {
+  player.play({...props.audio, recordings: props.audio.recordings ?? recordings.value}, { slow, onState: (next) => {
     status.value = next.state;
     message.value = next.message;
     if (next.state === 'playing') emit('available');
@@ -35,7 +35,7 @@ onMounted(() => {
     stopIfActive();
     message.value = '';
     recordings.value = {};
-    preparing.value = !!(player?.lookupRecording && text && !asset && /^fr(?:[-_]|$)/i.test(lang || 'fr'));
+    preparing.value = !!(!props.audio.recordings && player?.lookupRecording && text && !asset && /^fr(?:[-_]|$)/i.test(lang || 'fr'));
     if (preparing.value) {
       const files = await player.lookupRecording(text);
       if (!current) return;

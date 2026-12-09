@@ -10,7 +10,6 @@ import AfrFooter from '@/App/Components/Footer/AfrFooter.vue';
 import AfrCard from '@/App/Components/Card/AfrCard.vue';
 import AfrWords from '@/App/Components/Words/AfrWords.vue';
 import AfrProverb from "@/App/Components/Proverb/AfrProverb.vue";
-import AfrAnecdote from '@/App/Components/Anecdote/AfrAnecdote.vue';
 import AfrLearningWrite from '@/App/Components/AfrLearningWrite.vue';
 import AfrCheckYourself from '@/App/Components/CheckYourself/AfrCheckYourself.vue';
 
@@ -38,22 +37,17 @@ const dailyVisible=computed(()=>props.showDailyPractice && page.props?.daily_pra
       <div class="sidebar-container">
         <daily-session-card v-if="dailyVisible" :auth-user="authUser" />
         <div class="left-container">
-
-          <afr-card header="Слова">
-            <afr-words :words="words"/>
-          </afr-card>
-
-          <afr-card>
-            <div class="flex gap-2">
-              <afr-learning-write/>
-              <afr-check-yourself/>
-            </div>
-          </afr-card>
-
-          <afr-card header="Анекдот">
-            <afr-anecdote/>
-          </afr-card>
-
+          <slot name="sidebar">
+            <afr-card header="Слова">
+              <afr-words :words="words"/>
+            </afr-card>
+            <afr-card>
+              <div class="grid gap-2">
+                <afr-learning-write/>
+                <afr-check-yourself/>
+              </div>
+            </afr-card>
+          </slot>
         </div>
       </div>
       <div class="content-container">

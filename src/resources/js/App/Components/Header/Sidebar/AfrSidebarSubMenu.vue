@@ -24,7 +24,7 @@ const activeTab = ref(props.subMenu?.length ? 'sub_menu' : (page.url.startsWith(
     <afr-tab-plane label="Меню" name="menu">
       <afr-sidebar-menu :menu="menu" :user="user" />
     </afr-tab-plane>
-    <afr-tab-plane label="Виджеты" name="widgets">
+    <afr-tab-plane label="Тренажёры" name="widgets">
       <afr-sidebar-widgets-menu @open-widget="$emit('open-widget', $event)" />
     </afr-tab-plane>
     <afr-tab-plane v-if="subMenu?.length" label="Меню раздела" name="sub_menu">

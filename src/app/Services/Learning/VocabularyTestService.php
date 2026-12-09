@@ -99,9 +99,9 @@ class VocabularyTestService
         return $this->query($actor)->get();
     }
 
-    public function randomExerciseWords(User $actor, int $count): array
+    public function randomExerciseWords(User $actor, int $count, bool $difficultOnly = false): array
     {
-        return $this->query($actor)->inRandomOrder()->limit($count)->get()
+        return $this->query($actor, $difficultOnly ? ['filter' => 'difficult'] : [])->inRandomOrder()->limit($count)->get()
             ->map(function (PersonalVocabulary $word) {
                 $entry = $this->source($word);
 

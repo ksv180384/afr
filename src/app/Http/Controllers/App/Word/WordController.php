@@ -6,11 +6,11 @@ use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\App\SearchWordResource;
 use App\Http\Resources\PaginateResource;
-use App\Models\Learning\PersonalVocabulary;
 use App\Services\App\ProverbService;
+use App\Services\App\WordExerciseDictionary;
 use App\Services\App\WordService;
-use App\Services\Learning\VocabularyTestService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
@@ -37,30 +37,18 @@ class WordController extends Controller
         ]);
     }
 
-    public function exercise(Request $request, WordService $wordService, VocabularyTestService $vocabulary, string $mode): JsonResponse
+    public function exercise(Request $request, WordExerciseDictionary $dictionary, string $mode): JsonResponse
     {
-        $user = $request->user();
-        $hasPersonal = $user && PersonalVocabulary::where('user_id', $user->id)->exists();
-        $usePersonal = $hasPersonal && $user->word_exercise_dictionary !== 'site';
-        $listening = $mode === 'listening';
-        $count = $listening ? 50 : 10;
-        $words = $usePersonal
-            ? $vocabulary->randomExerciseWords($user, $count)
-            : $wordService->wordsRandom(['id', 'word', 'translation', 'transcription'], $count)->toArray();
-
-        return response()->json([
-            'dictionary' => ['source' => $usePersonal ? 'personal' : 'site', 'has_personal' => $hasPersonal],
-            'words' => $listening ? $wordService->wordsListToWordsTestYourSelf($words) : $words,
-        ])->header('Cache-Control', 'private, no-store');
+        return response()->json($dictionary->batch($request->user(), $mode))->header('Cache-Control', 'private, no-store');
     }
 
-    public function updateExerciseDictionary(Request $request): Response
+    public function updateExerciseDictionary(Request $request): Response|RedirectResponse
     {
-        $data = $request->validate(['source' => ['required', 'in:site,personal']]);
+        $data = $request->validate(['source' => ['required', 'in:site,personal,difficult']]);
         $user = $request->user();
         $user->word_exercise_dictionary = $data['source'];
         $user->save();
 
-        return response()->noContent();
+        return $request->header('X-Inertia') ? back(303) : response()->noContent();
     }
 }

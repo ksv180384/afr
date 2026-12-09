@@ -9,7 +9,7 @@ use App\Http\Resources\App\Post\PostResource;
 use App\Models\Post\PostTag;
 use App\Services\App\Post\PostService;
 use App\Services\App\ProverbService;
-use App\Services\App\WordService;
+use App\Services\App\WordExerciseDictionary;
 use App\Support\InertiaSeoMeta;
 
 class IndexController extends Controller
@@ -17,18 +17,17 @@ class IndexController extends Controller
     public function index(
         PostListRequest $request,
         PostService $postService,
-        WordService $wordService,
+        WordExerciseDictionary $dictionary,
         ProverbService $proverbService,
     )
     {
         $posts = $postService->getPostPaginate(PostService::POSTS_PAGINATE, $request->tagIds());
 
-        $words = $wordService->wordsRandom();
         $proverb = $proverbService->proverbRandomOne();
         $authUser = Helper::getUserData();
 
         return InertiaSeoMeta::render('Index/Index', [
-            'words' => $words,
+            'wordTraining' => fn () => $dictionary->batch($request->user(), 'preview'),
             'proverb' => $proverb,
             'authUser' => $authUser,
             'posts' => PostResource::collection($posts->items()),

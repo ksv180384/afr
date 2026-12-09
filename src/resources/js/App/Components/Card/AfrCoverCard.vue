@@ -17,25 +17,22 @@ watch(hasSidebar, (wide) => { if (wide) open.value = false; });
 <template>
   <afr-card class="cover-card" role="region" :aria-label="title" :style="{ '--card-cover': `url('${image}')` }">
     <template #header>
-      <h2>
-        <span class="cover-title">{{ title }}</span>
-        <button
-          type="button"
-          class="cover-trigger"
-          aria-haspopup="dialog"
-          :aria-expanded="open"
-          @click="open = true"
-        >
-          <span class="trigger-title">{{ title }}</span>
-          <span v-if="$slots.summary" class="trigger-summary"><slot name="summary" /></span>
-          <span class="trigger-more">
-            Подробнее
-            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
-              <path d="m8 5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-        </button>
-      </h2>
+      <div class="cover-heading">
+        <h2 class="min-w-0 flex-1">
+          <span class="cover-title">{{ title }}</span>
+          <button type="button" class="cover-trigger" aria-haspopup="dialog" :aria-expanded="open" @click="open = true">
+            <span class="trigger-title">{{ title }}</span>
+            <span v-if="$slots.summary" class="trigger-summary"><slot name="summary" /></span>
+            <span class="trigger-more" :class="{ 'has-action': $slots['mobile-action'] }">
+              <span :class="{ 'sr-only': $slots['mobile-action'] }">Подробнее</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="m8 5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </button>
+        </h2>
+        <div v-if="$slots['mobile-action']" class="mobile-action"><slot name="mobile-action" /></div>
+      </div>
     </template>
     <slot v-if="!open" :in-dialog="false" />
   </afr-card>
@@ -64,6 +61,8 @@ watch(hasSidebar, (wide) => { if (wide) open.value = false; });
 
 .cover-card :deep(.body) { @apply hidden; }
 .cover-title { @apply hidden; }
+.cover-heading { @apply flex items-center; }
+.mobile-action { @apply shrink-0 pr-2 lg:hidden; }
 
 .cover-trigger {
   @apply flex min-h-14 w-full items-center gap-2 whitespace-nowrap px-3 text-left sm:px-4;
@@ -81,6 +80,8 @@ watch(hasSidebar, (wide) => { if (wide) open.value = false; });
 }
 
 .cover-trigger:hover .trigger-more { background: #123247; }
+.trigger-more.has-action { @apply ml-0 bg-transparent p-0 text-white/85; }
+.trigger-more.has-action svg { transform: rotate(90deg); }
 
 @media (min-width: 1024px) {
   .cover-card :deep(.header) {

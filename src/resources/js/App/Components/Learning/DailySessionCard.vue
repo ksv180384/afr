@@ -13,9 +13,10 @@ const store=usePracticeHome();
 const owner=computed(()=>props.authUser?.id ?? null);
 const home=computed(()=>store.state.owner===owner.value && store.state.ready ? store.state.home : null);
 const feedback=usePracticeFeedback({source:'practice-card',status:computed(()=>store.state.owner===owner.value ? store.state.saving : null),error:computed(()=>store.state.owner===owner.value ? store.state.error || home.value?.content_error : '')});
-const session=computed(()=>home.value?.active_run || home.value?.candidate);
+const resumeRun=computed(()=>home.value?.resume_run ?? home.value?.active_run);
+const session=computed(()=>resumeRun.value ?? home.value?.candidate);
 const level=computed(()=>(session.value?.level ?? home.value?.profile.current_level)==='PRE_A1' ? 'С нуля' : (session.value?.level ?? home.value?.profile.current_level));
-const path=computed(()=>home.value?.active_run ? '/daily/'+(owner.value===null?'guest/':'run/')+home.value.active_run.id : null);
+const path=computed(()=>resumeRun.value ? '/daily/'+(owner.value===null?'guest/':'run/')+resumeRun.value.id : null);
 let stop;
 const refresh=()=>store.refresh(owner.value).catch(()=>{});
 let opening = false;
@@ -36,6 +37,11 @@ onBeforeUnmount(()=>{stop?.();window.removeEventListener('focus',refresh);});
 </script>
 <template>
   <afr-cover-card title="Практика на сегодня" :image="dailyPracticeBackground">
+    <template v-if="path" #mobile-action>
+      <Link :href="path" class="daily-resume">
+        <span><daily-practice-icon name="play" />Продолжить</span><span class="sr-only"> занятие</span>
+      </Link>
+    </template>
     <template #summary>
       <span v-if="session?.duration_minutes">{{ session.duration_minutes }} мин</span>
     </template>
@@ -60,7 +66,7 @@ onBeforeUnmount(()=>{stop?.();window.removeEventListener('focus',refresh);});
             <h3 v-if="session?.title" class="daily-title">{{ session.title }}</h3>
             <p v-if="session?.theme" class="daily-theme"><span class="sr-only">Тема занятий </span>{{ session.theme }}</p>
           </div>
-          <p v-if="home.active_run && home.active_run.level !== home.profile.current_level" class="daily-notice">
+          <p v-if="resumeRun && resumeRun.level !== home.profile.current_level" class="daily-notice">
             Начатое занятие сохраняет прежний уровень.
           </p>
           <p v-if="home.content_error && (!feedback.enabled || inDialog)" class="daily-notice" role="status">
@@ -113,6 +119,10 @@ onBeforeUnmount(()=>{stop?.();window.removeEventListener('focus',refresh);});
 }
 
 .daily-start svg { @apply m-0 size-4 fill-current stroke-0; }
+.daily-resume { @apply inline-flex min-h-11 items-center rounded-full text-white focus-visible:outline-white; }
+.daily-resume > span:first-child { @apply inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-sky-950/85 px-3 py-1.5 text-sm font-semibold leading-5; }
+.daily-resume:hover > span:first-child { @apply bg-sky-950; }
+.daily-resume svg { @apply size-3 fill-current stroke-0; }
 .daily-retry { @apply min-h-11 whitespace-normal; }
 .daily-notice { @apply rounded-lg bg-sky-50 px-3 py-2 text-sm leading-snug text-slate-700; }
 </style>

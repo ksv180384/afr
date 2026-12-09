@@ -6,14 +6,15 @@ import FrenchAnswerInput from '@/App/Components/Learning/FrenchAnswerInput.vue';
 import PracticeErrorNotice from '@/App/Components/Learning/PracticeErrorNotice.vue';
 import { normalizeSurface } from '@/App/Learning/answerChecker.js';
 import { writingHint } from '@/App/Learning/writingHint.js';
-import api from '@/App/Services/Api';
+import { useWordRounds } from '@/App/Learning/useWordRounds.js';
 import AfrWordProgress from './AfrWordProgress.vue';
 
+const props = defineProps({ loadBatch: { type: Function, required: true } });
 const emit = defineEmits(['dictionary']);
 const inputId = useId();
-const words = ref([]);
-const index = ref(0);
-const current = computed(() => words.value[index.value]);
+const { words, index, current, loading, error, loadRound, advance } = useWordRounds(
+  () => props.loadBatch('writing'), dictionary => emit('dictionary', dictionary),
+);
 const answer = ref('');
 const hintModes = [
   { mode: 'off', icon: 'bulb-off', label: 'Выключить подсказки', description: 'Вы будете вводить слово по памяти.' },
@@ -25,41 +26,13 @@ const hintMode = computed(() => hintModes[hintIndex.value]);
 const nextHintIndex = computed(() => (hintIndex.value + 1) % hintModes.length);
 const nextHintMode = computed(() => hintModes[nextHintIndex.value]);
 const hint = computed(() => writingHint(current.value?.word ?? '', answer.value, hintMode.value.mode));
-const loading = ref(false);
-const error = ref('');
-let nextRound = null;
-
-async function loadRound() {
-  loading.value = true;
-  error.value = '';
-  try {
-    const batch = (await nextRound) ?? await api.word.getWordsLearningWrite();
-    emit('dictionary', batch.dictionary);
-    words.value = batch.words ?? [];
-    index.value = 0;
-    if (!words.value.length) error.value = 'Пока нет слов для тренировки.';
-  } catch {
-    words.value = [];
-    error.value = 'Не удалось загрузить слова. Попробуйте ещё раз.';
-  } finally {
-    nextRound = null;
-    loading.value = false;
-  }
-}
 
 watch(answer, (value) => {
   if (!value || loading.value || !current.value) return;
   if (normalizeSurface(value).toLowerCase() !== normalizeSurface(current.value.word).toLowerCase()) return;
 
   answer.value = '';
-  if (index.value + 1 === words.value.length) {
-    loadRound();
-  } else {
-    index.value++;
-    if (index.value === Math.floor(words.value.length / 2)) {
-      nextRound = api.word.getWordsLearningWrite().catch(() => null);
-    }
-  }
+  advance();
 }, { flush: 'post' });
 
 onMounted(loadRound);

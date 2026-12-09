@@ -252,6 +252,20 @@ test('speech that never starts is cancelled on timeout', () => {
   assert.equal(fake.cancellations(), 1);
 });
 
+test('a prepared dictionary recording starts on the same element and stays ready for replay', () => {
+  const url = '/salut.mp3';
+  const env = {setTimeout, clearTimeout, Audio: class { constructor() { throw new Error('unexpected download'); } }};
+  let plays = 0;
+  const media = { currentTime: 2, getAttribute: () => url, play() { plays++; }, pause() {} };
+  const player = createAudioPlayer({ environment: () => env });
+  for (let i = 0; i < 2; i++) {
+    player.play({ text: 'Salut', recordings: { lea: url } }, { preparedMedia: media });
+    assert.equal(media.currentTime, 0);
+    media.onended();
+  }
+  assert.equal(plays, 2);
+});
+
 test('asset failures and stalled playback surface an error', async () => {
   let timeout;
   let media;

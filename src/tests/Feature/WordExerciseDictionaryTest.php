@@ -1,8 +1,10 @@
 <?php
 
 use App\Models\Learning\PersonalVocabulary;
+use App\Models\Proverb;
 use App\Models\User\User;
 use App\Models\Word\Word;
+use Inertia\Testing\AssertableInertia as Assert;
 
 beforeEach(function () {
     Word::create(['word' => 'pomme', 'translation' => 'яблоко']);
@@ -27,6 +29,44 @@ it('serves the site dictionary to guests and accounts without words', function (
     }
 });
 
+it('shows up to ten words on the homepage and remembers changes made there', function () {
+    $this->withoutVite();
+    Proverb::create(['text' => 'Petit à petit', 'translation' => 'Мало-помалу']);
+    foreach (range(1, 13) as $i) {
+        Word::create(['word' => "mot {$i}", 'translation' => "слово {$i}"]);
+    }
+    $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->where('wordTraining.dictionary.source', 'site')->where('wordTraining.dictionary.has_personal', false)
+        ->has('wordTraining.words', 10)->has('wordTraining.words.0.recordings'));
+    foreach (['learning-write', 'test-yourself'] as $exercise) {
+        $this->getJson("/word/{$exercise}")->assertOk()->assertJsonCount(10, 'words');
+    }
+
+    PersonalVocabulary::factory()->studied(['fr' => 'autre', 'ru' => ['другой']])->create();
+    $this->actingAs($this->owner)->get('/')->assertInertia(fn (Assert $page) => $page
+        ->where('wordTraining.dictionary.source', 'personal')->has('wordTraining.words', 1)
+        ->where('wordTraining.words.0.word', 'maison'));
+    $this->from('/')->put('/word/exercise-dictionary', ['source' => 'site'], ['X-Inertia' => 'true'])
+        ->assertStatus(303)->assertRedirect('/');
+    $this->actingAs($this->owner->fresh())->get('/')->assertInertia(fn (Assert $page) => $page
+        ->where('wordTraining.dictionary.source', 'site')->where('wordTraining.dictionary.has_personal', true)
+        ->has('wordTraining.words', 10)->where('wordTraining.words', fn ($words) => !$words->contains('word', 'maison')));
+    $this->getJson('/word/learning-write')->assertJsonPath('dictionary.source', 'site');
+    $this->get('/', [
+        'X-Inertia' => 'true',
+        'X-Inertia-Version' => (string) app(\App\Http\Middleware\HandleInertiaRequests::class)->version(request()),
+        'X-Inertia-Partial-Component' => 'Index/Index',
+        'X-Inertia-Partial-Data' => 'wordTraining',
+    ])->assertOk()->assertJsonPath('props.wordTraining.dictionary.source', 'site')
+        ->assertJsonCount(10, 'props.wordTraining.words')->assertJsonMissingPath('props.posts');
+
+    $this->putJson('/word/exercise-dictionary', ['source' => 'personal'])->assertNoContent();
+    $this->get('/')->assertInertia(fn (Assert $page) => $page->where('wordTraining.words.0.word', 'maison'));
+    $this->personalWord->delete();
+    $this->get('/')->assertInertia(fn (Assert $page) => $page->where('wordTraining.dictionary.source', 'site')
+        ->where('wordTraining.dictionary.has_personal', false)->has('wordTraining.words', 10));
+});
+
 it('uses only the current account’s words for writing, listening and answer options', function () {
     PersonalVocabulary::factory()->studied(['fr' => 'autre', 'ru' => ['другой']])->create();
     PersonalVocabulary::factory()->studied(['fr' => 'ville', 'ru' => ['город']])
@@ -38,9 +78,25 @@ it('uses only the current account’s words for writing, listening and answer op
             'translation' => 'дом / жилище', 'transcription' => 'мэзон'])->json('words');
     expect(array_column($writing, 'word'))->toEqualCanonicalizing(['maison', 'ville']);
     $question = $this->getJson('/word/test-yourself')->assertOk()->assertJsonPath('dictionary.source', 'personal')
-        ->assertJsonCount(1, 'words')->json('words.0');
-    expect($question['answer_options'])->toEqualCanonicalizing($writing)
+        ->assertJsonCount(2, 'words')->json('words.0');
+    expect(array_column($question['answer_options'], 'id'))->toEqualCanonicalizing(array_column($writing, 'id'))
         ->and($question['answer_options'])->toContain($question['answer']);
+});
+
+it('uses only marked personal words for the homepage and both trainers including an empty selection', function () {
+    $this->withoutVite();
+    Proverb::create(['text' => 'Petit à petit', 'translation' => 'Мало-помалу']);
+    $this->actingAs($this->owner);
+    PersonalVocabulary::factory()->studied(['fr' => 'autre', 'ru' => ['другой']])->create(['is_difficult' => true]);
+    $this->putJson('/word/exercise-dictionary', ['source' => 'difficult'])->assertNoContent();
+    $this->get('/')->assertInertia(fn (Assert $page) => $page->where('wordTraining.dictionary.source', 'difficult')
+        ->where('wordTraining.dictionary.has_personal', true)->has('wordTraining.words', 0));
+    $this->getJson('/word/test-yourself')->assertJsonCount(0, 'words');
+    $this->personalWord->update(['is_difficult' => true]);
+    PersonalVocabulary::factory()->studied(['fr' => 'ville', 'ru' => ['город']])->create(['user_id' => $this->owner->id]);
+    $this->get('/')->assertInertia(fn (Assert $page) => $page->has('wordTraining.words', 1)->where('wordTraining.words.0.word', 'maison'));
+    $this->getJson('/word/learning-write')->assertJsonCount(1, 'words')->assertJsonPath('words.0.word', 'maison');
+    $this->getJson('/word/test-yourself')->assertJsonCount(1, 'words')->assertJsonPath('words.0.answer.word', 'maison');
 });
 
 it('remembers one dictionary for both exercises and falls back when the last word is removed', function () {

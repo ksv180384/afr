@@ -126,6 +126,10 @@ final class AccountRunService
         $unfinishedVocabulary = $this->unfinishedRuns($actor)->whereIn('kind', ['review', 'vocabulary_test']);
         $active = (clone $unfinishedVocabulary)->first();
         $activeSummary = $active ? $this->homeRun($active) : null;
+        $resumeLesson = ! $active && $startedLessons ? $this->unfinishedRuns($actor)
+            ->whereIn('kind', ['daily', 'extra'])
+            ->whereHas('session', fn ($query) => $query->where('level', $profile['current_level']))
+            ->first() : null;
         $vocabularyRuns = ['review' => null, 'vocabulary_test' => null];
         if ($active) {
             $otherKind = $active->kind === 'review' ? 'vocabulary_test' : 'review';
@@ -138,6 +142,7 @@ final class AccountRunService
             'local_date' => $assignment->local_date->format('Y-m-d'), 'revision' => $assignment->revision, 'selected_run_id' => $selected->id] : null,
             'run' => $show ? $this->homeRun($selected) : null,
             'active_run' => $activeSummary,
+            'resume_run' => $activeSummary ?? ($resumeLesson ? $this->homeRun($resumeLesson) : null),
             'vocabulary_runs' => $vocabularyRuns,
             'candidate' => $next,
             'route' => app(PracticeHomeRoute::class)->make($outline, $access, $profile['current_level'], $selection, $activeSummary, $next, $startedLessons),
