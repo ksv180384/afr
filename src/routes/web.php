@@ -42,6 +42,8 @@ use Inertia\Inertia;
 Route::get('/', [\App\Http\Controllers\App\IndexController::class, 'index'])->name('index');
 Route::get('/grammar', [\App\Http\Controllers\App\GrammarController::class, 'index'])->name('grammar');
 Route::get('/grammar/item/{id}', [\App\Http\Controllers\App\GrammarController::class, 'show'])->name('grammar.show');
+Route::post('/feedback', [\App\Http\Controllers\App\FeedbackController::class, 'store'])
+    ->middleware(['auth', 'throttle:5,1,feedback'])->name('feedback.store');
 Route::post('/karaoke-upload-log', [\App\Http\Controllers\App\KaraokeUploadLogController::class, 'store'])->middleware('auth')->name('karaoke-upload-log');
 Route::post('/karaoke-upload-log/{log}/file', [\App\Http\Controllers\App\KaraokeUploadLogController::class, 'upload'])->middleware('auth')->name('karaoke-upload-log.file');
 Route::get('/lessons', [\App\Http\Controllers\App\LessonsController::class, 'index'])->name('lessons');
@@ -106,6 +108,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 // Admin
 Route::middleware(['auth', 'verified', 'is-admin'])->group(function () {
     Route::get('/admin', [\App\Http\Controllers\Admin\IndexController::class, 'index'])->name('admin.index');
+    Route::get('/admin/feedback', [\App\Http\Controllers\Admin\FeedbackController::class, 'index'])->name('admin.feedback');
+    Route::post('/admin/feedback/{feedback}/read', [\App\Http\Controllers\Admin\FeedbackController::class, 'updateReadStatus'])
+        ->whereNumber('feedback')->name('admin.feedback.read');
 
     Route::controller(\App\Http\Controllers\Admin\DailyPostcardController::class)
         ->prefix('admin/daily-postcards')->name('admin.daily-postcards.')->group(function () {

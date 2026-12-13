@@ -82,6 +82,26 @@ it('pins a single daily run on duplicate starts and advances only by explicit op
     $this->getJson('/daily/api/runs/'.$first['state']['run_id'])->assertNotFound();
 });
 
+it('returns from a manual vocabulary review to the same step of an active lesson', function () {
+    $first = accountStart($this);
+    accountCommand($this, accountComplete($this, $first), 'finish');
+    $lesson = accountStart($this, ['route_start' => true]);
+    $graded = accountCommand($this, $lesson, 'help', ['presentation_id' => $lesson['presentation']['presentation_id'], 'event_type' => 'unknown']);
+    $second = accountCommand($this, $graded, 'advance', ['presentation_id' => $graded['presentation']['presentation_id']]);
+
+    $this->getJson('/daily/api/vocabulary/review-plan?mode=suggested')->assertOk()->assertJsonPath('total', 0);
+    $plan = $this->getJson('/daily/api/vocabulary/review-plan')->assertOk()->assertJsonPath('active_run_id', $lesson['run_id'])->json();
+    expect($plan['total'])->toBeGreaterThan(0);
+    $review = accountStart($this, ['kind' => 'review', 'review_mode' => 'manual', 'word_ids' => $plan['word_ids']]);
+    accountCommand($this, accountComplete($this, $review), 'finish');
+
+    $returnId = $this->getJson('/daily/api/vocabulary/review-plan')->assertOk()->json('active_run_id');
+    expect($returnId)->toBe($lesson['run_id']);
+    $this->getJson('/daily/api/runs/'.$returnId)->assertOk()->assertJsonPath('status', 'in_progress')
+        ->assertJsonPath('revision', $second['revision'])->assertJsonPath('position', 2)
+        ->assertJsonPath('presentation.presentation_id', $second['presentation']['presentation_id']);
+});
+
 it('records help before grading and recovers the same answer receipt before revision checks', function () {
     $state = accountStart($this);
     $state = accountCommand($this, $state, 'introduction', ['presentation_id' => $state['presentation']['presentation_id']]);

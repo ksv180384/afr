@@ -10,6 +10,8 @@ use App\Models\Learning\LearningSession;
 use App\Models\User\User;
 use App\Services\Learning\Validation\CanonicalJson;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -114,6 +116,39 @@ final class ContentEditorService
             'revisions' => $revisions->orderByDesc('id')->paginate(20)->withQueryString(), 'curricula' => $programs,
             'coverage' => ['published_sessions' => LearningSession::query()->published()->count(),
                 'published_objectives' => count($published)]];
+    }
+
+    public function attachReportTasks(Collection $reports): void
+    {
+        $attached = $reports->whereNotNull('answer_snapshot')->whereNotNull('task_id');
+        if ($attached->isEmpty()) {
+            return;
+        }
+
+        // The stored tasks are self-contained. Expanding the lesson vocabulary would load unrelated words.
+        $lessons = DB::table('learning_sessions')->whereIn('id', $attached->pluck('session_id')->unique())
+            ->whereIn('level', LessonDialogueService::LEVELS)->get(['id', 'payload', 'updated_at']);
+        foreach ($lessons as $lesson) {
+            $tasks = json_decode($lesson->payload ?? '{}', true)['tasks'] ?? [];
+            foreach ($attached->where('session_id', $lesson->id) as $report) {
+                $task = collect($tasks)->firstWhere('id', '===', $report->task_id);
+                if (! $task) {
+                    continue;
+                }
+
+                $context = Arr::only($task, ['type', 'instruction', 'text_before', 'text_after',
+                    'correct_choice_id', 'accepted_orders', 'accepted_answers', 'correct_pairs']);
+                $context['prompt'] = Arr::only($task['prompt'] ?? [], ['text', 'text_lang']);
+                $context['audio_text'] = $task['prompt']['audio']['text'] ?? null;
+                foreach (['choices', 'tokens', 'left_items', 'right_items'] as $field) {
+                    if (isset($task[$field])) {
+                        $context[$field] = array_map(fn ($item) => Arr::only($item, ['id', 'text']), $task[$field]);
+                    }
+                }
+                $context['lesson_updated'] = $lesson->updated_at > $report->getRawOriginal('created_at');
+                $report->answer_task = $context;
+            }
+        }
     }
 
     public function storeReport(User $actor, array $data): LearningContentReport

@@ -125,10 +125,23 @@ def cancel_prompt(prompt):
         logging.exception("Could not interrupt cancelled prompt %s", prompt)
 
 
+def stop_recordings():
+    with closing(connect()) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        prompts = db.execute("""SELECT DISTINCT prompt FROM jobs
+                                WHERE voice != 'dialogue' AND prompt IS NOT NULL AND error IS NULL""").fetchall()
+        stopped = db.execute("DELETE FROM jobs WHERE voice != 'dialogue'").rowcount
+    for row in prompts:
+        threading.Thread(target=cancel_prompt, args=(row["prompt"],), daemon=True).start()
+    return stopped
+
+
 def generate(db, job):
     dialogue = job["voice"] == "dialogue"
     prompt = job["prompt"]
     if not prompt:
+        if not active(db, job):
+            raise Cancelled()
         prompt = (comfy.submit_dialogue(job["text"], job["seed"], job["model"]) if dialogue
                   else comfy.submit(job["text"], job["voice"], job["seed"], job["model"]))
         with db:
@@ -248,16 +261,18 @@ class Api(BaseHTTPRequestHandler):
             jobs = db.execute(f"SELECT key, voice, model, prompt IS NOT NULL AS running, error FROM jobs WHERE key IN ({marks})", keys)
             totals = db.execute("SELECT COUNT(*) AS total, COUNT(error) AS failed FROM jobs WHERE voice != 'dialogue'").fetchone()
             self.reply(200, {"jobs": [dict(row) for row in jobs], "pending": totals["total"] - totals["failed"],
-                             "failed": totals["failed"], "message": connection_error})
+                             "failed": totals["failed"], "message": connection_error if totals["total"] > totals["failed"] else ""})
 
     def do_POST(self):
-        if self.path not in ("/jobs", "/jobs/remove-recordings", "/dialogues", "/dialogues/bulk", "/dialogues/stop"):
+        if self.path not in ("/jobs", "/jobs/stop", "/jobs/remove-recordings", "/dialogues", "/dialogues/bulk", "/dialogues/stop"):
             return self.reply(404, {})
         try:
             size = int(self.headers.get("Content-Length", 0))
             if not 0 < size <= 16 * 1024 * 1024:
                 return self.reply(413, {})
             data = json.loads(self.rfile.read(size))
+            if self.path == "/jobs/stop":
+                return self.reply(200, {"stopped": stop_recordings()})
             if self.path == "/jobs/remove-recordings":
                 return self.reply(200, {"removed": remove_recordings(data["keys"])})
             if self.path == "/dialogues/stop":
@@ -291,7 +306,7 @@ class Api(BaseHTTPRequestHandler):
                         result = {"queued": True}
                 wake.set()
                 return self.reply(202, result)
-            model = data.get("model", "qwen3-tts")
+            model = data.get("model", "drama-3")
             if data["items"]:
                 comfy.check_model(model)
             self.reply(202, {"added": enqueue(data["items"], data.get("replace") is True, model)})

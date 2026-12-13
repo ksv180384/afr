@@ -102,17 +102,14 @@ it('suppresses successful blocks today but keeps manual next blocks distinct and
     $second = shortStart($this);$newKeys = array_column(LearningRun::find($second['run_id'])->snapshot['vocabulary'], 'lexeme_key');expect(array_intersect($keys, $newKeys))->toBe([]);
 });
 
-it('keeps active lessons unchanged and obeys disabled or snoozed suggestions', function () {
+it('allows manual review when suggestions are disabled or snoozed', function () {
     shortWord($this);
     $profile = LearningProfile::where('user_id', $this->learner->id)->sole();$profile->update(['review_suggestions_enabled' => false]);
     $this->getJson('/daily/api/vocabulary/review-plan?mode=suggested')->assertJsonPath('total', 0);
     $this->getJson('/daily/api/vocabulary/review-plan')->assertJsonPath('total', 1);
     $profile->update(['review_suggestions_enabled' => true, 'review_suggestions_snoozed_until' => now('UTC')->addHours(2)]);
     $this->getJson('/daily/api/vocabulary/review-plan?mode=suggested')->assertJsonPath('total', 0);
-    $active = LearningRun::factory()->create(['user_id' => $this->learner->id, 'kind' => 'extra', 'status' => 'in_progress']);$before = $active->fresh()->getAttributes();
-    $this->getJson('/daily/api/vocabulary/review-plan')->assertJsonPath('total', 0)->assertJsonPath('active_run_id', $active->id);
-    $this->postJson('/daily/api/runs', ['client_event_id' => (string) Str::uuid(), 'expected_revision' => 1, 'kind' => 'review'])->assertUnprocessable();
-    expect($active->fresh()->getAttributes())->toBe($before);$this->assertDatabaseCount('learning_runs', 1);
+    expect(shortStart($this)['kind'])->toBe('review');
 });
 
 it('keeps both an unfinished vocabulary test and an unfinished review available to resume', function () {

@@ -417,7 +417,7 @@ it('denies guests ordinary users and unverified administrators before reading or
     $this->assertDatabaseCount('learning_content_reports', 0);
 })->with([
     ['GET', ''], ['GET', 'catalog'], ['GET', 'reports'], ['GET', 'media'],
-    ['GET', 'sessions/1'], ['GET', 'sessions/1/preview'], ['POST', 'reports'], ['POST', 'reports/1'],
+    ['GET', 'sessions/1'], ['GET', 'sessions/1/preview'], ['POST', 'reports'], ['POST', 'reports/1'], ['POST', 'reports/1/delete'],
     ['POST', 'catalog/levels/1/visibility'], ['POST', 'catalog/units/1/visibility'],
     ['POST', 'media'], ['POST', 'media/00000000-0000-4000-8000-000000000001/approve'],
     ['GET', 'media/00000000-0000-4000-8000-000000000001/file'],
@@ -501,6 +501,91 @@ it('creates and processes task reports without altering content', function () {
     expect(LearningContentReport::find($report)->resolved_at)->not->toBeNull();
     $this->get('/admin/daily-practice/reports?status=resolved')->assertInertia(fn (Assert $p) => $p->has('reports.data', 1));
     expect(LearningSession::find($id)->payload)->toBe($before);
+});
+
+it('provides just the matching task for attached answers without rewriting old reports', function () {
+    $task = ['id' => 'Q02', 'type' => 'single_choice', 'instruction' => 'Как представиться?',
+        'prompt' => ['text' => 'Слушайте', 'audio' => ['text' => 'Comment tu t’appelles ?']],
+        'choices' => [['id' => 'c1', 'text' => 'Bonjour.'], ['id' => 'c0', 'text' => 'Je m’appelle Paul.', 'text_lang' => 'fr']],
+        'correct_choice_id' => 'c0', 'hint' => 'Скрытая подсказка'];
+    $lesson = LearningSession::factory()->withContent(['tasks' => [['id' => 'Q01'], $task]])->create();
+    $data = ['session_id' => $lesson->id, 'text' => 'Проверить ответ'];
+    LearningContentReport::create($data + ['task_id' => 'Q02']);
+    LearningContentReport::create($data + ['task_id' => 'Q03', 'answer_snapshot' => ['value' => 'Bonsoir']]);
+    $legacy = LearningContentReport::create($data + ['task_id' => 'Q02', 'answer_snapshot' => ['choice_id' => 'c0']]);
+    $this->travel(1)->minute();
+    $lesson->touch();
+
+    $this->actingAs($this->admin)->get(route('admin.daily-practice.reports'))->assertInertia(fn (Assert $page) => $page
+        ->where('reports.data.0.answer_task.instruction', 'Как представиться?')
+        ->where('reports.data.0.answer_task.audio_text', 'Comment tu t’appelles ?')
+        ->where('reports.data.0.answer_task.choices.1.text', 'Je m’appelle Paul.')
+        ->where('reports.data.0.answer_task.correct_choice_id', 'c0')
+        ->where('reports.data.0.answer_task.lesson_updated', true)
+        ->missing('reports.data.0.answer_task.hint')->missing('reports.data.0.session.payload')
+        ->missing('reports.data.1.answer_task')->where('reports.data.1.answer_snapshot.value', 'Bonsoir')
+        ->missing('reports.data.2.answer_task')->where('reports.data.2.answer_snapshot', null));
+    expect($legacy->fresh()->answer_snapshot)->toBe(['choice_id' => 'c0']);
+});
+
+it('counts only new reports across admin pages independently of filters and refreshes after status changes and deletion', function () {
+    $session = LearningSession::factory()->create();
+    $data = ['session_id' => $session->id, 'text' => 'Проверить задание'];
+    $first = LearningContentReport::create($data);
+    $second = LearningContentReport::create($data);
+    foreach (['in_review', 'resolved', 'dismissed'] as $status) {
+        LearningContentReport::create($data + ['status' => $status]);
+    }
+
+    $this->actingAs($this->admin)->get(route('admin.posts'))->assertInertia(fn (Assert $page) => $page
+        ->where('openReportsCount', 2));
+    $this->get(route('admin.daily-practice.reports', ['status' => 'resolved']))->assertInertia(fn (Assert $page) => $page
+        ->where('reports.total', 1)->where('openReportsCount', 2));
+
+    $this->postJson(route('admin.daily-practice.reports.update', $first), ['status' => 'in_review'])->assertOk();
+    $this->get(route('admin.daily-practice.reports', ['status' => 'open']))->assertInertia(fn (Assert $page) => $page
+        ->where('openReportsCount', 1)->where('reports.total', 1)->where('reports.data.0.id', $second->id));
+    $this->postJson(route('admin.daily-practice.reports.delete', $second), ['confirmed' => true])->assertOk();
+    $this->get(route('admin.index'))->assertInertia(fn (Assert $page) => $page->where('openReportsCount', 0));
+    $this->postJson(route('admin.daily-practice.reports.update', $first), ['status' => 'open'])->assertOk();
+    $this->get(route('admin.index'))->assertInertia(fn (Assert $page) => $page->where('openReportsCount', 1));
+    $this->get(route('grammar'))->assertInertia(fn (Assert $page) => $page->where('openReportsCount', null));
+});
+
+it('deletes only the confirmed student report and preserves the lesson and progress', function () {
+    $run = LearningRun::factory()->create();
+    $owner = ['user_id' => $run->user_id, 'session_id' => $run->session_id];
+    $report = LearningContentReport::create($owner + ['text' => 'Проверить ответ', 'answer_snapshot' => ['value' => 'Bonjour']]);
+    $other = LearningContentReport::create($owner + ['text' => 'Проверить звук']);
+    $url = '/admin/daily-practice/reports/'.$report->id.'/delete';
+
+    $this->actingAs($this->admin)->postJson($url)->assertUnprocessable();
+    $this->postJson($url, ['confirmed' => false])->assertUnprocessable();
+    $this->assertModelExists($report);
+
+    $this->postJson($url, ['confirmed' => true])->assertOk()->assertJsonPath('deleted', $report->id);
+    $this->assertModelMissing($report);
+    $this->assertModelExists($other);
+    $this->assertModelExists($run);
+    $this->assertDatabaseHas('learning_sessions', ['id' => $run->session_id]);
+    $this->postJson($url, ['confirmed' => true])->assertNotFound();
+    $this->get('/admin/daily-practice/reports')->assertInertia(fn (Assert $page) => $page
+        ->where('reports.total', 1)->where('reports.data.0.id', $other->id));
+});
+
+it('keeps the status filter when deletion empties the last page of reports', function () {
+    $session = LearningSession::factory()->create();
+    $data = ['session_id' => $session->id, 'text' => 'Проверить звук', 'status' => 'resolved'];
+    $oldest = LearningContentReport::create($data);
+    LearningContentReport::insert(array_fill(0, 20, $data));
+    LearningContentReport::create(['session_id' => $session->id, 'text' => 'Новое обращение']);
+
+    $url = '/admin/daily-practice/reports?status=resolved&page=';
+    $this->actingAs($this->admin)->get($url.'2')->assertInertia(fn (Assert $page) => $page
+        ->has('reports.data', 1)->where('reports.data.0.id', $oldest->id));
+    $this->postJson('/admin/daily-practice/reports/'.$oldest->id.'/delete', ['confirmed' => true])->assertOk();
+    $this->get($url.'2')->assertRedirect($url.'1');
+    $this->get($url.'1')->assertInertia(fn (Assert $page) => $page->where('reports.total', 20));
 });
 
 it('validates real WAV bytes duration and protected playback before explicit media approval', function () {

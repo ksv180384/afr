@@ -8,6 +8,7 @@ import AfrSelect from '@/App/Components/Form/Select/AfrSelect.vue';
 import AfrOption from '@/App/Components/Form/Select/AfrOption.vue';
 import AfrEditor from '@/App/Components/Editor/AfrEditor.vue';
 import PostTagPicker from '@/App/Components/Post/PostTagPicker.vue';
+import DailyPracticeIcon from '@/App/Components/Learning/DailyPracticeIcon.vue';
 
 const props = defineProps({
   availableTags: { type: Array, required: true },
@@ -36,6 +37,12 @@ const postFieldsUnchanged = computed(() => props.post && form.title === props.po
 const tagsChanged = computed(() => props.post && (form.tag_ids.length !== props.post.tags.length
   || props.post.tags.some(tag => !form.tag_ids.includes(tag.id))));
 const canSave = computed(() => postFieldsUnchanged.value ? tagsChanged.value : !!status.value);
+const saveNote = computed(() => {
+  if (form.processing) return 'Сохраняем…';
+  if (!props.post) return '';
+  if (!postFieldsUnchanged.value || tagsChanged.value) return 'Есть несохранённые изменения';
+  return props.post.updated_at ? 'Сохранено ' + props.post.updated_at : 'Изменений нет';
+});
 const submitText = computed(() => {
   if (status.value?.alias === 'draft') return 'Сохранить черновик';
   if (status.value?.alias === 'published' && props.post?.status?.alias !== 'published') return 'Опубликовать';
@@ -63,15 +70,15 @@ function submit() {
 
 <template>
   <main class="post-compose">
-    <header class="mb-5">
+    <header class="compose-header">
       <Link :href="route('user.posts', listQuery)" class="back-link"><span aria-hidden="true">←</span> Мои посты</Link>
-      <h1 class="mt-3 text-2xl font-bold tracking-tight text-sky-950 sm:text-3xl">
-        {{ post ? 'Редактирование поста' : 'Новый пост' }}
+      <h1>
+        {{ locked ? 'Просмотр поста' : post ? 'Редактирование поста' : 'Новый пост' }}
       </h1>
     </header>
 
-    <form class="compose-card" @submit.prevent="submit">
-      <div class="space-y-5 p-4 sm:space-y-6 sm:p-6">
+    <form class="compose-form" @submit.prevent="submit">
+      <div class="writing-card">
         <div>
           <div class="field-heading">
             <label for="post-title">Заголовок</label>
@@ -88,49 +95,67 @@ function submit() {
             :read-only="locked" :error-id="errors.content ? 'post-body-error' : undefined" />
           <afr-input-error-message v-if="errors.content" id="post-body-error" role="alert">{{ errors.content }}</afr-input-error-message>
         </div>
+      </div>
+
+      <section class="publish-card" aria-labelledby="publication-heading">
+        <h2 id="publication-heading">Публикация</h2>
+        <p v-if="locked" class="locked-note">
+          <DailyPracticeIcon name="lock" />
+          <span>Редактирование закрыто. Статус поста — «{{ post.status.title }}».</span>
+        </p>
+        <div v-else ref="statusField" class="min-w-0">
+          <label for="post-status" class="field-heading">Статус</label>
+          <afr-select id="post-status" v-model="form.status_id" native class="status-select" name="status_id" :disabled="!statuses.length">
+            <afr-option v-if="!form.status_id" label="Выберите статус" value="" disabled />
+            <afr-option v-for="item in statuses" :key="item.id" :label="item.title" :value="item.id" />
+          </afr-select>
+          <p v-if="post?.status && !initialStatus" class="field-note">Сейчас у поста статус «{{ post.status.title }}».</p>
+          <p v-if="status?.alias === 'draft'" class="field-note">Черновик виден только вам.</p>
+          <p v-else-if="status?.alias === 'published'" class="field-note">Пост будет виден всем читателям.</p>
+          <p v-else-if="!statuses.length" class="field-note">Сейчас нет доступных статусов для сохранения.</p>
+          <afr-input-error-message v-if="errors.status_id" role="alert">{{ errors.status_id }}</afr-input-error-message>
+        </div>
         <div>
           <div class="field-heading">Теги поста</div>
           <post-tag-picker v-model="form.tag_ids" :tags="availableTags" :disabled="locked" />
           <afr-input-error-message v-if="tagError" role="alert">{{ tagError }}</afr-input-error-message>
         </div>
-      </div>
-
-      <footer class="compose-footer">
-        <p v-if="locked" class="text-sm text-slate-700">Редактирование закрыто. Статус поста — {{ post.status.title }}.</p>
-        <template v-else>
-          <div ref="statusField" class="min-w-0">
-            <label for="post-status" class="field-heading">Статус публикации</label>
-            <afr-select id="post-status" v-model="form.status_id" native class="status-select" name="status_id">
-              <afr-option v-if="!form.status_id" label="Выберите статус" value="" disabled />
-              <afr-option v-for="item in statuses" :key="item.id" :label="item.title" :value="item.id" />
-            </afr-select>
-            <p v-if="post?.status && !initialStatus" class="field-note">Сейчас у поста статус «{{ post.status.title }}».</p>
-            <p v-if="status?.alias === 'draft'" class="field-note">Черновик виден только вам.</p>
-            <p v-else-if="status?.alias === 'published'" class="field-note">Пост будет виден всем читателям.</p>
-            <p v-else-if="!statuses.length" class="field-note">Сейчас нет доступных статусов для сохранения.</p>
-            <afr-input-error-message v-if="errors.status_id" role="alert">{{ errors.status_id }}</afr-input-error-message>
-          </div>
-          <afr-button type="success" native-type="submit" class="submit-post" :loading="form.processing" :disabled="!canSave">
+        <div v-if="!locked" class="save-actions">
+          <afr-button native-type="submit" class="submit-post" :loading="form.processing" :disabled="!canSave">
             {{ submitText }}
           </afr-button>
-        </template>
-        <afr-input-error-message v-if="errors.ban || errors.rate" class="sm:col-span-2" role="alert">{{ errors.ban || errors.rate }}</afr-input-error-message>
-      </footer>
+          <p v-if="saveNote" class="save-note" role="status">{{ saveNote }}</p>
+        </div>
+        <afr-input-error-message v-if="errors.ban || errors.rate" role="alert">{{ errors.ban || errors.rate }}</afr-input-error-message>
+      </section>
     </form>
   </main>
 </template>
 
 <style scoped>
-.post-compose { @apply mx-auto w-full min-w-0 max-w-4xl px-3 py-5 sm:px-6 sm:py-8; }
-.back-link { @apply inline-flex items-center gap-2 rounded text-sm font-semibold text-sky-700 hover:underline; }
-.compose-card { @apply rounded-xl border border-sky-200 bg-white shadow-sm; }
-.field-heading { @apply mb-2 flex items-center justify-between gap-3 text-sm font-bold text-sky-950; }
+.post-compose { @apply mx-auto w-full min-w-0 max-w-6xl px-3 pb-6 pt-3 sm:px-6 sm:pb-10 sm:pt-5 lg:px-8; }
+.compose-header { @apply mb-5 sm:mb-6; }
+.back-link { @apply inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-slate-600 hover:text-sky-900 hover:underline focus-visible:outline-sky-700; }
+.compose-header h1 { @apply text-3xl font-bold leading-tight tracking-tight text-sky-950 sm:text-4xl; }
+.compose-form { @apply grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-5; }
+.writing-card, .publish-card { @apply grid min-w-0 gap-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm; }
+.writing-card { @apply sm:gap-6 sm:p-6; }
+.publish-card { @apply sm:p-5; }
+.publish-card h2 { @apply border-b border-slate-200 pb-3 text-lg font-bold text-sky-950; }
+.field-heading { @apply mb-2 flex items-baseline justify-between gap-3 text-sm font-semibold text-slate-800; }
 .title-field :deep(.afr-input) { @apply rounded-lg border-slate-300 focus-within:border-sky-600 focus-within:ring-2 focus-within:ring-sky-100; }
-.title-field :deep(input) { @apply min-h-11 border-0 bg-transparent text-lg font-medium focus:ring-0; }
-.compose-footer { @apply grid items-center gap-4 rounded-b-xl border-t border-sky-100 bg-sky-50/60 p-4 sm:grid-cols-[1fr_auto] sm:px-6 sm:py-5; }
-.status-select { @apply w-full rounded-lg sm:max-w-64; }
-.status-select :deep(select) { @apply min-h-10 px-3; }
+.title-field :deep(input) { @apply min-h-11 border-0 bg-transparent text-lg font-semibold text-sky-950 focus:ring-0; }
+.status-select { @apply w-full rounded-lg border-slate-300; }
+.status-select :deep(select) { @apply min-h-11 pl-3; }
 .field-note { @apply mt-2 text-xs leading-relaxed text-slate-600; }
-.submit-post { @apply min-h-11 rounded-lg px-5 font-semibold; }
-.submit-post:not(:disabled) { @apply bg-lime-700 text-white hover:bg-lime-800; }
+.save-actions { @apply grid gap-2 border-t border-slate-200 pt-4; }
+.save-actions .submit-post { @apply min-h-11 w-full rounded-lg px-3 text-sm font-bold; }
+.save-actions .submit-post:not(:disabled) { @apply border-sky-900 bg-sky-900 text-white hover:border-sky-950 hover:bg-sky-950; }
+.save-actions .submit-post:disabled { @apply border-slate-200 bg-slate-100 text-slate-500; }
+.save-note { @apply text-center text-xs leading-relaxed text-slate-600; }
+.locked-note { @apply flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-sm leading-relaxed text-slate-700; }
+.locked-note svg { @apply mt-0.5 size-4; }
+@media (min-width: 1024px) and (min-height: 640px) {
+  .publish-card { @apply sticky top-20; }
+}
 </style>

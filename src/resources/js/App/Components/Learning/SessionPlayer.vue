@@ -521,8 +521,12 @@ onBeforeUnmount(() => { disposed=true; unsubscribeCancellation?.(); audio.stop()
           :owner="routeOwner" :store="routeStore" :busy="locked || busy || navigationBusy"
           @start="ongoingReview ? emit('continue-run', ongoingReview) : emit('review', 'suggested')" @dismissed="loadResultRoute" />
         <div class="result-actions" :class="{ 'result-lesson-actions': lessonFinished }" role="group" aria-label="Действия после занятия">
+          <afr-button v-if="reviewFinished && anotherReview?.active_run_id" type="primary" :disabled="busy || locked || navigationBusy"
+            @click="emit('continue-run', anotherReview.active_run_id)">
+            <daily-practice-icon name="play" /> Продолжить начатое занятие
+          </afr-button>
           <afr-button v-if="!lessonFinished" :text="!isPreview && !reviewFinished"
-            :type="isPreview || reviewFinished ? 'primary' : 'default'" :disabled="busy || navigationBusy" @click="exit">
+            :type="isPreview || (reviewFinished && !anotherReview?.active_run_id) ? 'primary' : 'default'" :disabled="busy || navigationBusy" @click="exit">
             <daily-practice-icon v-if="!isPreview" name="list" />
             <span>{{ isTraining ? 'К тренировкам' : isPreview ? 'К выбору занятий' : 'К моему пути' }}</span>
           </afr-button>

@@ -30,9 +30,27 @@ test('success suppresses the offer today while next manual block changes words a
   assert.equal(guestShortReviewPlan(state,now,'suggested').total,0);assert.equal(guestShortReviewPlan(state,now,'suggested').completed_today,true);
   const next=start(state);assert.equal(next.snapshot.vocabulary.some(word=>keys.includes(word.lexeme_key)),false);
 });
-test('active work is never paused implicitly and unavailable settings only suppress suggested work',()=>{
-  const state=stateFor(3);state.review_suggestions.enabled=false;assert.equal(guestShortReviewPlan(state,now,'suggested').total,0);assert.equal(guestShortReviewPlan(state,now).total,3);
-  const active=start(state);const before=structuredClone(active);assert.throws(()=>start(state),/активное/);assert.deepEqual(state.runs[active.id],before);
+test('a guest can finish a manual review and return to the same lesson step', () => {
+  const state = stateFor(3);
+  const lesson = JSON.parse(readFileSync(new URL('../../resources/practice/templates/pre-a1-u01-examples.json', import.meta.url))).sessions[0];
+  state.current_level = lesson.level;
+  const run = addGuestRun(state, {source:{snapshot:lesson, checking_policy_version:1}, runId:randomUUID(),
+    presentationIds:lesson.tasks.map(() => randomUUID()), eventId:randomUUID(), tabId:'tab', now});
+  const command = (action, extra) => applyGuestOperation(state, run.id, 'tab', action, {
+    client_event_id:randomUUID(), expected_revision:run.revision, client_occurred_at:now,
+    presentation_id:run.presentations[run.cursor].presentation_id, ...extra,
+  });
+  command('help', {event_type:'unknown'});
+  command('advance');
+  const before = structuredClone(run);
+
+  assert.equal(guestShortReviewPlan(state, now, 'suggested').total, 0);
+  assert.equal(guestShortReviewPlan(state, now).total, 3);
+  finish(state, start(state));
+  const returnId = guestShortReviewPlan(state, now).active_run_id;
+  assert.equal(returnId, run.id);
+  assert.equal(guestRunView(state.runs[returnId]).position, 2);
+  assert.deepEqual(state.runs[returnId], before);
 });
 test('the local completion date controls suppression after a block crossing midnight',()=>{
   const state=stateFor(1);const run=start(state,'suggested','2026-11-06T20:59:00Z');finish(state,run,'2026-11-06T21:01:00Z');

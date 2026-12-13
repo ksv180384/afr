@@ -34,7 +34,7 @@ async function loadBatch(mode) {
   if (!local) return fetchWords();
   const dictionary = { source: local.source, has_personal: true };
   if (local.source === 'site') return { ...await fetchWords(), dictionary };
-  const { words } = guestWordPreview(state);
+  const { words } = guestWordPreview(state, null, 10);
   return { dictionary, words: mode === 'listening' ? listeningQuestions(words) : words };
 }
 

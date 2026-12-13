@@ -28,6 +28,7 @@ async function generatePronunciation(data, url = pronunciation + '/generate') {
 export default {
   pronunciationStatus,
   generatePronunciation,
+  stopPronunciation: () => submit(pronunciation + '/stop', {}, { notifyValidationError: false }),
   removePronunciation: () => submit(pronunciation + '/remove-recordings', { confirmed: true }, { notifyValidationError: false }),
   action: (path, data = {}) => submit(base + '/' + path, data),
   dialogueAudioAction: (path, data = {}) => submit(base + '/' + path, data, { notifyValidationError: false }),

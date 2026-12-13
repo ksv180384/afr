@@ -7,7 +7,7 @@ use App\Models\User\Rang;
 use App\Models\User\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('shares the full moderation count across the admin menu and refreshes it when a post changes status', function () {
+it('shares the full moderation count across the admin header and refreshes it when a post changes status', function () {
     $this->withoutVite();
     $rank = Rang::firstOrCreate(['alias' => 'administrator'], ['title' => 'Администратор']);
     $admin = User::factory()->create(['rang_id' => $rank->id]);

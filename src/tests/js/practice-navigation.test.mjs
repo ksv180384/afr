@@ -225,6 +225,31 @@ test('the practice path centers the initial lesson and keeps the position when t
   }
 });
 
+test('the practice trail and topic list enable recordings for the current and completed lessons', async context => {
+  const server = await navigationServer(context, 'practice-dialogue-access');
+  const {default: routeTopic} = await server.ssrLoadModule('/resources/js/App/Components/Learning/PracticeRouteTopic.vue');
+  const lessons = [
+    {id: 'first', title: 'Пройденное', status: 'completed', completed: true, has_dialogue: true},
+    {id: 'second', title: 'Без записи', status: 'completed', completed: true},
+    {id: 'review', title: 'Для повторения', status: 'available', review_only: true, has_dialogue: true},
+    {id: 'third', title: 'Текущее', status: 'available', has_dialogue: true},
+    {id: 'fourth', title: 'Закрытое', status: 'locked', has_dialogue: true},
+  ];
+  const topic = {id: 'unit', title: 'Тема', lessons};
+  const route = {level: {id: 'A1'}, unit: topic, topics: [topic], lessons, contents: [], current_lesson_id: 'third'};
+  for (const trail of [true, false]) {
+    const html = await renderToString(createSSRApp(routeTopic, {route, trail, currentLevel: 'A1'}));
+    const buttons = Array.from(html.matchAll(/<button\b[^>]*\baria-label="Послушать диалог · ([^"]+)"[^>]*>/g),
+      ([tag, lesson]) => ({lesson, disabled: /\sdisabled[\s=>]/.test(tag)}));
+    assert.deepEqual(buttons, [
+      {lesson: 'Пройденное', disabled: false},
+      {lesson: 'Для повторения', disabled: true},
+      {lesson: 'Текущее', disabled: false},
+      {lesson: 'Закрытое', disabled: true},
+    ]);
+  }
+});
+
 test('practice and home metadata replace each other without retaining a previous canonical or robots tag', async () => {
   const root = fileURLToPath(new URL('../../', import.meta.url));
   const server = await createServer({

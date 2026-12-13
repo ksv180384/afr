@@ -39,13 +39,31 @@ it('includes effective lesson variants and deduplicates spoken examples independ
 
 it('keeps recordings shared with higher levels out of catalogue mutations', function () {
     $word = ['id' => 'jour', 'lexeme_key' => 'fr:jour', 'fr' => 'jour', 'ru' => ['день']];
+    $sharedTask = ['prompt' => ['audio' => ['text' => 'Quel jour sommes-nous ?', 'lang' => 'fr-FR']]];
     LearningSession::factory()->withContent(['vocabulary' => [
         $word + ['example' => ['fr' => 'Quel jour ?', 'ru' => 'Какой день?']],
-    ]])->create();
-    LearningSession::factory()->withContent(['vocabulary' => [$word]])->create([
+    ], 'tasks' => [$sharedTask]])->create();
+    LearningSession::factory()->withContent(['vocabulary' => [$word], 'tasks' => [$sharedTask]])->create([
         'level' => 'C1', 'unit_id' => LearningUnit::factory()->state(['level' => 'C1']),
     ]);
     expect(array_column((new PronunciationCatalog)->rows(), 'text'))->toBe(['Quel jour ?']);
+});
+
+it('indexes complete French prompts from lesson and review tasks using the playback key', function () {
+    $dialogue = '— Votre prénom, s’il vous plaît. — Hugo. — Merci, Hugo.';
+    $word = ['id' => 'prenom', 'lexeme_key' => 'fr:prenom', 'fr' => 'le prénom', 'ru' => ['личное имя'],
+        'review_items' => [['prompt' => ['audio' => ['text' => 'Comment vous appelez-vous ?', 'lang' => 'fr-FR']]]]];
+    LearningSession::factory()->withContent(['vocabulary' => [$word], 'tasks' => [
+        ['prompt' => ['text' => 'Послушайте разговор.', 'audio' => ['text' => $dialogue, 'lang' => 'fr-FR', 'asset_id' => null]]],
+        ['prompt' => ['audio' => ['text' => str_replace('’', "'", $dialogue)]]],
+        ['prompt' => ['audio' => ['text' => 'Déjà enregistré.', 'asset_id' => 'attached-mp3']]],
+        ['prompt' => ['audio' => ['text' => 'Your name?', 'lang' => 'en-US']]],
+        ['prompt' => ['text' => 'Без аудио']],
+    ]])->create();
+
+    $rows = (new PronunciationCatalog)->rows();
+    expect(array_column($rows, 'text'))->toEqualCanonicalizing(['le prénom', $dialogue, 'Comment vous appelez-vous ?'])
+        ->and($rows[PronunciationRecordings::key($dialogue)]['text'])->toBe($dialogue);
 });
 
 it('queues only missing voices in bulk and can regenerate a single selected take locally', function () {
@@ -54,16 +72,21 @@ it('queues only missing voices in bulk and can regenerate a single selected take
     $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class);
     $route = '/admin/daily-practice/pronunciation';
     Http::fake(['http://pronunciation:8080/jobs/remove-recordings' => Http::response(['removed' => 1]),
+        'http://pronunciation:8080/jobs/stop' => Http::response(['stopped' => 3]),
         'http://pronunciation:8080/jobs' => Http::response(['added' => 1], 202)]);
     $this->postJson($route.'/generate', ['mode' => 'missing'])->assertUnauthorized();
+    $this->postJson($route.'/stop')->assertUnauthorized();
     $rank = \App\Models\User\Rang::firstOrCreate(['alias' => 'administrator'], ['title' => 'Администратор']);
     $this->actingAs(\App\Models\User\User::factory()->create(['rang_id' => $rank->id]));
-    $word = ['id' => 'merci', 'lexeme_key' => 'fr:merci', 'fr' => 'merci', 'ru' => ['спасибо']];
-    LearningSession::factory()->withContent(['vocabulary' => [$word]])->create();
+    $dialogue = '— Votre prénom, s’il vous plaît. — Hugo. — Merci, Hugo.';
+    LearningSession::factory()->withContent(['tasks' => [
+        ['prompt' => ['audio' => ['text' => $dialogue, 'lang' => 'fr-FR']]],
+    ]])->create();
     $this->withoutVite();
     $this->get($route)->assertOk()->assertInertia(fn ($page) => $page->component('DailySession/Pronunciation')
-        ->where('rows.0.text', 'merci')->where('local_pronunciation', true));
-    $key = PronunciationRecordings::key('merci');
+        ->where('rows.0.text', $dialogue)->where('local_pronunciation', true));
+    $key = PronunciationRecordings::key($dialogue);
+    $spoken = PronunciationRecordings::text($dialogue);
     $root = sys_get_temp_dir().'/afr-generation-'.Str::uuid();
     app()->usePublicPath($root);
     $folder = $root.'/practice-audio/'.substr($key, 0, 2);
@@ -71,13 +94,19 @@ it('queues only missing voices in bulk and can regenerate a single selected take
     try {
         File::put($folder.'/'.$key.'-lea.mp3', 'existing');
         $this->postJson($route.'/generate', ['mode' => 'missing'])->assertAccepted();
-        Http::assertSent(fn ($r) => $r['items'] === [['text' => 'merci', 'voices' => ['paul']]] && ! $r['replace'] && $r['model'] === 'qwen3-tts');
-        $this->postJson($route.'/generate', ['key' => $key, 'mode' => 'replace', 'voice' => 'lea'])->assertAccepted();
-        Http::assertSent(fn ($r) => $r['items'] === [['text' => 'merci', 'voices' => ['lea']]] && $r['replace']);
+        Http::assertSent(fn ($r) => $r['items'] === [['text' => $spoken, 'voices' => ['paul']]] && ! $r['replace'] && $r['model'] === 'drama-3');
+        $this->postJson('/daily/api/content/recordings', ['texts' => [$dialogue]])->assertOk()
+            ->assertJsonPath('files.0.lea', fn ($url) => str_contains($url, $key.'-lea.mp3'))
+            ->assertJsonMissingPath('files.0.paul');
+        $this->postJson($route.'/stop')->assertOk()->assertJsonPath('stopped', 3);
+        Http::assertSent(fn ($r) => $r->method() === 'POST' && str_ends_with($r->url(), '/jobs/stop'));
+        expect(File::get($folder.'/'.$key.'-lea.mp3'))->toBe('existing');
+        $this->postJson($route.'/generate', ['key' => $key, 'mode' => 'replace', 'voice' => 'lea', 'model' => 'qwen3-tts'])->assertAccepted();
+        Http::assertSent(fn ($r) => ($r['items'] ?? null) === [['text' => $spoken, 'voices' => ['lea']]] && $r['replace'] && $r['model'] === 'qwen3-tts');
         $this->postJson($route.'/generate', ['mode' => 'replace'])->assertUnprocessable();
         $this->postJson($route.'/generate', ['mode' => 'replace', 'confirmed' => true, 'model' => 'unknown'])->assertUnprocessable();
         $this->postJson($route.'/generate', ['mode' => 'replace', 'confirmed' => true, 'model' => 'drama-3'])->assertAccepted();
-        Http::assertSent(fn ($r) => $r['items'] === [['text' => 'merci', 'voices' => ['lea', 'paul']]] && $r['replace'] && $r['model'] === 'drama-3');
+        Http::assertSent(fn ($r) => ($r['items'] ?? null) === [['text' => $spoken, 'voices' => ['lea', 'paul']]] && $r['replace'] && $r['model'] === 'drama-3');
         $this->postJson($route.'/remove-recordings')->assertUnprocessable();
         $this->postJson($route.'/remove-recordings', ['confirmed' => true])->assertOk()->assertJsonPath('removed', 1);
         Http::assertSent(fn ($r) => str_ends_with($r->url(), '/remove-recordings') && $r['keys'] === [$key]);
@@ -167,6 +196,7 @@ it('shows administrators the files on the host and keeps generation local', func
             ->where('rows.0.files.lea', fn ($url) => str_starts_with($url, $path.'?v='))
             ->missing('rows.0.files.paul'));
         $this->postJson($route.'/generate', ['mode' => 'missing'])->assertNotFound();
+        $this->postJson($route.'/stop')->assertNotFound();
         $this->postJson($route.'/remove-recordings', ['confirmed' => true])->assertNotFound();
         $this->postJson($route.'/status')->assertNotFound();
         $this->getJson($route.'/status')->assertNotFound();

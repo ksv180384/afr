@@ -19,9 +19,10 @@ class WordExerciseDictionary
         if ($mode === 'preview') {
             $columns[] = 'example';
         }
+        $limit = $mode === 'preview' ? 7 : 10;
         $words = $source === 'site'
-            ? $this->site->wordsRandom($columns, 10)->toArray()
-            : $this->personal->randomExerciseWords($user, 10, $source === 'difficult');
+            ? $this->site->wordsRandom($columns, $limit)->toArray()
+            : $this->personal->randomExerciseWords($user, $limit, $source === 'difficult');
         if ($mode === 'preview' || $mode === 'listening') {
             $words = array_map(fn ($word) => $word + ['recordings' => PronunciationRecordings::forText($word['word'])], $words);
         }

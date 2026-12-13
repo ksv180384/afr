@@ -84,7 +84,7 @@ const filterBar = ref(null);
 const filterDropdown = ref(null);
 const filterWidth = ref(0);
 const inlineStatus = computed(() => filterWidth.value >= 500);
-const inlineSource = computed(() => filterWidth.value >= 680);
+const inlineSource = computed(() => filterWidth.value >= 610);
 const canResetFilters = computed(() => Object.entries(defaultFilters).some(([key, value]) =>
   filters.value[key] !== value || (appliedFilters.value[key] ?? value) !== value));
 const overflowActive = computed(() => (!inlineStatus.value && filters.value.filter !== 'all')
@@ -294,7 +294,7 @@ const startTest = mode => perform(async () => {
 });
 const startShortReview = () => perform(async () => {
   const plan = shortPlan.value;
-  if (!plan?.total || plan.active_run_id || pendingStart.value) return;
+  if (!plan?.total || pendingStart.value) return;
   try {
     openRecoveredStart = true;
     const path = await homeStore.startReview(owner ?? null, {filters:appliedFilters.value, wordIds:plan.word_ids, onStatus});
@@ -394,84 +394,89 @@ onBeforeUnmount(() => { disposed=true; window.removeEventListener('online',recov
         <Link v-else href="/daily/vocabulary">Весь словарь</Link>
       </div>
     </div>
-    <div class="vocabulary-toolbar">
-      <div class="training-actions">
-        <afr-button :disabled="busy || pendingStart || !pagination.total" :loading="startingTest === 'words'" @click="startTest('words')">Тест по словам</afr-button>
-        <afr-button :disabled="busy || pendingStart" :loading="startingTest === 'difficult'" @click="startTest('difficult')">Тренировать сложные</afr-button>
-      </div>
-      <afr-button v-if="guestRepository" text @click="emit('back')">К занятиям</afr-button>
-    </div>
     <p v-if="saving.message && !feedback.enabled" role="status" class="notice">{{ saving.message }}</p>
     <p v-if="words && error && !feedback.enabled" role="alert" class="error">{{ error }}</p>
     <afr-button v-if="pendingStart" :disabled="busy" @click="recover">Повторить отправку</afr-button>
-    <section class="short-review" aria-label="Короткое повторение" :aria-busy="reviewLoading">
-      <div>
-        <p v-if="reviewLoading" class="review-placeholder" aria-hidden="true"></p>
-        <p v-else-if="shortError" role="alert">{{ shortError }}</p>
-        <p v-else-if="shortPlan?.active_run_id">Сначала завершите начатое занятие.</p>
-        <p v-else-if="shortPlan?.total">{{ reviewWordCount(shortPlan.total) }} · {{ reviewDurationLabel(shortPlan.estimated_seconds) }}</p>
-        <p v-else-if="shortPlan">В этой выборке пока нечего повторять.</p>
-        <p v-else>Повторение недоступно.</p>
-        <p class="review-note" :class="{ invisible: !shortPlan?.includes_not_due }">Включая слова для досрочного повторения</p>
-      </div>
-      <afr-button v-if="shortError" :disabled="busy" @click="perform(loadShortPlan)">Обновить предложение</afr-button>
-      <afr-button v-else type="primary" :disabled="busy || pendingStart || !shortPlan?.total || !!shortPlan?.active_run_id"
-        @click="startShortReview">Повторить изученное</afr-button>
-    </section>
-    <form ref="filterBar" class="filters" aria-label="Фильтр словаря" @submit.prevent="refresh">
-      <afr-input id="vocabulary-search" v-model="filters.q" aria-label="Поиск по слову или переводу" maxlength="100" placeholder="Слово или перевод" />
-      <afr-select v-if="inlineStatus" id="vocabulary-filter" v-model="filters.filter" class="inline-filter" aria-label="Показать" native>
-        <afr-option value="all" label="Все выражения" />
-        <afr-option value="errors" label="Ошибки и отметки" />
-        <afr-option value="due" label="Пора повторить" />
-        <afr-option value="difficult" label="Сложные для меня" />
-      </afr-select>
-      <afr-select v-if="inlineSource" id="vocabulary-source" v-model="filters.source_session" class="inline-filter" aria-label="Из занятия" searchable search-placeholder="Поиск занятия…">
-        <afr-option value="" label="Все занятия" />
-        <afr-option v-for="session in sessions" :key="session.id" :value="session.id" :label="session.title" />
-      </afr-select>
-      <details
-        v-if="!inlineStatus || !inlineSource"
-        ref="filterDropdown"
-        class="filter-dropdown"
-        @keydown.esc.stop.prevent="closeFilters(); filterDropdown?.querySelector('summary')?.focus()"
-      >
-        <summary :class="{ 'has-filters': overflowActive }" title="Дополнительные фильтры" aria-label="Дополнительные фильтры">
-          <daily-practice-icon name="list" />
-        </summary>
-        <div class="filter-popover">
-          <div v-if="!inlineStatus" class="practice-field">
-            <label for="vocabulary-filter">Показать</label>
-            <afr-select id="vocabulary-filter" v-model="filters.filter" native>
-              <afr-option value="all" label="Все выражения" />
-              <afr-option value="errors" label="Ошибки и отметки" />
-              <afr-option value="due" label="Пора повторить" />
-              <afr-option value="difficult" label="Сложные для меня" />
-            </afr-select>
-          </div>
-          <div v-if="!inlineSource" class="practice-field">
-            <label for="vocabulary-source">Из занятия</label>
-            <afr-select id="vocabulary-source" v-model="filters.source_session" aria-label="Из занятия" searchable search-placeholder="Поиск занятия…">
-              <afr-option value="" label="Все занятия" />
-              <afr-option v-for="session in sessions" :key="session.id" :value="session.id" :label="session.title" />
-            </afr-select>
-          </div>
-          <afr-button native-type="submit" type="primary" :loading="searching" :disabled="busy && !searching">Применить</afr-button>
+    <div class="vocabulary-toolbar">
+      <section class="short-review" aria-label="Короткое повторение" :aria-busy="reviewLoading">
+        <afr-button v-if="shortError" :disabled="busy" @click="perform(loadShortPlan)">Обновить предложение</afr-button>
+        <afr-button v-else type="primary" :disabled="busy || pendingStart || !shortPlan?.total"
+          @click="startShortReview">Повторить изученное</afr-button>
+        <div class="review-summary">
+          <p v-if="reviewLoading" class="review-placeholder" aria-hidden="true"></p>
+          <p v-else-if="shortError" role="alert">{{ shortError }}</p>
+          <p v-else-if="shortPlan?.total">{{ reviewWordCount(shortPlan.total) }} · {{ reviewDurationLabel(shortPlan.estimated_seconds) }}</p>
+          <p v-else-if="shortPlan">В этой выборке пока нечего повторять.</p>
+          <p v-else>Повторение недоступно.</p>
+          <p v-if="shortPlan?.includes_not_due">Включая слова для досрочного повторения</p>
         </div>
-      </details>
-      <afr-button
-        class="filter-submit"
-        native-type="submit"
-        :loading="searching"
-        :disabled="busy && !searching"
-        aria-label="Найти"
-        title="Найти"
-      >
-        <daily-practice-icon v-show="!searching" name="search" />
-      </afr-button>
-      <button type="button" class="utility-button filter-reset" :disabled="busy || !canResetFilters"
-        aria-label="Сбросить фильтры" title="Сбросить фильтры" @click="resetFilters"><daily-practice-icon name="reset" /></button>
-    </form>
+      </section>
+      <div class="training-actions">
+        <afr-button :disabled="busy || pendingStart || !pagination.total" :loading="startingTest === 'words'" @click="startTest('words')">Тест по словам</afr-button>
+        <afr-button :disabled="busy || pendingStart" :loading="startingTest === 'difficult'" @click="startTest('difficult')">Тренировать сложные</afr-button>
+        <afr-button v-if="guestRepository" text @click="emit('back')">К занятиям</afr-button>
+      </div>
+    </div>
+    <div class="vocabulary-list-tools">
+      <form ref="filterBar" class="filters" aria-label="Фильтр словаря" @submit.prevent="refresh">
+        <afr-input id="vocabulary-search" v-model="filters.q" aria-label="Поиск по слову или переводу" maxlength="100" placeholder="Слово или перевод" />
+        <afr-select v-if="inlineStatus" id="vocabulary-filter" v-model="filters.filter" class="inline-filter" aria-label="Показать" native>
+          <afr-option value="all" label="Все выражения" />
+          <afr-option value="errors" label="Ошибки и отметки" />
+          <afr-option value="due" label="Пора повторить" />
+          <afr-option value="difficult" label="Сложные для меня" />
+        </afr-select>
+        <afr-select v-if="inlineSource" id="vocabulary-source" v-model="filters.source_session" class="inline-filter" aria-label="Из занятия" searchable search-placeholder="Поиск занятия…">
+          <afr-option value="" label="Все занятия" />
+          <afr-option v-for="session in sessions" :key="session.id" :value="session.id" :label="session.title" />
+        </afr-select>
+        <details
+          v-if="!inlineStatus || !inlineSource"
+          ref="filterDropdown"
+          class="filter-dropdown"
+          @keydown.esc.stop.prevent="closeFilters(); filterDropdown?.querySelector('summary')?.focus()"
+        >
+          <summary :class="{ 'has-filters': overflowActive }" title="Дополнительные фильтры" aria-label="Дополнительные фильтры">
+            <daily-practice-icon name="list" />
+          </summary>
+          <div class="filter-popover">
+            <div v-if="!inlineStatus" class="practice-field">
+              <label for="vocabulary-filter">Показать</label>
+              <afr-select id="vocabulary-filter" v-model="filters.filter" native>
+                <afr-option value="all" label="Все выражения" />
+                <afr-option value="errors" label="Ошибки и отметки" />
+                <afr-option value="due" label="Пора повторить" />
+                <afr-option value="difficult" label="Сложные для меня" />
+              </afr-select>
+            </div>
+            <div v-if="!inlineSource" class="practice-field">
+              <label for="vocabulary-source">Из занятия</label>
+              <afr-select id="vocabulary-source" v-model="filters.source_session" aria-label="Из занятия" searchable search-placeholder="Поиск занятия…">
+                <afr-option value="" label="Все занятия" />
+                <afr-option v-for="session in sessions" :key="session.id" :value="session.id" :label="session.title" />
+              </afr-select>
+            </div>
+            <afr-button native-type="submit" type="primary" :loading="searching" :disabled="busy && !searching">Применить</afr-button>
+          </div>
+        </details>
+        <afr-button
+          class="filter-submit"
+          native-type="submit"
+          :loading="searching"
+          :disabled="busy && !searching"
+          aria-label="Найти"
+          title="Найти"
+        >
+          <daily-practice-icon v-show="!searching" name="search" />
+        </afr-button>
+        <button type="button" class="utility-button filter-reset" :disabled="busy || !canResetFilters"
+          aria-label="Сбросить фильтры" title="Сбросить фильтры" @click="resetFilters"><daily-practice-icon name="reset" /></button>
+      </form>
+      <div v-if="pagination.last_page > 1" ref="topPagination" class="top-pagination">
+        <Pagination :current-page="pagination.current_page" :last-page="pagination.last_page"
+          :disabled="busy" aria-label="Страницы словаря над списком" @change="turnPage" />
+      </div>
+    </div>
     <practice-error-notice v-if="words === null && error" :message="error" :announce="!feedback.enabled" />
     <practice-loading v-else-if="words === null" stage="words" />
     <template v-else-if="!words.length">
@@ -479,10 +484,6 @@ onBeforeUnmount(() => { disposed=true; window.removeEventListener('online',recov
       <p v-else-if="appliedFilters.added_in_run">В этой выборке нет новых выражений. Измените фильтры или откройте весь словарь.</p>
       <p v-else>В этом списке пока нет выражений. Завершите занятие или измените фильтры.</p>
     </template>
-    <div v-if="pagination.last_page > 1" ref="topPagination" class="vocabulary-pagination">
-      <Pagination :current-page="pagination.current_page" :last-page="pagination.last_page"
-        :disabled="busy" aria-label="Страницы словаря над списком" @change="turnPage" />
-    </div>
     <ol v-if="words?.length" class="word-list">
       <li v-for="word in words" :key="word.id" :class="{ 'word-due': due(word) }">
         <div class="word-main">
@@ -596,7 +597,7 @@ h2 {
   font-weight: 750;
 }
 .vocabulary-toolbar, .training-actions, .header-tools { display: flex; align-items: center; gap: .5rem; }
-.vocabulary-toolbar { justify-content: space-between; flex-wrap: wrap; margin: .4rem 0; }
+.vocabulary-toolbar { flex-wrap: wrap; gap: .35rem .75rem; margin: .35rem 0; }
 .vocabulary-scope { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.25rem .75rem; margin:.65rem 0; padding:.35rem .75rem; border-radius:.6rem; background:var(--practice-accent); font-size:.875rem; }
 .vocabulary-scope-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem .75rem; }
 .vocabulary-scope a { display:inline-flex; align-items:center; min-height:44px; color:var(--practice-blue); text-decoration:underline; text-underline-offset:.2em; }
@@ -628,16 +629,18 @@ p {
 }
 .short-review {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: .5rem 1rem;
-  margin-top: .5rem;
-  padding: .5rem .75rem;
-  border-radius: var(--practice-radius);
-  background: var(--practice-accent);
-  font-size: .875rem;
+  flex: 1 1 20rem;
+  min-width: 0;
+  gap: .5rem;
 }
-.short-review p {
+.review-summary {
+  color: var(--practice-muted);
+  font-size: .8125rem;
+  overflow-wrap: anywhere;
+}
+.review-summary p {
   margin: 0;
 }
 .short-review .review-placeholder {
@@ -652,9 +655,6 @@ p {
   border-radius: 1em;
   background: var(--practice-border);
 }
-.short-review .review-note {
-  margin-top: .2rem;
-}
 summary {
   cursor: pointer;
   min-height: var(--vocabulary-control-size);
@@ -662,12 +662,24 @@ summary {
   color: var(--practice-blue);
   font-size: .8125rem;
 }
+.vocabulary-list-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem .75rem;
+  margin-bottom: .5rem;
+}
+.top-pagination {
+  max-width: 100%;
+  margin-inline-start: auto;
+}
 .filters {
   position: relative;
   display: flex;
+  flex: 1 1 610px;
+  min-width: 0;
   align-items: center;
   gap: .375rem;
-  margin: .35rem 0 .75rem;
 }
 .filters :deep(.afr-search-control > input[role="combobox"]) {
   font-family: inherit;
@@ -921,8 +933,6 @@ a {
 @media (max-width: 600px) {
   .vocabulary-header { flex-wrap: nowrap; gap: .35rem; }
   .vocabulary-header h2 { font-size: 1.05rem; }
-  .vocabulary-toolbar { gap: .25rem .75rem; }
-  .training-actions { flex-wrap: nowrap; }
   .training-actions :deep(button) { padding-inline: .6rem; }
   .word-list > li { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
   .word-main :deep(.french-material) {
@@ -935,10 +945,7 @@ a {
     justify-self: end;
     max-width: none;
   }
-  .short-review {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-  }
+  .top-pagination { width: 100%; }
 }
 @media (pointer: coarse) {
   .vocabulary-panel {

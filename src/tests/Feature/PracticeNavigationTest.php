@@ -186,6 +186,17 @@ it('attaches only an explicitly opted in answer and rejects hidden answer payloa
     expect(LearningContentReport::sole()->answer_snapshot)->toBe(['value' => '  À bientôt !  ']);
 });
 
+it('keeps the submitted label with its choice id even after a lesson edit', function () {
+    $answer = ['choice_id' => 'b', 'value' => 'Здравствуйте! / Добрый день!'];
+    $this->actingAs(User::factory()->create())->postJson('/daily/api/reports', practiceReportInput($this, [
+        'include_answer' => true, 'answer' => $answer,
+    ]))->assertOk();
+    $payload = $this->version->payload;
+    $payload['tasks'][0]['choices'][1]['text'] = 'Другой перевод';
+    $this->version->update(['payload' => $payload, 'checksum' => CanonicalJson::hash($payload)]);
+    expect(LearningContentReport::sole()->answer_snapshot)->toBe($answer);
+});
+
 it('validates the exact version and step and refuses draft and hidden catalog reports', function () {
     $this->actingAs(User::factory()->create());
     $this->postJson('/daily/api/reports', practiceReportInput($this, ['task_id' => 'MISSING']))->assertUnprocessable();

@@ -1,216 +1,129 @@
 <script setup>
-import { onBeforeUnmount, ref, watch } from 'vue';
+import { ref, watch } from 'vue';
+import { useMediaQuery, useStorage } from '@vueuse/core';
+import { Expand, Fold } from '@element-plus/icons-vue';
+import AdminCounters from '@/Admin/Components/Menu/AdminCounters.vue';
 import AfrAdminMenu from '@/Admin/Components/Menu/AfrAdminMenu.vue';
+import AfrDialog from '@/App/Components/Dialog/AfrDialog.vue';
+import brandMark from '@/App/Components/Header/Sidebar/assets/afr-monogram.svg';
 
-const props = defineProps({
+defineProps({
   authUser: { type: Object, default: null },
   title: { type: String, default: null },
   fixedHeight: { type: Boolean, default: false },
 });
 
-const isMobileMenuOpen = ref(false);
-
-const toggleMobileMenu = () => {
-  isMobileMenuOpen.value = !isMobileMenuOpen.value;
-};
-
-const closeMobileMenu = () => {
-  isMobileMenuOpen.value = false;
-};
-
-const handleMenuClick = (event) => {
-  if (event.target.closest('a')) {
-    closeMobileMenu();
-  }
-};
-
-watch(isMobileMenuOpen, (isOpen) => {
-  document.body.style.overflow = isOpen ? 'hidden' : '';
-});
-
-onBeforeUnmount(() => {
-  document.body.style.overflow = '';
-});
+const desktop = useMediaQuery('(min-width: 900px)');
+const sidebarVisible = useStorage('afr:admin:sidebar-visible', true);
+const mobileMenuOpen = ref(false);
+watch(desktop, () => { mobileMenuOpen.value = false; });
 </script>
 
 <template>
-  <div
-    class="layout-admin"
-    :class="{
-      'layout-admin--fixed': fixedHeight,
-      'layout-admin--menu-open': isMobileMenuOpen,
-    }"
-  >
-    <div class="layout-admin-container">
-      <div
-        v-if="isMobileMenuOpen"
-        class="mobile-menu-backdrop"
-        @click="closeMobileMenu"
-      />
-
-      <div class="left-container" @click="handleMenuClick">
-        <div class="panel-title">
-          Панель управления
-        </div>
-
-        <afr-admin-menu class="admin-menu mt-4" />
+  <div class="layout-admin" :class="{ 'layout-admin--fixed': fixedHeight }">
+    <aside v-show="sidebarVisible" id="admin-sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <img :src="brandMark" alt="" width="44" height="34" />
+        <div>ApprendreFr<span>Панель управления</span></div>
       </div>
+      <AfrAdminMenu :current-route="route().current()" />
+    </aside>
 
-      <div class="content-container">
-        <div class="admin-topbar">
-          <button
-            type="button"
-            class="mobile-menu-button"
-            aria-label="Открыть меню"
-            :aria-expanded="isMobileMenuOpen"
-            @click="toggleMobileMenu"
-          >
-            <span />
-            <span />
-            <span />
-          </button>
-
-          <div class="admin-topbar-title">
-            {{ title ?? '&nbsp;' }}
-          </div>
-        </div>
-
-        <slot />
-      </div>
+    <div class="content-container">
+      <header class="admin-topbar">
+        <button type="button" class="menu-button desktop-toggle" aria-controls="admin-sidebar"
+          :aria-label="sidebarVisible ? 'Скрыть меню' : 'Показать меню'" :aria-expanded="sidebarVisible"
+          @click="sidebarVisible = !sidebarVisible">
+          <el-icon aria-hidden="true"><Fold v-if="sidebarVisible" /><Expand v-else /></el-icon>
+        </button>
+        <button type="button" class="menu-button mobile-toggle" aria-label="Открыть меню"
+          aria-haspopup="dialog" :aria-expanded="mobileMenuOpen" @click="mobileMenuOpen = true">
+          <el-icon aria-hidden="true"><Expand /></el-icon>
+        </button>
+        <div class="admin-topbar-title" :title="title">{{ title || 'Панель управления' }}</div>
+        <AdminCounters />
+      </header>
+      <slot />
     </div>
+
+    <AfrDialog v-model="mobileMenuOpen" width="26rem" scroll-body>
+      <template #header>Панель управления</template>
+      <AfrAdminMenu mobile :current-route="route().current()" @navigate="mobileMenuOpen = false" />
+    </AfrDialog>
   </div>
 </template>
 
 <style scoped>
-body{
-  @apply h-full;
+:global(body:has(.layout-admin)) { background: #e8eff7; }
+.layout-admin {
+  --header-height: 4rem;
+  display: flex;
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #f3f7fc;
 }
-
-.layout-admin{
-  @apply max-w-[1200px] min-h-screen mx-auto bg-blue-50;
-}
-
-.layout-admin--fixed{
-  @apply h-screen min-h-0 overflow-hidden;
-}
-
-.layout-admin-container{
-  @apply flex flex-row min-h-full;
-}
-
-.layout-admin--fixed .layout-admin-container{
-  @apply h-full min-h-0 overflow-hidden;
-}
-
-.left-container{
-  @apply bg-blue-100 w-[280px];
-  vertical-align: top;
-}
-
-.layout-admin--fixed .left-container{
-  @apply h-full overflow-y-auto;
-}
-
-.content-container{
-  @apply inline-block min-h-screen;
-  width: calc(100% - 280px);
-}
-
-.layout-admin--fixed .content-container{
-  @apply h-full min-h-0 overflow-hidden flex flex-col;
-}
-
-.admin-menu{
+.layout-admin--fixed { height: 100dvh; min-height: 0; overflow: hidden; }
+.sidebar {
   position: sticky;
-  top: 10px;
+  top: 0;
+  display: flex;
+  flex: 0 0 16.5rem;
+  flex-direction: column;
+  height: 100dvh;
+  background: #122e50;
+  color: white;
 }
-
-.panel-title{
-  @apply text-center py-4 bg-sky-600 text-blue-50 font-semibold shadow-lg;
+.sidebar-brand, .admin-topbar {
+  display: flex;
+  align-items: center;
+  height: var(--header-height);
+  flex: none;
+  font-family: system-ui, sans-serif;
 }
-
-.admin-topbar{
-  @apply relative flex items-center justify-center py-4 bg-gray-700 text-blue-50 font-semibold shadow-lg;
+.sidebar-brand {
+  padding: 0 1.15rem;
+  border-bottom: 1px solid #ffffff21;
+  gap: .75rem;
+  font-size: 1.13rem;
+  font-weight: 720;
+  line-height: 1.25;
+  letter-spacing: -.025em;
 }
-
-.admin-topbar-title{
-  @apply px-12 text-center;
+.sidebar-brand span { display: block; font-size: .75rem; font-weight: 450; color: #b2c7df; letter-spacing: 0; }
+.content-container { flex: 1; min-width: 0; }
+.layout-admin--fixed .content-container { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  gap: .6rem;
+  padding: 0 1rem 0 .75rem;
+  background: white;
+  border-bottom: 1px solid #dce6f1;
 }
-
-.mobile-menu-button{
-  @apply hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded border border-slate-500 bg-slate-700 transition hover:bg-slate-600;
+.admin-topbar-title {
+  flex: 1;
+  min-width: 0;
+  padding-left: 1rem;
+  border-left: 1px solid #dce6f1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.08rem;
+  font-weight: 650;
+  color: #18344c;
 }
-
-.mobile-menu-button span{
-  @apply absolute block h-0.5 w-5 rounded bg-blue-50 transition;
-}
-
-.mobile-menu-button span:nth-child(1){
-  transform: translateY(-6px);
-}
-
-.mobile-menu-button span:nth-child(3){
-  transform: translateY(6px);
-}
-
-.layout-admin--menu-open .mobile-menu-button span:nth-child(1){
-  transform: rotate(45deg);
-}
-
-.layout-admin--menu-open .mobile-menu-button span:nth-child(2){
-  opacity: 0;
-}
-
-.layout-admin--menu-open .mobile-menu-button span:nth-child(3){
-  transform: rotate(-45deg);
-}
-
-.mobile-menu-backdrop{
-  @apply fixed inset-0 z-40 bg-gray-900/40;
-}
-
-@media (max-width: 767px){
-  .layout-admin{
-    @apply max-w-none w-full;
-  }
-
-  .layout-admin-container{
-    @apply block;
-  }
-
-  .left-container,
-  .layout-admin--fixed .left-container{
-    @apply fixed left-0 top-0 z-50 overflow-y-auto shadow-xl;
-    width: min(280px, 86vw);
-    height: 100dvh;
-    overscroll-behavior-y: contain;
-    padding-bottom: max(1rem, env(safe-area-inset-bottom));
-    transform: translateX(-100%);
-    transition: transform 0.25s ease;
-  }
-
-  .admin-menu{
-    position: static;
-  }
-
-  .layout-admin--menu-open .left-container{
-    transform: translateX(0);
-  }
-
-  .content-container{
-    @apply block w-full min-h-screen;
-  }
-
-  .layout-admin--fixed .content-container{
-    @apply h-screen;
-  }
-
-  .mobile-menu-button{
-    @apply flex;
-  }
-
-  .admin-topbar{
-    @apply sticky top-0 z-30;
-  }
+.menu-button { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .55rem; color: #416589; }
+.menu-button .el-icon { font-size: 1.35rem; }
+.menu-button:hover { color: #114a89; background: #eaf3ff; }
+.menu-button:focus-visible { outline: 2px solid #165ca7; }
+.mobile-toggle { display: none; }
+@media (max-width: 899px) {
+  .layout-admin { --header-height: 3.5rem; }
+  .sidebar, .desktop-toggle { display: none; }
+  .mobile-toggle { display: grid; }
+  .admin-topbar { padding: 0 .5rem; gap: .25rem; }
+  .admin-topbar-title { border: 0; padding: 0; font-size: 1rem; }
 }
 </style>

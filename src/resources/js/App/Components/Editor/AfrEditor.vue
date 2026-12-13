@@ -257,16 +257,15 @@ function onImageDialogClosed() {
 .editor-frame { @apply min-w-0 rounded-lg border border-slate-300 bg-white; }
 .editor-frame:focus-within { @apply border-sky-500 ring-2 ring-sky-100; }
 .editor-frame.has-error { @apply border-red-500; }
-.tool-row { @apply flex flex-wrap items-center gap-1 border-b border-sky-100 bg-sky-50 px-2 py-1.5 text-sky-900; }
+.tool-row { @apply flex flex-wrap items-center gap-1 border-b border-slate-200 bg-slate-50 px-2 py-1.5 text-slate-700; }
 .tool-row:first-child { @apply rounded-t-lg; }
-.tool-group { @apply flex items-center gap-0.5 border-r border-sky-200 pr-1; }
+.tool-group { @apply flex items-center gap-0.5 border-r border-slate-200 pr-1; }
 .history-tools { @apply ml-auto border-0 p-0; }
 .tool-row button { @apply inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-md px-1.5 hover:bg-sky-100 focus-visible:outline-sky-700; }
 .tool-row button[aria-pressed="true"] { @apply bg-sky-200 text-sky-950; }
 .tool-row button:disabled { @apply cursor-default bg-transparent text-slate-400; }
 .tool-row button svg { @apply h-4 w-4; }
 .tool-row button.wide-tool, .color-tool { @apply px-2 text-sm; }
-.extra-tools { @apply bg-slate-50; }
 .extra-tools :deep(select) { @apply min-h-9 text-sm; }
 .color-tool { @apply inline-flex min-h-9 items-center gap-1; }
 .color-tool input { @apply h-7 w-9 cursor-pointer rounded-md border border-slate-300 bg-white p-0.5; }
@@ -277,7 +276,6 @@ function onImageDialogClosed() {
 .italic { font: italic 700 1.15rem Georgia, serif; }
 .strike { text-decoration: line-through; }
 .marker-sample { @apply inline-flex h-6 min-w-8 items-center justify-center rounded border border-amber-300 bg-yellow-200 px-1 text-sm font-semibold text-amber-950; }
-.image-tools { @apply bg-sky-50/60; }
 .image-tools :deep(select) { @apply min-h-9 text-sm; }
 .image-tip { @apply w-full px-1 py-0.5 text-xs leading-relaxed text-slate-600; }
 .image-preview { @apply grid min-h-20 place-items-center rounded-lg border border-sky-100 bg-slate-50 p-3 text-center text-sm text-slate-600; }
@@ -291,4 +289,8 @@ function onImageDialogClosed() {
 :deep(.tiptap td), :deep(.tiptap th) { @apply min-w-10 border border-dashed border-slate-300 px-2 py-1; }
 :deep(.tiptap th) { @apply bg-slate-100; }
 :deep(.tiptap .selectedCell) { @apply bg-sky-100; }
+@media (pointer: coarse) {
+  .tool-row button, .color-tool, .tool-row :deep(select) { @apply min-h-11; }
+  .tool-row button { @apply min-w-11; }
+}
 </style>

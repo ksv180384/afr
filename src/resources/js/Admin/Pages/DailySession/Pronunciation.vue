@@ -16,7 +16,7 @@ const props = defineProps({ authUser: Object, rows: Array, local_pronunciation: 
 const endpoint = action => props.dictionary ? route('admin.dictionary.pronunciation.' + action, props.wordId ? { word: props.wordId } : {}) : undefined;
 const studioTitle = props.dictionary ? 'Озвучка словаря' : 'Озвучка словаря практики';
 const voices = { lea: 'Léa', paul: 'Paul' };
-const model = ref('qwen3-tts');
+const model = ref('drama-3');
 const modelName = computed(() => model.value === 'drama-3' ? 'Drama 3' : 'Qwen3-TTS');
 const confirmation = ref('');
 const catalogMenu = ref(null);
@@ -174,6 +174,25 @@ async function generate(row, mode, voice) {
   } finally { generating.value = false; }
 }
 
+async function stopGeneration() {
+  if (generating.value || !props.local_pronunciation) return;
+  generating.value = true;
+  ++sequence;
+  clearTimeout(timer);
+  try {
+    const result = await api.dailyPractice.stopPronunciation();
+    if (!Number.isInteger(result?.stopped)) throw new Error('Сайт не подтвердил сброс очереди озвучки.');
+    if (disposed) return;
+    notifications.notify('phrase-action', { type: 'success', message: result.stopped
+      ? 'Отменено заданий: ' + formatCount(result.stopped) + '.' : 'Очередь уже пуста.' });
+  } catch (error) {
+    notifyError(errorText(error, 'Не удалось отменить озвучку.'));
+  } finally {
+    await refresh();
+    generating.value = false;
+  }
+}
+
 async function confirmAction() {
   const action = confirmation.value;
   confirmation.value = '';
@@ -255,9 +274,11 @@ onBeforeUnmount(() => { disposed = true; ++sequence; ++playAttempt; clearTimeout
           </div>
           <div v-else class="action-buttons">
             <el-button type="primary" :icon="Microphone" :disabled="generating || !missing" @click="generate(null, 'missing')">Создать недостающие</el-button>
+            <el-button v-if="status.pending || status.failed" type="warning" :icon="VideoPause" :disabled="generating" @click="stopGeneration">Отменить озвучку</el-button>
             <el-button :icon="Refresh" :disabled="generating || !total" @click="confirmation = 'replace'">Переозвучить все фразы</el-button>
           </div>
-          <p v-if="!wordId">Оба действия применяются ко всему каталогу.</p>
+          <p v-if="!wordId && (status.pending || status.failed)">Отмена очищает общую очередь озвучки слов и фраз. Готовые записи сохраняются.</p>
+          <p v-else-if="!wordId">Оба действия применяются ко всему каталогу.</p>
           <p v-else-if="status.pending && status.message" role="status">{{ status.message }}</p>
         </div>
       </section>

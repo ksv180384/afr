@@ -29,7 +29,7 @@ it('serves the site dictionary to guests and accounts without words', function (
     }
 });
 
-it('shows up to ten words on the homepage and remembers changes made there', function () {
+it('shows up to seven words on the homepage and remembers changes made there', function () {
     $this->withoutVite();
     Proverb::create(['text' => 'Petit à petit', 'translation' => 'Мало-помалу']);
     foreach (range(1, 13) as $i) {
@@ -37,7 +37,7 @@ it('shows up to ten words on the homepage and remembers changes made there', fun
     }
     $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page
         ->where('wordTraining.dictionary.source', 'site')->where('wordTraining.dictionary.has_personal', false)
-        ->has('wordTraining.words', 10)->has('wordTraining.words.0.recordings'));
+        ->has('wordTraining.words', 7)->has('wordTraining.words.0.recordings'));
     foreach (['learning-write', 'test-yourself'] as $exercise) {
         $this->getJson("/word/{$exercise}")->assertOk()->assertJsonCount(10, 'words');
     }
@@ -50,7 +50,7 @@ it('shows up to ten words on the homepage and remembers changes made there', fun
         ->assertStatus(303)->assertRedirect('/');
     $this->actingAs($this->owner->fresh())->get('/')->assertInertia(fn (Assert $page) => $page
         ->where('wordTraining.dictionary.source', 'site')->where('wordTraining.dictionary.has_personal', true)
-        ->has('wordTraining.words', 10)->where('wordTraining.words', fn ($words) => !$words->contains('word', 'maison')));
+        ->has('wordTraining.words', 7)->where('wordTraining.words', fn ($words) => !$words->contains('word', 'maison')));
     $this->getJson('/word/learning-write')->assertJsonPath('dictionary.source', 'site');
     $this->get('/', [
         'X-Inertia' => 'true',
@@ -58,13 +58,13 @@ it('shows up to ten words on the homepage and remembers changes made there', fun
         'X-Inertia-Partial-Component' => 'Index/Index',
         'X-Inertia-Partial-Data' => 'wordTraining',
     ])->assertOk()->assertJsonPath('props.wordTraining.dictionary.source', 'site')
-        ->assertJsonCount(10, 'props.wordTraining.words')->assertJsonMissingPath('props.posts');
+        ->assertJsonCount(7, 'props.wordTraining.words')->assertJsonMissingPath('props.posts');
 
     $this->putJson('/word/exercise-dictionary', ['source' => 'personal'])->assertNoContent();
     $this->get('/')->assertInertia(fn (Assert $page) => $page->where('wordTraining.words.0.word', 'maison'));
     $this->personalWord->delete();
     $this->get('/')->assertInertia(fn (Assert $page) => $page->where('wordTraining.dictionary.source', 'site')
-        ->where('wordTraining.dictionary.has_personal', false)->has('wordTraining.words', 10));
+        ->where('wordTraining.dictionary.has_personal', false)->has('wordTraining.words', 7));
 });
 
 it('uses only the current account’s words for writing, listening and answer options', function () {

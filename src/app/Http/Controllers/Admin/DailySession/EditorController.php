@@ -162,14 +162,21 @@ class EditorController extends Controller
         return Inertia::render('DailySession/Catalog', ['authUser' => Helper::getUserData(), 'filters' => $request->validated(), ...$editor->catalog($request->validated())]);
     }
 
-    public function reports(EditorRequest $request): Response
+    public function reports(EditorRequest $request, ContentEditorService $editor): Response|RedirectResponse
     {
         $query = LearningContentReport::query()->with('session:id,external_id');
         if ($request->filled('status')) {
             $query->where('status', $request->validated('status'));
         }
 
-        return Inertia::render('DailySession/Reports', ['authUser' => Helper::getUserData(), 'reports' => $query->orderByDesc('id')->paginate(20)->withQueryString(), 'filters' => $request->validated()]);
+        $reports = $query->orderByDesc('id')->paginate(20)->withQueryString();
+        if ($reports->currentPage() > $reports->lastPage()) {
+            return redirect()->to($reports->url($reports->lastPage()));
+        }
+
+        $editor->attachReportTasks($reports->getCollection());
+
+        return Inertia::render('DailySession/Reports', ['authUser' => Helper::getUserData(), 'reports' => $reports, 'filters' => $request->validated()]);
     }
 
     public function storeReport(EditorRequest $request, ContentEditorService $editor): \Illuminate\Http\JsonResponse
@@ -180,6 +187,14 @@ class EditorController extends Controller
     public function updateReport(EditorRequest $request, int $report, ContentEditorService $editor): \Illuminate\Http\JsonResponse
     {
         return response()->json($editor->updateReport($request->user(), $report, $request->validated()));
+    }
+
+    public function deleteReport(EditorRequest $request, int $report): JsonResponse
+    {
+        $deleted = LearningContentReport::query()->whereKey($report)->delete();
+        abort_if($deleted === 0, 404, 'Обращение не найдено.');
+
+        return response()->json(['deleted' => $report]);
     }
 
     public function media(EditorRequest $request): \Illuminate\Http\RedirectResponse

@@ -58,8 +58,13 @@ final class PronunciationController
         }
 
         return response()->json(LocalPronunciationWorker::request('post', 'jobs', [
-            'items' => $items, 'replace' => $replace, 'model' => $input['model'] ?? 'qwen3-tts',
+            'items' => $items, 'replace' => $replace, 'model' => $input['model'] ?? 'drama-3',
         ]), 202);
+    }
+
+    public function stop(EditorRequest $request): JsonResponse
+    {
+        return response()->json(LocalPronunciationWorker::request('post', 'jobs/stop', []));
     }
 
     public function removeRecordings(EditorRequest $request, PronunciationCatalog $catalog): JsonResponse

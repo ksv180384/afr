@@ -151,7 +151,8 @@ export const guestTestPlan = (state,filters={}) => {
 };
 const localDate = (instant,timezone) => {const p=Object.fromEntries(new Intl.DateTimeFormat('en',{timeZone:timezone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(instant)).map(part=>[part.type,part.value]));return `${p.year}-${p.month}-${p.day}`;};
 export const guestShortReviewPlan = (state,instant,mode='manual',filters={}) => {
-  const reviews=Object.values(state.runs).filter(run=>run.kind==='review' && run.status!=='cancelled').sort((a,b)=>b.record_sequence-a.record_sequence);
+  const runs = Object.values(state.runs).sort((a, b) => b.record_sequence - a.record_sequence);
+  const reviews = runs.filter(run => run.kind === 'review' && run.status !== 'cancelled');
   const previousKeys=[];const previousKinds={};let done=false;let finished=false;
   for(const [index,run] of reviews.entries()){
     const items=run.snapshot.review_items ?? [];
@@ -163,7 +164,8 @@ export const guestShortReviewPlan = (state,instant,mode='manual',filters={}) => 
       done ||= run.result.independent_correct_steps === items.length;
     }
   }
-  const active=Object.values(state.runs).find(run=>run.status==='in_progress');const rows=[];let selfCheck=0;
+  const active = runs.find(run => run.status === 'in_progress');
+  const rows=[];let selfCheck=0;
   const words = mode === 'manual' ? filterGuestWords(state, filters, instant) : Object.values(state.vocabulary);
   for(const word of words){
     if(!reviewItems(guestWordSource(word)).length){selfCheck++;continue;}
@@ -173,7 +175,7 @@ export const guestShortReviewPlan = (state,instant,mode='manual',filters={}) => 
       topic:(source?.session_id ?? word.lexeme_key).replace(/-L[0-9]+$/u,''),previous_kind:previousKinds[word.lexeme_key] ?? null});
   }
   const settings=state.review_suggestions;
-  const blocked=!!active || (mode==='suggested' && (!settings.enabled || (settings.snoozed_until && Date.parse(settings.snoozed_until)>Date.parse(instant)) || finished));
+  const blocked=mode==='suggested' && (!!active || !settings.enabled || (settings.snoozed_until && Date.parse(settings.snoozed_until)>Date.parse(instant)) || finished);
   const selection=blocked ? [] : selectShortReview(rows,mode==='manual' ? previousKeys : []);
   const estimate = selection.reduce((seconds, row) =>
     seconds + estimateReviewSeconds(guestWordSource(state.vocabulary[row.id])), 0);
@@ -185,7 +187,7 @@ export const guestShortReviewPlan = (state,instant,mode='manual',filters={}) => 
 };
 export const guestShortReviewSource = (state,instant,seed,idFactory,mode='manual',filters={}) => {
   const plan=guestShortReviewPlan(state,instant,mode,filters);
-  if (plan.active_run_id) throw Object.assign(new Error('Сначала завершите или отложите активное занятие.'), {code:'validation_failed'});
+  if (mode === 'suggested' && plan.active_run_id) throw Object.assign(new Error('Сначала завершите или отложите активное занятие.'), {code:'validation_failed'});
   if (!plan.total) throw Object.assign(new Error(plan.self_check_count
     ? 'Доступны примеры и самопроверка в словаре; проверяемых вопросов сейчас нет.'
     : 'Сейчас нет подходящего короткого повторения.'), {code:'validation_failed'});

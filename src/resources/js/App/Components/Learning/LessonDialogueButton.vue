@@ -7,7 +7,7 @@ import PracticePathIcon from './PracticePathIcon.vue';
 import listeningIllustration from '@/App/Components/Header/Sidebar/assets/listening.svg';
 import LessonDialoguePlayer from './LessonDialoguePlayer.vue';
 
-const props = defineProps({lessonId:{type:String, required:true}, title:String, discover:Boolean});
+const props = defineProps({lessonId:{type:String, required:true}, title:String, discover:Boolean, disabled:Boolean});
 const opened = ref(false);
 const visited = ref(false);
 const data = ref(null);
@@ -45,9 +45,10 @@ onMounted(() => { if (props.discover) load(); });
 onBeforeUnmount(() => controller.abort());
 </script>
 <template>
-  <afr-button v-if="!discover || data" class="listen-dialogue" size="small"
+  <afr-button v-if="!discover || data" class="listen-dialogue" size="small" :disabled="disabled"
+    :title="disabled ? 'Диалог откроется, когда вы дойдёте до этого занятия' : undefined"
     aria-haspopup="dialog" :aria-label="'Послушать диалог · ' + title" @click="visited = true; opened = true">
-    <practice-path-icon :illustration="listeningIllustration" />
+    <practice-path-icon :illustration="listeningIllustration" :badge="disabled ? 'lock' : undefined" />
     <span>Послушать диалог<span v-if="discover && data?.duration_ms"> · {{ Math.ceil(data.duration_ms / 1000) }} сек</span></span>
   </afr-button>
   <afr-dialog v-if="visited" v-model="opened" width="32rem" @opened="listen">
@@ -86,8 +87,14 @@ button.listen-dialogue {
   transition: background-color .15s, transform .15s;
 }
 .listen-dialogue .path-icon { flex: none; }
-button.listen-dialogue:hover { background: #e8f6ef; transform: translateY(-1px); }
-button.listen-dialogue:active { transform: translateY(1px); }
+button.listen-dialogue:disabled {
+  color: #586e79;
+  background: #f0f4f4;
+  border-color: #dce5e7;
+  box-shadow: none;
+}
+button.listen-dialogue:enabled:hover { background: #e8f6ef; transform: translateY(-1px); }
+button.listen-dialogue:enabled:active { transform: translateY(1px); }
 button.listen-dialogue:focus-visible { outline: 3px solid #165ca7; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   button.listen-dialogue { transition: none; }

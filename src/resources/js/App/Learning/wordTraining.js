@@ -15,15 +15,15 @@ export function guestWordDictionary(state) {
   return { guestId: state.guest_id, source: state.word_exercise_dictionary ?? 'personal' };
 }
 
-export function guestWordPreview(state, previous) {
+export function guestWordPreview(state, previous, limit = 7) {
   const dictionary = guestWordDictionary(state);
   if (!dictionary) return null;
   const eligible = Object.values(state.vocabulary).filter(word => dictionary.source !== 'difficult' || word.is_difficult);
   const retained = previous?.guestId === dictionary.guestId && previous.source === dictionary.source
-    ? previous.words.map(word => state.vocabulary[word.id]).filter(word => eligible.includes(word)) : [];
-  if (retained.length < 10 && dictionary.source !== 'site') {
+    ? previous.words.map(word => state.vocabulary[word.id]).filter(word => eligible.includes(word)).slice(0, limit) : [];
+  if (retained.length < limit && dictionary.source !== 'site') {
     const remaining = eligible.filter(word => !retained.includes(word));
-    retained.push(...shuffled(remaining).slice(0, 10 - retained.length));
+    retained.push(...shuffled(remaining).slice(0, limit - retained.length));
   }
   const words = retained.map(word => {
     const entry = guestWordSource(word);

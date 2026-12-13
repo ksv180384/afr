@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, inject, nextTick, ref, watch } from 'vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
 import { useMediaQuery, useMounted } from '@vueuse/core';
 import AfrButton from '@/App/Components/Form/AfrButton.vue';
@@ -20,6 +20,7 @@ const props = defineProps({
 });
 const emit = defineEmits(['change']);
 const inertiaPage = usePage();
+const route = inject('route');
 const pageUrl = page => route(props.routeName, { ...inertiaPage.props.query, page });
 
 const mounted = useMounted();

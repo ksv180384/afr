@@ -41,7 +41,7 @@ class EditorRequest extends ContentOperationRequest
                 'text' => ['required', 'string', 'max:16000'], 'word_starts_ms' => ['present', 'array', 'list', 'max:1000'],
                 'word_starts_ms.*' => ['integer', 'min:0'],
             ],
-            'approveMedia' => ['confirmed' => ['required', 'accepted']],
+            'approveMedia', 'deleteReport' => ['confirmed' => ['required', 'accepted']],
             'saveDialogue' => [
                 'expected_revision' => ['present', 'nullable', 'uuid'], 'remove' => ['sometimes', 'boolean'],
                 'media_id' => ['required_unless:remove,true', 'uuid'],

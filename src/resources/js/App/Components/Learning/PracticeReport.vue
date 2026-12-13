@@ -39,7 +39,7 @@ const submit=async()=>{
   const lesson = props.lessonId ? { lesson_id: props.lessonId } : { session_version_id: props.versionId };
   pending.value ??= {client_report_id:randomUuid(),...lesson,task_id:props.taskId ?? null,
     ...(props.runId ? {run_id:props.runId}:{}),text:text.value,include_answer:attachAnswer,
-    ...(attachAnswer ? {answer:JSON.parse(JSON.stringify(props.answer))}:{})};
+    ...(attachAnswer ? {answer:JSON.parse(JSON.stringify({...props.answer, value:answerPreview.value}))}:{})};
   try {
     const response=await reportPracticeProblem(pending.value);
     if(userId.value!==owner) return;

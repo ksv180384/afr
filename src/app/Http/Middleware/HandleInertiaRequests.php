@@ -2,10 +2,13 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\FeedbackMessage;
+use App\Models\Learning\LearningContentReport;
 use App\Models\Post\Post;
 use App\Models\Post\PostStatus;
 use App\Support\LegalDocuments;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Inertia\Middleware;
 use Tighten\Ziggy\Ziggy;
 
@@ -41,11 +44,15 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $isAdmin = $request->is('admin', 'admin/*') && $request->user()?->is_admin;
+
         return [
             ...parent::share($request),
-            'pendingPostsCount' => fn () => $request->is('admin', 'admin/*') && $request->user()?->is_admin
-                ? Post::withStatusAlias(PostStatus::MODERATION_ALIAS)->count()
-                : null,
+            'pendingPostsCount' => fn () => $isAdmin ? Post::withStatusAlias(PostStatus::MODERATION_ALIAS)->count() : null,
+            'openReportsCount' => fn () => $isAdmin ? LearningContentReport::where('status', 'open')->count() : null,
+            // The migration panel must be accessible before the new table exists.
+            'unreadFeedbackCount' => fn () => $isAdmin && Schema::hasTable('feedback_messages')
+                ? FeedbackMessage::whereNull('read_at')->count() : null,
             'legalVersion' => LegalDocuments::VERSION,
             'local_pronunciation' => $request->is('admin/*') && app()->environment('local'),
             'daily_practice_enabled' => (bool) config('daily_practice.enabled'),

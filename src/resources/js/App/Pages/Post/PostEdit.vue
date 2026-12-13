@@ -1,7 +1,7 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
 
-import MiniLayout from '@/App/Layouts/MiniLayout.vue';
+import MyPostsLayout from '@/App/Layouts/MyPostsLayout.vue';
 import PostForm from '@/App/Pages/Post/Components/PostForm.vue';
 
 const props = defineProps({
@@ -18,7 +18,7 @@ const submit = (form) => {
 </script>
 
 <template>
-  <mini-layout
+  <my-posts-layout
     :auth-user="authUser"
   >
     <Head>
@@ -36,7 +36,7 @@ const submit = (form) => {
       @submit="submit"
     />
 
-  </mini-layout>
+  </my-posts-layout>
 </template>
 
 <style scoped>

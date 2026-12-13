@@ -86,7 +86,6 @@ export const discardGuestLesson = (state, id) => {
 
 export const addGuestRun = (state, {source,runId,presentationIds,eventId,tabId,now,promotionEventId,kind = 'daily'}) => {
   if (state.bound_user_id !== null) throw guestError('Этот гостевой набор уже связан с аккаунтом. Войдите для продолжения.', 'bound_owner');
-  if (kind==='review' && Object.values(state.runs).some(run=>run.status==='in_progress')) throw guestError('Сначала завершите или явно отложите активное занятие.', 'validation_failed');
   checkingPolicy(source.checking_policy_version);
   const snapshot = copy(source.snapshot);
   if (!snapshot.tasks?.length || snapshot.tasks.length !== presentationIds.length) throw guestError('В занятии нет доступных заданий.', 'validation_failed');

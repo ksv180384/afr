@@ -5,10 +5,12 @@ namespace App\Services\Learning;
 use App\Models\Learning\PracticeLexeme;
 use App\Models\Learning\SessionLexeme;
 use App\Models\Word\Word;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\DB;
 
 final class PronunciationCatalog
 {
-    /** Key by spoken text, including lesson-specific variants and examples. */
+    /** One recording per complete spoken text across vocabulary and exercises. */
     public function rows(): array
     {
         $rows = [];
@@ -33,6 +35,10 @@ final class PronunciationCatalog
                 $add($entry->fr ?? $card['fr'], $entry->ru === null ? $card['ru'] : json_decode($entry->ru, true, flags: JSON_THROW_ON_ERROR));
             }
             $add($entry->example_fr, $entry->example_ru === null ? [] : [$entry->example_ru]);
+        }
+        $lessons = DB::table('learning_sessions')->whereIn('level', LessonDialogueService::LEVELS);
+        foreach ($this->promptTexts($lessons) as $text) {
+            $add($text, []);
         }
 
         return array_diff_key($rows, $this->protectedKeys());
@@ -63,6 +69,27 @@ final class PronunciationCatalog
         return $rows;
     }
 
+    /** Read the same prompt.audio that the question's play button looks up. */
+    private function promptTexts(Builder $lessons): \Generator
+    {
+        $tasks = (clone $lessons)->select('id', 'payload->tasks as tasks')->lazyById(50);
+        $reviewItems = DB::table('learning_session_lexemes')
+            ->whereIn('session_id', $lessons->select('id'))
+            ->where('context', 'like', '%"audio"%')
+            ->select('id', 'context->review_items as tasks')->lazyById(100);
+
+        foreach ($tasks->concat($reviewItems) as $row) {
+            foreach (json_decode($row->tasks ?? '[]', true, flags: JSON_THROW_ON_ERROR) ?? [] as $task) {
+                $audio = $task['prompt']['audio'] ?? [];
+                $text = $audio['text'] ?? null;
+                if (is_string($text) && trim($text) !== '' && empty($audio['asset_id'])
+                    && preg_match('/^fr(?:[-_]|$)/i', $audio['lang'] ?? 'fr')) {
+                    yield $text;
+                }
+            }
+        }
+    }
+
     /** A recording is shared wherever the same French text occurs. */
     private function protectedKeys(): array
     {
@@ -78,6 +105,10 @@ final class PronunciationCatalog
                     $keys[PronunciationRecordings::key($text)] = true;
                 }
             }
+        }
+        $lessons = DB::table('learning_sessions')->whereNotIn('level', LessonDialogueService::LEVELS);
+        foreach ($this->promptTexts($lessons) as $text) {
+            $keys[PronunciationRecordings::key($text)] = true;
         }
 
         return $keys;

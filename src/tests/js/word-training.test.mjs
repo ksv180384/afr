@@ -7,13 +7,15 @@ import { useWordRounds } from '../../resources/js/App/Learning/useWordRounds.js'
 const vocabulary = Object.fromEntries(Object.entries({ maison: 'дом', ville: 'город', rue: 'улица', pont: 'мост' })
   .map(([fr, ru]) => [fr, { id: fr, snapshot: { fr, ru: [ru] } }]));
 
-test('guest preview uses up to ten local words and respects the saved source', () => {
+test('guest preview uses up to seven local words and respects the saved source', () => {
   const manyWords = Object.fromEntries(Array.from({ length: 14 }, (_, i) =>
     ['mot' + i, { id: 'mot' + i, snapshot: { fr: 'mot' + i, ru: ['слово' + i] }, is_difficult: i === 12 }]));
   const state = { guest_id: 'guest', vocabulary: manyWords };
   const preview = guestWordPreview(state);
   assert.equal(preview.source, 'personal');
-  assert.equal(new Set(preview.words.map(word => word.id)).size, 10);
+  assert.equal(preview.words.length, 7);
+  assert.equal(new Set(preview.words.map(word => word.id)).size, 7);
+  assert.equal(guestWordPreview(state, null, 10).words.length, 10);
   for (const word of preview.words) assert.equal(word.translation, manyWords[word.id].snapshot.ru[0]);
   assert.deepEqual(guestWordPreview(structuredClone(state), preview).words, preview.words);
   assert.equal(guestWordPreview({ ...state, word_exercise_dictionary: 'site' }).source, 'site');

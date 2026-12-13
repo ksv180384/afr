@@ -35,6 +35,7 @@ Route::prefix('admin/daily-practice')->name('admin.daily-practice.')->middleware
         Route::controller(PronunciationController::class)
             ->prefix('pronunciation')->name('pronunciation.')->group(function (): void {
                 Route::post('generate', 'generate')->name('generate');
+                Route::post('stop', 'stop')->name('stop');
                 Route::post('remove-recordings', 'removeRecordings')->name('remove-recordings');
                 Route::match(['get', 'post'], 'status', 'status')->name('status');
             });
@@ -45,6 +46,7 @@ Route::prefix('admin/daily-practice')->name('admin.daily-practice.')->middleware
     Route::post('retention/reset', [PracticeRetentionController::class, 'reset'])->name('retention.reset');
     Route::post('reports', [EditorController::class, 'storeReport'])->name('reports.store');
     Route::post('reports/{report}', [EditorController::class, 'updateReport'])->whereNumber('report')->name('reports.update');
+    Route::post('reports/{report}/delete', [EditorController::class, 'deleteReport'])->whereNumber('report')->name('reports.delete');
     Route::get('media', [EditorController::class, 'media'])->name('media');
     Route::post('media', [EditorController::class, 'storeMedia'])->name('media.store');
     Route::post('media/{media}/approve', [EditorController::class, 'approveMedia'])->whereUuid('media')->name('media.approve');

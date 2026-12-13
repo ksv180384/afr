@@ -240,7 +240,8 @@ class VocabularyTestService
     public function shortPlan(User $actor, string $mode = 'manual', array $filter = []): array
     {
         [$profile, $previousKeys, $previousKinds, $done, $finished] = $this->shortContext($actor);
-        $active = \App\Models\Learning\LearningRun::where('user_id', $actor->id)->where('status', 'in_progress')->orderByDesc('started_at')->first();
+        $activeRunId = LearningRun::where('user_id', $actor->id)->where('status', 'in_progress')
+            ->orderByDesc('started_at')->orderByDesc('id')->value('id');
         $rows = []; $sources = []; $selfCheck = 0;
         $query = $this->query($actor, $filter);
         if (isset($filter['word_ids'])) { $query->whereIn('id', $filter['word_ids']); }
@@ -259,7 +260,7 @@ class VocabularyTestService
                 'due' => $word->next_review_at->getTimestamp(), 'topic' => preg_replace('/-L[0-9]+$/', '', $session),
                 'previous_kind' => $previousKinds[$word->lexeme_key] ?? null];
         }
-        $blocked = $active !== null || ($mode === 'suggested' && (! $profile['review_suggestions']['can_suggest'] || $finished));
+        $blocked = $mode === 'suggested' && ($activeRunId !== null || ! $profile['review_suggestions']['can_suggest'] || $finished);
         $selected = $blocked ? [] : ShortReviewSelection::select($rows, $mode === 'manual' ? $previousKeys : []);
 
         $estimate = 0; $questionCount = 0;
@@ -269,7 +270,7 @@ class VocabularyTestService
         }
 
         return ['mode' => $mode, 'total' => count($selected), 'question_count' => $questionCount, 'estimated_seconds' => $estimate, 'word_ids' => array_column($selected, 'id'), 'selection' => $selected,
-            'self_check_count' => $selfCheck, 'active_run_id' => $active?->id, 'completed_today' => $done, 'finished_today' => $finished,
+            'self_check_count' => $selfCheck, 'active_run_id' => $activeRunId, 'completed_today' => $done, 'finished_today' => $finished,
             'includes_not_due' => count(array_filter($selected, fn ($row) => $row['tier'] === 2)) > 0];
     }
 
@@ -299,7 +300,7 @@ class VocabularyTestService
                 AnswerChecker::invalid('Для предложения короткого повторения набор выбирается из изученного словаря.');
             }
             $short = $this->shortPlan($actor, $input['review_mode'] ?? 'manual', $input);
-            if ($short['active_run_id']) { throw new AnswerCheckingException(PracticeErrorCode::ValidationFailed, 'Сначала завершите или явно отложите активное занятие.'); }
+            if ($short['mode'] === 'suggested' && $short['active_run_id']) { throw new AnswerCheckingException(PracticeErrorCode::ValidationFailed, 'Сначала завершите или явно отложите активное занятие.'); }
             if (! $short['total']) { throw new AnswerCheckingException(PracticeErrorCode::Unavailable, $short['self_check_count'] ? 'Доступны примеры и самопроверка в словаре; проверяемых вопросов сейчас нет.' : 'Сейчас нет подходящего короткого повторения.'); }
             $input['word_ids'] = $short['word_ids'];
         }

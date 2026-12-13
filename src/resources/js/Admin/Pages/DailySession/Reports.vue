@@ -1,15 +1,18 @@
 <script setup>
 import { ref } from 'vue';
-import { ArrowDown, ChatDotSquare } from '@element-plus/icons-vue';
+import { ArrowDown, ChatDotSquare, Delete } from '@element-plus/icons-vue';
 import { Link, router } from '@inertiajs/vue3';
 import api from '@/Admin/Services/Api';
+import AfrDialog from '@/App/Components/Dialog/AfrDialog.vue';
 import Shell from './Shell.vue';
 import Issues from './Issues.vue';
 import Pager from './Pager.vue';
+import ReportAnswer from './ReportAnswer.vue';
 import { useOperation } from './useOperation';
 
 defineProps({ authUser: Object, reports: Object, filters: Object });
 const drafts = ref({});
+const reportToDelete = ref(null);
 const statuses = [{ value: 'open', label: 'Новое' }, { value: 'in_review', label: 'В работе' }, { value: 'resolved', label: 'Решено' }, { value: 'dismissed', label: 'Отклонено' }];
 const statusTypes = { open: 'primary', in_review: 'warning', resolved: 'success', dismissed: 'info' };
 const dates = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Moscow' });
@@ -17,6 +20,18 @@ const formatDate = value => value ? dates.format(new Date(value)) : '';
 const { busy, failure, run } = useOperation();
 const update = (report) => run(() => api.dailyPractice.action('reports/' + report.id, drafts.value[report.id] ?? { status: report.status, editor_notes: report.editor_notes }), true);
 const change = (report, field, value) => { drafts.value[report.id] = { ...(drafts.value[report.id] ?? { status: report.status, editor_notes: report.editor_notes }), [field]: value }; };
+
+function deleteReport() {
+  const id = reportToDelete.value;
+  if (id === null || busy.value) return;
+  reportToDelete.value = null;
+  return run(async () => {
+    const result = await api.dailyPractice.action('reports/' + id + '/delete', { confirmed: true });
+    if (result?.deleted !== id) throw new Error('Не удалось подтвердить удаление обращения.');
+    delete drafts.value[id];
+    return result;
+  }, true);
+}
 </script>
 <template>
   <shell :auth-user="authUser" title="Обращения" heading="Обращения учеников">
@@ -42,11 +57,14 @@ const change = (report, field, value) => { drafts.value[report.id] = { ...(draft
         </summary>
         <div class="report-detail">
           <Link :href="'/admin/daily-practice/sessions/' + row.session_id" class="el-link el-link--primary">Открыть занятие</Link>
-          <el-collapse v-if="row.answer_snapshot"><el-collapse-item title="Ответ пользователя" name="answer"><pre>{{ JSON.stringify(row.answer_snapshot, null, 2) }}</pre></el-collapse-item></el-collapse>
+          <ReportAnswer v-if="row.answer_snapshot" :answer="row.answer_snapshot" :task="row.answer_task" />
           <el-form label-position="top" @submit.prevent="update(row)">
             <el-form-item label="Статус"><el-select :model-value="drafts[row.id]?.status ?? row.status" :disabled="busy" @change="value => change(row, 'status', value)"><el-option v-for="status in statuses" :key="status.value" :value="status.value" :label="status.label" /></el-select></el-form-item>
             <el-form-item label="Заметка редактора"><el-input :model-value="drafts[row.id]?.editor_notes ?? row.editor_notes" type="textarea" :rows="3" maxlength="10000" :disabled="busy" @update:model-value="value => change(row, 'editor_notes', value)" /></el-form-item>
-            <el-button native-type="submit" type="primary" :disabled="busy">Сохранить</el-button>
+            <div class="report-actions">
+              <el-button native-type="submit" type="primary" :disabled="busy">Сохранить</el-button>
+              <el-button native-type="button" type="danger" plain :icon="Delete" :disabled="busy" @click="reportToDelete = row.id">Удалить обращение</el-button>
+            </div>
           </el-form>
         </div>
       </details>
@@ -57,6 +75,16 @@ const change = (report, field, value) => { drafts.value[report.id] = { ...(draft
       </div>
       <pager :page="reports" />
     </section>
+    <afr-dialog :model-value="reportToDelete !== null" width="28rem" @close="reportToDelete = null">
+      <template #header>Удалить обращение № {{ reportToDelete }}?</template>
+      <p>Восстановить обращение и заметку редактора будет нельзя. Занятие и прогресс ученика сохранятся.</p>
+      <template #footer>
+        <div class="report-actions">
+          <el-button @click="reportToDelete = null">Отмена</el-button>
+          <el-button type="danger" :disabled="busy" @click="deleteReport">Удалить</el-button>
+        </div>
+      </template>
+    </afr-dialog>
   </shell>
 </template>
 <style scoped>
@@ -75,6 +103,8 @@ const change = (report, field, value) => { drafts.value[report.id] = { ...(draft
 .report-detail { display: grid; gap: .8rem; padding: 1rem; border-top: 1px solid var(--practice-border); }
 .report-detail > .el-link { justify-self: start; }
 .report-detail .el-select { width: 14rem; max-width: 100%; }
+.report-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.report-actions .el-button { margin: 0; }
 .reports-empty { display: grid; justify-items: center; padding: 2rem 1rem; border-radius: .7rem; background: var(--practice-bg); color: var(--practice-muted); }
 .reports-empty .el-icon { font-size: 1.65rem; color: var(--practice-blue); }
 </style>

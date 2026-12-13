@@ -1,108 +1,69 @@
-export default [
+import {
+  Calendar, ChatDotRound, ChatLineRound, ChatLineSquare, CircleCheck, Collection, Cpu, DataAnalysis,
+  EditPen, Files, Headset, Management, Message, Mic, Notebook, Postcard, PriceTag, Reading, Search,
+  SetUp, Upload, User,
+} from '@element-plus/icons-vue';
+
+export const menu = [
   {
-    path: '/admin/daily-practice',
-    name: 'admin.daily-practice.index',
-    activeRoute: 'admin.daily-practice.*',
-    title: 'Задания на сегодня'
+    title: 'Обучение',
+    items: [
+      { name: 'admin.daily-practice.index', branch: 'admin.daily-practice', title: 'Практика', icon: Calendar, keywords: 'задания на сегодня' },
+      { name: 'admin.daily-practice.reports', title: 'Обращения учеников', icon: ChatDotRound },
+      { name: 'admin.lessons', title: 'Уроки', icon: Reading },
+      { name: 'admin.grammars', title: 'Грамматика', icon: Notebook },
+      { name: 'admin.dictionary', title: 'Словарь', icon: Collection },
+      { name: 'admin.transcription', title: 'Транскрипция', icon: Mic },
+    ],
   },
   {
-    path: '/admin/daily-postcards',
-    name: 'admin.daily-postcards.index',
-    title: 'Открытки дня'
+    title: 'Публикации',
+    items: [
+      { name: 'admin.posts', title: 'Посты', icon: EditPen },
+      { name: 'admin.posts-comments', title: 'Комментарии к постам', icon: ChatLineSquare },
+      { name: 'admin.post-tags.index', title: 'Теги постов', icon: PriceTag },
+      { name: 'admin.posts-statuses', branch: 'admin.post-status', title: 'Статусы постов', icon: CircleCheck },
+      { name: 'admin.daily-postcards.index', title: 'Открытки дня', icon: Postcard },
+      { name: 'admin.proverbs', branch: 'admin.proverb', title: 'Пословицы', icon: Files },
+    ],
   },
   {
-    path: '/admin',
-    name: 'admin.index',
-    title: 'Информация'
+    title: 'Музыка',
+    items: [
+      { name: 'admin.songs', branch: 'admin.song', title: 'Песни', icon: Headset },
+      { name: 'admin.artists', title: 'Исполнители', icon: User },
+      { name: 'admin.songs-comments', title: 'Комментарии к песням', icon: ChatLineRound },
+      { name: 'admin.songs-undiscovered', title: 'Ненайденные песни', icon: Search },
+      { name: 'admin.karaoke-upload-logs', title: 'Загрузки караоке', icon: Upload, keywords: 'логи' },
+    ],
   },
   {
-    path: '/admin/migrations',
-    name: 'admin.migrations',
-    title: 'Миграции'
-  },
-  {
-    path: '/admin/phpinfo',
-    name: 'admin.phpinfo',
-    title: 'PHP info'
-  },
-  {
-    path: '/admin/posts',
-    name: 'admin.posts',
-    title: 'Посты'
-  },
-  {
-    path: '/admin/post-tags',
-    name: 'admin.post-tags.index',
-    title: 'Теги постов'
-  },
-  {
-    path: '/admin/posts-comments',
-    name: 'admin.posts-comments',
-    title: 'Комментарии постов'
-  },
-  {
-    path: '/admin/posts-statuses',
-    name: 'admin.posts-statuses',
-    title: 'Статусы постов'
-  },
-  {
-    path: '/admin/proverbs',
-    name: 'admin.proverbs',
-    title: 'Пословицы'
-  },
-  {
-    path: '/admin/songs',
-    name: 'admin.songs',
-    title: 'Песни'
-  },
-  {
-    path: '/admin/artists',
-    name: 'admin.artists',
-    title: 'Исполнители'
-  },
-  {
-    path: '/admin/songs-undiscovered',
-    name: 'admin.songs-undiscovered',
-    title: 'Ненайденные песни'
-  },
-  {
-    path: '/admin/songs-comments',
-    name: 'admin.songs-comments',
-    title: 'Комментарии к песням'
-  },
-  {
-    path: '/admin/dictionary',
-    name: 'admin.dictionary',
-    title: 'Словарь'
-  },
-  {
-    path: '/admin/grammars',
-    name: 'admin.grammars',
-    title: 'Грамматика'
-  },
-  {
-    path: '/admin/lessons',
-    name: 'admin.lessons',
-    title: 'Уроки'
-  },
-  {
-    path: '/admin/users',
-    name: 'admin.users',
-    title: 'Пользователи'
-  },
-  {
-    path: '/admin/transcription',
-    name: 'admin.transcription',
-    title: 'Fr в транскрипцию'
-  },
-  {
-    path: '/admin/referers',
-    name: 'admin.referers',
-    title: 'Посещаемость'
-  },
-  {
-    path: '/admin/karaoke-upload-logs',
-    name: 'admin.karaoke-upload-logs',
-    title: 'Логи загрузки караоке'
+    title: 'Управление',
+    items: [
+      { name: 'admin.feedback', title: 'Обратная связь', icon: Message, keywords: 'обращения сообщения с сайта' },
+      { name: 'admin.users', branch: 'admin.user', title: 'Пользователи', icon: User },
+      { name: 'admin.referers', title: 'Посещаемость', icon: DataAnalysis },
+      { name: 'admin.index', title: 'Информация', icon: Management },
+      { name: 'admin.migrations', title: 'Миграции', icon: SetUp },
+      { name: 'admin.phpinfo', title: 'PHP info', icon: Cpu, external: true },
+    ],
   },
 ];
+
+const items = menu.flatMap(group => group.items);
+
+export function activeMenuItem(currentRoute) {
+  return items.find(item => item.name === currentRoute)
+    ?? items.find(item => currentRoute?.startsWith((item.branch ?? item.name) + '.'));
+}
+
+export function filterMenu(search) {
+  const query = search.trim().toLowerCase();
+  if (!query) return menu;
+
+  return menu.map(group => ({
+    ...group,
+    items: group.items.filter(item =>
+      [group.title, item.title, item.keywords].some(text => text?.toLowerCase().includes(query))),
+  })).filter(group => group.items.length);
+}

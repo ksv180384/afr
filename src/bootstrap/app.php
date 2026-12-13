@@ -91,7 +91,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     ->toResponse($request)
                     ->setStatusCode($status);
             } elseif ($status === 419) {
-                if ($request->is('admin/daily-practice/*') && $request->expectsJson()) {
+                if ($request->is('admin/daily-practice/*', 'feedback') && $request->expectsJson()) {
                     return response()->json(['code' => 'session_expired', 'message' => 'Сессия истекла. Обновите страницу и повторите действие.'], 419);
                 }
 
