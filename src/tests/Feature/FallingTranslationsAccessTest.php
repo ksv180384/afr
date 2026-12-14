@@ -1,58 +1,64 @@
 <?php
 
-use App\Models\GameSession;
 use App\Models\User\User;
 use App\Models\Word\Word;
+use Illuminate\Database\Events\QueryExecuted;
+use Illuminate\Support\Facades\DB;
 
-it('does not let guests create or change saved game sessions', function () {
-    $session = GameSession::create([
-        'user_id' => User::factory()->create()->id,
-        'game_key' => 'falling-translations',
-        'metadata' => ['played_word_ids' => []],
-    ]);
-    $before = $session->fresh()->getAttributes();
-    $base = '/api/v1/games/falling-translations/sessions';
-
-    $this->postJson($base)->assertUnauthorized();
-    foreach (['next', 'answer', 'finish'] as $action) {
-        $this->postJson("{$base}/{$session->id}/{$action}", ['response_ms' => 1000])->assertUnauthorized();
-    }
-
-    $this->assertDatabaseCount('game_sessions', 1);
-    expect($session->fresh()->getAttributes())->toBe($before);
+it('serves the game page to guests', function () {
+    $this->withoutVite()->get('/games/falling-translations')->assertOk();
 });
 
-it('lets a signed in player start answer advance and finish their game', function () {
-    $user = User::factory()->create();
-    foreach (['bonjour' => 'привет', 'merci' => 'спасибо', 'salut' => 'здравствуй', 'oui' => 'да'] as $word => $translation) {
-        Word::create(['word' => $word, 'translation' => $translation]);
+it('provides a complete game without reading or writing player results', function (bool $signedIn, int $limit) {
+    if ($signedIn) {
+        $this->actingAs(User::factory()->create());
     }
-    $base = '/api/v1/games/falling-translations/sessions';
-    $response = $this->actingAs($user)->postJson($base)->assertOk();
-    $session = GameSession::findOrFail($response->json('session_id'));
-    expect($session->user_id)->toBe($user->id);
+    foreach (range(1, 45) as $i) {
+        Word::create(['word' => "mot $i", 'translation' => "слово $i, второе значение"]);
+    }
+    $queries = [];
+    DB::listen(function (QueryExecuted $query) use (&$queries) {
+        $queries[] = $query->sql;
+    });
 
-    $this->postJson("{$base}/{$session->id}/answer", [
-        'option_id' => data_get($session->metadata, 'question.correct_option_id'),
-        'response_ms' => 1000,
-    ])->assertOk()->assertJsonPath('correct', true);
-    $this->postJson("{$base}/{$session->id}/next")->assertOk();
-    $this->postJson("{$base}/{$session->id}/finish")->assertOk();
-    expect($session->fresh()->status)->toBe('finished');
+    $response = $this->getJson("/api/v1/games/falling-translations/questions?word_limit=$limit")
+        ->assertOk()->assertJsonCount($limit, 'questions');
+
+    expect(array_keys($response->json()))->toBe(['questions']);
+    expect(implode(' ', $queries))->not->toContain('game_sessions');
+    $this->assertDatabaseCount('game_sessions', 0);
+
+    $questions = collect($response->json('questions'));
+    expect($questions->pluck('word.text')->unique())->toHaveCount($limit);
+    $durations = [14000, 12800, 12800, 11600, 11600, 10400, 10400, 9200, 9200, 8000];
+    foreach ($questions as $index => $question) {
+        $level = intdiv($index, 4) + 1;
+        $options = collect($question['options']);
+        $count = 3 + intdiv($index, 8);
+        expect($question['level'])->toBe($level)
+            ->and($question['duration_ms'])->toBe($durations[$level - 1])
+            ->and($options)->toHaveCount($count)
+            ->and($options->pluck('text')->unique())->toHaveCount($count)
+            ->and($options->firstWhere('id', $question['word']['id'])['text'])
+            ->toBe(str_replace('mot ', 'слово ', $question['word']['text']));
+    }
+})->with([[false, 10], [false, 40], [true, 10], [true, 40]]);
+
+it('defaults to a sprint and rejects unsupported lengths', function () {
+    foreach (range(1, 10) as $i) {
+        Word::create(['word' => "mot $i", 'translation' => "слово $i"]);
+    }
+    $path = '/api/v1/games/falling-translations/questions';
+    $this->getJson($path)->assertOk()->assertJsonCount(10, 'questions');
+    $this->getJson("$path?word_limit=11")->assertUnprocessable()->assertJsonValidationErrors('word_limit');
+    $this->getJson("$path?word_limit=40")->assertUnprocessable();
 });
 
-it('does not let a player change a game belonging to another account', function () {
-    $session = GameSession::create([
-        'user_id' => User::factory()->create()->id,
-        'game_key' => 'falling-translations',
-        'metadata' => ['played_word_ids' => []],
-    ]);
-    $before = $session->fresh()->getAttributes();
+it('no longer accepts game sessions or answers even when signed in', function () {
     $this->actingAs(User::factory()->create());
-
-    foreach (['next', 'answer', 'finish'] as $action) {
-        $this->postJson("/api/v1/games/falling-translations/sessions/{$session->id}/{$action}", ['response_ms' => 1000])->assertNotFound();
+    $base = '/api/v1/games/falling-translations/sessions';
+    foreach (['', '/1/next', '/1/answer', '/1/finish'] as $suffix) {
+        $this->postJson($base.$suffix)->assertNotFound();
     }
-
-    expect($session->fresh()->getAttributes())->toBe($before);
+    $this->assertDatabaseCount('game_sessions', 0);
 });

@@ -20,6 +20,6 @@ class GamesController extends Controller
             app('debugbar')->disable();
         }
 
-        return Inertia::render('Games/FallingTranslations', ['authUser' => Helper::getUserData()]);
+        return Inertia::render('Games/FallingTranslations');
     }
 }

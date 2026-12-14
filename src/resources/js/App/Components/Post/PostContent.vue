@@ -17,7 +17,7 @@ const markup = computed(() => {
   const html = props.html.replace(/<img(?=\s|>)/gi, '<img loading="lazy" decoding="async" data-pending');
   if (props.imageCount < 2) return html;
 
-  // The home feed already contains just the cover, in its original place in the text.
+  // Post previews contain just the cover, in its original place in the text.
   return html.replace(/<img\b[^>]*>/i, image =>
     `<button type="button" class="post-cover" aria-haspopup="dialog" aria-label="Открыть галерею. Всего изображений — ${props.imageCount}">`
     + image + `<span class="cover-count" aria-hidden="true">${props.imageCount}</span></button>`);

@@ -47,7 +47,8 @@ const titleUrl = computed(() => {
       <PostTags :tags="post.tags" route-name="user.posts" :status="page.props.query?.status" class="mt-2.5" />
     </header>
 
-    <post-content v-if="post.preview" class="entry-preview" :html="post.preview" :images-url="route('post.images', post.id, false)" />
+    <post-content v-if="post.preview" class="entry-preview" :html="post.preview" :image-count="post.images_count"
+      :images-url="post.images_count > 1 ? route('post.images', post.id, false) : null" />
 
     <footer>
       <div class="entry-stats">

@@ -8,7 +8,7 @@ use App\Services\App\HtmlTruncatorService;
 use App\Services\App\Post\PostService;
 use Inertia\Testing\AssertableInertia as Assert;
 
-test('only the home feed uses a single cover with the full gallery count', function () {
+test('the home feed and My Posts show one cover with the full gallery count', function () {
     $this->withoutVite();
     Proverb::create(['text' => 'Petit à petit', 'translation' => 'Мало-помалу']);
     $author = User::factory()->create();
@@ -24,7 +24,7 @@ test('only the home feed uses a single cover with the full gallery count', funct
         'preview' => (new HtmlTruncatorService)->truncateTextInHtml($content, PostService::POST_PREVIEW_LENGTH),
     ]);
 
-    $this->get(route('index'))->assertInertia(fn (Assert $page) => $page
+    $assertCard = fn (Assert $page) => $page
         ->where('posts.0.images_count', 3)
         ->where('posts.0.preview', function ($preview) {
             expect(substr_count($preview, '<img'))->toBe(1)
@@ -32,10 +32,9 @@ test('only the home feed uses a single cover with the full gallery count', funct
                 ->not->toContain('/second.webp', '/answer.webp', '/last.webp', '<p></p>');
             return true;
         })
-        ->missing('posts.0.content'));
-    $this->actingAs($author)->get(route('user.posts'))->assertInertia(fn (Assert $page) => $page
-        ->where('posts.0.preview', $post->preview)
-        ->missing('posts.0.images_count'));
+        ->missing('posts.0.content');
+    $this->get(route('index'))->assertInertia($assertCard);
+    $this->actingAs($author)->get(route('user.posts'))->assertInertia($assertCard);
     expect($post->fresh()->preview)->toContain('/second.webp')
         ->and($post->fresh()->content)->toContain('/second.webp', '/answer.webp', '/last.webp');
 });
@@ -78,19 +77,25 @@ test('a gallery includes pictures past the preview in post order without reveali
 });
 
 test('only the author can open an unpublished post gallery', function () {
+    $this->withoutVite();
     $author = User::factory()->create();
     $post = Post::create([
         'title' => 'Paris',
         'user_id' => $author->id,
         'status_id' => PostStatus::idFor('draft'),
         'preview' => '<p>Paris</p>',
-        'content' => '<img src="/draft.webp">',
+        'content' => '<img src="/draft.webp"><img src="/second.webp">',
     ]);
 
     $url = route('post.images', $post);
     $this->getJson($url)->assertNotFound();
     $this->actingAs(User::factory()->create())->getJson($url)->assertNotFound();
-    $this->actingAs($author)->getJson($url)->assertOk()->assertJsonPath('0.src', '/draft.webp');
+    $this->actingAs($author)->get(route('user.posts', ['status' => 'draft']))->assertInertia(fn (Assert $page) => $page
+        ->where('posts.0.images_count', 2)
+        ->where('posts.0.preview', fn ($html) => str_contains($html, '/draft.webp') && ! str_contains($html, '/second.webp'))
+        ->where('posts.0.status.alias', 'draft'));
+    $this->getJson($url)->assertOk()->assertJsonCount(2)->assertJsonPath('0.src', '/draft.webp')
+        ->assertJsonPath('1.src', '/second.webp');
     auth()->logout();
     $post->update(['user_id' => null]);
     $this->getJson($url)->assertNotFound();

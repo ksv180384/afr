@@ -8,6 +8,7 @@ use App\Models\Post\PostStatus;
 use App\Models\Post\PostTag;
 use App\Models\Post\PostView;
 use App\Services\App\HtmlTruncatorService;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Auth;
@@ -22,7 +23,7 @@ class PostService
 
     public function __construct(private readonly PostPublicationService $publication) {}
 
-    public function getPostPaginate(int $paginateCount, array $tagIds = []): Paginator
+    private function postCards(array $tagIds): Builder
     {
         return Post::query()
             ->select([
@@ -35,11 +36,17 @@ class PostService
                 'created_at',
                 'updated_at',
             ])
-            ->with(['user:id,name,avatar', 'tags'])
+            ->with('tags')
             ->withAnyTag($tagIds)
             ->withCount(['views', 'comments' => function ($q) {
                 $q->where('is_show', true);
-            }])
+            }]);
+    }
+
+    public function getPostPaginate(int $paginateCount, array $tagIds = []): Paginator
+    {
+        return $this->postCards($tagIds)
+            ->with('user:id,name,avatar')
             ->withStatusAlias(PostStatus::PUBLISHED_ALIAS)
             ->orderByDesc('published_at')
             ->orderByDesc('id')
@@ -48,34 +55,17 @@ class PostService
 
     public function getPostByUserIdPaginate(int $userId, int $paginateCount, array $tagIds = [], ?string $status = null): LengthAwarePaginator
     {
-        $posts = Post::query()
-            ->select([
-                'id',
-                'user_id',
-                'title',
-                'preview',
-                'status_id',
-                'scheduled_at',
-                'published_at',
-                'created_at',
-                'updated_at',
-            ])
+        return $this->postCards($tagIds)
+            ->addSelect(['status_id', 'scheduled_at'])
             ->with([
                 'user:id,name,avatar,rang_id',
                 'user.rang',
                 'status',
-                'tags',
             ])
-            ->withCount(['views', 'comments' => function ($q) {
-                $q->where('is_show', true);
-            }])
-            ->withAnyTag($tagIds)
             ->when($status, fn ($q) => $q->whereHas('status', fn ($statuses) => $statuses->where('alias', $status)))
             ->where('user_id', $userId)
             ->orderByDesc('updated_at')
             ->paginate($paginateCount);
-
-        return $posts;
     }
 
     public function getPostByIdAvailable(int $id): Post
