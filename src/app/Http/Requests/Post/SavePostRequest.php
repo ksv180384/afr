@@ -27,16 +27,18 @@ class SavePostRequest extends FormRequest
             'tag_ids' => ['sometimes', 'array', 'list'],
             'tag_ids.*' => ['bail', 'integer', 'distinct', Rule::exists(PostTag::class, 'id')],
         ];
-        if ($this->route('id') !== null && $this->has('tag_ids') && !$this->hasAny(['title', 'content', 'status_id'])) {
+        if ($this->route('id') !== null && $this->has('tag_ids')
+            && ! $this->hasAny(['title', 'content', 'status_id', 'scheduled_at'])) {
             return $tagRules;
         }
 
         return [
             ...$tagRules,
             'title' => ['bail', 'required', 'string', 'min:2', 'max:255'],
-            'content' => ['bail', 'required', 'string', 'max:'.self::MAX_HTML_LENGTH, new MinContentLength()],
+            'content' => ['bail', 'required', 'string', 'max:'.self::MAX_HTML_LENGTH, new MinContentLength],
             'status_id' => ['bail', 'required', 'integer', Rule::exists(PostStatus::class, 'id')
-                ->where('for_create', true)->whereNot('alias', PostStatus::LOCKED_ALIAS)],
+                ->where('for_create', true)->whereNotIn('alias', PostStatus::INTERNAL_ALIASES)],
+            'scheduled_at' => ['bail', 'nullable', 'string', 'date_format:Y-m-d\TH:i'],
         ];
     }
 
@@ -46,6 +48,7 @@ class SavePostRequest extends FormRequest
             'tag_ids.array' => 'Выберите теги из списка.',
             'tag_ids.*.exists' => 'Один из выбранных тегов отсутствует в справочнике.',
             'status_id.exists' => 'Выберите доступный статус публикации.',
+            'scheduled_at.date_format' => 'Укажите дату и время публикации.',
             'content.max' => 'Текст со всем форматированием может содержать до 60 000 символов.',
         ];
     }

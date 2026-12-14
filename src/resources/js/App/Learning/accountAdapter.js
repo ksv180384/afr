@@ -34,15 +34,15 @@ const canRetryRejected = (row, state) => {
   return ['answer','help'].includes(row.action) && !state.presentation.first_result;
 };
 
-const sendQueuedAction = async (transport, ownerUserId, row) => {
+const sendAccountAction = async (transport, ownerUserId, {action, run_id:runId, request, prediction}) => {
   const options = {headers: {'X-Practice-Owner': String(ownerUserId)}};
-  if (row.prediction) options.timeout = 15000;
-  const send = () => transport.call(row.action, row.run_id, row.request, options);
+  if (prediction) options.timeout = 15000;
+  const send = () => transport.call(action, runId, request, options);
   try {
     return await send();
   } catch (error) {
     if (error.response?.status !== 419) throw error;
-    // The authenticated GET refreshes the CSRF cookie before we retry the sealed event.
+    // The authenticated GET refreshes the CSRF cookie before a single retry.
     const profile = await transport.profile().catch(failure => {
       // Only a rejection of the event itself can dismiss it or trigger conflict resolution.
       if ([404, 409, 422].includes(failure.response?.status)) {
@@ -83,7 +83,7 @@ const deliverQueue = async ({ ownerUserId, runId, repository, transport, state =
         onStatus({kind:'sending',message:'Сохраняем на сервере…'});
         activeRow = sealed;
         let receipt;
-        try { receipt = await sendQueuedAction(transport, ownerUserId, sealed); }
+        try { receipt = await sendAccountAction(transport, ownerUserId, sealed); }
         catch (error) {
           if (sealed.prediction && [404,409,422].includes(error.response?.status)) throw playbackConflict();
           if (error.response?.status !== 409 || !['revision_conflict','stale_presentation'].includes(error.response.data?.code)) throw error;
@@ -312,6 +312,12 @@ export const createAccountAdapter = ({ ownerUserId, runId, repository, transport
     help: (input) => execute('help',input),
     reviewMistakes: () => command('reviewMistakes'),
     finish: () => command('finish'),
+    async discard() {
+      await sendAccountAction(transport, ownerUserId, {action:'discard', run_id:runId, request:{}});
+      onMutation();
+      const pending = await repository.pending(ownerUserId, runId);
+      await Promise.all(pending.map(row => repository.mark(ownerUserId, row.local_id, 'dismissed')));
+    },
     sync: () => flushPlayback(),
     async storeDraft({presentation_id,answer}) {
       try {

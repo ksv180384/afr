@@ -24,6 +24,7 @@ class PostResource extends JsonResource
             'views_count' => $this->views_count,
             'comments_count' => $this->comments_count,
             'status' => $this->status,
+            'scheduled_at' => ViewerTime::format($this->scheduled_at, $request, 'd.m.Y H:i T'),
             'created_at' => ViewerTime::format($this->created_at, $request),
             'created' => $this->created_at?->diffForHumans(),
             'updated_at' => ViewerTime::format($this->updated_at, $request),

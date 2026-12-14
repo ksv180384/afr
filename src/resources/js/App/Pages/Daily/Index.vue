@@ -82,14 +82,18 @@ const openRun = id => visitPracticeRun('/daily/run/' + id, props.routeSelection)
 const openState = state => state?.run_id && !disposed ? openRun(state.run_id) : undefined;
 const continueRun = id => perform(() => openRun(id));
 const exitRun = runId => perform(async () => {
+  const actor = owner.value;
+  let store = homeStore;
   if (runId) {
-    const actor = owner.value;
-    const pending = await repository.pending(actor, runId);
-    await Promise.all(pending.map(event => repository.mark(actor, event.local_id, 'dismissed')));
-    await accountTransport.call('discard', runId, {});
-    homeStore.invalidate(actor);
+    if (runId !== props.runId) return;
+    try { await adapter.value.discard(); }
+    catch (failure) {
+      if (![401, 403, 419].includes(failure.response?.status)) throw failure;
+      // Let the destination resolve the current session without preloading the old account.
+      store = null;
+    }
   }
-  await returnToPractice(homeStore, owner.value);
+  if (currentActor(actor) && (!runId || runId === props.runId)) await returnToPractice(store, actor);
 });
 const startLesson = (sessionId = null) => perform(async () => {
   const actor = owner.value;
@@ -209,7 +213,7 @@ onBeforeUnmount(() => { disposed = true; window.removeEventListener('online',onO
           <afr-button v-if="adapter" @click="player?.reconcile()">Загрузить состояние сервера</afr-button>
           <afr-button v-else :disabled="busy || syncing" @click="continueRun(conflictingRun)">Открыть сохранённое занятие</afr-button>
         </div>
-        <session-player v-if="adapter" :key="runId" ref="player" :adapter="adapter" :locked="locked"
+        <session-player v-if="adapter" :key="runId" ref="player" :adapter="adapter" :locked="locked || busy"
           :route-owner="owner" :route-store="homeStore" :navigation-busy="busy || syncing || pendingStart"
           @next-lesson="startLesson()" @continue-run="continueRun" @review="startReview" @repeat="repeat" @test-next="repeat" @vocabulary="router.visit('/daily/vocabulary')" @exit="exitRun" />
         <template v-else-if="home || previousTrail">

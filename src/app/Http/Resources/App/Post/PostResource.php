@@ -15,6 +15,7 @@ class PostResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $date = $this->published_at ?? $this->created_at;
         $result = [
             'id' => $this->id,
             'title' => $this->title,
@@ -24,8 +25,9 @@ class PostResource extends JsonResource
             'views_count' => $this->views_count,
             'comments_count' => $this->comments_count,
             'status' => $this->status,
-            'created_at' => ViewerTime::format($this->created_at, $request),
-            'created' => $this->created_at?->diffForHumans(),
+            'scheduled_at' => ViewerTime::format($this->scheduled_at, $request, 'd.m.Y H:i T'),
+            'created_at' => ViewerTime::format($date, $request),
+            'created' => $date?->diffForHumans(),
             'updated_at' => ViewerTime::format($this->updated_at, $request),
             'updated' => $this->updated_at?->diffForHumans(),
         ];

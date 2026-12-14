@@ -3,8 +3,10 @@
 namespace App\Services\App;
 
 use DOMDocument;
+use DOMElement;
 use DOMNode;
 use DOMText;
+use DOMXPath;
 use Illuminate\Support\Str;
 
 class HtmlTruncatorService
@@ -15,10 +17,8 @@ class HtmlTruncatorService
             return '';
         }
 
-        $doc = new DOMDocument('1.0', 'UTF-8');
-        $doc->loadHTML('<meta charset="utf-8"><body>'.$html.'</body>', LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
-        $body = $doc->getElementsByTagName('body')->item(0);
-        if (!$body) {
+        $body = $this->previewBody($html);
+        if (! $body) {
             return '';
         }
 
@@ -26,11 +26,45 @@ class HtmlTruncatorService
         $this->truncateChildren($body, $remaining);
         $preview = '';
         foreach ($body->childNodes as $child) {
-            $preview .= $doc->saveHTML($child);
+            $preview .= $body->ownerDocument->saveHTML($child);
         }
 
         // A preview with many images or table cells can exceed a MySQL TEXT column.
         return strlen($preview) <= 65535 ? $preview : e(Str::limit($body->textContent, $limit));
+    }
+
+    public function previewText(string $html): string
+    {
+        return $this->previewBody($html)?->textContent ?? '';
+    }
+
+    /** @return list<array{src: string, alt: string}> */
+    public function previewImages(string $html): array
+    {
+        $body = $this->previewBody($html);
+        if (! $body) {
+            return [];
+        }
+
+        $images = [];
+        $xpath = new DOMXPath($body->ownerDocument);
+        foreach ($xpath->query('.//img[normalize-space(@src) and not(ancestor::a or ancestor::summary)]', $body) as $image) {
+            $images[] = ['src' => $image->getAttribute('src'), 'alt' => $image->getAttribute('alt')];
+        }
+
+        return $images;
+    }
+
+    private function previewBody(string $html): ?DOMElement
+    {
+        $doc = new DOMDocument('1.0', 'UTF-8');
+        $doc->loadHTML('<meta charset="utf-8"><body>'.$html.'</body>', LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
+        // Remove the entire disclosure before counting characters or deriving page metadata.
+        foreach (iterator_to_array($doc->getElementsByTagName('details')) as $details) {
+            $details->replaceWith($doc->createTextNode(' '));
+        }
+
+        return $doc->getElementsByTagName('body')->item(0);
     }
 
     private function truncateChildren(DOMNode $parent, int &$remaining): void

@@ -72,6 +72,19 @@ body {
 
 .post-content { overflow-wrap: anywhere; max-width: 100%; overflow-x: auto; }
 
+:is(.post-content, .tiptap) details {
+    @apply my-3 rounded-lg border border-sky-200 bg-white px-4;
+}
+
+:is(.post-content, .tiptap) details > summary {
+    @apply -mx-4 min-h-11 cursor-pointer rounded-lg bg-sky-100 px-4 py-2.5 font-semibold text-sky-900 hover:bg-sky-200 focus-visible:outline-sky-700;
+    outline-offset: -2px;
+}
+
+:is(.post-content, .tiptap) details[open] > summary {
+    @apply rounded-b-none;
+}
+
 .post-content img { display: block; max-width: 100%; height: auto; }
 
 :is(.tiptap, .post-content) mark {

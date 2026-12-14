@@ -1,5 +1,6 @@
 <script setup>
 import PostTags from '@/App/Components/Post/PostTags.vue';
+import PostContent from '@/App/Components/Post/PostContent.vue';
 import { Link } from '@inertiajs/vue3';
 import AfrAvatar from '@/App/Components/AfrAvatar.vue';
 import DailyPracticeIcon from '@/App/Components/Learning/DailyPracticeIcon.vue';
@@ -18,7 +19,7 @@ defineProps({
     <post-tags :tags="post.tags" inline route-name="index" />
   </header>
 
-  <div v-if="post.preview" v-html="post.preview" class="post-content"></div>
+  <post-content v-if="post.preview" :html="post.preview" :images-url="route('post.images', post.id, false)" />
 
   <footer class="post-footer">
     <div class="post-byline">

@@ -17,6 +17,16 @@ export default [
   },
   {
     name: 'user.posts',
+    params: { status: 'scheduled' },
+    title: 'Отложенные'
+  },
+  {
+    name: 'user.posts',
+    params: { status: 'under-moderation' },
+    title: 'На модерации'
+  },
+  {
+    name: 'user.posts',
     params: { status: 'hidden' },
     title: 'Скрытые'
   },

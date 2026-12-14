@@ -76,6 +76,7 @@ Route::get('word/search', [\App\Http\Controllers\App\Word\WordController::class,
 
 // Post
 Route::get('/post/show/{id}', [\App\Http\Controllers\App\PostController::class, 'show'])->whereNumber('id')->name('post.show');
+Route::get('/post/{id}/images', [\App\Http\Controllers\App\PostController::class, 'images'])->whereNumber('id')->name('post.images');
 
 // widgets (используется в мобильной версии)
 Route::get('/widget/learning-write', [\App\Http\Controllers\App\Widget\WidgetController::class, 'learningWrite'])->name('widget.learning-write');

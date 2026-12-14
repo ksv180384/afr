@@ -32,6 +32,37 @@ test('the author can save and revise a formatted draft and return to their list 
     expect($post->refresh()->title)->toBe('Bonsoir');
 });
 
+test('disclosures stay closed after saving and editing and are omitted from previews and metadata', function () {
+    $html = '<p>Qui suis-je ?</p>'
+        .'<details open class="extra"><summary onclick="test()">Показать разгадку</summary>'
+        .'<p>Un <strong>chat</strong></p><p>Кот</p></details>'
+        .'<details><summary>Indice</summary><p>'.str_repeat('Secret', 80).'</p></details>'
+        .'<p>À demain !</p>';
+    $this->actingAs($this->author)->post(route('post.store'), [...$this->fields, 'content' => $html])
+        ->assertRedirect(route('user.posts'));
+
+    $post = Post::sole();
+    expect($post->content)->toContain('<details><summary>Показать разгадку</summary>', '<strong>chat</strong>', '<summary>Indice</summary>')
+        ->not->toContain(' open', 'onclick', 'extra')
+        ->and($post->preview)->toContain('Qui suis-je ?', 'À demain !')
+        ->not->toContain('details', 'разгадку', 'chat', 'Кот', 'Indice', 'Secret');
+
+    $meta = \App\Support\InertiaSeoMeta::make(['component' => 'Post/PostShow', 'props' => ['post' => $post]]);
+    expect($meta['description'])->toBe('Qui suis-je ? À demain !')
+        ->and($meta['jsonLd'][0]['description'])->toBe($meta['description']);
+
+    $updated = str_replace(['Показать разгадку', 'chat'], ['Показать ответ', 'chien'], $post->content);
+    $this->post(route('user.post.update', $post), [...$this->fields, 'content' => $updated])->assertRedirect();
+    expect($post->refresh()->content)->toContain('<summary>Показать ответ</summary>', '<strong>chien</strong>')
+        ->and($post->preview)->not->toContain('chien', 'Secret');
+});
+
+test('a disclosure label alone does not count as post text', function () {
+    $this->actingAs($this->author)->postJson(route('post.store'), [
+        ...$this->fields, 'content' => '<details><summary>Разгадка</summary><p>&nbsp;</p></details>',
+    ])->assertUnprocessable()->assertJsonValidationErrors('content');
+});
+
 test('both edit routes are restricted to the author and respect moderation', function (string $prefix) {
     $post = Post::create([...$this->fields, 'user_id' => $this->author->id, 'preview' => 'Bonjour']);
     $this->actingAs(User::factory()->create());

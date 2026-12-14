@@ -20,11 +20,15 @@ class Post extends Model
         'preview',
         'content',
         'status_id',
+        'scheduled_at',
+        'published_at',
     ];
 
     protected $casts = [
         'preview' => PurifyHtmlOnGet::class.':post',
         'content' => PurifyHtmlOnGet::class.':post',
+        'scheduled_at' => 'immutable_datetime',
+        'published_at' => 'immutable_datetime',
     ];
 
     public function user()

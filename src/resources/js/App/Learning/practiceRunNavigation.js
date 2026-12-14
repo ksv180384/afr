@@ -59,7 +59,7 @@ export function practiceReturnDestination(search = window.location.search) {
 export async function returnToPractice(store, owner) {
   const source = window.location.href;
   const destination = practiceReturnDestination();
-  try { await store.load(owner, 1, {selection: destination.selection}); }
+  try { await store?.load(owner, 1, {selection: destination.selection}); }
   catch { /* The destination can show its own loading error. */ }
   if (window.location.href !== source) return;
   returnScroll = destination.scroll === null ? undefined : destination;

@@ -229,6 +229,23 @@ it('accepts a rejected start with the CSRF cookie refreshed by reading the profi
     $this->assertDatabaseCount('learning_runs', 1);
 });
 
+it('discards an idle lesson only with a refreshed CSRF cookie and matching owner', function () {
+    $run = accountStart($this);
+    $path = '/daily/api/runs/'.$run['run_id'].'/discard';
+    $this->app->detectEnvironment(fn () => 'local');
+    $this->postJson($path, [], ['X-XSRF-TOKEN' => 'expired'])->assertStatus(419)->assertJsonPath('code', 'session_expired');
+    $this->assertDatabaseCount('learning_runs', 1);
+
+    $profile = $this->getJson('/daily/api/profile')->assertOk()->assertJsonPath('owner_user_id', $this->learner->id);
+    $sessionCookie = config('session.cookie');
+    $this->withCredentials()->withUnencryptedCookie($sessionCookie, $profile->getCookie($sessionCookie, false)->getValue());
+    $headers = ['X-XSRF-TOKEN' => $profile->getCookie('XSRF-TOKEN', false)->getValue()];
+    $this->postJson($path, [], $headers + ['X-Practice-Owner' => (string) ($this->learner->id + 1)])->assertForbidden();
+    $this->assertDatabaseCount('learning_runs', 1);
+    $this->postJson($path, [], $headers + ['X-Practice-Owner' => (string) $this->learner->id])->assertNoContent();
+    $this->assertDatabaseCount('learning_runs', 0);
+});
+
 it('hides another owners run before replay and rejects future presentations', function () {
     $state = accountStart($this);
     $future = LearningRun::find($state['run_id'])->presentations()->where('position', 2)->first();

@@ -8,22 +8,16 @@ use Illuminate\Database\Eloquent\Collection;
 
 class PostStatusService
 {
-    /**
-     * @return Collection
-     */
     public function getCreatePostStatuses(): Collection
     {
         $postStatuses = PostStatus::query()
             ->where('for_create', true)
-            ->where('alias', '!=', PostStatus::LOCKED_ALIAS)
+            ->whereNotIn('alias', PostStatus::INTERNAL_ALIASES)
             ->get(['id', 'title', 'alias']);
 
         return $postStatuses;
     }
 
-    /**
-     * @return Collection
-     */
     public function getPostStatuses(): Collection
     {
         $postStatuses = PostStatus::query()
@@ -32,10 +26,6 @@ class PostStatusService
         return $postStatuses;
     }
 
-    /**
-     * @param array $postData
-     * @return PostStatus
-     */
     public function create(array $postData): PostStatus
     {
         $postStatus = PostStatus::query()->create($postData);
@@ -43,11 +33,6 @@ class PostStatusService
         return $postStatus;
     }
 
-    /**
-     * @param int $id
-     * @param array $postData
-     * @return PostStatus
-     */
     public function update(int $id, array $postData): PostStatus
     {
         $postStatus = PostStatus::query()->findOrFail($id);
@@ -57,17 +42,13 @@ class PostStatusService
         return $postStatus;
     }
 
-    /**
-     * @param int $id
-     * @return void
-     */
     public function delete(int $id): void
     {
         $postStatus = PostStatus::query()->findOrFail($id);
 
-        // Проверить, используется ли статус
-        if ($postStatus->posts()->exists()) {
-            throw new StatusCannotBeDeletedException();
+        if (in_array($postStatus->alias, [PostStatus::MODERATION_ALIAS, PostStatus::SCHEDULED_ALIAS, PostStatus::PUBLISHED_ALIAS], true)
+            || $postStatus->posts()->exists()) {
+            throw new StatusCannotBeDeletedException;
         }
 
         $postStatus->delete();

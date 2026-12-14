@@ -16,6 +16,7 @@ const props = defineProps({
   id: { type:String, default:null },
   name: { type:String, default:null },
   ariaLabel: { type:String, default:null },
+  errorId: { type:String, default:null },
 });
 const emits = defineEmits(['change']);
 const slots = useSlots();
@@ -121,7 +122,16 @@ if (!props.native || props.searchable) useClickOutside(refOptionsList,() => prop
       </Teleport>
     </div>
     <div v-else-if="native" class="afr-native-select">
-      <select :id="id" :name="name" :aria-label="ariaLabel" :disabled="blocked" :value="model" @change="chooseNative"><slot /></select>
+      <select
+        :id="id"
+        :name="name"
+        :aria-label="ariaLabel"
+        :aria-invalid="errorId ? true : undefined"
+        :aria-describedby="errorId || undefined"
+        :disabled="blocked"
+        :value="model"
+        @change="chooseNative"
+      ><slot /></select>
       <svg class="afr-native-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 8 4 4 4-4" /></svg>
     </div>
     <div v-else :class="{flex:slots.prepend}">

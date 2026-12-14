@@ -16,7 +16,9 @@ class MinContentLength implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        $text = html_entity_decode(strip_tags($value), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        // A disclosure label is a control, not part of the author's text.
+        $content = preg_replace('~<summary>.*?</summary>~is', '', $value);
+        $text = html_entity_decode(strip_tags($content), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $text = preg_replace('/[\s\p{Z}\p{Cf}]+/u', '', $text);
         if (mb_strlen($text) < self::MIN_CONTENT_LEN) {
             $fail('Введите хотя бы два символа текста.');

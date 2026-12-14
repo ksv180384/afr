@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Services\App\HtmlTruncatorService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -353,7 +354,8 @@ class InertiaSeoMeta
 
     private static function makePostDescription(mixed $post, string $title, ?string $author): string
     {
-        $text = trim(preg_replace('/\s+/u', ' ', strip_tags((string) data_get($post, 'content', ''))));
+        $visible = (new HtmlTruncatorService)->previewText((string) data_get($post, 'content', ''));
+        $text = trim(preg_replace('/\s+/u', ' ', $visible));
 
         if ($text !== '') {
             return mb_strlen($text) > 180 ? mb_substr($text, 0, 177).'...' : $text;

@@ -2,7 +2,7 @@
 import { computed, nextTick, ref, watch } from 'vue';
 import { EditorContent, useEditor } from '@tiptap/vue-3';
 import { closeHistory } from '@tiptap/pm/history';
-import { Back, Right, List, Picture, ArrowDown, Grid } from '@element-plus/icons-vue';
+import { Back, Right, List, Picture, ArrowDown, Grid, Hide } from '@element-plus/icons-vue';
 import StarterKit from '@tiptap/starter-kit';
 import Color from '@tiptap/extension-color';
 import Highlight from '@tiptap/extension-highlight';
@@ -18,7 +18,8 @@ import AfrInputErrorMessage from '@/App/Components/Form/AfrInputErrorMessage.vue
 import AfrSelect from '@/App/Components/Form/Select/AfrSelect.vue';
 import AfrOption from '@/App/Components/Form/Select/AfrOption.vue';
 import { FontSize } from './FontSize';
-import { isWebImage, PostImage, PostLink, PostTable, PostTableCell, PostTableHeader, tableClasses } from './editorExtensions';
+import { isWebImage, PostImage, PostLink, PostSpoiler, PostTable, PostTableCell, PostTableHeader, tableClasses } from './editorExtensions';
+import { insertSpoiler } from './postSpoiler';
 
 const props = defineProps({
   labelledBy: { type: String, required: true },
@@ -26,6 +27,7 @@ const props = defineProps({
   errorId: { type: String, default: null },
 });
 const model = defineModel({ type: String, default: '' });
+const toolbar = ref(null);
 const expanded = ref(false);
 const imageOpen = ref(false);
 const imageUrl = ref('');
@@ -50,7 +52,7 @@ watch([imageOpen, validImageUrl], ([open, url], _, onCleanup) => {
   }
 });
 const focus = () => editor.value?.commands.focus();
-defineExpose({ focus });
+defineExpose({ focus, getText: () => editor.value?.getText() ?? '' });
 
 function editorAttributes() {
   const attrs = {
@@ -67,10 +69,19 @@ const editor = useEditor({
   editorProps: { attributes: editorAttributes() },
   extensions: [
     StarterKit.configure({ dropcursor: { color: '#0284c7', width: 3 } }), Underline, Highlight, TextStyle, Color, FontSize,
-    PostTable, TableRow, PostTableHeader, PostTableCell, PostImage, PostLink,
+    PostTable, TableRow, PostTableHeader, PostTableCell, PostImage, PostLink, PostSpoiler,
     TextAlign.configure({ types: ['heading', 'paragraph'] }),
     Placeholder.configure({ placeholder: 'Начните писать здесь…' }),
   ],
+  onSelectionUpdate({ editor, transaction }) {
+    if (transaction.docChanged || !editor.isFocused || !editor.state.selection.empty) return;
+    nextTick(() => {
+      if (!toolbar.value) return;
+      const top = editor.view.coordsAtPos(editor.state.selection.head).top;
+      const edge = toolbar.value.getBoundingClientRect().bottom;
+      if (top < edge) window.scrollBy(0, top - edge - 8);
+    });
+  },
   onUpdate: ({ editor }) => { model.value = editor.getHTML(); },
 });
 
@@ -113,6 +124,9 @@ const tableActions = [
 function run(command, ...args) {
   editor.value.chain().focus()[command](...args).run();
 }
+function hideText() {
+  editor.value.chain().focus().command(({ tr }) => insertSpoiler(closeHistory(tr))).scrollIntoView().run();
+}
 function toggleTableClass(name) {
   const current = (editor.value.getAttributes('table').class || '').split(' ');
   const classes = tableClasses.filter(item => item === name ? !current.includes(item) : current.includes(item));
@@ -154,7 +168,7 @@ function onImageDialogClosed() {
 
 <template>
   <div class="editor-frame" :class="{ 'has-error': errorId }">
-    <template v-if="editor && !readOnly">
+    <div v-if="editor && !readOnly" ref="toolbar" class="editor-toolbar">
       <div class="tool-row" role="group" aria-label="Форматирование текста">
         <div class="tool-group">
           <button type="button" title="Подзаголовок" aria-label="Подзаголовок" :aria-pressed="editor.isActive('heading', { level: 3 })"
@@ -170,6 +184,10 @@ function onImageDialogClosed() {
           <button type="button" title="Цитата" aria-label="Цитата" :aria-pressed="editor.isActive('blockquote')" @click="run('toggleBlockquote')"><span class="quote">“</span></button>
         </div>
         <button type="button" title="Вставить изображение" aria-label="Вставить изображение" aria-haspopup="dialog" @click="openImage()"><Picture /></button>
+        <button type="button" class="wide-tool spoiler-tool" title="Скрыть выделенный текст или вставить скрытый блок"
+          :disabled="editor.isActive('spoiler')" @click="hideText">
+          <Hide aria-hidden="true" class="hidden sm:block" /> Скрытый текст
+        </button>
         <button type="button" class="wide-tool" :aria-expanded="expanded" aria-label="Дополнительные инструменты" @click="expanded = !expanded">Ещё <ArrowDown :class="{ 'rotate-180': expanded }" /></button>
         <div class="tool-group history-tools">
           <button type="button" title="Отменить" aria-label="Отменить" :disabled="!editor.can().undo()" @click="run('undo')"><Back /></button>
@@ -226,7 +244,7 @@ function onImageDialogClosed() {
         </afr-select>
         <p class="image-tip">Тяните за край, чтобы изменить размер, или за саму картинку, чтобы переместить её.</p>
       </div>
-    </template>
+    </div>
 
     <editor-content :editor="editor" class="writing-area" />
 
@@ -254,11 +272,11 @@ function onImageDialogClosed() {
 </template>
 
 <style scoped>
-.editor-frame { @apply min-w-0 rounded-lg border border-slate-300 bg-white; }
+.editor-frame { @apply isolate min-w-0 rounded-lg border border-slate-300 bg-white; }
 .editor-frame:focus-within { @apply border-sky-500 ring-2 ring-sky-100; }
 .editor-frame.has-error { @apply border-red-500; }
-.tool-row { @apply flex flex-wrap items-center gap-1 border-b border-slate-200 bg-slate-50 px-2 py-1.5 text-slate-700; }
-.tool-row:first-child { @apply rounded-t-lg; }
+.editor-toolbar { @apply sticky top-14 z-10 max-h-[50dvh] overflow-y-auto rounded-t-lg bg-slate-50; }
+.tool-row { @apply flex flex-wrap items-center gap-1 border-b border-slate-200 px-2 py-1.5 text-slate-700; }
 .tool-group { @apply flex items-center gap-0.5 border-r border-slate-200 pr-1; }
 .history-tools { @apply ml-auto border-0 p-0; }
 .tool-row button { @apply inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-md px-1.5 hover:bg-sky-100 focus-visible:outline-sky-700; }
@@ -266,6 +284,11 @@ function onImageDialogClosed() {
 .tool-row button:disabled { @apply cursor-default bg-transparent text-slate-400; }
 .tool-row button svg { @apply h-4 w-4; }
 .tool-row button.wide-tool, .color-tool { @apply px-2 text-sm; }
+.tool-row button.spoiler-tool { @apply px-1 sm:px-2; }
+@media (max-width: 359px) {
+  .tool-row button[aria-expanded] { @apply px-1; }
+  .tool-row button[aria-expanded] svg { @apply hidden; }
+}
 .extra-tools :deep(select) { @apply min-h-9 text-sm; }
 .color-tool { @apply inline-flex min-h-9 items-center gap-1; }
 .color-tool input { @apply h-7 w-9 cursor-pointer rounded-md border border-slate-300 bg-white p-0.5; }

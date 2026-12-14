@@ -8,7 +8,15 @@ import Table from '@tiptap/extension-table';
 import TableCell from '@tiptap/extension-table-cell';
 import TableHeader from '@tiptap/extension-table-header';
 import PostImageView from './PostImageView.vue';
+import PostSpoilerView from './PostSpoilerView.vue';
+import { Spoiler } from './postSpoiler';
 import { imageTyping, placeCaretAfterImage } from './imageCaret';
+
+export const PostSpoiler = Spoiler.extend({
+  addNodeView() {
+    return VueNodeViewRenderer(PostSpoilerView);
+  },
+});
 
 export function isWebImage(value, base) {
   if (!value?.trim()) return false;

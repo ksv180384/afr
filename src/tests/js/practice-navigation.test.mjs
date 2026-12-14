@@ -119,6 +119,62 @@ test('returning from login to /daily opens the pending start for the same accoun
   } finally { app.unmount(); }
 });
 
+test('exiting an idle lesson retries discard once for the same account and keeps unconfirmed answers', async context => {
+  const server = await navigationServer(context, 'practice-idle-exit');
+  const {default: daily} = await server.ssrLoadModule('/resources/js/App/Pages/Daily/Index.vue');
+  const {usePracticeHome} = await server.ssrLoadModule('/resources/js/App/Learning/practiceHome.js');
+  const {accountTransport} = await server.ssrLoadModule('/resources/js/App/Services/Api/daily_practice.js');
+  globalThis.window = Object.assign(new EventTarget(), {
+    location: new URL('http://localhost:5000/daily/run/dcba?from_level=A1&from_unit=A1-U02'),
+  });
+  const store = usePracticeHome();
+  const row = {local_id:1, run_id:'dcba', action:'answer'};
+  context.mock.method(store.accountRepository, 'pending', async () => [row]);
+  const calls = [];
+  context.mock.method(store.accountRepository, 'mark', async (...args) => { calls.push(['mark', ...args]); });
+  context.mock.method(store, 'load', async owner => { calls.push(['load', owner]); });
+  context.mock.method(router, 'visit', (path, options) => { calls.push(['visit', path]); options.onFinish(); });
+  let responses;
+  const respond = () => {
+    const status = responses.shift();
+    if (status !== 200 && status !== 204) throw Object.assign(new Error('failure'), {response:{status}});
+  };
+  let owner = 7;
+  context.mock.method(accountTransport, 'profile', async () => {
+    calls.push(['profile']);
+    respond();
+    return {owner_user_id:owner};
+  });
+  context.mock.method(accountTransport, 'call', async (action, runId, input, options) => {
+    calls.push([action, runId, input, options?.headers?.['X-Practice-Owner']]);
+    respond();
+  });
+  const renderer = createRenderer({createElement: () => ({}), insert() {}, remove() {}});
+  const app = renderer.createApp({...daily, render: () => h('div')}, {enabled:true, authUser:{id:7}, runId:'dcba'});
+  app.provide(ssrContextKey, {});
+  const page = app.mount({}).$.setupState;
+  context.after(() => { app.unmount(); store.guestRepository.channel?.close(); delete globalThis.window; });
+  await new Promise(resolve => setImmediate(resolve));
+  const discard = ['discard', 'dcba', {}, '7'];
+  const visit = ['visit', '/practice?level=A1&unit=A1-U02'];
+  const exit = async (statuses, expected, message = '') => {
+    calls.length = 0;
+    responses = statuses;
+    await page.exitRun('dcba');
+    assert.deepEqual(calls, expected);
+    assert.equal(page.error, message);
+  };
+  const confirmed = [['mark', 7, 1, 'dismissed'], ['load', 7], visit];
+  await exit([204], [discard, ...confirmed]);
+  await exit([419, 200, 204], [discard, ['profile'], discard, ...confirmed]);
+  await exit([503], [discard], 'failure');
+  await exit([403], [discard, visit]);
+  await exit([419, 401], [discard, ['profile'], visit]);
+  await exit([419, 200, 419], [discard, ['profile'], discard, visit]);
+  owner = 8;
+  await exit([419, 200], [discard, ['profile'], visit]);
+});
+
 test('returning focus to the same mobile practice control preserves the reading position', async context => {
   const server = await navigationServer(context, 'practice-layout-focus');
   const {default: layout} = await server.ssrLoadModule('/resources/js/App/Layouts/PracticeLayout.vue');

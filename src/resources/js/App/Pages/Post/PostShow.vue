@@ -1,5 +1,6 @@
 <script setup>
 import PostTags from '@/App/Components/Post/PostTags.vue';
+import PostContent from '@/App/Components/Post/PostContent.vue';
 import { useForm } from '@inertiajs/vue3';
 
 import DefaultLayout from '@/App/Layouts/DefaultLayout.vue';
@@ -58,7 +59,7 @@ const submitComment = () => {
         </h1>
 
         <post-tags :tags="post.tags" route-name="index" class="mb-3" />
-        <div v-html="post.content" class="post-content"></div>
+        <post-content :html="post.content" />
       </article>
 
       <div v-if="authUser" class="p-2 bg-sky-50 rounded">

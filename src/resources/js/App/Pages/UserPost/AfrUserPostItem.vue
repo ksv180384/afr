@@ -4,6 +4,7 @@ import { Link, usePage } from '@inertiajs/vue3';
 import DailyPracticeIcon from '@/App/Components/Learning/DailyPracticeIcon.vue';
 import AfrPostInfoItem from '@/App/Components/Post/AfrPostInfoItem.vue';
 import PostTags from '@/App/Components/Post/PostTags.vue';
+import PostContent from '@/App/Components/Post/PostContent.vue';
 
 const props = defineProps({
   currentUserId: { type: Number, required: true },
@@ -35,6 +36,10 @@ const titleUrl = computed(() => {
           {{ post.updated_at || post.created_at }}
         </span>
       </div>
+      <p v-if="post.scheduled_at" class="schedule">
+        <DailyPracticeIcon name="clock" />
+        {{ post.status?.alias === 'under-moderation' ? 'Желаемое время' : 'Публикация' }} {{ post.scheduled_at }}
+      </p>
       <h2>
         <Link v-if="titleUrl" :href="titleUrl">{{ post.title }}</Link>
         <template v-else>{{ post.title }}</template>
@@ -42,7 +47,7 @@ const titleUrl = computed(() => {
       <PostTags :tags="post.tags" route-name="user.posts" :status="page.props.query?.status" class="mt-2.5" />
     </header>
 
-    <div v-if="post.preview" class="post-content entry-preview" v-html="post.preview"></div>
+    <post-content v-if="post.preview" class="entry-preview" :html="post.preview" :images-url="route('post.images', post.id, false)" />
 
     <footer>
       <div class="entry-stats">
@@ -70,6 +75,9 @@ const titleUrl = computed(() => {
 .status[data-status="published"] { @apply bg-emerald-50 text-emerald-800; }
 .status[data-status="draft"] { @apply bg-amber-50 text-amber-900; }
 .status[data-status="under-moderation"] { @apply bg-blue-50 text-blue-800; }
+.status[data-status="scheduled"] { @apply bg-violet-50 text-violet-800; }
+.schedule { @apply mb-2 flex items-center gap-1.5 text-sm font-medium tabular-nums text-slate-700; }
+.schedule svg { @apply size-4 shrink-0; }
 .entry-date { @apply text-xs tabular-nums text-slate-500; }
 h2 { @apply text-xl font-bold leading-snug tracking-tight text-sky-950; overflow-wrap: anywhere; }
 h2 a:hover { @apply text-sky-800 underline underline-offset-4; }

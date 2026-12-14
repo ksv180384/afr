@@ -11,6 +11,10 @@ const props = defineProps({
 defineEmits(['changeStatus']);
 const canOpen = computed(() => props.post.status?.alias === 'published'
   || (props.post.status?.alias === 'draft' && props.post.user?.id === props.viewerId));
+const scheduled = computed(() => props.post.status?.alias === 'scheduled');
+const pending = computed(() => props.post.status?.alias === 'under-moderation');
+const statusOptions = computed(() => props.postStatuses.filter(status =>
+  scheduled.value ? status.alias !== 'published' : status.alias !== 'scheduled'));
 </script>
 
 <template>
@@ -23,12 +27,21 @@ const canOpen = computed(() => props.post.status?.alias === 'published'
           <Link :href="route('admin.user.show', post.user.id)">{{ post.user.name }}</Link>
           <span v-if="post.user.rang">· {{ post.user.rang.title }}</span>
         </div>
+        <p v-if="post.scheduled_at" class="publication-time">
+          {{ pending ? 'Желаемое время публикации' : 'Публикация' }} {{ post.scheduled_at }}
+        </p>
       </div>
       <div class="moderation">
         <label :for="'post-status-' + post.id">Статус поста</label>
         <el-select :id="'post-status-' + post.id" :model-value="post.status?.id" :aria-label="'Статус поста «' + post.title + '»'"
           :disabled="disabled" :loading="saving" @change="$emit('changeStatus', post.id, $event)">
-          <el-option v-for="status in postStatuses" :key="status.id" :label="status.title" :value="status.id" />
+          <el-option
+            v-for="status in statusOptions"
+            :key="status.id"
+            :label="pending && status.alias === 'published' ? 'Одобрить' : status.title"
+            :value="status.id"
+            :disabled="status.alias === 'scheduled'"
+          />
         </el-select>
         <span v-if="error" role="alert" class="error">{{ error }}</span>
       </div>
@@ -59,6 +72,7 @@ h3 a { color: var(--practice-blue-hover); }
 a:hover, a:focus-visible { text-decoration: underline; }
 .byline { flex-wrap: wrap; gap: .3rem; margin-top: .2rem; color: var(--practice-muted); font-size: .82rem; }
 .byline a { color: var(--practice-blue); }
+.publication-time { margin: .35rem 0 0; color: var(--practice-ink); font-size: .85rem; font-variant-numeric: tabular-nums; }
 .moderation { flex: 0 1 14rem; min-width: 0; }
 .moderation label { display: block; margin-bottom: .15rem; color: var(--practice-muted); font-size: .77rem; }
 .error { color: var(--el-color-danger-dark-2); font-size: .85rem; }

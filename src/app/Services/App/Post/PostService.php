@@ -4,9 +4,9 @@ namespace App\Services\App\Post;
 
 use App\Helpers\Helper;
 use App\Models\Post\Post;
-use App\Models\Post\PostView;
 use App\Models\Post\PostStatus;
 use App\Models\Post\PostTag;
+use App\Models\Post\PostView;
 use App\Services\App\HtmlTruncatorService;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
@@ -20,6 +20,8 @@ class PostService
 
     const POST_PREVIEW_LENGTH = 400;
 
+    public function __construct(private readonly PostPublicationService $publication) {}
+
     public function getPostPaginate(int $paginateCount, array $tagIds = []): Paginator
     {
         return Post::query()
@@ -28,6 +30,7 @@ class PostService
                 'user_id',
                 'title',
                 'preview',
+                'published_at',
                 'created_at',
                 'updated_at',
             ])
@@ -36,10 +39,8 @@ class PostService
             ->withCount(['views', 'comments' => function ($q) {
                 $q->where('is_show', true);
             }])
-            ->whereHas('status', function ($q) {
-                $q->where('alias', 'published');
-            })
-            ->orderByDesc('created_at')
+            ->withStatusAlias(PostStatus::PUBLISHED_ALIAS)
+            ->orderByDesc('published_at')
             ->orderByDesc('id')
             ->simplePaginate($paginateCount);
     }
@@ -53,6 +54,8 @@ class PostService
                 'title',
                 'preview',
                 'status_id',
+                'scheduled_at',
+                'published_at',
                 'created_at',
                 'updated_at',
             ])
@@ -74,20 +77,12 @@ class PostService
         return $posts;
     }
 
-    /**
-     * @param int $id
-     * @return Post
-     */
     public function getPostByIdAvailable(int $id): Post
     {
         return Post::query()->with('tags')
             ->where(function ($q) {
-                $q->whereHas('status', function ($q) {
-                    $q->where('alias', 'published');
-                })->orWhere(function ($q){
-                    $q->whereHas('status', function ($q) {
-                        $q->where('alias', 'draft');
-                    })->whereNotNull('user_id')->where('user_id', Auth::id());
+                $q->withStatusAlias(PostStatus::PUBLISHED_ALIAS)->orWhere(function ($q) {
+                    $q->withStatusAlias('draft')->whereNotNull('user_id')->where('user_id', Auth::id());
                 });
             })
             ->where('id', $id)
@@ -99,13 +94,32 @@ class PostService
         return Post::query()->with('tags')->where('user_id', Auth::id())->findOrFail($id);
     }
 
+    public function galleryImages(int $id): array
+    {
+        // Feed cards show published posts, while the author's own list includes every status.
+        $post = Post::query()
+            ->where(function ($query) {
+                $query->withStatusAlias(PostStatus::PUBLISHED_ALIAS);
+                if (Auth::check()) {
+                    $query->orWhere('user_id', Auth::id());
+                }
+            })
+            ->findOrFail($id, ['content']);
+
+        return (new HtmlTruncatorService)->previewImages($post->content);
+    }
+
     public function create(array $postData): Post
     {
         return DB::transaction(function () use ($postData) {
-            $tagIds = $postData['tag_ids'] ?? [];
-            unset($postData['tag_ids']);
-            $post = Post::create([...$this->withPreview($postData), 'user_id' => Auth::id()]);
-            $this->syncTags($post, $tagIds);
+            $post = new Post($this->withPreview([
+                'user_id' => Auth::id(),
+                'title' => $postData['title'],
+                'content' => $postData['content'],
+            ]));
+            $this->publication->submit($post, Auth::user(), $postData['status_id'], $postData['scheduled_at'] ?? null);
+            $post->save();
+            $this->syncTags($post, $postData['tag_ids'] ?? []);
 
             return $post;
         });
@@ -117,22 +131,19 @@ class PostService
             $post = Post::query()->where('user_id', Auth::id())->lockForUpdate()->findOrFail($postId);
             abort_if($post->status?->alias === PostStatus::LOCKED_ALIAS, 403);
 
-            $tagIds = $postData['tag_ids'] ?? null;
-            unset($postData['tag_ids']);
-            if (isset($postData['content'])) {
-                if ($postData['content'] === $post->content) {
-                    unset($postData['content']);
-                } else {
-                    $postData = $this->withPreview($postData);
+            if (isset($postData['status_id'])) {
+                $post->title = $postData['title'];
+                if ($postData['content'] !== $post->content) {
+                    $post->fill($this->withPreview(['content' => $postData['content']]));
                 }
+                $this->publication->submit($post, Auth::user(), $postData['status_id'], $postData['scheduled_at'] ?? null);
             }
 
-            $post->fill($postData);
             if ($post->isDirty()) {
                 $post->save();
             }
-            if ($tagIds !== null) {
-                $this->syncTags($post, $tagIds);
+            if (isset($postData['tag_ids'])) {
+                $this->syncTags($post, $postData['tag_ids']);
             }
 
             return $post;
@@ -154,15 +165,13 @@ class PostService
 
     private function withPreview(array $postData): array
     {
-        $postData['preview'] = (new HtmlTruncatorService())->truncateTextInHtml($postData['content'], self::POST_PREVIEW_LENGTH);
+        $postData['preview'] = (new HtmlTruncatorService)->truncateTextInHtml($postData['content'], self::POST_PREVIEW_LENGTH);
 
         return $postData;
     }
 
     /**
      * Помечаем пост прочитанным определенным пользователем
-     * @param int $postId
-     * @return void
      */
     public function markViewedPost(int $postId): void
     {
@@ -182,18 +191,17 @@ class PostService
             })
             ->first();
 
-        if(!$postView){
+        if (! $postView) {
             PostView::query()->create([
                 'user_id' => $userId ?? null,
                 'post_id' => $postId,
                 'user_key' => $userKey,
             ]);
-        }
-        else{
-            if(!$postView->user_id && $userId){
+        } else {
+            if (! $postView->user_id && $userId) {
                 $postView->user_id = $userId;
             }
-            if(!$postView->user_key){
+            if (! $postView->user_key) {
                 $postView->user_key = $userKey;
             }
             $postView->save();

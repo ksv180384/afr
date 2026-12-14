@@ -17,7 +17,6 @@ class PostService
     const POST_PREVIEW_LENGTH = 400;
 
     /**
-     * @param int $paginateCount
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
      */
     public function getPostPaginate(int $paginateCount, array $tagIds = [], ?string $status = null): LengthAwarePaginator
@@ -29,6 +28,7 @@ class PostService
                 'title',
                 'preview',
                 'status_id',
+                'scheduled_at',
                 'created_at',
                 'updated_at',
             ])
@@ -61,6 +61,7 @@ class PostService
                 'title',
                 'preview',
                 'status_id',
+                'scheduled_at',
                 'created_at',
                 'updated_at',
             ])
@@ -82,12 +83,11 @@ class PostService
     }
 
     /**
-     * @param array $postData
      * @return mixed
      */
     public function create(array $postData): Post
     {
-        $htmlTruncator = new HtmlTruncatorService();
+        $htmlTruncator = new HtmlTruncatorService;
         $preview = $htmlTruncator->truncateTextInHtml($postData['content'], self::POST_PREVIEW_LENGTH);
 
         $post = Post::create([
@@ -105,13 +105,13 @@ class PostService
     {
         $post = Post::query()->findOrFail($postId);
 
-        if(!empty($postData['content'])){
-            $htmlTruncator = new HtmlTruncatorService();
+        if (! empty($postData['content'])) {
+            $htmlTruncator = new HtmlTruncatorService;
             $preview = $htmlTruncator->truncateTextInHtml($postData['content'], self::POST_PREVIEW_LENGTH);
         }
 
         $post->update([
-//            'user_id' => Auth::id(),
+            //            'user_id' => Auth::id(),
             'title' => $postData['title'] ?? $post->title,
             'preview' => $preview ?? $post->preview,
             'content' => $postData['content'] ?? $post->content,
@@ -123,7 +123,7 @@ class PostService
 
     /**
      * Помечаем пост прочитанным определенным пользователем
-     * @param int $postId
+     *
      * @return void
      */
     public function markViewedPost(int $postId)
@@ -144,18 +144,17 @@ class PostService
             })
             ->first();
 
-        if(!$postView){
+        if (! $postView) {
             PostView::query()->create([
                 'user_id' => $userId ?? null,
                 'post_id' => $postId,
                 'user_key' => $userKey,
             ]);
-        }
-        else{
-            if(!$postView->user_id && $userId){
+        } else {
+            if (! $postView->user_id && $userId) {
                 $postView->user_id = $userId;
             }
-            if(!$postView->user_key){
+            if (! $postView->user_key) {
                 $postView->user_key = $userKey;
             }
             $postView->save();

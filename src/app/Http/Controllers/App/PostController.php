@@ -14,6 +14,7 @@ use App\Services\App\Post\PostStatusService;
 use App\Services\App\ProverbService;
 use App\Services\App\WordService;
 use App\Support\InertiaSeoMeta;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
@@ -88,6 +89,11 @@ class PostController extends Controller
         $postService->update($id, $request->validated());
 
         return Redirect::route('user.posts');
+    }
+
+    public function images(int $id, PostService $postService): JsonResponse
+    {
+        return response()->json($postService->galleryImages($id))->header('Cache-Control', 'private, no-store');
     }
 
     /**
