@@ -2,7 +2,61 @@
 
 use App\Models\Post\Post;
 use App\Models\Post\PostStatus;
+use App\Models\Proverb;
 use App\Models\User\User;
+use App\Services\App\HtmlTruncatorService;
+use App\Services\App\Post\PostService;
+use Inertia\Testing\AssertableInertia as Assert;
+
+test('only the home feed uses a single cover with the full gallery count', function () {
+    $this->withoutVite();
+    Proverb::create(['text' => 'Petit à petit', 'translation' => 'Мало-помалу']);
+    $author = User::factory()->create();
+    $content = '<p>Paris</p><img src="/first.webp" alt="Paris" style="width:349px;margin-left:auto">'
+        .'<p>La Seine</p><p><img src="/second.webp"></p><p>Le Louvre</p>'
+        .'<details><summary>Indice</summary><img src="/answer.webp"></details>'
+        .'<p>'.str_repeat('Bonjour ', 70).'</p><img src="/last.webp">';
+    $post = Post::create([
+        'title' => 'Paris',
+        'user_id' => $author->id,
+        'status_id' => PostStatus::idFor(PostStatus::PUBLISHED_ALIAS),
+        'content' => $content,
+        'preview' => (new HtmlTruncatorService)->truncateTextInHtml($content, PostService::POST_PREVIEW_LENGTH),
+    ]);
+
+    $this->get(route('index'))->assertInertia(fn (Assert $page) => $page
+        ->where('posts.0.images_count', 3)
+        ->where('posts.0.preview', function ($preview) {
+            expect(substr_count($preview, '<img'))->toBe(1)
+                ->and($preview)->toContain('/first.webp', 'width:349px', 'margin-left:auto', 'La Seine', 'Le Louvre')
+                ->not->toContain('/second.webp', '/answer.webp', '/last.webp', '<p></p>');
+            return true;
+        })
+        ->missing('posts.0.content'));
+    $this->actingAs($author)->get(route('user.posts'))->assertInertia(fn (Assert $page) => $page
+        ->where('posts.0.preview', $post->preview)
+        ->missing('posts.0.images_count'));
+    expect($post->fresh()->preview)->toContain('/second.webp')
+        ->and($post->fresh()->content)->toContain('/second.webp', '/answer.webp', '/last.webp');
+});
+
+test('the first image can follow the text cutoff and a later edit clears the gallery', function () {
+    $content = '<p>'.str_repeat('Bonjour ', 70).'</p><img src="/first.webp"><img src="/last.webp">';
+    $post = Post::create([
+        'title' => 'Paris',
+        'status_id' => PostStatus::idFor(PostStatus::PUBLISHED_ALIAS),
+        'content' => $content,
+        'preview' => '<p>Bonjour…</p>',
+    ]);
+    $card = fn () => app(PostService::class)->getPostPaginate(10)->first();
+    expect($card()->preview)->toContain('Bonjour…', '/first.webp')->not->toContain('/last.webp')
+        ->and($card()->images_count)->toBe(2);
+    $single = '<p>Un seul</p><img src="/only.webp">';
+    $post->update(['content' => $single, 'preview' => $single]);
+    expect($card()->preview)->toBe($post->preview)->and($card()->images_count)->toBe(1);
+    $post->update(['content' => 'Sans image', 'preview' => 'Sans image']);
+    expect($card()->preview)->toBe('Sans image')->and($card()->images_count)->toBe(0);
+});
 
 test('a gallery includes pictures past the preview in post order without revealing spoilers or linked images', function () {
     $post = Post::create([

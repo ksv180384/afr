@@ -43,6 +43,17 @@ test('post images are lazy before hydration and retain their original presentati
   assert.doesNotMatch(rendered, /<dialog/);
 });
 
+test('a feed cover has a clickable total before hydration only for multi-image galleries', async (t) => {
+  const PostContent = await loadComponent(t, 'PostContent');
+  const html = '<p>Paris</p><img src="/first.webp" alt="La Seine"><p>Bonjour</p>';
+  const render = imageCount => renderToString(createSSRApp(PostContent, { html, imageCount }));
+  const cover = await render(12);
+  assert.match(cover, /<button type="button" class="post-cover" aria-haspopup="dialog"[^>]*>\s*<img loading="lazy"/);
+  assert.match(cover, /class="cover-count" aria-hidden="true">12<\/span><\/button><p>Bonjour/);
+  assert.equal(cover.match(/<img\b/g).length, 1);
+  assert.doesNotMatch(await render(1), /post-cover|cover-count/);
+});
+
 test('gallery keys and swipes wrap within one post and zoomed gestures pan instead', async (t) => {
   const Viewer = await loadComponent(t, 'PostImageViewer');
   const images = [{ src: 'first', ratio: 0.5 }, { src: 'second', ratio: 1 }, { src: 'last' }];
@@ -53,7 +64,9 @@ test('gallery keys and swipes wrap within one post and zoomed gestures pan inste
   t.after(() => app.unmount());
 
   const viewer = app._instance.setupState;
-  const stage = Object.assign(new EventTarget(), { scrollTo() {} });
+  let focused = false;
+  const dialog = { querySelector: () => true, focus() { focused = true; } };
+  const stage = Object.assign(new EventTarget(), { scrollTo() {}, closest: () => dialog });
   viewer.stage = stage;
   await nextTick();
   function swipe(x, y = 0) {
@@ -65,6 +78,7 @@ test('gallery keys and swipes wrap within one post and zoomed gestures pan inste
   assert.equal(viewer.image.src, 'second');
   swipe(-120);
   assert.equal(viewer.image.src, 'last');
+  assert.equal(focused, true);
   viewer.onKeydown({ key: 'ArrowRight', preventDefault() {} });
   assert.equal(viewer.image.src, 'first');
   swipe(-15);
@@ -73,8 +87,8 @@ test('gallery keys and swipes wrap within one post and zoomed gestures pan inste
   viewer.zoomed = true;
   swipe(-120);
   assert.equal(viewer.image.src, 'first');
-  let focused = false;
-  viewer.onKeydown({ key: 'ArrowLeft', preventDefault() {}, currentTarget: { focus() { focused = true; } } });
+  focused = false;
+  viewer.onKeydown({ key: 'ArrowLeft', preventDefault() {} });
   assert.equal(viewer.image.src, 'last');
   assert.equal(focused, true);
   assert.equal(viewer.zoomed, false);

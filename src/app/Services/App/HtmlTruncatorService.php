@@ -5,6 +5,7 @@ namespace App\Services\App;
 use DOMDocument;
 use DOMElement;
 use DOMNode;
+use DOMNodeList;
 use DOMText;
 use DOMXPath;
 use Illuminate\Support\Str;
@@ -24,13 +25,21 @@ class HtmlTruncatorService
 
         $remaining = $limit;
         $this->truncateChildren($body, $remaining);
+
+        // A preview with many images or table cells can exceed a MySQL TEXT column.
+        $preview = $this->innerHtml($body);
+
+        return strlen($preview) <= 65535 ? $preview : e(Str::limit($body->textContent, $limit));
+    }
+
+    private function innerHtml(DOMElement $body): string
+    {
         $preview = '';
         foreach ($body->childNodes as $child) {
             $preview .= $body->ownerDocument->saveHTML($child);
         }
 
-        // A preview with many images or table cells can exceed a MySQL TEXT column.
-        return strlen($preview) <= 65535 ? $preview : e(Str::limit($body->textContent, $limit));
+        return $preview;
     }
 
     public function previewText(string $html): string
@@ -47,12 +56,53 @@ class HtmlTruncatorService
         }
 
         $images = [];
-        $xpath = new DOMXPath($body->ownerDocument);
-        foreach ($xpath->query('.//img[normalize-space(@src) and not(ancestor::a or ancestor::summary)]', $body) as $image) {
+        foreach ($this->galleryNodes($body) as $image) {
             $images[] = ['src' => $image->getAttribute('src'), 'alt' => $image->getAttribute('alt')];
         }
 
         return $images;
+    }
+
+    /** @return array{images_count: int, feed_preview: ?string} */
+    public function feedGallery(string $html, string $preview): array
+    {
+        $body = $this->previewBody($html);
+        $images = $body ? $this->galleryNodes($body) : null;
+        $count = $images?->length ?? 0;
+        if ($count < 2) {
+            return ['images_count' => $count, 'feed_preview' => null];
+        }
+
+        // Preserve the cover's place in the preview, or append it if the text was cut earlier.
+        $card = $this->previewBody($preview);
+        $cover = $card->ownerDocument->importNode($images->item(0), true);
+        $first = $this->galleryNodes($card)->item(0);
+        foreach (iterator_to_array($card->getElementsByTagName('img')) as $image) {
+            if ($image === $first) {
+                $image->replaceWith($cover);
+                continue;
+            }
+            $parent = $image->parentNode;
+            $image->remove();
+            while ($parent !== $card && in_array($parent->nodeName, ['p', 'a', 'span', 'strong', 'em'], true)
+                && ! $parent->childElementCount && trim($parent->textContent) === '') {
+                $empty = $parent;
+                $parent = $empty->parentNode;
+                $empty->remove();
+            }
+        }
+        if (! $first) {
+            $card->appendChild($cover);
+        }
+
+        return ['images_count' => $count, 'feed_preview' => $this->innerHtml($card)];
+    }
+
+    private function galleryNodes(DOMElement $body): DOMNodeList
+    {
+        return (new DOMXPath($body->ownerDocument))->query(
+            './/img[normalize-space(@src) and not(ancestor::a or ancestor::summary)]', $body
+        );
     }
 
     private function previewBody(string $html): ?DOMElement

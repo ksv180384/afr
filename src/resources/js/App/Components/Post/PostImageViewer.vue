@@ -30,6 +30,13 @@ function move(step) {
   failed.value = false;
   ratio.value = image.value.ratio;
   stage.value.scrollTo(0, 0);
+  // Swiping can also hide the focused image or disable the zoom button.
+  if (!ratio.value) {
+    const dialog = stage.value.closest('dialog');
+    if (dialog.querySelector('.image-surface:focus, .zoom-control:focus')) {
+      dialog.focus({ preventScroll: true });
+    }
+  }
 }
 
 function onKeydown(event) {
@@ -37,8 +44,6 @@ function onKeydown(event) {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
   move(event.key === 'ArrowLeft' ? -1 : 1);
-  // The image and zoom controls lose focus while a new file is loading.
-  if (!ratio.value) event.currentTarget.focus({ preventScroll: true });
 }
 
 useSwipe(stage, {

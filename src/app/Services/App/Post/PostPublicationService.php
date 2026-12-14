@@ -14,21 +14,7 @@ class PostPublicationService
 {
     public function publishDue(bool $dryRun = false): int
     {
-        $now = now();
-        $publishedId = PostStatus::idFor(PostStatus::PUBLISHED_ALIAS);
-        $due = Post::query()
-            ->where('status_id', PostStatus::idFor(PostStatus::SCHEDULED_ALIAS))
-            ->where('scheduled_at', '<=', $now);
-
-        if ($dryRun) {
-            return $due->count();
-        }
-
-        return $due->update([
-            'status_id' => $publishedId,
-            'scheduled_at' => null,
-            'published_at' => $now,
-        ]);
+        return ScheduledPostPublisher::run(DB::connection()->getPdo(), now(), $dryRun);
     }
 
     public function submit(Post $post, User $author, int $statusId, ?string $localTime): void

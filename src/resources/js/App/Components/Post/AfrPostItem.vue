@@ -19,7 +19,8 @@ defineProps({
     <post-tags :tags="post.tags" inline route-name="index" />
   </header>
 
-  <post-content v-if="post.preview" :html="post.preview" :images-url="route('post.images', post.id, false)" />
+  <post-content v-if="post.preview" :html="post.preview" :image-count="post.images_count"
+    :images-url="post.images_count > 1 ? route('post.images', post.id, false) : null" />
 
   <footer class="post-footer">
     <div class="post-byline">

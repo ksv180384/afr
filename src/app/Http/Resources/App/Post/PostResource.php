@@ -21,6 +21,7 @@ class PostResource extends JsonResource
             'title' => $this->title,
             'tags' => $this->tags,
             'preview' => $this->preview,
+            'images_count' => $this->whenHas('images_count'),
             'user' => $this->user,
             'views_count' => $this->views_count,
             'comments_count' => $this->comments_count,

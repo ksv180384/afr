@@ -4,6 +4,7 @@ namespace App\Models\Post;
 
 use App\Models\PostComment\PostComment;
 use App\Models\User\User;
+use App\Services\App\HtmlTruncatorService;
 use App\Traits\Filterable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -30,6 +31,24 @@ class Post extends Model
         'scheduled_at' => 'immutable_datetime',
         'published_at' => 'immutable_datetime',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (Post $post) {
+            if ($post->isDirty(['content', 'preview'])) {
+                $post->forceFill($post->feedGalleryAttributes());
+            }
+        });
+    }
+
+    public function feedGalleryAttributes(): array
+    {
+        if (stripos($this->attributes['content'] ?? '', '<img') === false) {
+            return ['images_count' => 0, 'feed_preview' => null];
+        }
+
+        return (new HtmlTruncatorService)->feedGallery($this->content, $this->preview ?? '');
+    }
 
     public function user()
     {
