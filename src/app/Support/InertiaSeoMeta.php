@@ -63,7 +63,6 @@ class InertiaSeoMeta
         $copy = config('public_page_copy')['/'.ltrim($request->path(), '/')] ?? null;
         $content = match ($component) {
             'Grammar/GrammarShow' => $props['grammarContent'] ?? null,
-            'Lessons/LessonShow' => $props['lessonContent'] ?? null,
             'Post/PostShow' => $props['post'] ?? null,
             default => null,
         };
@@ -84,8 +83,6 @@ class InertiaSeoMeta
             ],
             'Grammar/Grammar' => self::grammarIndex($meta, $appName),
             'Grammar/GrammarShow' => self::grammarShow($meta, $appName, data_get($page, 'props.grammarContent'), $canonicalUrl, $copy),
-            'Lessons/Lessons' => self::lessonsIndex($meta, $appName),
-            'Lessons/LessonShow' => self::lessonShow($meta, $appName, data_get($page, 'props.lessonContent'), $canonicalUrl, $copy),
             'Dictionary/Dictionary' => self::dictionaryIndex($meta, $appName, $request, $props['lang'] ?? null),
             'Dictionary/DictionaryShow' => self::dictionaryShow($meta, $appName, data_get($page, 'props.word')),
             'Post/PostShow' => self::postShow($meta, $appName, data_get($page, 'props.post'), $canonicalUrl, $copy),
@@ -169,79 +166,6 @@ class InertiaSeoMeta
                             'position' => 2,
                             'name' => 'Грамматика',
                             'item' => route('grammar'),
-                        ],
-                        [
-                            '@type' => 'ListItem',
-                            'position' => 3,
-                            'name' => $title,
-                            'item' => $canonicalUrl,
-                        ],
-                    ],
-                ],
-            ],
-        ];
-    }
-
-    private static function lessonsIndex(array $meta, string $appName): array
-    {
-        return [
-            ...$meta,
-            'title' => 'Уроки французского языка | '.$appName,
-            'description' => 'Уроки французского языка для начинающих: темы для общения, слова, упражнения и произношение.',
-        ];
-    }
-
-    private static function lessonShow(array $meta, string $appName, mixed $content, string $canonicalUrl, ?array $copy): array
-    {
-        $title = $copy['h1'] ?? data_get($content, 'title');
-
-        if (! $title) {
-            return $meta;
-        }
-
-        $description = ($copy['description'] ?? data_get($content, 'description')) ?: 'Урок французского языка: '.$title.'. Слова, примеры и упражнения для начинающих.';
-        $learningEntityId = $canonicalUrl.'#learning-resource';
-        $breadcrumbsEntityId = $canonicalUrl.'#breadcrumbs';
-
-        return [
-            ...$meta,
-            'title' => $title.' - урок французского языка | '.$appName,
-            'h1' => $title,
-            'description' => $description,
-            'jsonLd' => [
-                [
-                    '@context' => 'https://schema.org',
-                    '@type' => 'LearningResource',
-                    '@id' => $learningEntityId,
-                    'name' => $title,
-                    'description' => $description,
-                    'educationalLevel' => 'beginner',
-                    'learningResourceType' => 'lesson',
-                    'inLanguage' => 'ru',
-                    'mainEntityOfPage' => $canonicalUrl,
-                    'url' => $canonicalUrl,
-                    'isPartOf' => [
-                        '@type' => 'WebSite',
-                        'name' => $appName,
-                        'url' => url('/'),
-                    ],
-                ],
-                [
-                    '@context' => 'https://schema.org',
-                    '@type' => 'BreadcrumbList',
-                    '@id' => $breadcrumbsEntityId,
-                    'itemListElement' => [
-                        [
-                            '@type' => 'ListItem',
-                            'position' => 1,
-                            'name' => 'Главная',
-                            'item' => url('/'),
-                        ],
-                        [
-                            '@type' => 'ListItem',
-                            'position' => 2,
-                            'name' => 'Уроки',
-                            'item' => route('lessons'),
                         ],
                         [
                             '@type' => 'ListItem',

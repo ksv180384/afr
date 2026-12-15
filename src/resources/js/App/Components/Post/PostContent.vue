@@ -7,10 +7,12 @@ const props = defineProps({
   html: { type: String, required: true },
   imagesUrl: { type: String, default: null },
   imageCount: { type: Number, default: 0 },
+  openLinksInNewTab: Boolean,
 });
 const content = ref(null);
 const gallery = shallowRef(null);
 let imagesRequest = null;
+let imageHeights;
 
 // Set loading before v-html inserts the sanitized markup, including during SSR.
 const markup = computed(() => {
@@ -26,6 +28,7 @@ const markup = computed(() => {
 function prepareImage(image) {
   if (!(image instanceof HTMLImageElement)) return;
   image.removeAttribute('data-pending');
+  image.style.removeProperty('--post-image-height');
   if (!image.naturalWidth || !image.naturalHeight || image.closest('a, summary, .post-cover')) return;
   image.tabIndex = 0;
   image.setAttribute('role', 'button');
@@ -33,9 +36,24 @@ function prepareImage(image) {
   image.setAttribute('aria-label', image.alt ? 'Увеличить изображение «' + image.alt + '»' : 'Увеличить изображение');
 }
 
-watch([content, markup, () => props.imagesUrl], () => {
+// v-html replaces even the cover shared by a preview and the full post.
+// Reserve its rendered height until the browser has resolved the new image.
+watch(markup, () => {
+  imageHeights = new Map();
+  for (const image of content.value?.querySelectorAll('img[src]') ?? []) {
+    if (image.offsetHeight) imageHeights.set(image.src, image.offsetHeight);
+  }
+});
+
+watch([content, markup, () => props.imagesUrl, () => props.openLinksInNewTab], () => {
   gallery.value = null;
   imagesRequest = null;
+  if (props.openLinksInNewTab) {
+    for (const link of content.value?.querySelectorAll('a[href]') ?? []) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+  }
   const cover = content.value?.querySelector('.post-cover img');
   if (cover) {
     // Keep the author's alignment and width on the button enclosing the photo and counter.
@@ -47,7 +65,11 @@ watch([content, markup, () => props.imagesUrl], () => {
   }
   for (const image of content.value?.querySelectorAll('img[data-pending]') ?? []) {
     if (image.complete) prepareImage(image);
+    else if (imageHeights?.has(image.src)) {
+      image.style.setProperty('--post-image-height', imageHeights.get(image.src) + 'px');
+    }
   }
+  imageHeights = null;
 }, { flush: 'post' });
 
 async function preview(event) {
@@ -100,6 +122,7 @@ async function preview(event) {
 /* Unsized images must occupy space so a long strip does not all appear in the viewport. */
 .post-markup :deep(img[data-pending]:not([width][height])) {
   aspect-ratio: auto 3 / 2;
+  height: var(--post-image-height, auto);
   @apply rounded bg-slate-200/60;
 }
 .post-markup :deep(img[data-pending]:not([width])) { width: min(100%, 30rem); }

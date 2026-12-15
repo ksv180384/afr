@@ -19,12 +19,6 @@ export default [
         title: 'Грамматика'
     },
     {
-        path: '/lessons',
-        name: 'lessons',
-        icon: 'book',
-        title: 'Уроки'
-    },
-    {
         path: '/dictionary',
         name: 'dictionary',
         icon: 'search',

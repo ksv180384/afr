@@ -2,7 +2,6 @@
 
 namespace App\Services\App\Sitemap;
 
-use App\Models\Lesson;
 use App\Models\Post\Post;
 use App\Models\Word\Word;
 use DateTimeInterface;
@@ -32,7 +31,6 @@ class SitemapService
             $sitemap->add($this->makeUrlTag(\App\Services\Learning\PracticeUrls::absolute($entry['path']),
                 $entry['modified'] ? new \DateTimeImmutable($entry['modified']) : null, Url::CHANGE_FREQUENCY_WEEKLY, 0.7));
         }
-        //        $this->addLessons($sitemap);
         //        $this->addDictionaryWords($sitemap);
 
         return $sitemap;
@@ -48,7 +46,6 @@ class SitemapService
 
         $staticPages = [
             ['route' => 'grammar', 'freq' => Url::CHANGE_FREQUENCY_WEEKLY, 'priority' => 0.8],
-            ['route' => 'lessons', 'freq' => Url::CHANGE_FREQUENCY_WEEKLY, 'priority' => 0.8],
             ['route' => 'dictionary', 'freq' => Url::CHANGE_FREQUENCY_WEEKLY, 'priority' => 0.7],
         ];
 
@@ -77,25 +74,6 @@ class SitemapService
                             $post->updated_at,
                             Url::CHANGE_FREQUENCY_WEEKLY,
                             0.8
-                        )
-                    );
-                }
-            });
-    }
-
-    private function addLessons(Sitemap $sitemap): void
-    {
-        Lesson::query()
-            ->select(['id', 'updated_at'])
-            ->orderBy('id')
-            ->chunk(500, function ($lessons) use ($sitemap) {
-                foreach ($lessons as $lesson) {
-                    $sitemap->add(
-                        $this->makeUrlTag(
-                            route('lesson.show', ['id' => $lesson->id]),
-                            $lesson->updated_at,
-                            Url::CHANGE_FREQUENCY_MONTHLY,
-                            0.7
                         )
                     );
                 }

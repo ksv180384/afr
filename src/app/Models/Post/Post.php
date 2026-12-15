@@ -80,6 +80,13 @@ class Post extends Model
         return $this->hasMany(PostView::class, 'post_id');
     }
 
+    public function scopeWithViewCount(Builder $query): Builder
+    {
+        return $query->selectRaw(
+            'posts.anonymous_views_count + (SELECT COUNT(*) FROM post_views WHERE post_views.post_id = posts.id) AS views_count'
+        );
+    }
+
     public function comments()
     {
         return $this->hasMany(PostComment::class, 'post_id');

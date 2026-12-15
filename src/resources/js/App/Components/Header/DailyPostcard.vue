@@ -1,38 +1,28 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, useId } from 'vue';
+import { storeToRefs } from 'pinia';
 import AfrButton from '@/App/Components/Form/AfrButton.vue';
 import AfrDialog from '@/App/Components/Dialog/AfrDialog.vue';
 import FrenchText from '@/App/Components/Learning/FrenchText.vue';
 import PostcardStamp from './PostcardStamp.vue';
-import { dayKey, dayLabel, readPostcard } from '@/Helpers/dailyPostcards.js';
+import { useDailyPostcardStore } from '@/App/Store/dailyPostcard.js';
+import { dayKey, dayLabel } from '@/Helpers/dailyPostcards.js';
 
-const card = ref(null);
+const postcards = useDailyPostcardStore();
+const { card } = storeToRefs(postcards);
 const open = ref(false);
 const answerVisible = ref(false);
 const titleId = useId();
-let currentKey = '';
 let midnightTimer;
-let request;
 
-async function refresh() {
+function refresh() {
   const now = new Date();
   const key = dayKey(now);
   const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   clearTimeout(midnightTimer);
   midnightTimer = setTimeout(refresh, midnight - now);
-  if (key === currentKey) return;
-  currentKey = key;
-  open.value = false;
-  card.value = null;
-  request?.abort();
-  const controller = new AbortController();
-  request = controller;
-  try {
-    const result = await readPostcard(key, controller.signal);
-    if (!controller.signal.aborted) card.value = result;
-  } catch {
-    if (!controller.signal.aborted) currentKey = '';
-  }
+  if (card.value?.day_key !== key) open.value = false;
+  postcards.load(key, now.getFullYear());
 }
 
 function resume() {
@@ -46,7 +36,6 @@ onMounted(() => {
 });
 onBeforeUnmount(() => {
   clearTimeout(midnightTimer);
-  request?.abort();
   document.removeEventListener('visibilitychange', resume);
   window.removeEventListener('online', refresh);
 });
@@ -54,11 +43,13 @@ onBeforeUnmount(() => {
 
 <template>
   <template v-if="card">
-    <afr-button class="postcard-trigger" text size="small" title="Открытка дня" aria-label="Открытка дня"
+    <afr-button class="postcard-trigger" :class="{ 'is-unopened': !postcards.opened }"
+      text size="small" title="Открытка дня" aria-label="Открытка дня"
       aria-haspopup="dialog" :aria-expanded="open" @click="answerVisible = false; open = true">
       <postcard-stamp :category="card.category" class="trigger-stamp" />
     </afr-button>
-    <afr-dialog v-model="open" width="31rem" class-style="daily-postcard-dialog" scroll-body :aria-labelledby="titleId">
+    <afr-dialog v-model="open" width="31rem" class-style="daily-postcard-dialog" scroll-body
+      :aria-labelledby="titleId" @open="postcards.markOpened()">
       <template #header>
         <div class="postcard-heading">
           <postcard-stamp :category="card.category" class="heading-stamp" />
@@ -83,6 +74,7 @@ onBeforeUnmount(() => {
       </article>
     </afr-dialog>
   </template>
+  <span v-else class="size-11 shrink-0" aria-hidden="true"></span>
 </template>
 
 <style scoped>
@@ -91,6 +83,15 @@ onBeforeUnmount(() => {
     focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500;
 }
 .postcard-trigger .trigger-stamp { width: 30px; height: 34px; margin: 0; flex: none; transform: rotate(-7deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .postcard-trigger.is-unopened:not(:hover, :focus-visible) .trigger-stamp {
+    animation: postcard-peek 5s ease-in-out infinite;
+  }
+}
+@keyframes postcard-peek {
+  0%, 45%, 100% { translate: 0 0; rotate: 0deg; }
+  22% { translate: 0 -3px; rotate: 6deg; }
+}
 .postcard-heading { @apply flex items-center gap-3; }
 .heading-stamp { width: 43px; height: 49px; flex: none; transform: rotate(-7deg); }
 .postcard-title { @apply text-lg font-semibold leading-snug text-sky-950; }

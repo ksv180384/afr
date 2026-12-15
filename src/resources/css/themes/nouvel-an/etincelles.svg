@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 105 80">
+<defs>
+<radialGradient id="halo">
+<stop stop-color="#fffadf"/><stop offset=".08" stop-color="#ffce73" stop-opacity=".85"/>
+<stop offset=".4" stop-color="#f28140" stop-opacity=".22"/><stop offset="1" stop-color="#ffb043" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="spark" x1="0" x2="0" y2="1">
+<stop stop-color="#fff9b7"/><stop offset=".45" stop-color="#ffc252"/><stop offset="1" stop-color="#f6882a" stop-opacity=".5"/>
+</linearGradient>
+<g id="quarter" fill="url(#spark)">
+<path d="M0-2Q-4-22-2-29Q0-34 0-27Z"/>
+<path d="M1-3Q2-27 6-24Q7-22 1-3Z" transform="rotate(9)"/>
+<path d="M0-4Q1-32 6-34Q6-30 0-4Z" transform="rotate(26)"/>
+<path d="M0-1Q1-25-3-24Q-4-25 0-1Z" transform="rotate(58)"/>
+<path d="M0-4Q-4-27-1-30Q1-27 0-4Z" transform="rotate(74)"/>
+<g fill="#fff3a4"><circle cy="-34" cx="-1" r="1.25"/><circle cy="-33" cx="11" r="1.25"/><circle cy="-17" cx="26" r="1.1"/><circle cy="-6" cx="34" r="1.45"/></g>
+<path d="M0-25v-4M2-32l1-2" stroke="#fd716a" fill="none" stroke-width="2.4" stroke-linecap="round" transform="rotate(19)"/>
+<path d="M0-19v-4M2-26l1-3" stroke="#ff8881" fill="none" stroke-width="2.6" stroke-linecap="round" transform="rotate(46)"/>
+</g>
+<g id="firework">
+<circle r="37" fill="url(#halo)"/>
+<use href="#quarter"/><use href="#quarter" transform="rotate(90)"/><use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+<path d="M0-11Q2-2 10 0Q1 2 0 11Q-2 1-10 0Q-1-2 0-11Z" fill="#ffffec"/>
+</g>
+</defs>
+<use href="#firework" transform="translate(52 37) rotate(7) scale(.99)"/>
+<path d="M11 46l-2 7-5 2 5 1 2 6 1-6 6-1-6-2ZM87 9l2 5 4 2-4 1-2 6-1-6-5-1 5-2Z" fill="#fffcd5"/>
+<path stroke="#a9eaff" stroke-width="2" d="M15 27l-6-2m77 35 5 5M21 71l5-6"/>
+<path stroke="#f96974" stroke-width="3" d="M14 13l4 4m68 16 6-3M71 69l4 5"/>
+<g fill="#ffef9a"><circle cx="7" cy="36" r="1.7"/><circle cx="96" cy="46" r="1.8"/><circle cx="69" cy="6" r="1.45"/><circle cx="27" cy="5" r="1.65"/></g>
+</svg>

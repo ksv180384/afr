@@ -11,6 +11,7 @@ import AfrEditor from '@/App/Components/Editor/AfrEditor.vue';
 import PostTagPicker from '@/App/Components/Post/PostTagPicker.vue';
 import DailyPracticeIcon from '@/App/Components/Learning/DailyPracticeIcon.vue';
 import { DEFAULT_TIMEZONE } from '@/App/Learning/practiceTime.js';
+import PostPreviewDialog from './PostPreviewDialog.vue';
 import { postFormErrors, PUBLICATION_INTERVAL } from './postFormValidation.js';
 
 const props = defineProps({
@@ -25,6 +26,7 @@ const titleInput = ref(null);
 const bodyEditor = ref(null);
 const statusField = ref(null);
 const scheduleInput = ref(null);
+const previewOpen = ref(false);
 const page = usePage();
 const admin = computed(() => page.props.authUser?.is_admin);
 const timezone = computed(() => page.props.auth?.user?.timezone ?? DEFAULT_TIMEZONE);
@@ -43,6 +45,7 @@ const form = useForm({
   scheduled_at: props.post?.scheduled_at ?? '',
 });
 const issues = ref({ ...props.errors });
+const selectedTags = computed(() => props.availableTags.filter(tag => form.tag_ids.includes(tag.id)));
 const tagError = computed(() => Object.entries(issues.value).find(([key]) => key === 'tag_ids' || key.startsWith('tag_ids.'))?.[1]);
 const fields = {
   title: 'Заголовок',
@@ -247,6 +250,10 @@ function submit() {
               </button>
             </div>
           </div>
+          <afr-button class="preview-post" aria-haspopup="dialog" :aria-expanded="previewOpen"
+            :disabled="form.processing" @click="previewOpen = true">
+            <DailyPracticeIcon name="eye" /> Предпросмотр
+          </afr-button>
           <afr-button native-type="submit" class="submit-post" :loading="form.processing" :disabled="!canSave">
             {{ submitText }}
           </afr-button>
@@ -255,6 +262,9 @@ function submit() {
         <afr-input-error-message v-if="issues.ban || issues.rate" notice role="alert">{{ issues.ban || issues.rate }}</afr-input-error-message>
       </section>
     </form>
+
+    <post-preview-dialog v-model="previewOpen" :title="form.title" :content="form.content"
+      :tags="selectedTags" :user="post?.user ?? page.props.authUser" />
   </main>
 </template>
 
@@ -280,7 +290,9 @@ function submit() {
 .error-summary { @apply rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-[13px] text-rose-900; }
 .error-links { @apply mt-1 flex flex-wrap gap-x-3; }
 .error-links button { @apply min-h-7 text-rose-800 underline decoration-rose-300 underline-offset-4 hover:decoration-current focus-visible:outline-rose-700; }
-.save-actions .submit-post { @apply min-h-11 w-full rounded-lg px-3 text-sm font-bold; }
+.save-actions .preview-post, .save-actions .submit-post { @apply min-h-11 w-full rounded-lg px-3 text-sm font-bold; }
+.save-actions .preview-post { @apply gap-2 border-slate-300 text-sky-900 hover:border-sky-700 hover:bg-sky-50 focus-visible:outline-sky-700; }
+.preview-post svg { @apply size-5; }
 .save-actions .submit-post:not(:disabled) { @apply border-sky-900 bg-sky-900 text-white hover:border-sky-950 hover:bg-sky-950; }
 .save-actions .submit-post:disabled { @apply border-slate-200 bg-slate-100 text-slate-500; }
 .save-note { @apply text-center text-xs leading-relaxed text-slate-600; }

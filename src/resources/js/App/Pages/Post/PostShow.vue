@@ -1,6 +1,5 @@
 <script setup>
-import PostTags from '@/App/Components/Post/PostTags.vue';
-import PostContent from '@/App/Components/Post/PostContent.vue';
+import PostArticle from '@/App/Components/Post/PostArticle.vue';
 import { useForm } from '@inertiajs/vue3';
 
 import DefaultLayout from '@/App/Layouts/DefaultLayout.vue';
@@ -13,7 +12,7 @@ const props = defineProps({
   pageSeo: { type: Object, required: true },
   authUser: { type: Object, default: null },
   words: { type: Array, required: true },
-  proverb: { type: Object, required: true },
+  proverb: { type: Object, default: null },
   post: { type: Object, required: true },
   comments: { type: Array, default: [] },
   errors: { type: Object, required: true },
@@ -26,6 +25,7 @@ const form = useForm({
 
 const submitComment = () => {
   form.post(route('post-comment.store'), {
+    headers: { 'X-Post-Continuation': '1' },
     preserveScroll: true,
     onSuccess: () => form.reset('comment'),
   });
@@ -40,27 +40,8 @@ const submitComment = () => {
   >
     <SeoHead v-bind="pageSeo.head" />
 
-    <div class="flex flex-col gap-0.5 min-h-full bg-sky-50">
-      <article class="post-item border-b border-sky-800 !rounded-b-none">
-        <header>
-          <div class="header-info">
-            <div class="header-info-user">
-              <img :src="post.user.avatar_link" :alt="post.user.name" loading="lazy" />
-              <span class="font-semibold">{{ post.user.name }}</span>
-            </div>
-            <div class="header-info-date" :title="post.created_at">
-              {{ post.created }}
-            </div>
-          </div>
-        </header>
-
-        <h1>
-          {{ pageSeo.h1 }}
-        </h1>
-
-        <post-tags :tags="post.tags" route-name="index" class="mb-3" />
-        <post-content :html="post.content" />
-      </article>
+    <div class="flex grow flex-col gap-0.5 bg-sky-50">
+      <post-article :post="post" :title="pageSeo.h1" class="border-b border-sky-800 !rounded-b-none" />
 
       <div v-if="authUser" class="p-2 bg-sky-50 rounded">
         <afr-add-comment
@@ -89,26 +70,3 @@ const submitComment = () => {
     </div>
   </default-layout>
 </template>
-
-<style scoped>
-.post-item{
-  @apply bg-sky-50 rounded p-2;
-}
-
-.post-item h1{
-  @apply text-2xl lg:text-3xl font-medium mb-2 lg:mb-6;
-}
-
-.header-info{
-  @apply flex items-center gap-5 text-sm;
-}
-
-.header-info-user{
-  @apply flex items-center gap-3;
-}
-
-.header-info-user img{
-  @apply rounded-full w-[36px] h-[36px] object-cover object-center;
-}
-
-</style>

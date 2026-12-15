@@ -75,7 +75,9 @@ it('runs scheduled admin posts once and orders the feed by actual publication ti
         ->has('posts', 2)->where('posts.0.id', $post->id)->where('posts.0.created_at', '13.12.2026 15:00'));
     $this->get(route('post.show', $post))->assertInertia(fn (Assert $p) => $p
         ->where('post.created_at_iso', $post->published_at->toIso8601String()));
-    $published = $post->getRawOriginal();
+    $this->postJson(route('post.view', $post))->assertNoContent();
+    $published = $post->refresh()->getRawOriginal();
+    expect($published['anonymous_views_count'])->toBe(1);
     $this->travel(1)->hour();
     expect(app(PostPublicationService::class)->publishDue())->toBe(0);
     expect($post->refresh()->getRawOriginal())->toBe($published);

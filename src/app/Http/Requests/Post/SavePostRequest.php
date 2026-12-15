@@ -23,6 +23,10 @@ class SavePostRequest extends FormRequest
 
     public function rules(): array
     {
+        if ($this->routeIs('post.preview')) {
+            return ['content' => ['bail', 'present', 'nullable', 'string', 'max:'.self::MAX_HTML_LENGTH]];
+        }
+
         $tagRules = [
             'tag_ids' => ['sometimes', 'array', 'list'],
             'tag_ids.*' => ['bail', 'integer', 'distinct', Rule::exists(PostTag::class, 'id')],

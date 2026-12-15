@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="580" viewBox="0 0 360 580">
+  <defs>
+    <g id="arm" fill="none" stroke="#afcbe4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25">
+      <path d="M0 0V-66M-8-61 0-53 8-61M-6-50 0-44 6-50M-17-48 0-31 17-48M-17-40 0-23 17-40M-8-22V-31M8-22V-31M-12-19 0-7 12-19"/>
+      <path d="M0-29 9-16 0 0-9-16Z"/>
+      <circle cy="-69" r="1.8"/>
+    </g>
+    <g id="ice">
+      <use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+      <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+    </g>
+    <path id="star" d="M0-8Q.8-.8 6 0 .8.8 0 8-.8.8-6 0-.8-.8 0-8Z"/>
+  </defs>
+  <g opacity=".44" fill="#b3cde5">
+    <use href="#ice" transform="translate(330 166) rotate(16) scale(1.34)"/>
+    <use href="#ice" transform="translate(167 251) rotate(34) scale(.6)"/>
+    <use href="#ice" transform="translate(241 62) rotate(9) scale(.4)"/>
+    <use href="#ice" transform="translate(359 419) rotate(-17) scale(.92)"/>
+    <use href="#ice" transform="translate(210 477) rotate(-6) scale(.43)"/>
+    <use href="#star" x="262" y="286"/>
+    <use href="#star" x="166" y="136"/>
+    <use href="#star" x="320" y="75"/>
+    <use href="#star" x="107" y="360"/>
+    <use href="#star" x="299" y="515"/>
+    <circle cx="238" cy="210" r="2"/><circle cx="209" cy="355" r="2"/>
+    <circle cx="334" cy="312" r="3"/><circle cx="98" cy="195" r="1.8"/><circle cx="283" cy="392" r="2"/>
+    <circle cx="274" cy="132" r="1.5"/><circle cx="150" cy="71" r="2.1"/><circle cx="137" cy="443" r="1.9"/>
+    <circle cx="65" cy="291" r="2.1"/><circle cx="184" cy="412" r="1.2"/><circle cx="300" cy="320" r="1.8"/>
+  </g>
+</svg>

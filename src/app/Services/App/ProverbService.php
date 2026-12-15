@@ -4,12 +4,19 @@ namespace App\Services\App;
 
 
 use App\Models\Proverb;
+use App\Support\NewYearWishes;
+use App\Support\SiteThemes;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class ProverbService {
 
     const PROVERB_PAGINATION = 20;
+
+    public function __construct(
+        private readonly SiteThemes $themes,
+        private readonly NewYearWishes $wishes,
+    ) {}
 
     public function getById(int $id): Proverb
     {
@@ -48,17 +55,14 @@ class ProverbService {
         return $proverbs;
     }
 
-    /**
-     * Получает случайную пословицу
-     * @return Proverb
-     */
-    public function proverbRandomOne(): Proverb
+    /** Фраза для общей карточки на страницах сайта. */
+    public function proverbRandomOne(): Proverb|array|null
     {
-        $proverb = Proverb::select(['id', 'text', 'translation'])
-            ->inRandomOrder()
-            ->first();
+        if ($this->themes->active(request())['newYearWishes']) {
+            return $this->wishes->random();
+        }
 
-        return $proverb;
+        return $this->proverbRandom()->first();
     }
 
     /**

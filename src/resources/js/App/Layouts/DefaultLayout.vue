@@ -53,7 +53,7 @@ const dailyVisible=computed(()=>props.showDailyPractice && page.props?.daily_pra
       <div class="content-container">
 
         <template v-if="proverb">
-          <afr-card header="Пословица" class="proverb-container">
+          <afr-card :header="proverb.type === 'new-year-wish' ? 'Новогоднее пожелание' : 'Пословица'" class="proverb-container">
             <afr-proverb :proverb="proverb"/>
           </afr-card>
         </template>

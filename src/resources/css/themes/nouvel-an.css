@@ -1,0 +1,262 @@
+@import "./nouvel-an/postcard.css";
+
+/* ApprendreFr • «Париж в полночь». Стили действуют только с явным атрибутом у html. */
+html[data-afr-theme="nouvel-an"] body { background: #b6cde3; }
+html[data-afr-theme="nouvel-an"] :is(.layout-two, .mini-layout:not(.mini-layout--focused)) {
+  --afr-ny-sky: #102a50;
+  --afr-ny-ink: #123457;
+  --afr-ny-gold: #ffdb90;
+  --afr-ny-branch: url("./nouvel-an/sapin.webp");
+  --afr-ny-snow: url("./nouvel-an/flocons.svg");
+  --afr-ny-lights: url("./nouvel-an/lumieres.svg");
+  --afr-ny-words: url("./nouvel-an/bonne-annee.svg");
+  background: var(--afr-ny-snow) center top / 340px auto repeat,
+              linear-gradient(160deg, #809bbd, #c0d7e9 34%, #7899bd);
+}
+
+/* AfrHeader. Только свободное пространство между навигацией и кнопками. */
+html[data-afr-theme="nouvel-an"] :is(.layout-two, .mini-layout) > header {
+  color: #fff;
+  background: linear-gradient(100deg, #0d2443, #193e6b 57%, #0c264b);
+  box-shadow: inset 0 -1px 0 #e7ba6b, 0 3px 8px #08244730;
+}
+html[data-afr-theme="nouvel-an"] .header-content > .navigation { flex-grow: 0; }
+html[data-afr-theme="nouvel-an"] .header-content > .header-actions { order: 2; }
+html[data-afr-theme="nouvel-an"] .header-content::before {
+  content: "";
+  order: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 56px;
+  pointer-events: none;
+  margin-inline: min(1.05vw, 16px);
+  --burst: url("./nouvel-an/etincelles.svg");
+  --gap: clamp(0px, 50% - 189px, 222px);
+  background:
+    var(--afr-ny-words) center / min(98%, 231px) auto no-repeat,
+    var(--burst) calc(50% - 150px) center / 67px auto no-repeat,
+    var(--burst) calc(50% + 150px) center / 67px auto no-repeat,
+    var(--afr-ny-lights) left top / var(--gap) 51px no-repeat,
+    var(--afr-ny-lights) right top / var(--gap) 51px no-repeat;
+}
+@media (min-width: 1216px), (min-width: 719px) and (max-width: 1023px) {
+  html[data-afr-theme="nouvel-an"] .header-content::before {
+    mask-image: linear-gradient(90deg, transparent, black 12px, black calc(50% - 201px),
+      transparent calc(50% - 189px), black calc(50% - 181px), black calc(50% + 181px),
+      transparent calc(50% + 189px), black calc(50% + 201px), black calc(100% - 12px), transparent);
+  }
+}
+@media (min-width: 1024px) and (max-width: 1215px), (max-width: 718px) {
+  html[data-afr-theme="nouvel-an"] .header-content::before { --gap: 0px; }
+}
+@media (min-width: 1024px) and (max-width: 1119px), (min-width: 425px) and (max-width: 603px) {
+  html[data-afr-theme="nouvel-an"] .header-content::before {
+    margin-inline: 5px;
+    --side: min(19%, 65px);
+    background:
+      var(--afr-ny-words) center / min(65%, 226px) auto no-repeat,
+      var(--burst) left center / var(--side) auto no-repeat,
+      var(--burst) right center / var(--side) auto no-repeat;
+  }
+}
+@media (max-width: 424px) {
+  html[data-afr-theme="nouvel-an"] .header-content::before {
+    margin: 0 5px 0 -9px;
+    background: var(--afr-ny-words) center / 100% auto no-repeat;
+  }
+}
+@media (max-width: 360px) {
+  html[data-afr-theme="nouvel-an"] .header-content::before {
+    background: url("./nouvel-an/bonne-annee-court.svg") center / auto 52px no-repeat;
+  }
+}
+html[data-afr-theme="nouvel-an"] .header-content :is(.navigation-top ul > li a, .menu-mini, .login-trigger[aria-haspopup]) {
+  color: #f3f8ff;
+}
+html[data-afr-theme="nouvel-an"] .header-content :is(.navigation-top ul > li a, .menu-mini, .postcard-trigger, .login-trigger[aria-haspopup]):is(:hover, [aria-expanded="true"]) {
+  background: #31547c;
+  color: #fff;
+}
+html[data-afr-theme="nouvel-an"] .header-content .navigation-top ul > li a[aria-current="page"] {
+  background: #ffedc8;
+  color: #142f51;
+}
+html[data-afr-theme="nouvel-an"] .header-content :is(.dropdown-trigger, .menu-mini, .postcard-trigger, .login-trigger, .navigation-top a):focus-visible {
+  outline: 2px solid var(--afr-ny-gold);
+  outline-offset: 1px;
+}
+
+html[data-afr-theme="nouvel-an"] .header-content .dropdown-trigger { color: white; }
+html[data-afr-theme="nouvel-an"] .header-content .dropdown-trigger:is(:hover, [aria-expanded="true"]) {
+  background: #31547c;
+}
+
+html[data-afr-theme="nouvel-an"] :is(.grammar-cover, .dictionary-cover)::before {
+  --cover-shade: linear-gradient(90deg, #082f49, #082f4970 28%, transparent 62%);
+  left: auto;
+  width: min(100%, 560px);
+  opacity: 1;
+  background: var(--cover-shade), url("./nouvel-an/minuit.webp") 64% top / cover no-repeat;
+}
+@media (max-width: 899px) {
+  html[data-afr-theme="nouvel-an"] :is(.grammar-cover, .dictionary-cover)::before {
+    --cover-shade: linear-gradient(90deg, #082f49, #082f49a6 52%, #082f4914 91%);
+    width: 76%;
+  }
+  html[data-afr-theme="nouvel-an"] :is(.grammar-cover, .dictionary-cover) h1 {
+    text-shadow: 0 1px 5px #031730c4;
+  }
+}
+
+/* Афиша «Практика на сегодня» */
+html[data-afr-theme="nouvel-an"] .home-layout .sidebar-container .cover-card > .header {
+  --card-cover: url("./nouvel-an/minuit.webp");
+  background: linear-gradient(0deg, #031633fa, #021a3adb 14%, #03183666 28%, transparent 42%), var(--card-cover) center top / cover no-repeat;
+  text-shadow: 0 1px 3px #001539, 0 0 5px #00112f;
+}
+@media (max-width: 1023px) {
+  html[data-afr-theme="nouvel-an"] .home-layout .sidebar-container .cover-card > .header {
+    background: linear-gradient(to left, #0e2d54 48px, transparent 135px, transparent 285px, #0e2d54 372px), var(--card-cover) right 68px top / auto 138px no-repeat, #0e2d54;
+  }
+  html[data-afr-theme="nouvel-an"] .home-layout .cover-card .trigger-more {
+    background: #082950eb;
+    box-shadow: inset 0 0 0 1px #ffda954f;
+  }
+}
+@media (max-width: 591px) {
+  html[data-afr-theme="nouvel-an"] .home-layout .sidebar-container .cover-card > .header {
+    background: linear-gradient(to top, #04193dfc 1%, #051b42c9 29%, #051b422b 53%, transparent 70%), var(--card-cover) center top / cover no-repeat;
+  }
+  html[data-afr-theme="nouvel-an"] .home-layout .cover-card .cover-trigger {
+    min-height: 90px;
+    align-items: flex-end;
+    padding-bottom: 7px;
+  }
+  html[data-afr-theme="nouvel-an"] .home-layout .cover-card .trigger-title { margin-bottom: 3px; }
+  html[data-afr-theme="nouvel-an"] .home-layout .cover-card .trigger-summary { margin-bottom: 5px; }
+}
+@media (max-width: 366px) {
+  html[data-afr-theme="nouvel-an"] .home-layout .cover-card .trigger-title { font-size: 14px; }
+  html[data-afr-theme="nouvel-an"] .home-layout .cover-card .cover-trigger { padding-inline: 8px; }
+}
+@media (max-width: 365px) {
+  html[data-afr-theme="nouvel-an"] .layout-two .legal-document h1 {
+    overflow-wrap: anywhere;
+    font-size: 1.3rem;
+  }
+}
+
+/* Пожелание заменяет пословицу во всех разделах с этой карточкой. */
+html[data-afr-theme="nouvel-an"] .layout-two .proverb-container {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  padding: .5rem clamp(120px, 14vw, 212px);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  border-color: #284877;
+  background: linear-gradient(90deg, #0d356340 0%, #173d6df5 30%, #163760f5 70%, #0d356340),
+              var(--afr-ny-snow) center / 334px auto, linear-gradient(110deg, #224979, #132f56 48%, #235181);
+  color: #fff;
+}
+html[data-afr-theme="nouvel-an"] .layout-two .proverb-container::before,
+html[data-afr-theme="nouvel-an"] .layout-two .proverb-container::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  pointer-events: none;
+  background: var(--afr-ny-branch) left top / auto min(100%, 112px) no-repeat;
+}
+html[data-afr-theme="nouvel-an"] .layout-two .proverb-container::after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+html[data-afr-theme="nouvel-an"] .layout-two .proverb-container > .body {
+  background: transparent;
+  padding: .375rem 0 0;
+}
+html[data-afr-theme="nouvel-an"] .layout-two .proverb-container > .header {
+  background: transparent;
+  padding: 0;
+  color: var(--afr-ny-gold);
+  letter-spacing: .16em;
+}
+html[data-afr-theme="nouvel-an"] .layout-two .proverb-container > .header::before,
+html[data-afr-theme="nouvel-an"] .layout-two .proverb-container > .header::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 40px;
+  height: 1px;
+  margin: 0 12px;
+  background: linear-gradient(90deg, transparent, #ffdb90bf);
+}
+html[data-afr-theme="nouvel-an"] .layout-two .proverb-container > .header::after { transform: scaleX(-1); }
+html[data-afr-theme="nouvel-an"] .layout-two .proverb-container .afr-proverb-components .text-green-600 {
+  color: #c6eee2;
+}
+@media (max-width: 767px) {
+  html[data-afr-theme="nouvel-an"] .layout-two .proverb-container {
+    --afr-ny-branch-height: clamp(2.25rem, 10.5vw, 3rem);
+    padding: 0 .75rem .625rem;
+    font-size: .875rem;
+    line-height: 1.4;
+  }
+  html[data-afr-theme="nouvel-an"] .layout-two .proverb-container::before,
+  html[data-afr-theme="nouvel-an"] .layout-two .proverb-container::after {
+    bottom: auto;
+    width: 22%;
+    height: var(--afr-ny-branch-height);
+    mask-image: linear-gradient(to right, black 76%, transparent);
+  }
+  html[data-afr-theme="nouvel-an"] .layout-two .proverb-container > .header {
+    display: grid;
+    place-items: center;
+    min-height: var(--afr-ny-branch-height);
+    margin-inline: 20%;
+    font-size: clamp(.625rem, 3vw, .75rem);
+    letter-spacing: .12em;
+  }
+  html[data-afr-theme="nouvel-an"] .layout-two .proverb-container > .body { padding-top: .125rem; }
+  html[data-afr-theme="nouvel-an"] .layout-two .proverb-container > .header::before,
+  html[data-afr-theme="nouvel-an"] .layout-two .proverb-container > .header::after { content: none; }
+}
+
+/* Ледяной фон, привычный контраст текста и кнопок. */
+html[data-afr-theme="nouvel-an"] .home-layout :is(.post-filters--feed, .word-training > .header) {
+  color: var(--afr-ny-ink);
+  background: var(--afr-ny-snow) right center / 330px auto, linear-gradient(110deg,#e9f4ff,#d3e6f9);
+}
+html[data-afr-theme="nouvel-an"] .home-layout .post-item { background: #f8fbff; }
+@media (min-width: 1170px) {
+  html[data-afr-theme="nouvel-an"] .home-layout .post-item:first-of-type {
+    background: #f8fbff url("./nouvel-an/givre.svg") right 0 top 83px / min(34%, 360px) auto no-repeat;
+  }
+}
+html[data-afr-theme="nouvel-an"] .home-layout .post-header {
+  background: linear-gradient(97deg, #eaf3ff, #f8fbff);
+}
+html[data-afr-theme="nouvel-an"] .home-layout .word-training > .body { background: #f7fbff; }
+html[data-afr-theme="nouvel-an"] .home-layout .daily-start:not(:disabled) {
+  background: #124d71;
+  color: white;
+}
+html[data-afr-theme="nouvel-an"] .home-layout .daily-start:not(:disabled):hover { background: #113b5a; }
+
+html[data-afr-theme="nouvel-an"] :is(.layout-two, .mini-layout:not(.mini-layout--focused)) > .afr-footer {
+  color: #e8f4ff;
+  background: linear-gradient(90deg, transparent, var(--afr-ny-sky) 30% 70%, transparent),
+              var(--afr-ny-snow), var(--afr-ny-sky);
+  border-top: 1px solid #e7ba6b;
+}
+html[data-afr-theme="nouvel-an"] :is(.layout-two, .mini-layout:not(.mini-layout--focused)) > .afr-footer .afr-footer-content .link { color: #ffe4a8; }
+@media (max-width: 760px) {
+  html[data-afr-theme="nouvel-an"] :is(.layout-two, .mini-layout:not(.mini-layout--focused)) > .afr-footer .afr-footer-content { background: #112d54dc; }
+}
+@media (forced-colors: active) {
+  html[data-afr-theme="nouvel-an"] .header-content::before,
+  html[data-afr-theme="nouvel-an"] .layout-two .proverb-container::before,
+  html[data-afr-theme="nouvel-an"] .layout-two .proverb-container::after { background: none; }
+}

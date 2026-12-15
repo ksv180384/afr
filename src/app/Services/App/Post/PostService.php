@@ -14,6 +14,7 @@ use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Inertia\Inertia;
 
 class PostService
 {
@@ -38,7 +39,8 @@ class PostService
             ])
             ->with('tags')
             ->withAnyTag($tagIds)
-            ->withCount(['views', 'comments' => function ($q) {
+            ->withViewCount()
+            ->withCount(['comments' => function ($q) {
                 $q->where('is_show', true);
             }]);
     }
@@ -83,6 +85,19 @@ class PostService
     public function getOwnedPost(int $id): Post
     {
         return Post::query()->with('tags')->where('user_id', Auth::id())->findOrFail($id);
+    }
+
+    public function readPublishedContent(int $id): array
+    {
+        $post = Post::query()->withStatusAlias(PostStatus::PUBLISHED_ALIAS)->findOrFail($id, ['id', 'content']);
+        if ($this->isViewRequest()) {
+            $this->markViewedPost($post->id);
+        }
+
+        return [
+            'content' => $post->content,
+            'views_count' => (int) Post::query()->withViewCount()->whereKey($id)->value('views_count'),
+        ];
     }
 
     public function galleryImages(int $id): array
@@ -161,17 +176,38 @@ class PostService
         return $postData;
     }
 
-    /**
-     * Помечаем пост прочитанным определенным пользователем
-     */
+    public function isViewRequest(): bool
+    {
+        $request = request();
+
+        // A stale Inertia visit gets a 409 and is retried as a document navigation.
+        if ($request->inertia() && $request->header('X-Inertia-Version', '') !== Inertia::getVersion()) {
+            return false;
+        }
+
+        return $request->isMethod('GET') && ! $request->prefetch()
+            && ! $request->hasHeader('X-Inertia-Partial-Component')
+            && $request->header('X-Post-Continuation') !== '1';
+    }
+
+    public function countAnonymousView(int $postId): void
+    {
+        // Check publication at increment time, without changing the post's updated_at.
+        $counted = Post::query()->whereKey($postId)->withStatusAlias(PostStatus::PUBLISHED_ALIAS)
+            ->toBase()->increment('anonymous_views_count');
+        abort_unless($counted, 404);
+    }
+
     public function markViewedPost(int $postId): void
     {
-        $userId = Auth::id();
         $userKey = Helper::getUserKey();
         if ($userKey === null) {
+            $this->countAnonymousView($postId);
+
             return;
         }
 
+        $userId = Auth::id();
         $postView = PostView::query()
             ->where('post_id', $postId)
             ->where(function ($q) use ($userId, $userKey) {

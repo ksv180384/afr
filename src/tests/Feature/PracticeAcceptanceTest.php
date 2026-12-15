@@ -78,15 +78,24 @@ it('publishes an explicitly reviewed browser TTS checkpoint under the agreed aud
     $this->assertDatabaseCount('learning_media', 0);
 });
 
-it('keeps existing lessons readable and unchanged when practice is disabled or enabled', function () {
+it('keeps existing lessons accessible only through admin regardless of the practice setting', function () {
     $lesson = App\Models\Lesson::create(['title' => 'Независимый урок', 'description' => 'Описание старого урока', 'content' => '<p>Содержание урока</p>']);
     foreach ([false, true] as $enabled) {
         config(['daily_practice.enabled' => $enabled]);
-        $this->get('/lessons')->assertOk()->assertInertia(fn (Inertia\Testing\AssertableInertia $page) => $page
-            ->component('Lessons/Lessons', false)->where('menu.0.title', $lesson->title));
-        $this->get('/lessons/item/'.$lesson->id)->assertOk()->assertInertia(fn (Inertia\Testing\AssertableInertia $page) => $page
-            ->component('Lessons/LessonShow', false)->where('lessonContent.content', $lesson->content));
+        $this->get('/lessons')->assertNotFound();
+        $this->get('/lessons/item/'.$lesson->id)->assertNotFound();
     }
+    $this->get('/sitemap.xml')->assertOk()->assertDontSee('/lessons');
+    $this->get('/grammar')->assertOk()->assertDontSee('href="/lessons"', false);
+    $this->get('/admin/lessons')->assertRedirect(route('login'));
+
+    $this->actingAs($this->editor);
+    $this->get('/lessons')->assertNotFound();
+    $this->get('/lessons/item/'.$lesson->id)->assertNotFound();
+    $this->get('/admin/lessons')->assertOk()->assertInertia(fn (Inertia\Testing\AssertableInertia $page) => $page
+        ->component('Lesson/Lessons', false)->where('lessons.0.title', $lesson->title));
+    $this->get('/admin/lessons/edit/'.$lesson->id)->assertOk()->assertInertia(fn (Inertia\Testing\AssertableInertia $page) => $page
+        ->component('Lesson/LessonEdit', false)->where('lesson.content', $lesson->content));
     expect($lesson->fresh()->content)->toBe('<p>Содержание урока</p>')->and(LearningRun::count())->toBe(0);
 });
 

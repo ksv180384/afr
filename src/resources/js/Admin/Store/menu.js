@@ -1,7 +1,7 @@
 import {
   Calendar, ChatDotRound, ChatLineRound, ChatLineSquare, CircleCheck, Collection, Cpu, DataAnalysis,
-  EditPen, Files, Headset, Management, Message, Mic, Notebook, Postcard, PriceTag, Reading, Search,
-  SetUp, Upload, User,
+  EditPen, Files, Headset, Management, Message, Mic, Notebook, Postcard, Present, PriceTag, Reading, Search,
+  Brush, SetUp, Upload, User,
 } from '@element-plus/icons-vue';
 
 export const menu = [
@@ -25,6 +25,7 @@ export const menu = [
       { name: 'admin.posts-statuses', branch: 'admin.post-status', title: 'Статусы постов', icon: CircleCheck },
       { name: 'admin.daily-postcards.index', title: 'Открытки дня', icon: Postcard },
       { name: 'admin.proverbs', branch: 'admin.proverb', title: 'Пословицы', icon: Files },
+      { name: 'admin.new-year-wishes.index', branch: 'admin.new-year-wishes', title: 'Новогодние пожелания', icon: Present, keywords: 'поздравления новый год перевод' },
     ],
   },
   {
@@ -44,6 +45,7 @@ export const menu = [
       { name: 'admin.users', branch: 'admin.user', title: 'Пользователи', icon: User },
       { name: 'admin.referers', title: 'Посещаемость', icon: DataAnalysis },
       { name: 'admin.index', title: 'Информация', icon: Management },
+      { name: 'admin.themes.index', branch: 'admin.themes', title: 'Темы сайта', icon: Brush, keywords: 'дизайн оформление новогодняя цвета' },
       { name: 'admin.migrations', title: 'Миграции', icon: SetUp },
       { name: 'admin.phpinfo', title: 'PHP info', icon: Cpu, external: true },
     ],

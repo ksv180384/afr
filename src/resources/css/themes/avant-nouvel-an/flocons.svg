@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="298" height="151" viewBox="0 0 298 151" fill="#85b6df">
+<defs>
+<path id="s" d="M0-8Q.9-.9 6 0Q.9.9 0 8Q-.9.9-6 0Q-.9-.9 0-8Z"/>
+<g id="n" fill="none" stroke="#72aade" stroke-width=".8" stroke-linecap="round">
+<g id="a"><path d="M0-17V17 M-3.6-13 0-9 3.6-13 M-3.6 13 0 9 3.6 13M-4.8-8 0-3 4.8-8M-4.8 8 0 3 4.8 8"/></g>
+<use href="#a" transform="rotate(60)"/><use href="#a" transform="rotate(-60)"/>
+</g>
+</defs>
+<g opacity=".35">
+<use href="#s" x="17" y="26"/><use href="#s" x="85" y="85"/><use href="#s" x="196" y="52"/><use href="#s" x="263" y="109"/>
+<path d="M39 54h.1m32-26h.1m58-10h.1M277 40h.1M234 80h.1M128 123h.1M108 68h.1M42 126h.1M173 102h.1M209 16h.1" stroke="#85b6df" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+<use href="#n" transform="translate(152 62) rotate(12)" opacity=".32"/>
+<use href="#n" transform="translate(63 116) scale(.6)" opacity=".35"/>
+<use href="#n" transform="translate(229 126) rotate(-8) scale(.85)" opacity=".34"/>
+</svg>

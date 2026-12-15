@@ -7,6 +7,7 @@ use App\Models\Learning\LearningContentReport;
 use App\Models\Post\Post;
 use App\Models\Post\PostStatus;
 use App\Support\LegalDocuments;
+use App\Support\SiteThemes;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
 use Inertia\Middleware;
@@ -34,7 +35,10 @@ class HandleInertiaRequests extends Middleware
      */
     public function version(Request $request): ?string
     {
-        return parent::version($request);
+        // Inertia will refresh the document once when the active stylesheet changes.
+        $theme = app(SiteThemes::class)->active($request);
+
+        return md5(parent::version($request).'|'.implode('|', $theme));
     }
 
     /**

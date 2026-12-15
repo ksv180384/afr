@@ -23,7 +23,7 @@ class InfoController extends Controller
             'revision' => CarbonImmutable::parse(LegalDocuments::VERSION)->locale('ru')->isoFormat('D MMMM YYYY [года]'),
             'content' => view('legal.'.$document)->render(),
             'words' => $words->wordsRandom(),
-            'proverb' => $proverbs->proverbRandom()->first(),
+            'proverb' => $proverbs->proverbRandomOne(),
             'authUser' => Helper::getUserData(),
         ]);
     }

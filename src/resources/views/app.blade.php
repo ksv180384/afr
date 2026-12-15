@@ -1,5 +1,6 @@
+@php($theme = app(\App\Support\SiteThemes::class)->active(request()))
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @if ($theme['style'] !== 'default') data-afr-theme="{{ $theme['style'] }}" @endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,12 +45,45 @@
     <!-- Scripts -->
     @routes
     @vite(['resources/js/app.js', "resources/js/App/Pages/{$page['component']}.vue"])
+    @if ($theme['style'] !== 'default')
+        @php($stylesheet = 'resources/css/themes/'.$theme['style'].'.css')
+        @if (Vite::isRunningHot())
+            @vite($stylesheet)
+        @else
+            <style>{!! Vite::content($stylesheet) !!}</style>
+        @endif
+        @if ($theme['style'] === 'palette')
+            <style>
+                :root {
+                    --theme-header: {{ $theme['header'] }};
+                    --theme-header-text: {{ $theme['headerText'] }};
+                    --theme-button: {{ $theme['button'] }};
+                    --theme-button-text: {{ $theme['buttonText'] }};
+                    --theme-background: {{ $theme['background'] }};
+                }
+            </style>
+        @endif
+    @endif
     @unless (isset($page['props']['pageSeo']))
         @inertiaHead
     @endunless
 </head>
 <body class="font-sans antialiased">
 @inertia
+
+@isset($anonymousPostViewUrl)
+    <script>
+        // Runs once per document, never on an Inertia navigation or a component remount.
+        if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+            fetch(@js($anonymousPostViewUrl), {
+                method: 'POST',
+                headers: { 'X-CSRF-TOKEN': @js(csrf_token()), 'Accept': 'application/json' },
+                keepalive: true,
+                referrerPolicy: 'no-referrer',
+            }).catch(() => {});
+        }
+    </script>
+@endisset
 
 @if (empty($__inertiaSsrResponse) || ! isset($page['props']['pageSeo']))
 @if ($seo['pageType'] === 'Info/LegalDocument')
@@ -64,8 +98,6 @@
     @include('seo.post-show-noscript', ['post' => data_get($page, 'props.post')])
 @elseif ($seo['pageType'] === 'Grammar/GrammarShow')
     @include('seo.grammar-show-noscript', ['grammarContent' => data_get($page, 'props.grammarContent')])
-@elseif ($seo['pageType'] === 'Lessons/LessonShow')
-    @include('seo.lesson-show-noscript', ['lessonContent' => data_get($page, 'props.lessonContent')])
 @else
 <noscript>
     <div style="max-width:800px;margin:0 auto;padding:40px 20px;font-family:sans-serif">
@@ -75,7 +107,6 @@
             <ul>
                 <li><a href="/">Главная</a></li>
                 <li><a href="/grammar">Грамматика французского языка</a></li>
-                <li><a href="/lessons">Уроки французского языка</a></li>
                 <li><a href="/dictionary">Французско-русский словарь</a></li>
             </ul>
         </nav>

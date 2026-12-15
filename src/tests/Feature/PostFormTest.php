@@ -13,6 +13,38 @@ beforeEach(function () {
     $this->fields = ['title' => 'Bonjour', 'content' => '<p>Bonjour <strong>à tous</strong> !</p>', 'status_id' => $this->draft->id];
 });
 
+test('preview returns the full filtered article without saving changes or counting views', function () {
+    $html = '<p onclick="test()">Bonjour <strong>à tous</strong> !</p>'
+        .'<img src="/images/paris.jpg" alt="Paris" onerror="test()">'
+        .'<p>'.str_repeat('Paris ', 100).'</p>'
+        .'<details open><summary>Réponse</summary><p>La Seine</p></details>';
+    $this->actingAs($this->author);
+    $response = $this->postJson(route('post.preview'), ['content' => $html])->assertOk();
+    expect($response->headers->get('Cache-Control'))->toContain('no-store');
+    $preview = $response->json('content');
+    expect($preview)->toContain('<strong>à tous</strong>', 'alt="Paris"', '<details><summary>Réponse</summary>', 'La Seine')
+        ->not->toContain('onclick', 'onerror', ' open');
+    $this->assertDatabaseCount('posts', 0);
+
+    $this->post(route('post.store'), [...$this->fields, 'content' => $html])->assertRedirect();
+    $post = Post::sole();
+    expect($post->content)->toBe($preview);
+    $this->postJson(route('post.preview'), ['id' => $post->id, 'content' => '<p>A</p>'])
+        ->assertOk()->assertExactJson(['content' => '<p>A</p>']);
+    expect($post->refresh()->content)->toBe($preview);
+    $this->assertDatabaseCount('post_views', 0);
+});
+
+test('preview requires an author and limits HTML size without requiring publication fields', function () {
+    $this->postJson(route('post.preview'), ['content' => 'Bonjour'])->assertUnauthorized();
+    $this->actingAs($this->author);
+    $this->postJson(route('post.preview'), ['content' => ''])->assertOk()->assertExactJson(['content' => '']);
+    foreach ([['Bonjour'], str_repeat('a', 60001)] as $content) {
+        $this->postJson(route('post.preview'), ['content' => $content])
+            ->assertUnprocessable()->assertJsonValidationErrors('content');
+    }
+});
+
 test('the author can save and revise a formatted draft and return to their list page', function () {
     $this->actingAs($this->author)->post(route('post.store'), [
         ...$this->fields,

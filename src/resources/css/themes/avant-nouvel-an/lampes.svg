@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="244" height="56" viewBox="0 0 244 56" preserveAspectRatio="xMidYMin slice">
+<defs>
+<radialGradient id="warm"><stop stop-color="#ffe394" stop-opacity=".85"/><stop offset=".35" stop-color="#ffc84b" stop-opacity=".32"/><stop offset="1" stop-color="#ffb237" stop-opacity="0"/></radialGradient>
+<linearGradient id="star"><stop stop-color="#f9b23a"/><stop offset=".4" stop-color="#fff0ad"/><stop offset=".7" stop-color="#ffdb6c"/><stop offset="1" stop-color="#db8e29"/></linearGradient>
+<radialGradient id="berry" cx=".28" cy=".35"><stop stop-color="#ffb58d"/><stop offset=".5" stop-color="#f3503a"/><stop offset="1" stop-color="#b41723"/></radialGradient>
+<g id="bulb"><circle r="11" fill="url(#warm)"/><circle r="2.6" stroke="#c28229" stroke-width=".6" fill="#fff3ac"/><circle r="1.1" fill="#fff"/></g>
+<g id="bauble"><path d="M-1.6-8h3.2v4h-3.2z" fill="#ffcf77"/><circle r="5.6" stroke="#f28856" stroke-width=".6" fill="url(#berry)"/><path d="M-5 1q5 3 10 0" fill="none" stroke="#ffd679" stroke-width=".9"/></g>
+<g id="etoile"><circle r="18" fill="url(#warm)"/><path d="M0-10 2.5-3.4 9.5-3 4 1.4 5.9 8 0 4.3-5.9 8-4 1.4-9.5-3-2.5-3.4Z" fill="url(#star)" stroke="#c18429" stroke-width=".65"/><path d="M0 0V-10L2.5-3.4ZM0 0 9.5-3 4 1.4ZM0 0 5.9 8 0 4.3ZM0 0 -5.9 8 -4 1.4ZM0 0 -9.5-3 -2.5-3.4Z" fill="#d88726" opacity=".48"/></g>
+</defs>
+<g stroke="#916831" fill="none" stroke-width=".95"><path d="M0-3 Q60 44 122 1 Q185 45 244-3"/><path d="M36 17v11 M86 18v12 M122 1v18 M160 19v13 M208 17v12"/></g>
+<use href="#bulb" x="9" y="3"/><use href="#bulb" x="22" y="11"/><use href="#bulb" x="48" y="18"/><use href="#bulb" x="70" y="19"/><use href="#bulb" x="99" y="13"/><use href="#bulb" x="111" y="7"/>
+<use href="#bulb" x="133" y="7"/><use href="#bulb" x="146" y="13"/><use href="#bulb" x="175" y="20"/><use href="#bulb" x="197" y="19"/><use href="#bulb" x="222" y="11"/><use href="#bulb" x="235" y="3"/>
+<use href="#etoile" x="36" y="37"/><use href="#bauble" x="86" y="38"/><use href="#etoile" x="122" y="27"/><use href="#bauble" x="160" y="40"/><use href="#etoile" x="208" y="37"/>
+</svg>

@@ -11,11 +11,6 @@
     <priority>0.8</priority>
             </url>
     <url>
-    <loc>http://localhost:5000/lessons</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-            </url>
-    <url>
     <loc>http://localhost:5000/dictionary</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

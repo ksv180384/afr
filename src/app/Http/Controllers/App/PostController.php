@@ -7,15 +7,18 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Post\SavePostRequest;
 use App\Http\Resources\App\PostComment\PostShowCommentResource;
 use App\Http\Resources\App\Post\PostShowResource;
+use App\Models\Post\PostStatus;
 use App\Models\Post\PostTag;
 use App\Services\App\PostComment\PostCommentService;
 use App\Services\App\Post\PostService;
 use App\Services\App\Post\PostStatusService;
 use App\Services\App\ProverbService;
 use App\Services\App\WordService;
+use App\Support\CookiePreferences;
 use App\Support\InertiaSeoMeta;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -44,6 +47,12 @@ class PostController extends Controller
             'statuses' => $statuses,
             'availableTags' => PostTag::catalog(),
         ]);
+    }
+
+    public function preview(SavePostRequest $request): JsonResponse
+    {
+        return response()->json(['content' => $request->validated('content') ?? ''])
+            ->header('Cache-Control', 'private, no-store');
     }
 
     /**
@@ -91,6 +100,20 @@ class PostController extends Controller
         return Redirect::route('user.posts');
     }
 
+    public function content(int $id, PostService $postService): JsonResponse
+    {
+        return response()->json($postService->readPublishedContent($id))->header('Cache-Control', 'private, no-store');
+    }
+
+    public function anonymousView(int $id, PostService $postService): HttpResponse
+    {
+        if (! CookiePreferences::allowsAnalytics(request())) {
+            $postService->countAnonymousView($id);
+        }
+
+        return response()->noContent();
+    }
+
     public function images(int $id, PostService $postService): JsonResponse
     {
         return response()->json($postService->galleryImages($id))->header('Cache-Control', 'private, no-store');
@@ -116,7 +139,15 @@ class PostController extends Controller
         $post = $postService->getPostByIdAvailable($id);
 
         $comments = $postCommentService->getPostComments($post->id);
-        $postService->markViewedPost($post->id);
+        $anonymousPostViewUrl = null;
+        if ($post->status?->alias === PostStatus::PUBLISHED_ALIAS && $postService->isViewRequest()) {
+            if (request()->inertia() || CookiePreferences::allowsAnalytics(request())) {
+                $postService->markViewedPost($post->id);
+            } else {
+                // Only the browser can distinguish a new document visit from a reload.
+                $anonymousPostViewUrl = route('post.view', $post->id, absolute: false);
+            }
+        }
 
         return InertiaSeoMeta::render('Post/PostShow', [
             'authUser' => $authUser,
@@ -124,6 +155,6 @@ class PostController extends Controller
             'proverb' => $proverb,
             'post' => PostShowResource::make($post)->resolve(),
             'comments' => PostShowCommentResource::collection($comments),
-        ]);
+        ])->withViewData('anonymousPostViewUrl', $anonymousPostViewUrl);
     }
 }

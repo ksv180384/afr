@@ -4,7 +4,7 @@ import vue from '@vitejs/plugin-vue';
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
-import { writeFileSync } from 'node:fs';
+import { readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 
@@ -13,6 +13,11 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     base: command === 'serve' ? '/vite/' : undefined,
+    build: {
+      // Keep Laravel's default of external assets except for the tiny theme decorations.
+      assetsInlineLimit: (file, bytes) =>
+        file.includes('/resources/css/themes/') && file.endsWith('.svg') && bytes.length < 4096,
+    },
     optimizeDeps: {
       include: [
         '@vuelidate/core',
@@ -35,6 +40,9 @@ export default defineConfig(({ command, mode }) => {
         input: [
           'resources/js/app.js',
           'resources/js/admin.js',
+          ...readdirSync('resources/css/themes')
+            .filter(name => name.endsWith('.css'))
+            .map(name => `resources/css/themes/${name}`),
         ],
         ssr: [
           'resources/js/ssr.js',

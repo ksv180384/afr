@@ -38,7 +38,8 @@ class PostService
                 'status',
                 'tags',
             ])
-            ->withCount(['views', 'comments' => function ($q) {
+            ->withViewCount()
+            ->withCount(['comments' => function ($q) {
                 $q->where('is_show', true);
             }])
             ->withAnyTag($tagIds)
@@ -71,7 +72,8 @@ class PostService
                 'status',
                 'tags',
             ])
-            ->withCount(['views', 'comments' => function ($q) {
+            ->withViewCount()
+            ->withCount(['comments' => function ($q) {
                 $q->where('is_show', true);
             }])
             ->filter($filter)

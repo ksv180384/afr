@@ -46,8 +46,6 @@ Route::post('/feedback', [\App\Http\Controllers\App\FeedbackController::class, '
     ->middleware(['auth', 'throttle:5,1,feedback'])->name('feedback.store');
 Route::post('/karaoke-upload-log', [\App\Http\Controllers\App\KaraokeUploadLogController::class, 'store'])->middleware('auth')->name('karaoke-upload-log');
 Route::post('/karaoke-upload-log/{log}/file', [\App\Http\Controllers\App\KaraokeUploadLogController::class, 'upload'])->middleware('auth')->name('karaoke-upload-log.file');
-Route::get('/lessons', [\App\Http\Controllers\App\LessonsController::class, 'index'])->name('lessons');
-Route::get('/lessons/item/{id}', [\App\Http\Controllers\App\LessonsController::class, 'show'])->name('lesson.show');
 Route::get('/dictionary', [\App\Http\Controllers\App\DictionaryController::class, 'index'])->name('dictionary');
 Route::get('/dictionary/word/{id}', [\App\Http\Controllers\App\DictionaryController::class, 'show'])->whereNumber('id')->name('dictionary.show');
 Route::get('/games', [\App\Http\Controllers\App\GamesController::class, 'index'])->name('games');
@@ -76,6 +74,8 @@ Route::get('word/search', [\App\Http\Controllers\App\Word\WordController::class,
 
 // Post
 Route::get('/post/show/{id}', [\App\Http\Controllers\App\PostController::class, 'show'])->whereNumber('id')->name('post.show');
+Route::post('/post/{id}/view', [\App\Http\Controllers\App\PostController::class, 'anonymousView'])->whereNumber('id')->name('post.view');
+Route::get('/post/{id}/content', [\App\Http\Controllers\App\PostController::class, 'content'])->whereNumber('id')->name('post.content');
 Route::get('/post/{id}/images', [\App\Http\Controllers\App\PostController::class, 'images'])->whereNumber('id')->name('post.images');
 
 // widgets (используется в мобильной версии)
@@ -99,6 +99,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Post
     Route::get('/post/create', [\App\Http\Controllers\App\PostController::class, 'create'])->name('post.create');
+    Route::post('/post/preview', [\App\Http\Controllers\App\PostController::class, 'preview'])->middleware('throttle:30,1,post-preview')->name('post.preview');
     Route::post('/post/store', [\App\Http\Controllers\App\PostController::class, 'store'])->middleware('throttle:post-write')->name('post.store');
     Route::get('/post/edit/{id}', [\App\Http\Controllers\App\PostController::class, 'edit'])->whereNumber('id')->name('post.edit');
     Route::post('/post/update/{id}', [\App\Http\Controllers\App\PostController::class, 'update'])->middleware('throttle:post-write')->whereNumber('id')->name('post.update');
@@ -119,6 +120,23 @@ Route::middleware(['auth', 'verified', 'is-admin'])->group(function () {
             Route::post('/', 'store')->name('store');
             Route::post('/import', 'import')->name('import');
             Route::get('/export', 'export')->name('export');
+        });
+
+    Route::controller(\App\Http\Controllers\Admin\NewYearWishController::class)
+        ->prefix('admin/new-year-wishes')->name('admin.new-year-wishes.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->name('store');
+            Route::put('/{id}', 'update')->name('update');
+            Route::delete('/{id}', 'destroy')->name('destroy');
+        });
+
+    Route::controller(\App\Http\Controllers\Admin\System\ThemeController::class)
+        ->prefix('admin/themes')->name('admin.themes.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->name('store');
+            Route::put('/active', 'activate')->name('activate');
+            Route::put('/{id}', 'update')->whereUuid('id')->name('update');
+            Route::delete('/{id}', 'destroy')->whereUuid('id')->name('destroy');
         });
 
     Route::get('/admin/migrations', [\App\Http\Controllers\Admin\System\MigrationController::class, 'index'])->name('admin.migrations');
