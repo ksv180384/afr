@@ -25,6 +25,12 @@ export default [
         title: 'Словарь'
     },
     {
+        path: '/books',
+        name: 'books.index',
+        icon: 'book',
+        title: 'Книги'
+    },
+    {
         path: '/games',
         name: 'games',
         icon: 'gamepad',

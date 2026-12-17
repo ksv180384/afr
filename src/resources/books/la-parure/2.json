@@ -1,0 +1,1017 @@
+{
+  "slug": "la-parure",
+  "number": 2,
+  "title": "Ожерелье",
+  "fr": "La Parure",
+  "author": "Ги де Мопассан",
+  "source": "https://fr.wikisource.org/wiki/Contes_du_jour_et_de_la_nuit/La_Parure",
+  "chapter": "Бал",
+  "sentences": [
+    {
+      "fr": "Le jour de la fête arriva.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Настал день праздника.",
+      "transcription": "Лё жур дё ля фэт арива́.",
+      "notes": [
+        {
+          "phrase": "Le jour de la fête",
+          "body": "Определённый артикль la указывает на тот самый вечер, о котором шла речь в приглашении."
+        }
+      ],
+      "take": "3005975bca41819d1b3da77addf113355e05bf3e2f82eafd28c148e559fec42f",
+      "ms": 2016,
+      "starts": [ 140, 320, 540, 660, 800, 1180 ]
+    },
+    {
+      "fr": "Madame Loisel eut un succès.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Госпожа Луазель имела успех.",
+      "transcription": "Мада́м Луазэ́ль ю эн: сюксэ́.",
+      "notes": [
+        {
+          "phrase": "eut un succès",
+          "body": "Eut — форма passé simple глагола avoir. Она произносится одним звуком, как французское u."
+        }
+      ],
+      "take": "438e4dba6d1a4401b89342b3c1770472ed8288bb4e794cfdbe4a7b7fd0c79f7b",
+      "ms": 2472,
+      "starts": [ 140, 500, 1060, 1420, 1560 ]
+    },
+    {
+      "fr": "Elle était plus jolie que toutes, élégante, gracieuse, souriante et folle de joie.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Она была красивее всех, элегантная, грациозная, улыбающаяся и безумно счастливая.",
+      "transcription": "Эль этэ́ плю жоли́ кё тут, элэга́н:т, грасьё́з, сурийа́н:т э фоль дё жуа.",
+      "notes": [
+        {
+          "phrase": "que toutes",
+          "body": "В toutes произносится t. Подразумеваются все остальные дамы на балу."
+        },
+        {
+          "phrase": "folle de joie",
+          "body": "Буквально «без ума от радости». Folle — женская форма fou."
+        }
+      ],
+      "take": "f37a2e5bce1584aeed830bc3dd472b3ffddc74ffb8ec9e2997ccbb1367ba3f32",
+      "ms": 7032,
+      "starts": [ 80, 260, 520, 800, 1080, 1240, 2220, 3240, 4560, 5660, 5920, 6220, 6380 ]
+    },
+    {
+      "fr": "Tous les hommes la regardaient, demandaient son nom, cherchaient à être présentés.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Все мужчины смотрели на неё, спрашивали её имя, старались, чтобы их ей представили.",
+      "transcription": "Ту лэ зом ля рёгардэ́, дёман:дэ́ сон: нон:, шэршэ́ а этр прэзан:тэ́.",
+      "notes": [
+        {
+          "phrase": "Tous les hommes",
+          "body": "В tous перед артиклем les буква s молчит. Между les и hommes слышится связующее «з»."
+        },
+        {
+          "phrase": "à être présentés",
+          "body": "Пассивная конструкция. Знакомство в обществе начиналось с того, что кто-нибудь представлял мужчину даме."
+        }
+      ],
+      "take": "58a6fa6cb991a923dcbdc411b39844238351edafe76f1d28a7182ffab00af0da",
+      "ms": 5088,
+      "starts": [ 100, 300, 480, 700, 800, 1880, 2340, 2500, 3220, 3740, 3840, 4080 ]
+    },
+    {
+      "fr": "Tous les attachés du cabinet voulaient valser avec elle.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Все сотрудники кабинета министра хотели танцевать с ней вальс.",
+      "transcription": "Ту лэ заташэ́ дю кабинэ́ вулэ́ вальсэ́ авэ́к эль.",
+      "notes": [
+        {
+          "phrase": "les attachés du cabinet",
+          "body": "Здесь так называют служащих, состоящих при министре."
+        },
+        {
+          "phrase": "valser",
+          "body": "От существительного valse образован глагол «танцевать вальс»."
+        }
+      ],
+      "take": "565ec8b4a82aed6ec022747ce7762501aab04e1f80395a6c7970565e7955d68c",
+      "ms": 3696,
+      "starts": [ 60, 280, 460, 880, 980, 1760, 2140, 2680, 2980 ]
+    },
+    {
+      "fr": "Le ministre la remarqua.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Министр заметил её.",
+      "transcription": "Лё мини́стр ля рёмарка́.",
+      "notes": [
+        {
+          "phrase": "la remarqua",
+          "body": "Местоимение la перед глаголом заменяет Madame Loisel."
+        }
+      ],
+      "take": "2b3a046f457f1d11aa5253a61c4845a1e745663e64d902a6bf99a03da36c24a5",
+      "ms": 1968,
+      "starts": [ 140, 280, 820, 940 ]
+    },
+    {
+      "fr": "Elle dansait avec ivresse, avec emportement, grisée par le plaisir, ne pensant plus à rien, dans le triomphe de sa beauté, dans la gloire de son succès, dans une sorte de nuage de bonheur fait de tous ces hommages, de toutes ces admirations, de tous ces désirs éveillés, de cette victoire si complète et si douce au cœur des femmes.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Она танцевала с упоением, со страстью, опьянённая удовольствием, ни о чём больше не думая, в торжестве своей красоты, в сиянии своего успеха, в каком-то облаке счастья, сотканном из всех этих знаков почтения, из всех этих проявлений восхищения, из всех этих пробудившихся желаний, из этой победы, столь полной и столь сладостной для женского сердца.",
+      "transcription": "Эль дан:сэ́ авэ́к иврэ́с, авэ́к ан:портёма́н:, гризэ́ пар лё плэзи́р, нё пан:са́н: плю а рьэн:, дан: лё трио́н:ф дё са ботэ́, дан: ля глуар дё сон: сюксэ́, дан: зюн сорт дё нюа́ж дё бонё́р фэ дё ту сэ зома́ж, дё тут сэ задмирасьо́н:, дё ту сэ дэзи́р эвэйэ́, дё сэт виктуа́р си кон:плэ́т э си дус о кёр дэ фам.",
+      "notes": [
+        {
+          "phrase": "grisée par le plaisir",
+          "body": "Griser значит «слегка опьянить». Здесь героине кружит голову само удовольствие от бала."
+        },
+        {
+          "phrase": "ne pensant plus à rien",
+          "body": "Penser à — думать о чём-то. Ne… plus и rien вместе дают «больше ни о чём»."
+        },
+        {
+          "phrase": "fait de",
+          "body": "Причастие fait согласуется с nuage. Следующие четыре оборота с de перечисляют, из чего состоит это «облако счастья»."
+        },
+        {
+          "phrase": "si complète et si douce",
+          "body": "Повтор si перед прилагательными передаёт восторг. Оба определения относятся к victoire."
+        }
+      ],
+      "take": "e7120b686b4ba7446d4ec99f927a89570a913d5cfdbef8ce3ba7bab24b35c5a2",
+      "ms": 23184,
+      "starts": [ 100, 300, 740, 1000, 1800, 2100, 3060, 3580, 3740, 3860, 4700, 4840, 5240, 5520, 5600, 6220, 6380, 6500, 7060, 7180, 7340, 8100, 8280, 8420, 8940, 9060, 9240, 10176, 10376, 10576, 10916, 11056, 11516, 11636, 12556, 12736, 12896, 13096, 13296, 14416, 14576, 14876, 15056, 16296, 16476, 16696, 16876, 17416, 18596, 18736, 18976, 19576, 19856, 20836, 21016, 21296, 21836, 21956, 22216, 22376 ]
+    },
+    {
+      "fr": "Elle partit vers quatre heures du matin.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Она ушла около четырёх часов утра.",
+      "transcription": "Эль парти́ вэр катр ёр дю матэ́н:.",
+      "notes": [
+        {
+          "phrase": "vers quatre heures",
+          "body": "Vers перед указанием времени означает «около». Между quatre и heures слышится «р»."
+        }
+      ],
+      "take": "a7e7f4f50839e552cf427f296f528d49bee557d04d3c22e9ea7a8619efe982c2",
+      "ms": 2256,
+      "starts": [ 80, 280, 680, 940, 1240, 1400, 1500 ]
+    },
+    {
+      "fr": "Son mari, depuis minuit, dormait dans un petit salon désert avec trois autres messieurs dont les femmes s’amusaient beaucoup.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Её муж с полуночи спал в маленькой пустой гостиной вместе с тремя другими господами, жёны которых очень веселились.",
+      "transcription": "Сон: мари́, дёпюи́ минюи́, дормэ́ дан: зэн: пёти́ сало́н: дэзэ́р авэ́к труа зотр мэсьё́ дон: лэ фам самюзэ́ боку́.",
+      "notes": [
+        {
+          "phrase": "depuis minuit",
+          "body": "В тот момент, когда Матильда собралась уходить, муж спал уже несколько часов."
+        },
+        {
+          "phrase": "dont les femmes",
+          "body": "Сравните с les femmes de ces messieurs. Dont заменяет de ces messieurs, по-русски — «жёны которых»."
+        }
+      ],
+      "take": "b26ffb73e98391eee6a22561c0f92cad1c2499be0e17223be1bb4a03c2030154",
+      "ms": 8160,
+      "starts": [ 160, 340, 920, 1320, 2260, 2680, 2880, 3000, 3320, 3620, 4420, 4720, 5080, 5360, 6100, 6280, 6440, 6820, 7340 ]
+    },
+    {
+      "fr": "Il lui jeta sur les épaules les vêtements qu’il avait apportés pour la sortie, modestes vêtements de la vie ordinaire, dont la pauvreté jurait avec l’élégance de la toilette de bal.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Он накинул ей на плечи одежду, которую принёс для выхода на улицу, скромную будничную одежду, убожество которой так не вязалось с изяществом бального наряда.",
+      "transcription": "Иль люи жёта́ сюр лэ зэпо́ль лэ вэтма́н: киль авэ́ апортэ́ пур ля сорти́, модэ́ст вэтма́н: дё ля ви ординэ́р, дон: ля поврётэ́ жюрэ́ авэ́к лэлэга́н:с дё ля туалэ́т дё баль.",
+      "notes": [
+        {
+          "phrase": "qu’il avait apportés",
+          "body": "Окончание -s у apportés связано с vêtements. Прямое дополнение стоит перед глаголом в виде qu’."
+        },
+        {
+          "phrase": "jurait avec",
+          "body": "Jurer avec — резко выделяться, не сочетаться с чем-то."
+        },
+        {
+          "phrase": "la toilette de bal",
+          "body": "Toilette здесь означает весь наряд, подобранный для бала."
+        }
+      ],
+      "take": "97ae393b88c1631c495bf3f1661a3d11eb747fd1855847d8c76d443b24bc53e8",
+      "ms": 10368,
+      "starts": [ 120, 220, 420, 700, 900, 1060, 1440, 1580, 2000, 2180, 2400, 2840, 2980, 3080, 4260, 4800, 5220, 5320, 5420, 5600, 6580, 6760, 6880, 7540, 8020, 8300, 8980, 9060, 9160, 9580, 9680 ]
+    },
+    {
+      "fr": "Elle le sentit et voulut s’enfuir, pour ne pas être remarquée par les autres femmes qui s’enveloppaient de riches fourrures.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Она почувствовала это и захотела убежать, чтобы её не заметили другие женщины, кутавшиеся в дорогие меха.",
+      "transcription": "Эль лё сан:ти́ э вулю́ сан:фюи́р, пур нё па этр рёмаркэ́ пар лэ зотр фам ки сан:вёлопэ́ дё риш фурю́р.",
+      "notes": [
+        {
+          "phrase": "Elle le sentit",
+          "body": "Le отсылает ко всей предыдущей мысли о несоответствии платья и верхней одежды."
+        },
+        {
+          "phrase": "pour ne pas être remarquée",
+          "body": "Отрицание перед пассивным инфинитивом. По-русски естественно поменять точку зрения и сказать «чтобы её не заметили»."
+        }
+      ],
+      "take": "585ba17b6cd5cc97c7cef0cee980753ff1156697fcbc6fbcf1f43dbf2757fdb8",
+      "ms": 7128,
+      "starts": [ 100, 300, 440, 1020, 1160, 1440, 2480, 2660, 2760, 2960, 3220, 3740, 3880, 4060, 4360, 4980, 5180, 5780, 5940, 6240 ]
+    },
+    {
+      "fr": "Loisel la retenait :",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Луазель удерживал её:",
+      "transcription": "Луазэ́ль ля рётёнэ́ :",
+      "notes": [
+        {
+          "phrase": "la retenait",
+          "body": "Retenir — удерживать, задерживать. Imparfait рисует действие, во время которого звучит следующая реплика."
+        }
+      ],
+      "take": "04765a135556dacbb0d761a78b2c857fe4febdc1e5cf276dc4067870a963fe41",
+      "ms": 1776,
+      "starts": [ 140, 700, 860 ]
+    },
+    {
+      "fr": "— Attends donc.",
+      "voice": "loisel",
+      "paragraph": true,
+      "translation": "— Да подожди же.",
+      "transcription": "— Ата́н: дон:к.",
+      "notes": [
+        {
+          "phrase": "donc",
+          "body": "После повелительной формы donc выражает просьбу или нетерпение. По-русски здесь подходит частица «же»."
+        }
+      ],
+      "take": "a1d2644c1ae1e724c55b090b897ffc662e1f91dff73cab64e41ccbb8ba90df7f",
+      "ms": 1176,
+      "starts": [ 120, 440 ]
+    },
+    {
+      "fr": "Tu vas attraper froid dehors.",
+      "voice": "loisel",
+      "paragraph": false,
+      "translation": "Ты на улице простудишься.",
+      "transcription": "Тю ва затрапэ́ фруа дёо́р.",
+      "notes": [
+        {
+          "phrase": "vas attraper froid",
+          "body": "Aller + инфинитив передаёт близкое будущее. В выражении attraper froid артикль перед froid не нужен."
+        }
+      ],
+      "take": "f67b85a086634f6b786c19a6f40c79532d818a8bc0574c519a5580c9003e6b08",
+      "ms": 1968,
+      "starts": [ 60, 220, 400, 820, 1100 ]
+    },
+    {
+      "fr": "Je vais appeler un fiacre.",
+      "voice": "loisel",
+      "paragraph": false,
+      "translation": "Я сейчас позову извозчика.",
+      "transcription": "Жё вэ заплэ́ эн: фьякр.",
+      "notes": [
+        {
+          "phrase": "un fiacre",
+          "body": "Наёмный конный экипаж. По-русски в такой ситуации часто говорят «позвать извозчика»."
+        }
+      ],
+      "take": "3a27627c3b591db3c7defb4c45eb49430fec4542a2c2f1abd27c1372a2517cfa",
+      "ms": 1704,
+      "starts": [ 140, 300, 460, 740, 840 ]
+    },
+    {
+      "fr": "Mais elle ne l’écoutait point et descendait rapidement l’escalier.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Но она совсем его не слушала и быстро спускалась по лестнице.",
+      "transcription": "Мэ эль нё лэкутэ́ пуэн: э дэсан:дэ́ рапидма́н: лэскалье́.",
+      "notes": [
+        {
+          "phrase": "descendait rapidement l’escalier",
+          "body": "Во французском можно сказать descendre l’escalier без предлога, хотя по-русски мы спускаемся «по лестнице»."
+        }
+      ],
+      "take": "b23ac6e4f0ca36fc9e9556b44adf8b30615eb4ba4ffb962c08805df832cc7148",
+      "ms": 3552,
+      "starts": [ 100, 280, 420, 520, 980, 1440, 1560, 2100, 2640 ]
+    },
+    {
+      "fr": "Lorsqu’ils furent dans la rue, ils ne trouvèrent pas de voiture ; et ils se mirent à chercher, criant après les cochers qu’ils voyaient passer de loin.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Когда они вышли на улицу, то не нашли экипажа и принялись искать, окликая кучеров, которых замечали вдали, когда те проезжали мимо.",
+      "transcription": "Лорски́ль фюр дан: ля рю, иль нё трувэ́р па дё вуатю́р ; э иль сё мир а шэршэ́, крия́н: апрэ́ лэ кошэ́ киль вуайэ́ пасэ́ дё луэн:.",
+      "notes": [
+        {
+          "phrase": "ils ne trouvèrent pas de voiture",
+          "body": "Voiture в этом рассказе — конный экипаж. После отрицания вместо une стоит de."
+        },
+        {
+          "phrase": "criant après les cochers",
+          "body": "Crier après quelqu’un здесь означает кричать кому-то вслед, стараясь привлечь внимание."
+        },
+        {
+          "phrase": "qu’ils voyaient passer",
+          "body": "После глагола восприятия voir действие того, кого видят, можно выразить инфинитивом."
+        }
+      ],
+      "take": "df13a450d3f423c94c0fa34a0e407fd7b08e7291b19a7407cb4c5b96dc838bc9",
+      "ms": 8280,
+      "starts": [ 100, 540, 780, 920, 1020, 1700, 1860, 1940, 2360, 2520, 2620, 3800, 3900, 4040, 4180, 4480, 4560, 5380, 5880, 6140, 6280, 6700, 6900, 7240, 7580, 7680 ]
+    },
+    {
+      "fr": "Ils descendaient vers la Seine, désespérés, grelottants.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Они спускались к Сене, в отчаянии, дрожа от холода.",
+      "transcription": "Иль дэсан:дэ́ вэр ля Сэн, дэзэспэрэ́, грёлота́н:.",
+      "notes": [
+        {
+          "phrase": "grelottants",
+          "body": "Grelotter — дрожать, стучать зубами от холода. Окончание -s показывает, что определение относится к обоим супругам."
+        }
+      ],
+      "take": "70cb4670e33ae687a5bbf5b4d0e486cfc1aa2bfd9ccfaa2d2d138f8d1b1c7814",
+      "ms": 4200,
+      "starts": [ 120, 280, 780, 940, 1100, 1900, 3180 ]
+    },
+    {
+      "fr": "Enfin, ils trouvèrent sur le quai un de ces vieux coupés noctambules qu’on ne voit dans Paris que la nuit venue, comme s’ils eussent été honteux de leur misère pendant le jour.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Наконец на набережной они нашли одно из тех старых купе-полуночников, которые видишь в Париже лишь с наступлением ночи, словно днём они стыдились своей нищеты.",
+      "transcription": "Ан:фэ́н:, иль трувэ́р сюр лё кэ эн: дё сэ вьё купэ́ ноктан:бю́ль кон: нё вуа дан: Пари́ кё ля нюи вёню́, ком силь зюс тэтэ́ он:тё́ дё лёр мизэ́р пан:да́н: лё жур.",
+      "notes": [
+        {
+          "phrase": "vieux coupés noctambules",
+          "body": "Coupé — небольшой закрытый экипаж. Словом noctambule обычно называют любителя ночных прогулок. Здесь экипажи ведут себя как люди."
+        },
+        {
+          "phrase": "que la nuit venue",
+          "body": "Ne… que — «только». La nuit venue буквально значит «когда ночь пришла»."
+        },
+        {
+          "phrase": "comme s’ils eussent été",
+          "body": "Старинная литературная форма после comme si. Сегодня можно сказать comme s’ils avaient été — «словно они были»."
+        }
+      ],
+      "take": "c874094b01fbbab653aaeb9ad4586a954d8a4f9d50b6ff03da44c45eb5a03a11",
+      "ms": 10464,
+      "starts": [ 120, 940, 1100, 1540, 1700, 1840, 2180, 2300, 2460, 2640, 2900, 3280, 4300, 4480, 4580, 4820, 4980, 5360, 5520, 5640, 5900, 6860, 7100, 7420, 7660, 8000, 8460, 8580, 8760, 9300, 9600, 9720 ]
+    },
+    {
+      "fr": "Il les ramena jusqu’à leur porte, rue des Martyrs, et ils remontèrent tristement chez eux.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Экипаж довёз их до самой двери дома на улице Мучеников, и они печально поднялись к себе.",
+      "transcription": "Иль лэ рамёна́ жюска́ лёр порт, рю дэ Марти́р, э иль рёмон:тэ́р тристёма́н: шэ зё.",
+      "notes": [
+        {
+          "phrase": "Il les ramena",
+          "body": "Il относится к coupé. Глагол ramener передаёт возвращение к исходному месту."
+        },
+        {
+          "phrase": "chez eux",
+          "body": "Chez + ударное местоимение имеет значение «у кого-то дома» или «к кому-то домой»."
+        }
+      ],
+      "take": "f03ff1d851961505918773c234f3e8e29d27d6ac726d1470f3a41645b0de0ab1",
+      "ms": 5880,
+      "starts": [ 120, 240, 400, 800, 1120, 1300, 2040, 2220, 2340, 3500, 3640, 3780, 4460, 5040, 5340 ]
+    },
+    {
+      "fr": "C’était fini, pour elle.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Для неё всё было кончено.",
+      "transcription": "Сэтэ́ фини́, пур эль.",
+      "notes": [
+        {
+          "phrase": "pour elle",
+          "body": "Оборот отделён запятой и перенесён в конец. Так автор выделяет чувства Матильды перед переходом к мыслям мужа."
+        }
+      ],
+      "take": "b6aca332c6164eb00bae0a08f3f9073eeb1a0a1866954dcfd17cb836f64d26d2",
+      "ms": 1968,
+      "starts": [ 180, 520, 1040, 1260 ]
+    },
+    {
+      "fr": "Et il songeait, lui, qu’il lui faudrait être au Ministère à dix heures.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "А он думал о том, что в десять часов ему нужно быть в министерстве.",
+      "transcription": "Э иль сон:жэ́, люи, киль люи фодрэ́ этр о Министэ́р а ди зёр.",
+      "notes": [
+        {
+          "phrase": "lui, qu’il lui faudrait",
+          "body": "Первое lui выделяет мужа в противопоставлении жене. Второе означает «ему» в безличном обороте il lui faut."
+        },
+        {
+          "phrase": "à dix heures",
+          "body": "Конечная x в dix перед гласным звучит как «з»."
+        }
+      ],
+      "take": "55dd0cddcce75cdba9cac722fbd9b969570ca2cbae1ad54cbe4371809528b3f4",
+      "ms": 5280,
+      "starts": [ 100, 240, 340, 1200, 2120, 2320, 2480, 2940, 3220, 3300, 4140, 4280, 4560 ]
+    },
+    {
+      "fr": "Elle ôta les vêtements dont elle s’était enveloppé les épaules, devant la glace, afin de se voir encore une fois dans sa gloire.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Перед зеркалом она сняла одежду, которой окутала плечи, чтобы ещё раз увидеть себя во всём блеске.",
+      "transcription": "Эль ота́ лэ вэтма́н: дон: эль сэтэ́ ан:вёлопэ́ лэ зэпо́ль, дёва́н: ля гляс, афэ́н: дё сё вуар ан:ко́р юн фуа дан: са глуар.",
+      "notes": [
+        {
+          "phrase": "dont elle s’était enveloppé les épaules",
+          "body": "Здесь dont заменяет de ces vêtements. Сравните с envelopper ses épaules de quelque chose — укутать плечи чем-то."
+        },
+        {
+          "phrase": "afin de se voir",
+          "body": "Afin de с инфинитивом передаёт цель. Это более книжный вариант pour."
+        }
+      ],
+      "take": "c3b1b6f824b336af9d7bcead1063deaaab6ebd2887fa31cca7385ed1028b89b3",
+      "ms": 7584,
+      "starts": [ 100, 280, 500, 640, 1060, 1240, 1380, 1720, 2160, 2340, 3280, 3560, 3640, 4720, 5020, 5140, 5280, 5720, 6060, 6240, 6480, 6640, 6760 ]
+    },
+    {
+      "fr": "Mais soudain elle poussa un cri.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Но вдруг она вскрикнула.",
+      "transcription": "Мэ судэ́н: эль пуса́ эн: кри.",
+      "notes": [
+        {
+          "phrase": "soudain",
+          "body": "Наречие «вдруг». Здесь оно отмечает резкую перемену в настроении сцены."
+        }
+      ],
+      "take": "3f167f7b3f9ff1e696614d1a06394ae0319426c7a3721743bdb11928b71a2914",
+      "ms": 2712,
+      "starts": [ 120, 300, 980, 1160, 1520, 1660 ]
+    },
+    {
+      "fr": "Elle n’avait plus sa rivière autour du cou !",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "На шее у неё больше не было ожерелья!",
+      "transcription": "Эль навэ́ плю са ривьэ́р оту́р дю ку !",
+      "notes": [
+        {
+          "phrase": "n’avait plus",
+          "body": "Ne… plus означает, что то, что было прежде, теперь исчезло. Конечная s в plus здесь молчит."
+        }
+      ],
+      "take": "ce9efe696b32ded0a6fb111471f8b7595f44593a04ccda29335d18775cdc3223",
+      "ms": 2472,
+      "starts": [ 100, 260, 580, 840, 980, 1440, 1700, 1860 ]
+    },
+    {
+      "fr": "Son mari, à moitié dévêtu déjà, demanda :",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Муж, уже наполовину раздетый, спросил:",
+      "transcription": "Сон: мари́, а муатье́ дэвэтю́ дэжа́, дёман:да́ :",
+      "notes": [
+        {
+          "phrase": "à moitié dévêtu",
+          "body": "À moitié — наполовину. Dévêtu образовано от dévêtir, «раздевать»."
+        }
+      ],
+      "take": "01f47dccd2104522bd888f03c3e8b7ddc39fe5bbd427704c088b7ee61abbe9c4",
+      "ms": 3648,
+      "starts": [ 180, 380, 880, 980, 1380, 1860, 2740 ]
+    },
+    {
+      "fr": "— Qu’est-ce que tu as ?",
+      "voice": "loisel",
+      "paragraph": true,
+      "translation": "— Что с тобой?",
+      "transcription": "— Кэс кё тю а ?",
+      "notes": [
+        {
+          "phrase": "Qu’est-ce que tu as",
+          "body": "Разговорный способ задать тот же вопрос, что и Qu’as-tu ? Внутри оборота qu’est-ce слышится один слог."
+        }
+      ],
+      "take": "8839ac4ac91d9e1e4129962ee4403bec24d31916ec9c7c019f778e0a1245942c",
+      "ms": 1080,
+      "starts": [ 80, 280, 400, 580 ]
+    },
+    {
+      "fr": "Elle se tourna vers lui, affolée :",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Она в ужасе обернулась к нему:",
+      "transcription": "Эль сё турна́ вэр люи, афолэ́ :",
+      "notes": [
+        {
+          "phrase": "affolée",
+          "body": "От affoler — доводить до паники. Отделённое запятой причастие описывает состояние Матильды в это мгновение."
+        }
+      ],
+      "take": "a1d65da95ad797aa0cf035b828ae8e4dd83b87b21616fbd5c40e3cf44cbbb6b9",
+      "ms": 2520,
+      "starts": [ 100, 260, 420, 760, 960, 1620 ]
+    },
+    {
+      "fr": "— J’ai… j’ai… je n’ai plus la rivière de madame Forestier.",
+      "voice": "lea",
+      "paragraph": true,
+      "translation": "— У меня… у меня… у меня больше нет ожерелья госпожи Форестье.",
+      "transcription": "— Жэ… жэ… жё нэ плю ля ривьэ́р дё мада́м Форэстьэ́.",
+      "notes": [
+        {
+          "phrase": "J’ai… j’ai…",
+          "body": "Матильда дважды начинает с утвердительного «у меня есть» и только с третьей попытки выговаривает отрицание."
+        }
+      ],
+      "take": "0a4e8ce3084ed41ca657a9486080a77b6ba84b2be28b520f317b3f514d059be4",
+      "ms": 5232,
+      "starts": [ 0, 200, 1420, 2440, 2640, 3000, 3120, 3660, 3780, 4160 ]
+    },
+    {
+      "fr": "Il se dressa, éperdu :",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Он вскочил, совершенно растерянный:",
+      "transcription": "Иль сё дрэса́, эпэрдю́ :",
+      "notes": [
+        {
+          "phrase": "se dressa",
+          "body": "Se dresser — резко выпрямиться, вскочить. В такой сцене глагол передаёт внезапность движения."
+        }
+      ],
+      "take": "b3c3e55e725cccb7a4688ed1fc52fb1faa628a5e90636290ed70cd7483a4e8bf",
+      "ms": 2352,
+      "starts": [ 120, 260, 420, 1360 ]
+    },
+    {
+      "fr": "— Quoi !… comment !… Ce n’est pas possible !",
+      "voice": "loisel",
+      "paragraph": true,
+      "translation": "— Что!.. Как!.. Да этого не может быть!",
+      "transcription": "— Куа !… кома́н: !… Сё нэ па поси́бль !",
+      "notes": [
+        {
+          "phrase": "Ce n’est pas possible",
+          "body": "Частая реплика, когда услышанное кажется невероятным. Разговорный вариант — C’est pas possible !"
+        }
+      ],
+      "take": "05cbc918339b827743b2f619fbbdeed064b7c4d3c2212e67a84a8a395c427495",
+      "ms": 3168,
+      "starts": [ 100, 960, 1860, 1940, 2100, 2260 ]
+    },
+    {
+      "fr": "Et ils cherchèrent dans les plis de la robe, dans les plis du manteau, dans les poches, partout.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "И они искали в складках платья, в складках пальто, в карманах, повсюду.",
+      "transcription": "Э иль шэршэ́р дан: лэ пли дё ля роб, дан: лэ пли дю ман:то́, дан: лэ пош, парту́.",
+      "notes": [
+        {
+          "phrase": "dans les plis",
+          "body": "Pli — складка. Повтор dans les перед каждым новым местом передаёт лихорадочные поиски."
+        }
+      ],
+      "take": "6358de0bb4b9621c3265d28979a604a8391520efbbfd5e03c051b41b1e7a0669",
+      "ms": 6288,
+      "starts": [ 120, 240, 400, 960, 1080, 1240, 1500, 1580, 1700, 2600, 2780, 2920, 3180, 3280, 4320, 4480, 4640, 5460 ]
+    },
+    {
+      "fr": "Ils ne la trouvèrent point.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Они его так и не нашли.",
+      "transcription": "Иль нё ля трувэ́р пуэн:.",
+      "notes": [
+        {
+          "phrase": "ne la trouvèrent point",
+          "body": "Между ne и глаголом стоит la, то есть la rivière. В русском «ожерелье» среднего рода, поэтому говорим «его»."
+        }
+      ],
+      "take": "4297fe94d83718a22e1e505b8aeec1d64e15b4f78987fca098444949bbe11aa0",
+      "ms": 1656,
+      "starts": [ 120, 280, 400, 520, 940 ]
+    },
+    {
+      "fr": "Il demandait :",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Он спрашивал:",
+      "transcription": "Иль дёман:дэ́ :",
+      "notes": [
+        {
+          "phrase": "demandait",
+          "body": "Imparfait показывает расспросы как продолжающееся действие."
+        }
+      ],
+      "take": "b968f8680bcf175c04d4e656ef890942e0055950724fc19c40c808e2fa8934c5",
+      "ms": 1224,
+      "starts": [ 140, 280 ]
+    },
+    {
+      "fr": "— Tu es sûre que tu l’avais encore en quittant le bal ?",
+      "voice": "loisel",
+      "paragraph": true,
+      "translation": "— Ты уверена, что оно ещё было на тебе, когда ты уходила с бала?",
+      "transcription": "— Тю э сюр кё тю лавэ́ ан:ко́р ан: кита́н: лё баль ?",
+      "notes": [
+        {
+          "phrase": "sûre",
+          "body": "Sûr de quelque chose — уверенный в чём-то. Конечная e в женской форме не произносится."
+        },
+        {
+          "phrase": "en quittant le bal",
+          "body": "Quitter означает «покидать». Оборот с en указывает на момент ухода."
+        }
+      ],
+      "take": "e1ddee48974a31fe3892193cb801a17d434f439079a37f416bb1b6d64b76421f",
+      "ms": 2904,
+      "starts": [ 80, 260, 460, 760, 900, 1040, 1320, 1700, 1800, 2140, 2240 ]
+    },
+    {
+      "fr": "— Oui, je l’ai touchée dans le vestibule du Ministère.",
+      "voice": "lea",
+      "paragraph": true,
+      "translation": "— Да, я дотронулась до него в вестибюле министерства.",
+      "transcription": "— Уи, жё лэ тушэ́ дан: лё вэстибю́ль дю Министэ́р.",
+      "notes": [
+        {
+          "phrase": "je l’ai touchée",
+          "body": "В l’ скрыто la rivière. Именно поэтому у причастия touchée есть окончание женского рода."
+        }
+      ],
+      "take": "602b9841995b34962a4fe74143836e41259e3ba89bd28805fe2db277a04a8dc9",
+      "ms": 3792,
+      "starts": [ 160, 960, 1080, 1240, 1660, 1820, 1940, 2580, 2700 ]
+    },
+    {
+      "fr": "— Mais si tu l’avais perdue dans la rue, nous l’aurions entendue tomber.",
+      "voice": "loisel",
+      "paragraph": true,
+      "translation": "— Но если бы ты потеряла его на улице, мы бы услышали, как оно упало.",
+      "transcription": "— Мэ си тю лавэ́ пэрдю́ дан: ля рю, ну лорьо́н: ан:тан:дю́ тон:бэ́.",
+      "notes": [
+        {
+          "phrase": "si tu l’avais perdue",
+          "body": "Говорящий представляет, что могло произойти в прошлом. После si стоит plus-que-parfait, а в главной части — conditionnel passé."
+        },
+        {
+          "phrase": "entendue tomber",
+          "body": "Entendre quelque chose tomber — слышать, как что-то падает. Во французском второе действие выражено инфинитивом."
+        }
+      ],
+      "take": "9e349ae89f35714d3bfc1888b9dfdc3705c1c8c87bcceb1b89d018ca6b7cb848",
+      "ms": 4104,
+      "starts": [ 120, 340, 480, 640, 940, 1300, 1440, 1560, 2200, 2380, 2760, 3160 ]
+    },
+    {
+      "fr": "Elle doit être dans le fiacre.",
+      "voice": "loisel",
+      "paragraph": false,
+      "translation": "Оно, должно быть, в экипаже.",
+      "transcription": "Эль дуа этр дан: лё фьякр.",
+      "notes": [
+        {
+          "phrase": "doit être",
+          "body": "Devoir перед инфинитивом здесь выражает предположение, почти уверенность."
+        }
+      ],
+      "take": "73e86397c154c18b3fa8a56dd4ca8d03d31a84532751e38aadb004cb62cf6380",
+      "ms": 1872,
+      "starts": [ 100, 280, 540, 800, 940, 1040 ]
+    },
+    {
+      "fr": "— Oui.",
+      "voice": "lea",
+      "paragraph": true,
+      "translation": "— Да.",
+      "transcription": "— Уи.",
+      "notes": [
+        {
+          "phrase": "Oui",
+          "body": "Утвердительный ответ на предположение мужа. В начале слова слышится короткое «у»."
+        }
+      ],
+      "take": "8aced6de2df9f7c3ccd404d6855260a8ed19136ec2b827cd6bf674750fb7fbfc",
+      "ms": 816,
+      "starts": [ 180 ]
+    },
+    {
+      "fr": "C’est probable.",
+      "voice": "lea",
+      "paragraph": false,
+      "translation": "Вполне вероятно.",
+      "transcription": "Сэ проба́бль.",
+      "notes": [
+        {
+          "phrase": "C’est probable",
+          "body": "Так допускают возможность чего-либо, сохраняя сомнение."
+        }
+      ],
+      "take": "f1c0dbe3ab944617f8045f23025d07b87ddaada0d61f3b19ba182ed224e94b25",
+      "ms": 1272,
+      "starts": [ 180, 340 ]
+    },
+    {
+      "fr": "As-tu pris le numéro ?",
+      "voice": "lea",
+      "paragraph": false,
+      "translation": "Ты записал номер?",
+      "transcription": "А-тю при лё нюмеро́ ?",
+      "notes": [
+        {
+          "phrase": "pris le numéro",
+          "body": "Prendre le numéro — заметить или записать номер экипажа, чтобы потом его разыскать."
+        }
+      ],
+      "take": "abb959e06daded4822c13a2cf6a2da1f4142affc7a716d79b5c8424a7d3d3f3e",
+      "ms": 1464,
+      "starts": [ 100, 380, 600, 700 ]
+    },
+    {
+      "fr": "— Non. Et toi, tu ne l’as pas regardé ?",
+      "voice": "loisel",
+      "paragraph": true,
+      "translation": "— Нет. А ты, ты не посмотрела на него?",
+      "transcription": "— Нон:. Э туа, тю нё ля па рёгардэ́ ?",
+      "notes": [
+        {
+          "phrase": "Et toi, tu",
+          "body": "Ударное toi выделяет собеседницу, а tu остаётся подлежащим при глаголе."
+        },
+        {
+          "phrase": "l’as pas regardé",
+          "body": "L’ заменяет le numéro. На этот раз речь о номере, поэтому у regardé нет окончания -e."
+        }
+      ],
+      "take": "c454e9898eaa645ac537689db3b54b609d44f275f594d64ee9dee5bbd3aabe6a",
+      "ms": 3048,
+      "starts": [ 160, 1020, 1120, 1760, 1900, 1980, 2080, 2240 ]
+    },
+    {
+      "fr": "— Non.",
+      "voice": "lea",
+      "paragraph": true,
+      "translation": "— Нет.",
+      "transcription": "— Нон:.",
+      "notes": [
+        {
+          "phrase": "Non",
+          "body": "Один носовой гласный после начального n. Конечное n отдельно не произносится."
+        }
+      ],
+      "take": "285fdab14bfaee5110e9de94f513cf392ee82b097e549362e007e1e220c0c7b2",
+      "ms": 816,
+      "starts": [ 200 ]
+    },
+    {
+      "fr": "Ils se contemplaient atterrés.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Они в оцепенении смотрели друг на друга.",
+      "transcription": "Иль сё кон:тан:плэ́ атэрэ́.",
+      "notes": [
+        {
+          "phrase": "se contemplaient",
+          "body": "Здесь se передаёт взаимное действие. Каждый смотрит на другого."
+        },
+        {
+          "phrase": "atterrés",
+          "body": "Être atterré — быть потрясённым, подавленным случившимся."
+        }
+      ],
+      "take": "9d7e111d3e261c2ff072429e4f74ab27ba6e75962d0c309a457236344ad5d02e",
+      "ms": 2256,
+      "starts": [ 140, 300, 480, 1300 ]
+    },
+    {
+      "fr": "Enfin Loisel se rhabilla.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Наконец Луазель снова оделся.",
+      "transcription": "Ан:фэ́н: Луазэ́ль сё рабийа́.",
+      "notes": [
+        {
+          "phrase": "se rhabilla",
+          "body": "Приставка r- даёт значение повтора. Сравните с s’habiller — одеваться."
+        }
+      ],
+      "take": "793447a5560e9ce68226b4ed41f2ce4da31d4a1c1e9aa29ec2ca1fc56152d683",
+      "ms": 2016,
+      "starts": [ 140, 520, 980, 1120 ]
+    },
+    {
+      "fr": "— Je vais, dit-il, refaire tout le trajet que nous avons fait à pied, pour voir si je ne la retrouverai pas.",
+      "voice": "loisel",
+      "paragraph": true,
+      "narration": "dit-il,",
+      "translation": "— Я сейчас, — сказал он, — ещё раз пройду весь путь, который мы проделали пешком, посмотрю, не найду ли я его.",
+      "transcription": "— Жё вэ, ди-тиль, рёфэ́р ту лё траже́ кё ну заво́н: фэ а пье, пур вуар си жё нё ля рётруврэ́ па.",
+      "notes": [
+        {
+          "phrase": "refaire tout le trajet",
+          "body": "Refaire un trajet — снова пройти или проехать тем же путём."
+        },
+        {
+          "phrase": "pour voir si",
+          "body": "Si вводит косвенный вопрос «ли». Здесь после si возможно будущее время, поскольку это вопрос о результате поисков."
+        }
+      ],
+      "take": "2345e8b59d1606658cce9729cad6544b404eb22802e1a32a9237e5312737b744",
+      "ms": 7128,
+      "starts": [ 140, 320, 1080, 2132, 2592, 2832, 2932, 3392, 3532, 3732, 3992, 4212, 4272, 5012, 5232, 5572, 5712, 5832, 5912, 6012, 6572 ]
+    },
+    {
+      "fr": "Et il sortit.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "И он вышел.",
+      "transcription": "Э иль сорти́.",
+      "notes": [
+        {
+          "phrase": "sortit",
+          "body": "Форма passé simple глагола sortir. Для сравнения, il sort — он выходит."
+        }
+      ],
+      "take": "4b5f1c013935b05b9c75fa69af73fddc4e182fc2e46e3ee9a8c20af6fac72e4b",
+      "ms": 1176,
+      "starts": [ 120, 240, 340 ]
+    },
+    {
+      "fr": "Elle demeura en toilette de soirée, sans force pour se coucher, abattue sur une chaise, sans feu, sans pensée.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Она осталась в вечернем наряде, поникшая на стуле, без сил даже на то, чтобы лечь, без огня, без единой мысли.",
+      "transcription": "Эль дёмёра́ ан: туалэ́т дё суарэ́, сан: форс пур сё кушэ́, абатю́ сюр юн шэз, сан: фё, сан: пан:сэ́.",
+      "notes": [
+        {
+          "phrase": "abattue sur une chaise",
+          "body": "Abattu о человеке означает «подавленный», «лишившийся сил». Видно, как Матильда поникла на стуле."
+        },
+        {
+          "phrase": "sans feu",
+          "body": "В комнате не развели огонь. Повтор sans соединяет холод в доме и оцепенение героини."
+        }
+      ],
+      "take": "6479864b44415c4c2211cd2ca04dac2d9d392134ff0546535d8be461aa4b1956",
+      "ms": 8472,
+      "starts": [ 100, 300, 740, 840, 1280, 1400, 2480, 2700, 3080, 3240, 3380, 4440, 4960, 5160, 5320, 6280, 6540, 7400, 7620 ]
+    },
+    {
+      "fr": "Son mari rentra vers sept heures.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Муж вернулся около семи часов.",
+      "transcription": "Сон: мари́ ран:тра́ вэр сэт ёр.",
+      "notes": [
+        {
+          "phrase": "rentra",
+          "body": "Rentrer — вернуться домой. При таком значении можно обойтись без chez lui."
+        }
+      ],
+      "take": "8c7aa3a79a3a570a36b6e30db09b41c024fc6c502a26d0cdc470260e2aadf46b",
+      "ms": 2064,
+      "starts": [ 140, 320, 580, 940, 1160, 1400 ]
+    },
+    {
+      "fr": "Il n’avait rien trouvé.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Он ничего не нашёл.",
+      "transcription": "Иль навэ́ рьэн: трувэ́.",
+      "notes": [
+        {
+          "phrase": "n’avait rien trouvé",
+          "body": "В сложном времени rien обычно стоит между вспомогательным глаголом и причастием."
+        }
+      ],
+      "take": "d4dfd7c9c2d556971a085563265aae75994ff505051fdf90e10eeb051ac0ca74",
+      "ms": 1608,
+      "starts": [ 120, 240, 540, 820 ]
+    },
+    {
+      "fr": "Il se rendit à la Préfecture de police, aux journaux, pour faire promettre une récompense, aux compagnies de petites voitures, partout enfin où un soupçon d’espoir le poussait.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Он отправился в префектуру полиции, в редакции газет, чтобы через них объявить о награде, в конторы наёмных экипажей, словом, всюду, куда его влекла хоть тень надежды.",
+      "transcription": "Иль сё ран:ди́ а ля Прэфэктю́р дё поли́с, о журно́, пур фэр промэ́тр юн рэкон:па́н:с, о кон:паньи́ дё пёти́т вуатю́р, парту́ ан:фэ́н: у эн: супсо́н: дэспуа́р лё пусэ́.",
+      "notes": [
+        {
+          "phrase": "faire promettre une récompense",
+          "body": "Faire + инфинитив — поручить кому-то действие. Луазель хочет, чтобы в газетах пообещали вознаграждение нашедшему."
+        },
+        {
+          "phrase": "aux compagnies de petites voitures",
+          "body": "Компании, сдававшие внаём городские экипажи с кучером."
+        },
+        {
+          "phrase": "un soupçon d’espoir",
+          "body": "Soupçon означает «подозрение», а в сочетании с de может означать крохотное количество чего-то."
+        }
+      ],
+      "take": "654db41f4e9e260eaef038eff764fc93d9e4cf1b3bf5873014444c5fd09fbca3",
+      "ms": 11208,
+      "starts": [ 100, 240, 400, 700, 760, 860, 1420, 1520, 2400, 2520, 3340, 3520, 3740, 4240, 4380, 5520, 5660, 6160, 6260, 6600, 7740, 8260, 9000, 9140, 9300, 9740, 10340, 10440 ]
+    },
+    {
+      "fr": "Elle attendit tout le jour, dans le même état d’effarement devant cet affreux désastre.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Она прождала весь день, всё в том же состоянии ужаса перед этим страшным несчастьем.",
+      "transcription": "Эль атан:ди́ ту лё жур, дан: лё мэм эта́ дэфарёма́н: дёва́н: сэт афрё́ дэзастр.",
+      "notes": [
+        {
+          "phrase": "tout le jour",
+          "body": "Здесь tout значит «целый». Для «каждый день» нужно множественное число tous les jours."
+        },
+        {
+          "phrase": "cet affreux désastre",
+          "body": "Форма cet употребляется вместо ce перед мужским существительным или прилагательным, начинающимся с гласного."
+        }
+      ],
+      "take": "1843e9cf5d23367efa422174df89e82c268b9bdc7c49ef7a4558d48bcc7d34cc",
+      "ms": 5448,
+      "starts": [ 100, 280, 780, 1000, 1140, 1800, 1980, 2160, 2420, 2760, 3480, 3780, 4060, 4460 ]
+    },
+    {
+      "fr": "Loisel revint le soir, avec la figure creusée, pâlie ; il n’avait rien découvert.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Луазель вернулся вечером с осунувшимся, побледневшим лицом. Ему ничего не удалось выяснить.",
+      "transcription": "Луазэ́ль рёвэ́н: лё суар, авэ́к ля фигю́р крёзэ́, пали́ ; иль навэ́ рьэн: дэкувэ́р.",
+      "notes": [
+        {
+          "phrase": "la figure creusée",
+          "body": "Figure в таком описании — лицо. Creusée буквально значит «с впадинами», здесь — «осунувшееся»."
+        }
+      ],
+      "take": "126808330f8991b3030bdbcb19d062c6c8fdcfc5343f3fa195ed4cb6cb9a2207",
+      "ms": 6720,
+      "starts": [ 120, 620, 900, 1040, 1900, 2160, 2280, 2720, 3700, 4980, 5080, 5420, 5700 ]
+    },
+    {
+      "fr": "— Il faut, dit-il, écrire à ton amie que tu as brisé la fermeture de sa rivière et que tu la fais réparer.",
+      "voice": "loisel",
+      "paragraph": true,
+      "narration": "dit-il,",
+      "translation": "— Надо, — сказал он, — написать твоей подруге, что ты сломала застёжку её ожерелья и отдала её в починку.",
+      "transcription": "— Иль фо, ди-тиль, экри́р а тон: нами́ кё тю а бризэ́ ля фэрмётю́р дё са ривьэ́р э кё тю ля фэ рэпарэ́.",
+      "notes": [
+        {
+          "phrase": "la fermeture",
+          "body": "То, чем вещь закрывают или застёгивают. У ожерелья это замок, застёжка."
+        },
+        {
+          "phrase": "tu la fais réparer",
+          "body": "Faire réparer — отдать в ремонт, поручить починку мастеру. Местоимение la ставят перед fais."
+        }
+      ],
+      "take": "8445e01094e5124773686498fa3ad4ae3cb409283c1e01bdb30596690504fd41",
+      "ms": 7680,
+      "starts": [ 140, 360, 1296, 2304, 2724, 2804, 3024, 3304, 3484, 3684, 3764, 4204, 4344, 4944, 5064, 5204, 6104, 6224, 6364, 6504, 6624, 6804 ]
+    },
+    {
+      "fr": "Cela nous donnera le temps de nous retourner.",
+      "voice": "loisel",
+      "paragraph": false,
+      "translation": "Это даст нам время выйти из затруднения.",
+      "transcription": "Сёля́ ну донра́ лё тан: дё ну рётурнэ́.",
+      "notes": [
+        {
+          "phrase": "nous retourner",
+          "body": "Se retourner буквально значит «обернуться». В обороте avoir le temps de se retourner речь о том, чтобы успеть сориентироваться и найти выход."
+        }
+      ],
+      "take": "d0788bce18318fbd36d55ef2e785039f09c6c3deb60da3924b2da41ba395ac28",
+      "ms": 2568,
+      "starts": [ 160, 420, 600, 940, 1120, 1360, 1460, 1640 ]
+    },
+    {
+      "fr": "Elle écrivit sous sa dictée.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Она написала под его диктовку.",
+      "transcription": "Эль экриви́ су са диктэ́.",
+      "notes": [
+        {
+          "phrase": "sous sa dictée",
+          "body": "По-французски притяжательное слово согласуется с dictée. Кто диктовал, ясно из предыдущей реплики."
+        }
+      ],
+      "take": "b4958f18baf08d8f9b0495539a35b9c8c7197df9b30e8c6fe1d7dfc9d6ac445b",
+      "ms": 1776,
+      "starts": [ 100, 260, 700, 880, 1000 ]
+    }
+  ]
+}

@@ -11,6 +11,7 @@ export const menu = [
       { name: 'admin.daily-practice.index', branch: 'admin.daily-practice', title: 'Практика', icon: Calendar, keywords: 'задания на сегодня' },
       { name: 'admin.daily-practice.reports', title: 'Обращения учеников', icon: ChatDotRound },
       { name: 'admin.lessons', title: 'Уроки', icon: Reading },
+      { name: 'admin.books', title: 'Книги', icon: Headset },
       { name: 'admin.grammars', title: 'Грамматика', icon: Notebook },
       { name: 'admin.dictionary', title: 'Словарь', icon: Collection },
       { name: 'admin.transcription', title: 'Транскрипция', icon: Mic },

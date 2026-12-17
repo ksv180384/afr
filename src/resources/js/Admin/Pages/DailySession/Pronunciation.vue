@@ -1,4 +1,5 @@
 <script setup>
+import { useMediaVolume } from '@/App/Components/Player/useAudioVolume.js';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Link, router } from '@inertiajs/vue3';
 import { Clock, Close, Delete, Headset, Microphone, Minus, Plus, Refresh, Search, VideoPause, VideoPlay, Warning } from '@element-plus/icons-vue';
@@ -31,6 +32,7 @@ const status = ref({ pending: 0, failed: 0, jobs: [] });
 const statusError = ref('');
 const generating = ref(false);
 const audio = ref(null);
+useMediaVolume(audio);
 const preview = ref(null);
 const playing = ref(false);
 const previewError = ref('');

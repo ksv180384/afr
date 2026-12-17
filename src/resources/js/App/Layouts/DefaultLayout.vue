@@ -1,32 +1,24 @@
 <script setup>
-// import { onMounted } from 'vue';
-// import { speak } from '@/Helpers/helper';
-
 import { computed } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import DailySessionCard from '@/App/Components/Learning/DailySessionCard.vue';
 import AfrHeader from '@/App/Components/Header/AfrHeader.vue';
 import AfrFooter from '@/App/Components/Footer/AfrFooter.vue';
 import AfrCard from '@/App/Components/Card/AfrCard.vue';
-import AfrWords from '@/App/Components/Words/AfrWords.vue';
+import AfrWordTraining from '@/App/Components/Words/AfrWordTraining.vue';
+import { provideHomeWordTraining } from '@/App/Learning/useHomeWordTraining.js';
 import AfrProverb from "@/App/Components/Proverb/AfrProverb.vue";
-import AfrLearningWrite from '@/App/Components/AfrLearningWrite.vue';
-import AfrCheckYourself from '@/App/Components/CheckYourself/AfrCheckYourself.vue';
 
 const page=usePage();
 const props = defineProps({
   showDailyPractice: {type:Boolean,default:false},
-  words: { type: Array, default: [] },
+  wordTraining: { type: Object, default: null },
   proverb: { type: Object, default: null },
   authUser: { type: Object, default: null },
 });
 
-// Запускаем пустую функцию проговаривания текста для подгрузки массива
-// со списком поддерживаемых языков
-// onMounted(() => {
-//   speak('');
-// });
-const dailyVisible=computed(()=>props.showDailyPractice && page.props?.daily_practice_enabled===true);
+if (props.wordTraining) provideHomeWordTraining(props);
+const dailyVisible = computed(() => props.showDailyPractice && page.props.daily_practice_enabled === true);
 </script>
 <template>
   <div class="layout-two">
@@ -34,20 +26,10 @@ const dailyVisible=computed(()=>props.showDailyPractice && page.props?.daily_pra
     <afr-header :auth-user="authUser"/>
 
     <div class="container-max layout-two-center" :class="{ 'with-daily': dailyVisible }">
-      <div class="sidebar-container">
+      <div v-if="dailyVisible || wordTraining" class="sidebar-container">
         <daily-session-card v-if="dailyVisible" :auth-user="authUser" />
-        <div class="left-container">
-          <slot name="sidebar">
-            <afr-card header="Слова">
-              <afr-words :words="words"/>
-            </afr-card>
-            <afr-card>
-              <div class="grid gap-2">
-                <afr-learning-write/>
-                <afr-check-yourself/>
-              </div>
-            </afr-card>
-          </slot>
+        <div v-if="wordTraining" class="left-container">
+          <afr-word-training />
         </div>
       </div>
       <div class="content-container">

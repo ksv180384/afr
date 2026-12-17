@@ -4,6 +4,7 @@ import AfrButton from '@/App/Components/Form/AfrButton.vue';
 import AudioControl from '@/App/Components/Learning/AudioControl.vue';
 import DailyPracticeIcon from '@/App/Components/Learning/DailyPracticeIcon.vue';
 import PracticeErrorNotice from '@/App/Components/Learning/PracticeErrorNotice.vue';
+import VolumeSlider from '@/App/Components/Player/VolumeSlider.vue';
 import AfrWordProgress from '@/App/Components/Words/AfrWordProgress.vue';
 import { createAudioPlayer } from '@/App/Learning/audioPlayer.js';
 import { useWordRounds } from '@/App/Learning/useWordRounds.js';
@@ -66,15 +67,18 @@ onMounted(loadRound);
           <p v-if="audioUnavailable" lang="fr">{{ current.answer.word }}</p>
           <p v-else>Послушайте слово на французском.</p>
         </div>
-        <audio-control
-          :key="round + '-' + index"
-          :audio="{ text: current.answer.word, lang: 'fr-FR', recordings: current.answer.recordings }"
-          label="Прослушать слово"
-          compact
-          autoplay
-          @available="audioUnavailable = false"
-          @unavailable="audioUnavailable = true"
-        />
+        <div class="quiz-audio">
+          <audio-control
+            :key="round + '-' + index"
+            :audio="{ text: current.answer.word, lang: 'fr-FR', recordings: current.answer.recordings }"
+            label="Прослушать слово"
+            compact
+            autoplay
+            @available="audioUnavailable = false"
+            @unavailable="audioUnavailable = true"
+          />
+          <volume-slider compact class="flex-1" />
+        </div>
       </div>
 
       <div class="grid gap-2">
@@ -122,6 +126,11 @@ onMounted(loadRound);
 
 .quiz-prompt {
   @apply flex flex-wrap items-center justify-between gap-x-3 gap-y-2;
+}
+
+.quiz-audio {
+  @apply flex min-w-0 items-center gap-2;
+  flex: 1 1 13rem;
 }
 
 .quiz-prompt h3 {

@@ -65,6 +65,7 @@ it('requires confirmation before restoring a legacy remembered login', function 
 
 it('serves the full legal documents to guests without JavaScript', function (string $url, string $text) {
     $this->withoutVite()->get($url)->assertOk()
+        ->assertInertia(fn ($page) => $page->missing('words')->missing('wordTraining'))
         ->assertHeader('X-Robots-Tag', 'noindex, follow')
         ->assertSee($text)->assertSee('support@apprendrefr.ru')->assertSee('<noscript>', false)
         ->assertDontSee('Караоке')->assertDontSee('караоке');

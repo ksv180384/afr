@@ -1,5 +1,6 @@
 <script setup>
-import { reactive, ref, onMounted, onUnmounted } from 'vue';
+import { useMediaVolume } from '@/App/Components/Player/useAudioVolume.js';
+import { reactive, ref, onUnmounted } from 'vue';
 import api from '@/App/Services/Api';
 import { Icon } from '@iconify/vue';
 import parse from 'id3-parser';
@@ -18,6 +19,7 @@ const refInputMp3 = ref(null);
 const refDropzone = ref(null);
 const isPlay = ref(false);
 const audio = ref(null);
+useMediaVolume(audio);
 const fileName = ref(null);
 const artist = ref(null);
 const track = ref(null);
@@ -25,7 +27,6 @@ const album = ref(null);
 const imageLink = ref(null);
 const timeInterval = ref(null);
 const duration = ref(0);
-const volume = ref( 0.5);
 const durationHuman = ref(0);
 const currentTime = ref(0);
 const currentTimeHuman = ref(0);
@@ -124,8 +125,6 @@ const audioFileInit = async (file) => {
   const sound = URL.createObjectURL(file);
   audio.value = new Audio(sound);
   audio.value.onloadedmetadata = async () => {
-    audio.value.volume = volume.value;
-
     const fileDat = await convertFileToBuffer(file);
     const tags = parse(fileDat);
 
@@ -150,17 +149,6 @@ const audioFileInit = async (file) => {
     searchSongText();
   }
 };
-
-const changeVolume = (data) => {
-  volume.value = (data / 100).toFixed(2);
-  localStorage.setItem('player-volume', volume.value);
-
-  if(!audio.value){
-    return true;
-  }
-  audio.value.volume = volume.value;
-  audio.value.volume = volume.value;
-}
 
 // Меняем позицию прогресбара при клике
 const changePositionProgressBar = (position) => {
@@ -296,12 +284,6 @@ const { isOverDropZone } = useDropZone(refDropzone, {
   onDrop,
 });
 
-onMounted(() => {
-  if(localStorage.getItem('player-volume')){
-    volume.value = localStorage.getItem('player-volume');
-  }
-});
-
 onUnmounted(() => {
   close();
 });
@@ -400,7 +382,7 @@ onUnmounted(() => {
 
         </div>
 
-        <AfrVolume :volume="volume * 100" @change="changeVolume"/>
+        <AfrVolume />
 
         <div class="afr-player-btn"  title="Close" @click="close">
           <Icon icon="mingcute:close-fill" />

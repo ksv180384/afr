@@ -30,7 +30,7 @@ const translationText = computed(() => {
       <span v-if="transcription" class="transcription">{{ transcription }}</span>
     </template>
     <template #header-actions>
-      <afr-player-word class="word-audio" :word="wordText" :recordings="recordings" />
+      <afr-player-word class="word-audio" prepare :word="wordText" :recordings="recordings" />
     </template>
 
     <p class="translation" lang="ru">{{ translationText }}</p>

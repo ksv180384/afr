@@ -1,0 +1,59 @@
+{
+  "slug": "le-chat-botte",
+  "number": 3,
+  "title": "Кот в сапогах",
+  "fr": "Maître Chat ou le Chat botté",
+  "author": "Шарль Перро",
+  "source": "https://ebooks-bnr.com/ebooks/pdf4/perrault_contes.pdf#page=53",
+  "chapter": "Другая мораль",
+  "sentences": [
+    {
+      "fr": "Si le fils d’un meunier, avec tant de vitesse,\nGagne le cœur d’une princesse,\nEt s’en fait regarder avec des yeux mourants,",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Если сын мельника с такой быстротой\nЗавоёвывает сердце принцессы\nИ добивается, чтобы она глядела на него томными глазами,",
+      "transcription": "Си лё фис дэн: мёньэ́, авэ́к тан: дё витэ́с,\nГань лё кёр дюн прэн:сэ́с,\nЭ сан: фэ рёгардэ́ авэ́к дэ зьё мура́н:,",
+      "notes": [
+        {
+          "phrase": "Gagne le cœur",
+          "body": "Gagner le cœur de quelqu’un — завоевать чьё-то сердце, расположить к себе."
+        },
+        {
+          "phrase": "s’en fait regarder",
+          "body": "В этой строке en указывает на принцессу. Смысл — «добивается от неё такого взгляда»."
+        },
+        {
+          "phrase": "des yeux mourants",
+          "body": "В любовной поэзии так называли томный, влюблённый взгляд. Буквально «умирающие глаза»."
+        }
+      ],
+      "take": "2fb445991f4844929c224aa846b0d3ff0c81148dcde172b72cbe817f5ee2238b",
+      "ms": 8424,
+      "starts": [ 180, 320, 480, 760, 920, 1640, 1980, 2200, 2320, 3260, 3640, 3820, 4120, 4320, 5380, 5500, 5700, 5920, 6820, 7100, 7360, 7620 ]
+    },
+    {
+      "fr": "C’est que l’habit, la mine et la jeunesse,\nPour inspirer de la tendresse,\nN’en sont pas des moyens toujours indifférents.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "То потому, что наряд, наружность и молодость,\nКогда нужно внушить нежность,\nДалеко не всегда бесполезные средства.",
+      "transcription": "Сэ кё лаби́, ля мин э ля жёнэ́с,\nПур эн:спирэ́ дё ля тан:дрэ́с,\nНан: сон: па дэ муайэ́н: тужу́р зэн:дифэра́н:.",
+      "notes": [
+        {
+          "phrase": "C’est que",
+          "body": "Продолжает условие Si… из предыдущих строк. Так поэт объясняет, почему сын мельника столь быстро понравился принцессе."
+        },
+        {
+          "phrase": "la mine",
+          "body": "Наружность, выражение лица, общий вид. Вспомните, как новый наряд выгодно подчеркнул bonne mine маркиза."
+        },
+        {
+          "phrase": "N’en sont pas des moyens toujours indifférents",
+          "body": "Нарочито сдержанная похвала. Поэт намекает, что одежда, внешность и молодость весьма помогают внушить любовь."
+        }
+      ],
+      "take": "57fe043c1aed5a05ee24038d09cd631a2b3c66da20a974e0a2db24860a094c7b",
+      "ms": 8160,
+      "starts": [ 160, 320, 460, 1240, 1440, 1900, 2000, 2120, 3180, 3400, 3920, 4020, 4160, 5400, 5600, 5840, 6020, 6160, 6620, 7180 ]
+    }
+  ]
+}

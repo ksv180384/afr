@@ -7,6 +7,7 @@
 /public/storage
 /public/practice-audio
 /public/grammar-audio
+/resources/books/audio/
 /storage/*.key
 /vendor
 .env
@@ -24,3 +25,5 @@ yarn-error.log
 /.idea
 /.vscode
 /.zed
+
+/public/sitemap.xml

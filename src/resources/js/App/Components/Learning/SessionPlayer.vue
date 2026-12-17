@@ -443,7 +443,7 @@ onBeforeUnmount(() => { disposed=true; unsubscribeCancellation?.(); audio.stop()
       </div>
       <div class="header-tools">
         <slot name="guest-login" />
-        <audio-preferences v-if="activeLesson" class="player-audio-settings" popover :compact="!!$slots['guest-login']" />
+        <audio-preferences v-if="!view.finished" class="player-audio-settings" popover :compact="!!$slots['guest-login']" />
         <afr-button v-if="!view.finished || isPreview" class="exit-lesson" :disabled="busy || navigationBusy" :aria-label="isPreview ? 'Выйти из предпросмотра' : 'Выйти из занятия'" :title="isPreview ? 'Выйти из предпросмотра' : 'Выйти из занятия'" @click="exit"><daily-practice-icon name="close" /></afr-button>
       </div>
     </header>

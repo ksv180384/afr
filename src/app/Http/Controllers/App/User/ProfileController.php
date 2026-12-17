@@ -11,7 +11,7 @@ use App\Models\User\UserConfigsView;
 use App\Rules\CustomCurrentPassword;
 use App\Services\App\ProverbService;
 use App\Services\App\UserService;
-use App\Services\App\WordService;
+use App\Services\App\WordExerciseDictionary;
 use App\Services\Learning\AccountRunService;
 use App\Services\Learning\AvailableLevels;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -30,11 +30,10 @@ class ProfileController extends Controller
      */
     public function edit(
         Request $request,
-        WordService $wordService,
+        WordExerciseDictionary $dictionary,
         ProverbService $proverbService,
     ): Response {
         $authUser = Helper::getUserData();
-        $words = $wordService->wordsRandom();
         $proverb = $proverbService->proverbRandomOne();
 
         $genders = Gender::all();
@@ -54,7 +53,7 @@ class ProfileController extends Controller
 
         return Inertia::render('Profile/Edit', [
             'authUser' => $authUser,
-            'words' => $words,
+            'wordTraining' => fn () => $dictionary->batch($request->user(), 'preview'),
             'proverb' => $proverb,
             'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
             'genders' => $genders,

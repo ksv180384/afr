@@ -1,4 +1,5 @@
 <script setup>
+import { useMediaVolume } from '@/App/Components/Player/useAudioVolume.js';
 import { ref, onMounted, onUnmounted } from 'vue';
 import { Close, UploadFilled } from '@element-plus/icons-vue';
 import dayjs from 'dayjs';
@@ -6,6 +7,7 @@ import dayjs from 'dayjs';
 const emits = defineEmits(['setTime', 'changeActiveRowIndex']);
 
 const audioPlayer = ref(null);
+useMediaVolume(audioPlayer);
 const isPlaying = ref(false);
 const currentTime = ref(0);
 const oldTime = ref(currentTime.value);
@@ -28,9 +30,6 @@ const removeAudio = () => {
 const audioFileInit = async (file) => {
   const sound = URL.createObjectURL(file);
   audioPlayer.value = new Audio(sound);
-  audioPlayer.value.onloadedmetadata = async () => {
-    audioPlayer.value.volume = 0.5;
-  }
 };
 
 const play = (time) => {

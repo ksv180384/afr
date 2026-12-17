@@ -1,12 +1,14 @@
 <script setup>
+import { useMediaVolume } from '@/App/Components/Player/useAudioVolume.js';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import AfrButton from '@/App/Components/Form/AfrButton.vue';
+import PlaybackSpeedOptions from './PlaybackSpeedOptions.vue';
 import DailyPracticeIcon from './DailyPracticeIcon.vue';
 import { dialogueTokens, dialogueWordAt, spokenStarts } from '@/App/Learning/dialogueTiming.js';
 
 const props = defineProps({src: {type:String, required:true}, text: {type:String, required:true}, starts: {type:Array, default:()=>[]}});
 const emit = defineEmits(['unavailable']);
 const audio = ref(null);
+useMediaVolume(audio);
 const transcript = ref(null);
 const speed = ref(1);
 const speeds = [0.5, 0.75, 1, 1.25, 1.5];
@@ -58,11 +60,7 @@ defineExpose({timeMs, play:() => audio.value?.play()});
       @playing="follow" @pause="stopFrame" @ended="update" @timeupdate="update" @seeking="update" @seeked="update" @error="failed = true; emit('unavailable')" />
     <fieldset class="playback-speed">
       <legend><span class="speed-label"><daily-practice-icon name="clock" />Скорость воспроизведения</span></legend>
-      <div class="speed-options">
-        <afr-button v-for="rate in speeds" :key="rate" class="speed-option" :aria-pressed="rate === speed" @click="changeSpeed(rate)">
-          {{ rate.toLocaleString('ru-RU') }}×
-        </afr-button>
-      </div>
+      <playback-speed-options :speeds="speeds" :speed="speed" @select="changeSpeed" />
     </fieldset>
     <p v-if="failed" role="alert">Не удалось воспроизвести запись. Проверьте подключение и откройте диалог ещё раз.</p>
     <div ref="transcript" class="transcript" lang="fr" aria-label="Текст диалога"><span v-for="(token, i) in tokens" :key="i" :class="{spoken: token.index >= 0 && token.index === current}">{{ token.text }}</span></div>
@@ -74,31 +72,7 @@ audio { width: 100%; }
 .playback-speed { min-width: 0; margin: 0; padding: 0; border: 0; }
 .speed-label { display: inline-flex; align-items: center; gap: .4rem; color: #385e55; font-size: .8125rem; font-weight: 650; }
 .speed-label svg { width: 1rem; height: 1rem; }
-.speed-options {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 2px;
-  margin-top: .35rem;
-  padding: 3px;
-  border: 1px solid #cadfd6;
-  border-radius: 15px;
-  background: #f0f7f3;
-}
-button.speed-option {
-  min-width: 0;
-  min-height: 44px;
-  padding: 0 .1rem;
-  border: 0;
-  border-radius: 11px;
-  background: transparent;
-  color: #365e52;
-  font-size: .875rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-button.speed-option:hover { background: #deeee4; }
-button.speed-option[aria-pressed="true"] { background: #28644f; color: #fff; font-weight: 750; box-shadow: inset 0 -2px 0 #194a3a; }
-button.speed-option:focus-visible { outline: 2px solid #165ca7; outline-offset: 1px; }
+.speed-options { margin-top:.35rem; }
 .transcript { position: relative; max-height: min(45vh, 23rem); overflow: auto; overscroll-behavior: contain; white-space: pre-wrap; overflow-wrap: anywhere; padding: .8rem 1rem; border-radius: .8rem; background: #f5f8fb; color: #233d54; font-size: 1.1rem; line-height: 1.85; }
 .spoken { background: #ffdc9c; color: #542700; border-radius: .22em; box-shadow: 0 0 0 .1em #ffdc9c; }
 </style>

@@ -1,0 +1,1856 @@
+{
+  "slug": "cendrillon",
+  "number": 1,
+  "title": "Золушка",
+  "fr": "Cendrillon ou la petite pantoufle de verre",
+  "author": "Шарль Перро",
+  "source": "https://fr.wikisource.org/wiki/Contes_des_f%C3%A9es_%28Montr%C3%A9al%2C_1886%29/Cendrillon",
+  "chapter": "Сказка",
+  "sentences": [
+    {
+      "fr": "Il était une fois un gentilhomme qui épousa en secondes noces une femme, la plus hautaine et la plus fière qu’on eût jamais vue.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Жил-был дворянин, который женился во второй раз на самой высокомерной и самой надменной женщине, какую когда-либо видели.",
+      "transcription": "Иль этэ́ тюн фуа эн: жан:тийо́м ки эпуза́ ан: сёго́н:д нос юн фам, ля плю отэ́н э ля плю фьэр кон: ню жамэ́ вю.",
+      "notes": [
+        {
+          "phrase": "en secondes noces",
+          "body": "Так говорят о втором браке. Noces во множественном числе означает «свадьба»."
+        },
+        {
+          "phrase": "qu’on eût jamais vue",
+          "body": "После превосходной степени jamais здесь значит «когда-либо». Vue согласовано с une femme."
+        }
+      ],
+      "take": "8300c0bf2feee43b009d096357847b52f2d0e31cc507dcd8cdfde71b05581e95",
+      "ms": 8280,
+      "starts": [ 40, 160, 420, 580, 960, 1120, 1860, 2040, 2520, 2700, 3160, 3620, 3820, 4740, 4880, 5240, 5900, 6020, 6160, 6440, 6980, 7220, 7360, 7720 ]
+    },
+    {
+      "fr": "Elle avait deux filles de son humeur et qui lui ressemblaient en toutes choses.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "У неё были две дочери такого же нрава, и они во всём походили на неё.",
+      "transcription": "Эль авэ́ дё фий дё сон: нюмё́р э ки люи рэсан:блэ́ ан: тут шоз.",
+      "notes": [
+        {
+          "phrase": "de son humeur",
+          "body": "Здесь humeur означает характер, нрав. Обе дочери пошли в мать."
+        }
+      ],
+      "take": "01f26d0d627782570ea1e0210898899483c756b4c261b330b5b5d590e6ed90d2",
+      "ms": 4440,
+      "starts": [ 60, 220, 460, 680, 960, 1080, 1280, 2020, 2140, 2280, 2440, 3140, 3320, 3640 ]
+    },
+    {
+      "fr": "Le mari avait de son côté une jeune fille, mais d’une bonté sans exemple ; elle tenait cela de sa mère, qui était la meilleure personne du monde.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "У мужа, в свою очередь, была юная дочь необыкновенной доброты. Эту доброту она унаследовала от матери, которая была самым добрым человеком на свете.",
+      "transcription": "Лё мари́ авэ́ дё сон: котэ́ юн жён фий, мэ дюн бон:тэ́ сан: зэгза́н:пль ; эль тёнэ́ сёля́ дё са мэр, ки этэ́ ля мэйё́р пэрсо́н дю мон:д.",
+      "notes": [
+        {
+          "phrase": "de son côté",
+          "body": "При сопоставлении двух людей это значит «со своей стороны», «в свою очередь»."
+        },
+        {
+          "phrase": "elle tenait cela de sa mère",
+          "body": "Tenir quelque chose de quelqu’un значит «унаследовать что-то от кого-то»."
+        }
+      ],
+      "take": "3266f4951e0ff219a24a0c6c963f8144c57c3e8a7b1c011b38460c69779a3db2",
+      "ms": 9264,
+      "starts": [ 80, 200, 560, 760, 860, 1040, 1480, 1660, 1900, 2640, 2820, 3040, 3620, 3900, 5160, 5360, 5680, 5900, 6040, 6180, 6840, 7020, 7280, 7420, 7900, 8380, 8520 ]
+    },
+    {
+      "fr": "Les noces ne furent pas plus tôt faites, que la belle-mère fit éclater sa mauvaise humeur : elle ne put souffrir les bonnes qualités de cette jeune enfant, qui rendaient ses filles encore plus haïssables.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Не успели сыграть свадьбу, как мачеха дала волю своему дурному нраву. Она не могла выносить добрых качеств этой девочки, из-за которых её собственные дочери казались ещё несноснее.",
+      "transcription": "Лэ нос нё фюр па плю то фэт, кё ля бэль-мэ́р фи тэклятэ́ са мовэ́з юмё́р : эль нё пю суфри́р лэ бон калитэ́ дё сэт жён ан:фа́н:, ки ран:дэ́ сэ фий ан:ко́р плю аиса́бль.",
+      "notes": [
+        {
+          "phrase": "ne furent pas plus tôt faites, que",
+          "body": "Один поступок сразу следует за другим. По-русски говорят «не успели… как…»."
+        },
+        {
+          "phrase": "la belle-mère",
+          "body": "Это и мачеха, и мать супруга. Здесь речь о второй жене отца."
+        }
+      ],
+      "take": "e86169782bd1a7a2b6b4ddbe15043003f5070668b72937d8829478beadb461db",
+      "ms": 11304,
+      "starts": [ 40, 200, 540, 680, 940, 1080, 1260, 1460, 2200, 2320, 2460, 2980, 3240, 3740, 3860, 4240, 5340, 5520, 5680, 5820, 6420, 6580, 6860, 7300, 7400, 7620, 7840, 8520, 8680, 9040, 9220, 9500, 9840, 10220 ]
+    },
+    {
+      "fr": "Elle la chargea des plus viles occupations de la maison : c’était elle qui nettoyait la vaisselle et les montées, qui frottait la chambre de madame et celle de mesdemoiselles ses filles ; elle couchait tout en haut de la maison, dans un grenier, sur une méchante paillasse, pendant que ses sœurs étaient dans des chambres parquetées, où elles avaient des lits des plus à la mode, et des miroirs où elles se voyaient depuis les pieds jusqu’à la tête.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Мачеха взвалила на неё самую грязную работу в доме. Это девочка мыла посуду и лестницы, натирала полы в комнате госпожи и в комнате барышень, её дочерей. Спала она под самой крышей, на чердаке, на плохоньком соломенном тюфяке, а её сёстры жили в комнатах с паркетными полами, где у них были кровати по последней моде и зеркала, в которых они видели себя с ног до головы.",
+      "transcription": "Эль ля шаржа́ дэ плю виль зокюпасьо́н: дё ля мэзо́н: : сэтэ́ тэль ки нэтуайэ́ ля вэсэ́ль э лэ мон:тэ́, ки фротэ́ ля шан:бр дё мада́м э сэль дё мэдмуазэ́ль сэ фий ; эль кушэ́ ту тан: о дё ля мэзо́н:, дан: зэн: грёньэ́, сюр юн мэша́н:т пая́с, пан:да́н: кё сэ сёр этэ́ дан: дэ шан:бр паркётэ́, у эль завэ́ дэ ли дэ плю за ля мод, э дэ мируа́р у эль сё вуайэ́ дёпюи́ лэ пьэ жюска́ ля тэт.",
+      "notes": [
+        {
+          "phrase": "les montées",
+          "body": "Здесь так названы лестницы, ведущие на верхние этажи."
+        },
+        {
+          "phrase": "une méchante paillasse",
+          "body": "Paillasse — набитый соломой тюфяк. Перед названием вещи méchant может означать «плохонький», «жалкий»."
+        },
+        {
+          "phrase": "des plus à la mode",
+          "body": "Оборот des plus усиливает признак. Кровати были одними из самых модных."
+        }
+      ],
+      "take": "ab5684a047e314a9cca0662629e43433dd5b121b3e1717b863b24a5511aaedfe",
+      "ms": 26040,
+      "starts": [ 60, 240, 400, 820, 1000, 1300, 1680, 2320, 2400, 2500, 3640, 4020, 4280, 4420, 4880, 4960, 5460, 5520, 5640, 6700, 6880, 7300, 7420, 7800, 7900, 8700, 8860, 9120, 9220, 9920, 10120, 10996, 11216, 11716, 12016, 12136, 12276, 12376, 12476, 13416, 13636, 13756, 14856, 15076, 15276, 15876, 16952, 17272, 17392, 17592, 17932, 18192, 18312, 18452, 18872, 19952, 20052, 20252, 20492, 20632, 20832, 21012, 21332, 21412, 21512, 22312, 22432, 22552, 23192, 23292, 23452, 23592, 24012, 24312, 24472, 24812, 25132, 25272 ]
+    },
+    {
+      "fr": "La pauvre fille souffrait tout avec patience, et n’osait se plaindre à son père, qui l’aurait grondée, parce que sa femme le gouvernait entièrement.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Бедная девочка всё терпеливо сносила и не смела пожаловаться отцу, который бы её отругал, потому что жена полностью им помыкала.",
+      "transcription": "Ля повр фий суфрэ́ ту авэ́к пасья́н:с, э нозэ́ сё плэн:др а сон: пэр, ки лорэ́ грон:дэ́, парс кё са фам лё гувэрнэ́ ан:тьэрма́н:.",
+      "notes": [
+        {
+          "phrase": "n’osait se plaindre",
+          "body": "В книжной речи после oser («осмелиться») отрицание может обходиться без pas."
+        },
+        {
+          "phrase": "qui l’aurait grondée",
+          "body": "Условное прошедшее время передаёт несостоявшееся следствие. Если бы она пожаловалась, отец бы её отругал."
+        }
+      ],
+      "take": "9670a48a56d529134dc000b953dfdd66aa38d2071bd5805a7778c82b03329277",
+      "ms": 9552,
+      "starts": [ 80, 260, 700, 1020, 1560, 1840, 2100, 3300, 3440, 3800, 3980, 4400, 4460, 4700, 5360, 5520, 5840, 6740, 6980, 7120, 7340, 7680, 7840, 8520 ]
+    },
+    {
+      "fr": "Lorsqu’elle avait fait son ouvrage, elle s’allait mettre au coin de la cheminée, et s’asseoir dans les cendres, ce qui faisait qu’on l’appelait communément Cucendron.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Когда она заканчивала работу, то шла в уголок у камина и садилась в золу, отчего её обычно и звали Замарашкой.",
+      "transcription": "Лорскэ́ль авэ́ фэ сон: нувра́ж, эль салэ́ мэтр о куэн: дё ля шёминэ́, э сасуа́р дан: лэ сан:др, сё ки фёзэ́ кон: ляплэ́ комюнэма́н: Кюсан:дро́н:.",
+      "notes": [
+        {
+          "phrase": "elle s’allait mettre",
+          "body": "Старинный порядок слов. Сегодня сказали бы elle allait se mettre."
+        },
+        {
+          "phrase": "Cucendron",
+          "body": "Грубоватое прозвище напоминает о том, что девочка сидела прямо в золе. В нём слышны слова cul («зад») и cendre («зола»)."
+        }
+      ],
+      "take": "4bd17ba5f8ed001cb3584804a6d35e2d27a700358ec15b8d4bc19bd920ac9339",
+      "ms": 9504,
+      "starts": [ 40, 460, 640, 820, 980, 1980, 2200, 2480, 2740, 2860, 3140, 3220, 3360, 4300, 4440, 4920, 5080, 5240, 6280, 6380, 6540, 6880, 7040, 7460, 8460 ]
+    },
+    {
+      "fr": "La cadette, qui n’était pas si malhonnête que son aînée, l’appelait Cendrillon.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Младшая, которая была не так груба, как её старшая сестра, называла её Золушкой.",
+      "transcription": "Ля кадэ́т, ки нэтэ́ па си мальонэ́т кё сон: нэнэ́, ляплэ́ Сан:дрийо́н:.",
+      "notes": [
+        {
+          "phrase": "La cadette",
+          "body": "Так называют младшую из двух сестёр. L’aînée — старшая."
+        },
+        {
+          "phrase": "Cendrillon",
+          "body": "В имени слышно cendre, «зола». Это более ласковая форма прозвища девочки."
+        }
+      ],
+      "take": "2b122966dc1a17179528aec1255231b78da04b4b5b8ddc2e488b6883f32279f7",
+      "ms": 5232,
+      "starts": [ 120, 240, 1140, 1300, 1580, 1780, 1940, 2460, 2580, 2800, 3640, 4260 ]
+    },
+    {
+      "fr": "Cependant Cendrillon, avec ses méchants habits, ne laissait pas d’être cent fois plus belle que ses sœurs, quoique vêtues très-magnifiquement.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "И всё же Золушка в своей убогой одежде оставалась в сто раз красивее сестёр, хотя те и были одеты чрезвычайно пышно.",
+      "transcription": "Сёпан:да́н: Сан:дрийо́н:, авэ́к сэ мэша́н: заби́, нё лэсэ́ па дэтр сан: фуа плю бэль кё сэ сёр, куак вэтю́ трэ-маньификма́н:.",
+      "notes": [
+        {
+          "phrase": "ne laissait pas d’être",
+          "body": "Старинный оборот ne pas laisser de означает «тем не менее продолжать»."
+        },
+        {
+          "phrase": "quoique vêtues",
+          "body": "Подразумевается quoique ses sœurs soient vêtues. Окончание -es указывает на сестёр."
+        }
+      ],
+      "take": "fe2f1d95ad47ac9b61b81d0257df9dffbe530ffd04143d553f5a33b028e0cc7c",
+      "ms": 8760,
+      "starts": [ 160, 700, 1600, 1880, 2060, 2540, 3300, 3440, 3740, 3940, 4360, 4600, 4840, 5080, 5340, 5500, 5680, 6580, 7000, 7460 ]
+    },
+    {
+      "fr": "Il arriva que le fils du roi donna un bal, et qu’il en pria toutes les personnes de qualité.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Случилось так, что сын короля дал бал и пригласил на него всех знатных особ.",
+      "transcription": "Иль арива́ кё лё фис дю руа дона́ эн: баль, э киль ан: приа́ тут лэ пэрсо́н дё калитэ́.",
+      "notes": [
+        {
+          "phrase": "il en pria",
+          "body": "Prier quelqu’un в этом контексте значит «пригласить кого-либо». En отсылает к балу."
+        },
+        {
+          "phrase": "les personnes de qualité",
+          "body": "Так называли людей знатного происхождения."
+        }
+      ],
+      "take": "5733319cc7b173dd68a0e313769c44a49e9c73a8ff6f1fd6141d50ab9598505f",
+      "ms": 5880,
+      "starts": [ 120, 260, 620, 740, 900, 1180, 1340, 1660, 2020, 2120, 2960, 3080, 3280, 3380, 3880, 4200, 4340, 4860, 4960 ]
+    },
+    {
+      "fr": "Nos deux demoiselles en furent aussi priées, car elles faisaient grande figure dans le pays.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Наши две барышни тоже были приглашены, ведь они занимали видное положение в здешних краях.",
+      "transcription": "Но дё дёмуазэ́ль ан: фюр оси́ прийэ́, кар эль фёзэ́ гран:д фигю́р дан: лё пэи́.",
+      "notes": [
+        {
+          "phrase": "faisaient grande figure",
+          "body": "Faire grande figure значит «занимать видное положение в обществе»."
+        }
+      ],
+      "take": "bdc67fd1f8aac40aa7dd9a921f2c6fe365766d53bf8ccc4bd75eff4b15032140",
+      "ms": 5592,
+      "starts": [ 140, 360, 560, 1300, 1460, 1820, 2120, 3120, 3300, 3440, 3780, 4160, 4660, 4800, 4900 ]
+    },
+    {
+      "fr": "Les voilà bien aises, et bien occupées à choisir les habits et les coiffures qui leur siéraient le mieux.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Вот они обе очень рады и очень заняты выбором нарядов и причёсок, которые пошли бы им больше всего.",
+      "transcription": "Лэ вуаля́ бьэн: нэз, э бьэн: нокюпэ́ а шуази́р лэ заби́ э лэ куафю́р ки лёр сьерэ́ лё мьё.",
+      "notes": [
+        {
+          "phrase": "Les voilà",
+          "body": "Voilà с местоимением словно выводит героинь перед читателем. По-русски — «вот они»."
+        },
+        {
+          "phrase": "leur siéraient",
+          "body": "От seoir à quelqu’un, «быть кому-то к лицу». Здесь речь о том, что им пошло бы."
+        }
+      ],
+      "take": "475b554b77d6e99c33ed6dd7606bc1f94ed2d2c8505deb817bae408d0f218b83",
+      "ms": 6048,
+      "starts": [ 100, 260, 540, 880, 1620, 1760, 2060, 2540, 2640, 3080, 3300, 3620, 3720, 3860, 4680, 4840, 5060, 5440, 5520 ]
+    },
+    {
+      "fr": "Nouvelle peine pour Cendrillon ; car c’était elle qui repassait le linge de ses sœurs et qui godronnait leurs manchettes.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Новая забота для Золушки, ведь именно она гладила бельё сестёр и закладывала мелкие складочки на их манжетах.",
+      "transcription": "Нувэ́ль пэн пур Сан:дрийо́н: ; кар сэтэ́ тэль ки рёпасэ́ лё лэн:ж дё сэ сёр э ки годронэ́ лёр ман:шэ́т.",
+      "notes": [
+        {
+          "phrase": "godronnait leurs manchettes",
+          "body": "Godronner — делать на ткани частые округлые складки. Ими украшали воротники и манжеты."
+        }
+      ],
+      "take": "fcede0b467e210dde392212be2d081a186374f30896e95b633d9e33b06b81fde",
+      "ms": 6984,
+      "starts": [ 120, 520, 840, 1040, 2160, 2340, 2720, 2940, 3100, 3580, 3660, 3960, 4080, 4280, 4940, 5060, 5260, 5840, 6020 ]
+    },
+    {
+      "fr": "On ne parlait que de la manière dont on s’habillerait.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Только и говорили о том, как будут одеваться.",
+      "transcription": "Он: нё парлэ́ кё дё ля маньэ́р дон: он: сабийрэ́.",
+      "notes": [
+        {
+          "phrase": "ne parlait que",
+          "body": "Оборот ne… que ограничивает действие. Разговоры шли только об одном."
+        }
+      ],
+      "take": "7ad9d5a5e80d8068dbd71391746662e9809c326bbac6ca8bec1ae16c7e3ffc18",
+      "ms": 2904,
+      "starts": [ 100, 220, 320, 720, 880, 1000, 1120, 1580, 1820, 1900 ]
+    },
+    {
+      "fr": "— Moi, dit l’aînée, je mettrai mon habit de velours rouge et ma garniture d’Angleterre.",
+      "paragraph": true,
+      "voice": "elder",
+      "narration": "dit l’aînée,",
+      "translation": "— А я, — сказала старшая, — надену своё платье из красного бархата с английской отделкой.",
+      "transcription": "— Муа, ди лэнэ́, жё мэтрэ́ мон: наби́ дё вёлу́р руж э ма гарнитю́р дан:глётэ́р.",
+      "notes": [
+        {
+          "phrase": "mon habit",
+          "body": "Во времена Перро habit могло означать наряд вообще. Здесь сестра говорит о своём бальном платье."
+        },
+        {
+          "phrase": "ma garniture d’Angleterre",
+          "body": "Garniture здесь — декоративная отделка наряда, например кружево."
+        }
+      ],
+      "take": "7adbaa12ad25b5d040e9b1b09212c6f7d03b17cd10df6ebd32bc4e166e6f1a13",
+      "ms": 8064,
+      "starts": [ 160, 1072, 1212, 2740, 2920, 3360, 3620, 3940, 4120, 4560, 5360, 5480, 5700, 6500 ]
+    },
+    {
+      "fr": "— Moi, dit la cadette, je n’aurai que ma jupe ordinaire ; mais, en récompense, je mettrai mon manteau à fleurs d’or et ma rivière de diamants, qui n’est pas des plus indifférentes.",
+      "paragraph": true,
+      "voice": "younger",
+      "narration": "dit la cadette,",
+      "translation": "— А на мне, — сказала младшая, — будет всего лишь моя обычная юбка, зато я надену плащ с золотыми цветами и своё бриллиантовое ожерелье, которое уж никак не назовёшь заурядным.",
+      "transcription": "— Муа, ди ля кадэ́т, жё норэ́ кё ма жюп ординэ́р ; мэ, ан: рэкон:па́н:с, жё мэтрэ́ мон: ман:то́ а флёр дор э ма ривьэ́р дё дьяма́н:, ки нэ па дэ плю зэн:дифэра́н:т.",
+      "notes": [
+        {
+          "phrase": "en récompense",
+          "body": "Здесь оборот означает «зато», «взамен»."
+        },
+        {
+          "phrase": "ma rivière de diamants",
+          "body": "Rivière буквально значит «река». В ювелирном деле это ожерелье из одного ряда камней."
+        },
+        {
+          "phrase": "qui n’est pas des plus indifférentes",
+          "body": "Сестра хвалится с притворной скромностью. Украшение далеко не заурядное."
+        }
+      ],
+      "take": "d40c05f8589bcfe5282be057c65cb641655703d565691a4a87bf647beefaeaeb",
+      "ms": 11736,
+      "starts": [ 160, 1104, 1284, 1384, 2360, 2500, 2820, 2960, 3140, 3360, 4460, 4640, 4740, 5800, 5960, 6320, 6520, 6920, 7040, 7400, 8060, 8180, 8300, 8800, 8940, 9700, 9880, 10080, 10240, 10400, 10660 ]
+    },
+    {
+      "fr": "On envoya quérir la bonne coiffeuse pour dresser les cornettes à deux rangs et on fit acheter des mouches de la bonne faiseuse.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Послали за искусной парикмахершей, чтобы она поправила чепцы с двумя рядами оборок, и велели купить мушки у хорошей мастерицы.",
+      "transcription": "Он: ан:вуайа́ кэри́р ля бон куафё́з пур дрэсэ́ лэ корнэ́т а дё ран: э он: фи аштэ́ дэ муш дё ля бон фёзё́з.",
+      "notes": [
+        {
+          "phrase": "envoya quérir",
+          "body": "Старинное envoyer quérir quelqu’un означает «послать за кем-то»."
+        },
+        {
+          "phrase": "les cornettes à deux rangs",
+          "body": "Cornette — женский головной убор. Здесь речь о двух рядах его отделки."
+        },
+        {
+          "phrase": "des mouches",
+          "body": "Мушки — маленькие кусочки тёмной ткани, которые наклеивали на лицо как искусственные родинки."
+        }
+      ],
+      "take": "2f344cfe6520da22e2e14400dbe71e99c4de1a45f97d3857b3f03e2762d80e8f",
+      "ms": 7320,
+      "starts": [ 120, 260, 640, 1020, 1160, 1400, 2220, 2420, 2800, 2940, 3480, 3620, 3820, 4460, 4580, 4700, 4920, 5260, 5420, 5820, 5900, 6060, 6340 ]
+    },
+    {
+      "fr": "Elles appelèrent Cendrillon pour lui demander son avis, car elle avait le goût bon.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Они позвали Золушку, чтобы спросить её мнения, ведь у неё был хороший вкус.",
+      "transcription": "Эль заплэ́р Сан:дрийо́н: пур люи дёман:дэ́ сон: нави́, кар эль авэ́ лё гу бон:.",
+      "notes": [
+        {
+          "phrase": "elle avait le goût bon",
+          "body": "Прилагательное стоит после существительного. Сейчас чаще сказали бы elle avait bon goût."
+        }
+      ],
+      "take": "28f6e3a248f7f994de360a12854d973ede4dbd4c2346eeaf559a853b2a41cf42",
+      "ms": 4608,
+      "starts": [ 100, 340, 740, 1340, 1520, 1640, 2080, 2280, 3140, 3340, 3460, 3680, 3800, 4000 ]
+    },
+    {
+      "fr": "Cendrillon les conseilla le mieux du monde, et s’offrit même à les coiffer, ce qu’elles voulurent bien.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Золушка дала им самые лучшие советы и даже вызвалась их причесать, на что они охотно согласились.",
+      "transcription": "Сан:дрийо́н: лэ кон:сэйя́ лё мьё дю мон:д, э софри́ мэм а лэ куафэ́, сё кэль вулю́р бьэн:.",
+      "notes": [
+        {
+          "phrase": "le mieux du monde",
+          "body": "Буквально «лучше всех на свете», то есть как нельзя лучше."
+        },
+        {
+          "phrase": "s’offrit même à les coiffer",
+          "body": "S’offrir à faire quelque chose — самому предложить что-то сделать."
+        }
+      ],
+      "take": "e49970f4e5c38effbe06d302bd68e8f47835e28c281a3875f57c27d59e5adb7a",
+      "ms": 5976,
+      "starts": [ 200, 740, 880, 1340, 1500, 1740, 1880, 2760, 2900, 3260, 3540, 3580, 3720, 4680, 4820, 5040, 5380 ]
+    },
+    {
+      "fr": "En les coiffant, elles lui disaient : « Cendrillon, serais-tu bien aise d’aller au bal ? »",
+      "paragraph": true,
+      "voice": "younger",
+      "narration": "En les coiffant, elles lui disaient :",
+      "translation": "Пока Золушка их причёсывала, они говорили ей: «Золушка, ты была бы рада поехать на бал?»",
+      "transcription": "Ан: лэ куафа́н:, эль люи дизэ́ : « Сан:дрийо́н:, сэрэ́-тю бьэн: нэз далэ́ о баль ? »",
+      "notes": [
+        {
+          "phrase": "En les coiffant",
+          "body": "По смыслу причёсывает Золушка, а говорят сёстры. В современном французском яснее было бы pendant qu’elle les coiffait."
+        },
+        {
+          "phrase": "bien aise",
+          "body": "Être bien aise de — «быть очень довольным», «быть радостным»."
+        }
+      ],
+      "take": "f8946365b596669f2d0c66e8b0fb31a88654a6d1552e3a9a1cb09584b83850c3",
+      "ms": 5760,
+      "starts": [ 100, 200, 320, 1200, 1360, 1500, 2444, 3544, 4044, 4364, 4584, 4884, 4984 ]
+    },
+    {
+      "fr": "— Hélas ! mesdemoiselles, vous vous moquez de moi ; ce n’est pas là ce qu’il me faut.",
+      "paragraph": true,
+      "voice": "lea",
+      "translation": "— Увы, барышни! Вы смеётесь надо мной. Не для меня это.",
+      "transcription": "— Эла́с ! мэдмуазэ́ль, ву ву мокэ́ дё муа ; сё нэ па ля сё киль мё фо.",
+      "notes": [
+        {
+          "phrase": "vous vous moquez de moi",
+          "body": "Первое vous — «вы», второе относится к возвратному глаголу se moquer de, «смеяться над кем-то»."
+        }
+      ],
+      "take": "5bef16735003e926748e905a593e2dddf6052e2375ddd014cc653f5672af9978",
+      "ms": 6096,
+      "starts": [ 120, 820, 2120, 2280, 2460, 2860, 2980, 4020, 4160, 4400, 4620, 4880, 5020, 5260, 5460 ]
+    },
+    {
+      "fr": "— Tu as raison ; on rirait bien, si on voyait un Cucendron aller au bal.",
+      "paragraph": true,
+      "voice": "elder",
+      "translation": "— Ты права. Вот бы насмеялись, если бы увидели, как какая-нибудь Замарашка едет на бал!",
+      "transcription": "— Тю а рэзо́н: ; он: рирэ́ бьэн:, си он: вуайэ́ эн: Кюсан:дро́н: алэ́ о баль.",
+      "notes": [
+        {
+          "phrase": "on rirait bien, si on voyait",
+          "body": "Предположение о воображаемой ситуации. После si стоит imparfait, в главной части — conditionnel."
+        }
+      ],
+      "take": "ba437a05e19417a2a5a3f582f9a3f45382f05d1e5e91f2a186b8f7ffbeddbd88",
+      "ms": 5640,
+      "starts": [ 40, 240, 340, 1340, 1460, 1840, 2560, 2760, 2880, 3320, 3500, 4300, 4580, 4700 ]
+    },
+    {
+      "fr": "Une autre que Cendrillon les aurait coiffées de travers ; mais elle était bonne, et elle les coiffa parfaitement bien.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Другая на месте Золушки причесала бы их вкривь и вкось, но она была добра и причесала их превосходно.",
+      "transcription": "Юн отр кё Сан:дрийо́н: лэ зорэ́ куафэ́ дё травэ́р ; мэ эль этэ́ бон, э эль лэ куафа́ парфэтма́н: бьэн:.",
+      "notes": [
+        {
+          "phrase": "de travers",
+          "body": "Буквально «криво», «наискось». Золушка могла бы нарочно испортить сёстрам причёски."
+        }
+      ],
+      "take": "d05c6776e35096b7895c23b69a271863012159c362267a6a70b0116ea78d9f09",
+      "ms": 6984,
+      "starts": [ 120, 320, 620, 800, 1380, 1580, 1820, 2220, 2300, 3440, 3640, 3760, 3980, 4740, 4840, 4980, 5140, 5720, 6380 ]
+    },
+    {
+      "fr": "Elles furent près de deux jours sans manger, tant elles étaient transportées de joie.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Они почти два дня ничего не ели, так были они вне себя от радости.",
+      "transcription": "Эль фюр прэ дё дё жур сан: ман:жэ́, тан: эль зэтэ́ тран:спортэ́ дё жуа.",
+      "notes": [
+        {
+          "phrase": "transportées de joie",
+          "body": "Être transporté de joie значит «быть в восторге», «быть вне себя от радости»."
+        }
+      ],
+      "take": "be4363c0c522e4f21aab78d662b9019f992336f3ae9e7923bf20bd8159a8f4d8",
+      "ms": 4752,
+      "starts": [ 100, 300, 560, 760, 920, 1160, 1440, 1640, 2460, 2740, 2940, 3220, 3980, 4100 ]
+    },
+    {
+      "fr": "On rompit plus de douze lacets, à force de les serrer pour leur rendre la taille plus menue, et elles étaient toujours devant leur miroir.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Порвали больше дюжины шнурков, так туго затягивали сёстрам талии, чтобы те казались тоньше. И обе без конца стояли перед зеркалом.",
+      "transcription": "Он: рон:пи́ плю дё дуз ласэ́, а форс дё лэ сэрэ́ пур лёр ран:др ля тай плю мёню́, э эль зэтэ́ тужу́р дёва́н: лёр мируа́р.",
+      "notes": [
+        {
+          "phrase": "à force de les serrer",
+          "body": "À force de передаёт результат упорного или многократного действия. Шнурки затягивали так сильно, что они рвались."
+        },
+        {
+          "phrase": "la taille",
+          "body": "Здесь taille означает талию. Menue — тонкая, изящная."
+        }
+      ],
+      "take": "e1bf74297d7f1d681cbb8988b6d453e36c4d5fa834789b000e91116e2ea71cbb",
+      "ms": 8472,
+      "starts": [ 120, 260, 620, 860, 1040, 1360, 2160, 2320, 2700, 2800, 3000, 3380, 3560, 3760, 4140, 4260, 4600, 4820, 5800, 5920, 6140, 6500, 7060, 7380, 7540 ]
+    },
+    {
+      "fr": "Enfin, l’heureux jour arriva : on partit et Cendrillon les suivit des yeux le plus longtemps qu’elle put.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Наконец счастливый день настал. Все уехали, и Золушка провожала их взглядом, пока могла.",
+      "transcription": "Ан:фэ́н:, лёрё́ жур арива́ : он: парти́ э Сан:дрийо́н: лэ сюиви́ дэ зьё лё плю лон:та́н: кэль пю.",
+      "notes": [
+        {
+          "phrase": "les suivit des yeux",
+          "body": "Suivre quelqu’un des yeux — «провожать кого-то взглядом». Suivit — прошедшее время от suivre."
+        }
+      ],
+      "take": "b95f42c00ee1b60a4f100b73d2402b648e2a683c24abea4ae0302c36f0ae4e2d",
+      "ms": 7416,
+      "starts": [ 180, 1180, 1580, 1880, 2860, 2980, 3780, 3980, 4560, 4740, 5140, 5400, 5620, 5800, 6080, 6540, 6780 ]
+    },
+    {
+      "fr": "Lorsqu’elle ne les vit plus, elle se mit à pleurer.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Когда они скрылись из виду, она заплакала.",
+      "transcription": "Лорскэ́ль нё лэ ви плю, эль сё ми а плёрэ́.",
+      "notes": [
+        {
+          "phrase": "se mit à pleurer",
+          "body": "Se mettre à перед глаголом означает начало действия. Здесь буквально «принялась плакать»."
+        }
+      ],
+      "take": "be316d5e3623b725d630707ab41fab6db09d8e0249d4650eba75ef988058e70d",
+      "ms": 3504,
+      "starts": [ 180, 620, 720, 860, 1040, 1980, 2180, 2340, 2560, 2620 ]
+    },
+    {
+      "fr": "Sa marraine, qui la vit tout en pleurs, lui demanda ce qu’elle avait.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Крёстная, увидев её всю в слезах, спросила, что с ней.",
+      "transcription": "Са марэ́н, ки ля ви ту тан: плёр, люи дёман:да́ сё кэль авэ́.",
+      "notes": [
+        {
+          "phrase": "tout en pleurs",
+          "body": "En pleurs значит «в слезах». Tout усиливает выражение."
+        },
+        {
+          "phrase": "ce qu’elle avait",
+          "body": "Вопрос Qu’est-ce que tu as ? часто означает «Что с тобой?». Здесь он передан в косвенной речи."
+        }
+      ],
+      "take": "d4cbc34758aa0076904490d5bea4e9f93d7fae63495309a2de2911518a3f6fa5",
+      "ms": 4392,
+      "starts": [ 160, 300, 1120, 1280, 1400, 1580, 1800, 1920, 2800, 2980, 3440, 3560, 3760 ]
+    },
+    {
+      "fr": "— Je voudrais bien…",
+      "paragraph": true,
+      "voice": "lea",
+      "translation": "— Мне бы так хотелось…",
+      "transcription": "— Жё вудрэ́ бьэн:…",
+      "notes": [
+        {
+          "phrase": "Je voudrais bien",
+          "body": "Условная форма от vouloir передаёт желание. Bien усиливает его."
+        }
+      ],
+      "take": "4ce2ebfd620494494638cf749e6c37c6fccd130bd5bc42c8edf5425364816dfa",
+      "ms": 1704,
+      "starts": [ 160, 340, 740 ]
+    },
+    {
+      "fr": "Elle pleurait si fort, qu’elle ne put achever.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Она так сильно плакала, что не смогла договорить.",
+      "transcription": "Эль плёрэ́ си фор, кэль нё пю ашёвэ́.",
+      "notes": [
+        {
+          "phrase": "si fort, qu’elle ne put",
+          "body": "Si… que связывает степень действия и его результат. Put — форма passé simple от pouvoir."
+        }
+      ],
+      "take": "9cd493d2a007758952ee27200edc0a596c84eefebaf3b9f705ad44fa31d7baea",
+      "ms": 3360,
+      "starts": [ 100, 300, 820, 1080, 1900, 2100, 2280, 2560 ]
+    },
+    {
+      "fr": "Sa marraine, qui était fée, lui dit : « Tu voudrais bien aller au bal, n’est-ce pas ? »",
+      "paragraph": true,
+      "voice": "fairy",
+      "narration": "Sa marraine, qui était fée, lui dit :",
+      "translation": "Её крёстная, которая была феей, сказала ей: «Тебе очень хотелось бы поехать на бал, верно?»",
+      "transcription": "Са марэ́н, ки этэ́ фэ, люи ди : « Тю вудрэ́ бьэн: налэ́ о баль, нэс па ? »",
+      "notes": [
+        {
+          "phrase": "n’est-ce pas",
+          "body": "Короткий вопрос в конце фразы приглашает собеседника подтвердить догадку."
+        }
+      ],
+      "take": "ab62d891ff6affa42909a6a1ecd8f1b4bad3ce34bbf3b0f4d8699ac4d2463ad0",
+      "ms": 7008,
+      "starts": [ 160, 300, 980, 1140, 1440, 2120, 2300, 3032, 3212, 3652, 4052, 4352, 4492, 5212, 5592 ]
+    },
+    {
+      "fr": "— Hélas ! oui, dit Cendrillon en soupirant.",
+      "paragraph": true,
+      "voice": "lea",
+      "narration": "dit Cendrillon en soupirant.",
+      "translation": "— Ах! Да, — сказала Золушка со вздохом.",
+      "transcription": "— Эла́с ! уи, ди Сан:дрийо́н: ан: супира́н:.",
+      "notes": [
+        {
+          "phrase": "en soupirant",
+          "body": "En с причастием на -ant показывает, как Золушка произнесла ответ. Soupirer значит «вздыхать»."
+        }
+      ],
+      "take": "3dabecac3d326f91c8e16a7da5378ce7b79326ef719d3b9718c40146f4be3bc2",
+      "ms": 3936,
+      "starts": [ 140, 1020, 1916, 2116, 2756, 2916 ]
+    },
+    {
+      "fr": "— Hé bien, seras-tu bonne fille ? dit sa marraine ; je t’y ferai aller.",
+      "paragraph": true,
+      "voice": "fairy",
+      "narration": "dit sa marraine ;",
+      "translation": "— Что ж, будешь хорошей девочкой? — сказала крёстная. — Я устрою так, что ты туда поедешь.",
+      "transcription": "— Э бьэн:, сэра́-тю бон фий ? ди са марэ́н ; жё ти фэрэ́ алэ́.",
+      "notes": [
+        {
+          "phrase": "je t’y ferai aller",
+          "body": "Faire aller — «сделать так, чтобы кто-то пошёл или поехал». T’ обозначает Золушку, y — бал."
+        }
+      ],
+      "take": "447f78dc496c275eebee2f552f872363e874598167f507279ed35ded3375fbd7",
+      "ms": 7224,
+      "starts": [ 180, 300, 1320, 1880, 2280, 3980, 4120, 4280, 5340, 5520, 5680, 6200 ]
+    },
+    {
+      "fr": "Elle la mena dans sa chambre, et lui dit : « Va dans le jardin et apporte-moi une citrouille. »",
+      "paragraph": true,
+      "voice": "fairy",
+      "narration": "Elle la mena dans sa chambre, et lui dit :",
+      "translation": "Она отвела её в свою комнату и сказала: «Ступай в сад и принеси мне тыкву».",
+      "transcription": "Эль ля мёна́ дан: са шан:бр, э люи ди : « Ва дан: лё жардэ́н: э апо́рт-муа юн ситру́й. »",
+      "notes": [
+        {
+          "phrase": "apporte-moi",
+          "body": "После утвердительного повелительного глагола местоимение присоединяется через дефис. Apporte-moi — «принеси мне»."
+        }
+      ],
+      "take": "674b3235f33af9995306fdf416d2a4b05f98f4ca6ddc427afe8fc602ba688b98",
+      "ms": 8160,
+      "starts": [ 100, 260, 380, 640, 800, 980, 1820, 1920, 2100, 3020, 3260, 3460, 3600, 4660, 4820, 5780, 6080 ]
+    },
+    {
+      "fr": "Cendrillon alla aussitôt cueillir la plus belle qu’elle put trouver, et la porta à sa marraine, ne pouvant deviner comment cette citrouille la pourrait faire aller au bal.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Золушка тотчас пошла сорвать самую красивую тыкву, какую только смогла найти, и отнесла её крёстной, никак не догадываясь, как эта тыква могла бы доставить её на бал.",
+      "transcription": "Сан:дрийо́н: ала́ осито́ кёйи́р ля плю бэль кэль пю трувэ́, э ля порта́ а са марэ́н, нё пува́н: дёвинэ́ кома́н: сэт ситру́й ля пурэ́ фэр алэ́ о баль.",
+      "notes": [
+        {
+          "phrase": "la plus belle",
+          "body": "Слово citrouille опущено. Артикль и прилагательное женского рода указывают, что речь идёт о тыкве."
+        },
+        {
+          "phrase": "la pourrait faire aller",
+          "body": "В современном порядке слов местоимение чаще поставили бы ближе к faire. La обозначает Золушку."
+        }
+      ],
+      "take": "c293b6fc44872522583f1c8d0032a1e9036a7a338404973021c09da4bf4ab960",
+      "ms": 10800,
+      "starts": [ 200, 900, 1220, 1780, 2180, 2360, 2660, 2980, 3220, 3360, 4380, 4480, 4620, 5140, 5260, 5400, 6460, 6600, 6960, 7520, 7900, 8160, 9000, 9160, 9480, 9720, 9980, 10060 ]
+    },
+    {
+      "fr": "Sa marraine la creusa, et n’ayant laissé que l’écorce, la frappa de sa baguette, et la citrouille fut aussitôt changée en un beau carrosse tout doré ; ensuite elle alla regarder dans la souricière, où elle trouva six souris toutes en vie.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Крёстная выдолбила тыкву и, оставив одну лишь кожуру, ударила по ней своей палочкой. Тыква тут же превратилась в прекрасную карету, всю позолоченную. Затем крёстная заглянула в мышеловку, где нашла шесть мышей, всех до одной живых.",
+      "transcription": "Са марэ́н ля крёза́, э нэйа́н: лэсэ́ кё лэко́рс, ля фрапа́ дё са багэ́т, э ля ситру́й фю осито́ шан:жэ́ ан: нэн: бо каро́с ту дорэ́ ; ан:сюи́т эль ала́ рёгардэ́ дан: ля сурисьэ́р, у эль трува́ си сури́ тут ан: ви.",
+      "notes": [
+        {
+          "phrase": "n’ayant laissé que l’écorce",
+          "body": "Ayant laissé — «оставив». Конструкция ne… que показывает, что у тыквы осталась одна кожура."
+        },
+        {
+          "phrase": "fut aussitôt changée en",
+          "body": "Être changé en — «быть превращённым во что-то». Форма fut относится к прошедшему времени."
+        },
+        {
+          "phrase": "toutes en vie",
+          "body": "En vie означает «в живых». Toutes относится ко всем шести мышам."
+        }
+      ],
+      "take": "a86d3b8b6ebbe8a630c62d4bcffe36d6269266659a0a08e2691478dd36fa305d",
+      "ms": 15336,
+      "starts": [ 180, 320, 720, 860, 1820, 1940, 2240, 2620, 2740, 3580, 3760, 4180, 4300, 4440, 5380, 5500, 5660, 6140, 6440, 6900, 7400, 7580, 7780, 7980, 8620, 8820, 9624, 10544, 10704, 10884, 11344, 11464, 11584, 12804, 12904, 13064, 13604, 13844, 14384, 14664, 14784 ]
+    },
+    {
+      "fr": "Elle dit à Cendrillon de lever un peu la trappe de la souricière, et à chaque souris qui sortait, elle donnait un coup de sa baguette, et la souris était aussitôt changée en un beau cheval, ce qui fit un bel attelage de six chevaux d’un beau gris de souris pommelé.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Она велела Золушке приподнять дверцу мышеловки. Каждую мышь, которая выбегала, она ударяла своей палочкой, и мышь тотчас превращалась в красивого коня. Так получилась славная упряжка из шести коней красивой мышино-серой масти в яблоках.",
+      "transcription": "Эль ди а Сан:дрийо́н: дё лёвэ́ эн: пё ля трап дё ля сурисьэ́р, э а шак сури́ ки сортэ́, эль донэ́ эн: ку дё са багэ́т, э ля сури́ этэ́ осито́ шан:жэ́ ан: нэн: бо шёва́ль, сё ки фи эн: бэль атла́ж дё си шёво́ дэн: бо гри дё сури́ помлэ́.",
+      "notes": [
+        {
+          "phrase": "la trappe de la souricière",
+          "body": "Trappe здесь — поднимающаяся дверца мышеловки."
+        },
+        {
+          "phrase": "elle donnait un coup",
+          "body": "Imparfait показывает повторяющееся действие. Фея взмахивала палочкой всякий раз, когда выбегала очередная мышь."
+        },
+        {
+          "phrase": "gris de souris pommelé",
+          "body": "Gris de souris — мышино-серый цвет. Pommelé о конской масти значит «в яблоках», с округлыми пятнами."
+        }
+      ],
+      "take": "cc03f35fe64ccfee029cca43094a2eaaec0eea5bacc7aac16ec4a7d6ed891b06",
+      "ms": 16728,
+      "starts": [ 100, 280, 480, 580, 1100, 1240, 1600, 1720, 1840, 1960, 2340, 2440, 2580, 3880, 4000, 4180, 4440, 4780, 4920, 5840, 6040, 6360, 6520, 6720, 6840, 6980, 7972, 8092, 8232, 8672, 8972, 9432, 9972, 10132, 10332, 10552, 11752, 11872, 12032, 12312, 12492, 12732, 13252, 13512, 13712, 14452, 14772, 15012, 15332, 15512, 15892 ]
+    },
+    {
+      "fr": "Comme elle était en peine de quoi elle ferait un cocher :",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Пока она раздумывала, из чего бы ей сделать кучера:",
+      "transcription": "Ком эль этэ́ ан: пэн дё куа эль фэрэ́ эн: кошэ́ :",
+      "notes": [
+        {
+          "phrase": "en peine",
+          "body": "Être en peine здесь значит «быть в затруднении». Карета и кони уже есть, а кучера пока нет."
+        }
+      ],
+      "take": "d7a517456e069ce5cfca8908541137b4031d544b7efcc2465bbcb7961bd79d77",
+      "ms": 2952,
+      "starts": [ 80, 280, 400, 660, 780, 1100, 1260, 1480, 1680, 2000, 2120 ]
+    },
+    {
+      "fr": "— Je vais voir, dit Cendrillon, s’il n’y a point quelque rat dans la ratière, nous en ferons un cocher.",
+      "paragraph": true,
+      "voice": "lea",
+      "narration": "dit Cendrillon,",
+      "translation": "— Пойду посмотрю, — сказала Золушка, — нет ли какой-нибудь крысы в крысоловке. Мы сделаем из неё кучера.",
+      "transcription": "— Жё вэ вуар, ди Сан:дрийо́н:, силь ни а пуэн: кэльк ра дан: ля ратьэ́р, ну зан: фёро́н: эн: кошэ́.",
+      "notes": [
+        {
+          "phrase": "s’il n’y a point",
+          "body": "После voir союз si вводит косвенный вопрос «ли». Ne… point — старинное отрицание."
+        },
+        {
+          "phrase": "nous en ferons un cocher",
+          "body": "En заменяет de ce rat, «из этой крысы»."
+        }
+      ],
+      "take": "7e25ede534feecf563d8e2d5ab5116920da876d963865bb3973ef0cc2e74291b",
+      "ms": 7632,
+      "starts": [ 140, 280, 420, 1268, 1468, 2580, 2860, 2980, 3120, 3460, 3880, 4180, 4340, 4460, 5600, 5840, 5980, 6540, 6760 ]
+    },
+    {
+      "fr": "— Tu as raison, dit sa marraine, va voir.",
+      "paragraph": true,
+      "voice": "fairy",
+      "narration": "dit sa marraine,",
+      "translation": "— Ты права, — сказала крёстная, — ступай посмотри.",
+      "transcription": "— Тю а рэзо́н:, ди са марэ́н, ва вуар.",
+      "notes": [
+        {
+          "phrase": "Tu as raison",
+          "body": "По-французски говорят avoir raison, буквально «иметь правоту». По-русски — «ты права»."
+        }
+      ],
+      "take": "7aa953a8d736ab163c04fc742c5d53961549ab8fce36a8b29a8e454475b5cecf",
+      "ms": 4560,
+      "starts": [ 120, 380, 440, 2012, 2192, 2332, 3440, 3680 ]
+    },
+    {
+      "fr": "Cendrillon lui apporta la ratière, où il y avait trois gros rats.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Золушка принесла ей крысоловку, в которой сидели три большие крысы.",
+      "transcription": "Сан:дрийо́н: люи апорта́ ля ратьэ́р, у иль и авэ́ труа гро ра.",
+      "notes": [
+        {
+          "phrase": "la ratière",
+          "body": "Ratière служит для ловли крыс, а souricière — мышей. В основе двух слов rat и souris."
+        }
+      ],
+      "take": "52129607eea4bb7e4e897643119e775dcea81870f3d697dbfcc3f930570a454b",
+      "ms": 4536,
+      "starts": [ 200, 760, 920, 1340, 1460, 2560, 2660, 2800, 2880, 3200, 3600, 3900 ]
+    },
+    {
+      "fr": "La fée en prit un d’entre les trois, à cause de sa maîtresse barbe ; et l’ayant touché, il fut changé en un gros cocher, qui avait une des plus belles moustaches qu’on eût jamais vues.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Из трёх крыс фея выбрала одну за её внушительную бороду. Едва фея коснулась её, как та превратилась в толстого кучера. Усы у него были едва ли не самые красивые из всех, какие когда-либо видели.",
+      "transcription": "Ля фэ ан: при эн: дан:тр лэ труа, а коз дё са мэтрэ́с барб ; э лэйа́н: тушэ́, иль фю шан:жэ́ ан: нэн: гро кошэ́, ки авэ́ юн дэ плю бэль муста́ш кон: ню жамэ́ вю.",
+      "notes": [
+        {
+          "phrase": "un d’entre les trois",
+          "body": "Один из троих. Во французском rat мужского рода, и дальше о нём говорится il."
+        },
+        {
+          "phrase": "sa maîtresse barbe",
+          "body": "Перед существительным maître или maîtresse могло значить «внушительный», «изрядный». У крысы была роскошная борода."
+        }
+      ],
+      "take": "d36520d68e6ffd28c26af9cfaf2ac16c9998b2709fff71c6d86d8079f9fa3016",
+      "ms": 11952,
+      "starts": [ 120, 320, 540, 660, 1020, 1160, 1480, 1620, 2500, 2580, 2920, 3060, 3180, 3640, 4700, 4800, 5120, 6120, 6300, 6520, 6980, 7120, 7260, 7580, 8460, 8640, 8980, 9180, 9360, 9700, 10000, 10640, 10860, 11020, 11380 ]
+    },
+    {
+      "fr": "Ensuite elle lui dit : « Va dans le jardin, tu y trouveras six lézards contre l’arrosoir ; apporte-les-moi. »",
+      "paragraph": true,
+      "voice": "fairy",
+      "narration": "Ensuite elle lui dit :",
+      "translation": "Затем она сказала ей: «Ступай в сад. Там возле лейки ты найдёшь шесть ящериц. Принеси их мне».",
+      "transcription": "Ан:сюи́т эль люи ди : « Ва дан: лё жардэ́н:, тю и трувра́ си лэза́р кон:тр ларозуа́р ; апо́рт-лэ-муа. »",
+      "notes": [
+        {
+          "phrase": "contre l’arrosoir",
+          "body": "Contre здесь означает «вплотную к», «возле». Arrosoir — лейка."
+        },
+        {
+          "phrase": "apporte-les-moi",
+          "body": "В утвердительном приказе сначала называют, что принести (les), затем кому (moi)."
+        }
+      ],
+      "take": "29381a17c24853a27d1aa9e64ceaf4c43306f2bc0629b75c6d3231bbbce89e09",
+      "ms": 8952,
+      "starts": [ 120, 580, 720, 880, 1732, 1952, 2132, 2252, 3372, 3612, 3712, 4612, 4832, 5512, 5932, 7512 ]
+    },
+    {
+      "fr": "Elle ne les eut pas plus tôt apportés, que sa marraine les changea en six laquais, qui montèrent aussitôt derrière le carrosse avec leurs habits chamarrés et qui s’y tenaient attachés comme s’ils n’eussent fait autre chose de toute leur vie.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Не успела она их принести, как крёстная превратила их в шестерых лакеев. Те в своих расшитых ливреях тут же вскочили на запятки кареты и держались там так, словно всю жизнь только этим и занимались.",
+      "transcription": "Эль нё лэ зю па плю то апортэ́, кё са марэ́н лэ шан:жа́ ан: си лакэ́, ки мон:тэ́р осито́ дэрьэ́р лё каро́с авэ́к лёр заби́ шамарэ́ э ки си тёнэ́ аташэ́ ком силь нюс фэ отр шоз дё тут лёр ви.",
+      "notes": [
+        {
+          "phrase": "ne les eut pas plus tôt apportés",
+          "body": "Оборот передаёт мгновенную смену событий. Едва Золушка успела принести ящериц, как фея их превратила."
+        },
+        {
+          "phrase": "leurs habits chamarrés",
+          "body": "Chamarré — богато украшенный тесьмой, галуном или вышивкой."
+        },
+        {
+          "phrase": "comme s’ils n’eussent fait autre chose",
+          "body": "Книжная форма со смыслом «словно они ничем другим не занимались». В современной речи — comme s’ils n’avaient rien fait d’autre."
+        }
+      ],
+      "take": "4d8f64d28e4065507d72abb493aef3dd0cbe0408d15a257f98a03acbfb8018f1",
+      "ms": 13608,
+      "starts": [ 80, 260, 380, 580, 700, 860, 1060, 1240, 2140, 2320, 2460, 2940, 3100, 3620, 3780, 4020, 4900, 5040, 5540, 6080, 6420, 6520, 7240, 7520, 7780, 8120, 9020, 9140, 9280, 9460, 9860, 10660, 10920, 11160, 11420, 11700, 12060, 12420, 12620, 12900, 13100 ]
+    },
+    {
+      "fr": "La fée dit alors à Cendrillon : « Eh bien ! voilà de quoi aller au bal, n’es-tu pas bien aise ? »",
+      "paragraph": true,
+      "voice": "fairy",
+      "narration": "La fée dit alors à Cendrillon :",
+      "translation": "Тогда фея сказала Золушке: «Ну вот! Теперь тебе есть на чём поехать на бал. Разве ты не рада?»",
+      "transcription": "Ля фэ ди ало́р а Сан:дрийо́н: : « Э бьэн: ! вуаля́ дё куа алэ́ о баль, нэ-тю па бьэн: нэз ? »",
+      "notes": [
+        {
+          "phrase": "voilà de quoi aller au bal",
+          "body": "De quoi с инфинитивом означает «то, что нужно, чтобы…». Здесь это карета со всей упряжкой."
+        }
+      ],
+      "take": "c15b135aa9cca7cff35e60e74b59610c223f245f1d87e0f8f6f6805335baec8b",
+      "ms": 8088,
+      "starts": [ 140, 300, 560, 780, 1060, 1180, 2160, 2460, 3580, 4060, 4240, 4540, 4840, 5000, 6160, 6560, 6780, 7200 ]
+    },
+    {
+      "fr": "— Oui, mais est-ce que j’irai comme cela avec mes vilains habits ?",
+      "paragraph": true,
+      "voice": "lea",
+      "translation": "— Да, но разве я поеду вот так, в своей убогой одежде?",
+      "transcription": "— Уи, мэ эс кё жирэ́ ком сёля́ авэ́к мэ вилэ́н: заби́ ?",
+      "notes": [
+        {
+          "phrase": "est-ce que j’irai",
+          "body": "Est-ce que превращает утверждение в вопрос. J’irai — будущее время от aller."
+        }
+      ],
+      "take": "3edf1b544ad717f094c6bb953a5c5196c48ecfaff7d4dd43bb5260b7680329d8",
+      "ms": 5136,
+      "starts": [ 260, 1060, 1820, 2000, 2160, 2520, 2780, 3180, 3520, 3780, 4380 ]
+    },
+    {
+      "fr": "Sa marraine ne fit que la toucher avec sa baguette, et en même temps ses habits furent changés en des habits de drap d’or et d’argent, tout chamarrés de pierreries : elle lui donna ensuite une paire de pantoufles de verre, les plus jolies du monde.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Крёстная лишь коснулась её своей палочкой, и в тот же миг её одежда превратилась в наряд из золотой и серебряной парчи, весь расшитый драгоценными камнями. Затем она дала ей пару стеклянных туфелек, самых красивых на свете.",
+      "transcription": "Са марэ́н нё фи кё ля тушэ́ авэ́к са багэ́т, э ан: мэм тан: сэ заби́ фюр шан:жэ́ ан: дэ заби́ дё дра дор э даржа́н:, ту шамарэ́ дё пьэрри́ : эль люи дона́ ан:сюи́т юн пэр дё пан:ту́фль дё вэр, лэ плю жоли́ дю мон:д.",
+      "notes": [
+        {
+          "phrase": "ne fit que la toucher",
+          "body": "Ne faire que с инфинитивом подчёркивает, как мало потребовалось для превращения. Достаточно было одного прикосновения."
+        },
+        {
+          "phrase": "de drap d’or et d’argent",
+          "body": "Так называли ткань, в которую вплетали золотые и серебряные нити."
+        },
+        {
+          "phrase": "pantoufles de verre",
+          "body": "Verre — «стекло». В привычном русском названии туфельки хрустальные. В этом переводе сохранено слово оригинала."
+        }
+      ],
+      "take": "63957c681204e9e654dc1ac6ac252ada8d656b50bf58d023ee8c8512fa355cbc",
+      "ms": 14520,
+      "starts": [ 160, 300, 880, 1060, 1280, 1400, 1520, 1940, 2160, 2280, 3280, 3420, 3500, 3740, 4160, 4380, 4700, 4960, 5500, 5600, 5820, 6080, 6200, 6480, 6820, 6900, 7800, 8040, 8540, 8640, 9676, 9856, 9996, 10296, 10796, 10976, 11196, 11336, 11896, 12016, 12756, 12956, 13316, 13676, 13776 ]
+    },
+    {
+      "fr": "Quand elle fut ainsi parée, elle monta au carrosse, mais sa marraine lui recommanda sur toutes choses de ne pas passer minuit, l’avertissant que, si elle demeurait au bal un moment de plus, son carrosse redeviendrait citrouille, ses chevaux des souris, ses laquais des lézards, et que ses vieux habits reprendraient leur première forme.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Наряженная таким образом, Золушка села в карету. Но крёстная прежде всего наказала ей не оставаться после полуночи, предупредив, что, если она пробудет на балу хоть мгновение сверх того, карета её снова станет тыквой, кони — мышами, лакеи — ящерицами, а старая одежда обретёт свой прежний вид.",
+      "transcription": "Кан: тэль фю эн:си́ парэ́, эль мон:та́ о каро́с, мэ са марэ́н люи рёкоман:да́ сюр тут шоз дё нё па пасэ́ минюи́, лавэртиса́н: кё, си эль дёмёрэ́ о баль эн: мома́н: дё плю, сон: каро́с рёдёвьэн:дрэ́ ситру́й, сэ шёво́ дэ сури́, сэ лакэ́ дэ лэза́р, э кё сэ вьё заби́ рёпран:дрэ́ лёр прёмьэ́р форм.",
+      "notes": [
+        {
+          "phrase": "sur toutes choses",
+          "body": "В этом обороте смысл «прежде всего», «самое главное»."
+        },
+        {
+          "phrase": "un moment de plus",
+          "body": "Здесь отсчёт идёт от полуночи. Даже одно лишнее мгновение нарушит условие."
+        },
+        {
+          "phrase": "redeviendrait",
+          "body": "Будущее в прошедшем от redevenir, «снова стать». В следующих двух парах сказуемое опущено."
+        }
+      ],
+      "take": "cc10d14305db52b339095ccf9af798f6e067374f62776e803eb4cb2863065e3f",
+      "ms": 22104,
+      "starts": [ 80, 280, 460, 680, 980, 1960, 2180, 2540, 2660, 3900, 4080, 4200, 4880, 5080, 5700, 5960, 6260, 7020, 7140, 7320, 7520, 7900, 8756, 9476, 10196, 10336, 10496, 10956, 11056, 11336, 11436, 11716, 11856, 12816, 12996, 13516, 14176, 15236, 15436, 15836, 16036, 16956, 17136, 17576, 17736, 18876, 18996, 19156, 19336, 19656, 20016, 20656, 20836, 21336 ]
+    },
+    {
+      "fr": "Elle promit à sa marraine qu’elle ne manquerait pas de sortir du bal avant minuit.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Она обещала крёстной, что непременно уйдёт с бала до полуночи.",
+      "transcription": "Эль проми́ а са марэ́н кэль нё ман:крэ́ па дё сорти́р дю баль ава́н: минюи́.",
+      "notes": [
+        {
+          "phrase": "ne manquerait pas de",
+          "body": "Ne pas manquer de faire quelque chose — «обязательно что-то сделать»."
+        }
+      ],
+      "take": "2989eaa488efff3a799e9ac29f1a5f4b5180653d4188bda8233949545abe673b",
+      "ms": 4992,
+      "starts": [ 100, 320, 700, 800, 920, 1620, 1840, 1960, 2400, 2560, 2720, 3140, 3280, 3740, 4020 ]
+    },
+    {
+      "fr": "Elle part, ne se sentant pas de joie.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Она уезжает, не помня себя от радости.",
+      "transcription": "Эль пар, нё сё сан:та́н: па дё жуа.",
+      "notes": [
+        {
+          "phrase": "Elle part",
+          "body": "После рассказа в прошедшем времени Перро переходит к настоящему. Так отъезд словно происходит на глазах читателя."
+        },
+        {
+          "phrase": "ne se sentant pas de joie",
+          "body": "Ne pas se sentir de joie — «быть вне себя от радости»."
+        }
+      ],
+      "take": "12b0d0b3543625c4b226f20e82983446ca436b3eb99a5c6c78789fd4b57ba78c",
+      "ms": 3216,
+      "starts": [ 120, 320, 1240, 1400, 1580, 1980, 2160, 2300 ]
+    },
+    {
+      "fr": "Le fils du roi, qu’on alla avertir qu’il venait d’arriver une grande princesse qu’on ne connaissait point, courut la recevoir ; il lui donna la main à la descente du carrosse, et la mena dans la salle où était la compagnie.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Сын короля, которому пошли доложить, что только что прибыла знатная принцесса, никому не известная, побежал встречать её. Он подал ей руку, когда она выходила из кареты, и повёл её в зал, где собрались гости.",
+      "transcription": "Лё фис дю руа, кон: ала́ авэрти́р киль вёнэ́ даривэ́ юн гран:д прэн:сэ́с кон: нё конэсэ́ пуэн:, куру́ ля рёсёвуа́р ; иль люи дона́ ля мэн: а ля дэса́н:т дю каро́с, э ля мёна́ дан: ля саль у этэ́ ля кон:паньи́.",
+      "notes": [
+        {
+          "phrase": "il venait d’arriver une grande princesse",
+          "body": "В безличной конструкции il стоит в начале, а кто приехал, мы узнаём в конце. Venir de с инфинитивом означает «только что»."
+        },
+        {
+          "phrase": "à la descente du carrosse",
+          "body": "Буквально «при выходе из кареты». Принц помог принцессе выйти."
+        }
+      ],
+      "take": "82a691d1f50f46505014bb31860e211728872fda4b9e699f357df13ad53f1f4a",
+      "ms": 13128,
+      "starts": [ 100, 260, 480, 620, 1500, 1700, 1940, 2540, 2720, 2980, 3360, 3520, 3880, 4500, 4660, 4780, 5220, 6100, 6480, 6580, 7704, 7824, 8004, 8284, 8424, 8704, 8784, 8904, 9404, 9504, 10524, 10644, 10744, 11044, 11184, 11364, 11764, 11904, 12144, 12224 ]
+    },
+    {
+      "fr": "Il se fit alors un grand silence ; on cessa de danser, et les violons ne jouèrent plus, tant on était attentif à contempler les grandes beautés de cette inconnue.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Тут воцарилась глубокая тишина. Все перестали танцевать, и скрипки умолкли, до того все были поглощены созерцанием необыкновенной красоты этой незнакомки.",
+      "transcription": "Иль сё фи тало́р эн: гран: сила́н:с ; он: сэса́ дё дан:сэ́, э лэ вьоло́н: нё жуэ́р плю, тан: он: нэтэ́ атан:ти́ф а кон:тан:плэ́ лэ гран:д ботэ́ дё сэт эн:коню́.",
+      "notes": [
+        {
+          "phrase": "Il se fit alors un grand silence",
+          "body": "Безличный оборот il se fit un silence передаёт наступившую тишину."
+        },
+        {
+          "phrase": "les violons",
+          "body": "Буквально «скрипки». Название инструментов здесь напоминает о музыкантах, которые перестали играть."
+        }
+      ],
+      "take": "03ec231f8b9eed548b64597e01f745bdfb3014b75c84909a1c097258d3713fa7",
+      "ms": 11064,
+      "starts": [ 100, 240, 420, 640, 980, 1120, 1420, 2660, 2820, 3180, 3300, 4360, 4440, 4580, 4960, 5080, 5440, 6340, 6620, 6760, 7040, 8020, 8140, 8820, 8960, 9420, 9900, 10040, 10280 ]
+    },
+    {
+      "fr": "On n’entendait qu’un bruit confus : « Ah ! qu’elle est belle ! »",
+      "paragraph": false,
+      "voice": "younger",
+      "narration": "On n’entendait qu’un bruit confus :",
+      "translation": "Слышался лишь неясный гул голосов: «Ах! Как она прекрасна!»",
+      "transcription": "Он: нан:тан:дэ́ кэн: брюи кон:фю́ : « А ! кэль э бэль ! »",
+      "notes": [
+        {
+          "phrase": "qu’elle est belle",
+          "body": "Que в начале восклицания передаёт восхищение. По-русски — «как же она красива!»."
+        }
+      ],
+      "take": "75307385ac798bd57fb3aaea9f61dde72b18dc8addb201818453cf5f4dfbda18",
+      "ms": 4320,
+      "starts": [ 140, 220, 780, 1000, 1320, 2484, 2964, 3244, 3424 ]
+    },
+    {
+      "fr": "Le roi même, tout vieux qu’il était, ne laissait pas de la regarder et de dire tout bas à la reine qu’il y avait longtemps qu’il n’avait vu une si belle et si aimable personne.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Даже сам король, хоть он и был уже стар, не переставал смотреть на неё и тихонько говорил королеве, что давно не видел столь красивой и столь любезной особы.",
+      "transcription": "Лё руа мэм, ту вьё киль этэ́, нё лэсэ́ па дё ля рёгардэ́ э дё дир ту ба а ля рэн киль и авэ́ лон:та́н: киль навэ́ вю юн си бэль э си эма́бль пэрсо́н.",
+      "notes": [
+        {
+          "phrase": "tout vieux qu’il était",
+          "body": "Оборот tout + прилагательное + que передаёт уступку. Здесь — «хоть он и был стар»."
+        },
+        {
+          "phrase": "tout bas",
+          "body": "Тихо, вполголоса. Противоположное выражение — tout haut, «вслух»."
+        }
+      ],
+      "take": "ec1cbf1bc94f03b2cb40346249007d922a6877958d896c8f171d70c389de1822",
+      "ms": 11064,
+      "starts": [ 140, 300, 520, 1280, 1500, 1740, 1940, 2820, 2940, 3260, 3440, 3520, 3620, 4460, 4580, 4700, 5000, 5220, 5420, 5480, 5620, 6420, 6640, 6700, 6980, 7500, 7720, 8040, 8200, 8440, 8660, 9100, 9280, 9600, 10120 ]
+    },
+    {
+      "fr": "Toutes les dames étaient attentives à considérer sa coiffure et ses habits, pour en avoir, dès le lendemain, de semblables, pourvu qu’il se trouvât des étoffes assez belles et des ouvriers assez habiles.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Все дамы внимательно разглядывали её причёску и наряд, чтобы уже на следующий день обзавестись такими же, лишь бы нашлись достаточно красивые ткани и достаточно искусные мастера.",
+      "transcription": "Тут лэ дам этэ́ татан:ти́в а кон:сидэрэ́ са куафю́р э сэ заби́, пур ан: навуа́р, дэ лё лан:дёма́н:, дё сан:бла́бль, пурвю́ киль сё трува́ дэ зэто́ф асэ́ бэль э дэ зувриэ́ асэ́ заби́ль.",
+      "notes": [
+        {
+          "phrase": "pour en avoir, dès le lendemain, de semblables",
+          "body": "En заменяет упомянутые причёску и одежду. Dès le lendemain — «уже на следующий день»."
+        },
+        {
+          "phrase": "pourvu qu’il se trouvât",
+          "body": "Pourvu que означает «лишь бы», «при условии, что». Se trouvât — книжная форма сослагательного наклонения."
+        }
+      ],
+      "take": "bec79f2f64c577fbff356902b97376a2819df329b5204c74053c043f2be2864e",
+      "ms": 12936,
+      "starts": [ 80, 360, 500, 800, 1080, 1680, 1740, 2360, 2500, 3140, 3220, 3420, 4300, 4500, 4620, 5320, 5500, 5620, 6400, 6600, 7900, 8320, 8520, 8660, 9060, 9260, 9780, 10120, 10840, 10960, 11140, 11780, 12120 ]
+    },
+    {
+      "fr": "Le fils du roi la mit à la place la plus honorable, et ensuite la prit pour la mener danser.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Сын короля усадил её на самое почётное место, а затем взял её за руку, чтобы повести танцевать.",
+      "transcription": "Лё фис дю руа ля ми а ля пляс ля плю зонора́бль, э ан:сюи́т ля при пур ля мёнэ́ дан:сэ́.",
+      "notes": [
+        {
+          "phrase": "la place la plus honorable",
+          "body": "Превосходная степень образована с помощью la plus. Honorable здесь означает «почётное»."
+        },
+        {
+          "phrase": "la mener danser",
+          "body": "Mener quelqu’un danser — «повести кого-то танцевать»."
+        }
+      ],
+      "take": "88517dcc66d72b876f32481defb729eef81efe505d9715b90354e2f7dec68fbd",
+      "ms": 6840,
+      "starts": [ 140, 340, 620, 780, 1400, 1560, 1780, 1860, 1980, 2380, 2520, 2800, 3880, 4020, 4800, 5000, 5300, 5500, 5640, 5960 ]
+    },
+    {
+      "fr": "Elle dansa avec tant de grâce qu’on l’admira encore davantage.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Она танцевала с таким изяществом, что ею восхищались ещё больше.",
+      "transcription": "Эль дан:са́ авэ́к тан: дё грас кон: ладмира́ ан:ко́р даван:та́ж.",
+      "notes": [
+        {
+          "phrase": "tant de grâce qu’on",
+          "body": "Tant de перед существительным и que перед следствием соответствуют русскому «столько… что…»."
+        }
+      ],
+      "take": "6b20136061ce715f9f221bff2bf1818dd6735690a0feb2ff814743b9bb25859b",
+      "ms": 5280,
+      "starts": [ 100, 300, 720, 1060, 1280, 1380, 2200, 2380, 3020, 3400 ]
+    },
+    {
+      "fr": "On apporta une fort belle collation, dont le jeune prince ne mangea point, tant il était occupé à la considérer.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Подали великолепное угощение, к которому молодой принц даже не притронулся, так занят он был тем, что разглядывал её.",
+      "transcription": "Он: напорта́ юн фор бэль коласьо́н:, дон: лё жён прэн:с нё ман:жа́ пуэн:, тан: тиль этэ́ токюпэ́ а ля кон:сидэрэ́.",
+      "notes": [
+        {
+          "phrase": "une fort belle collation",
+          "body": "Collation — лёгкая трапеза, угощение между основными приёмами пищи. Fort перед прилагательным значит «очень»."
+        },
+        {
+          "phrase": "dont le jeune prince ne mangea point",
+          "body": "Dont заменяет de cette collation. Принц ничего из угощения не съел."
+        }
+      ],
+      "take": "5c5c611e10629494c7466029f3e77608fbbf69982088621ca9f73194cfda8ae9",
+      "ms": 7080,
+      "starts": [ 100, 260, 680, 880, 1140, 1380, 2460, 2640, 2780, 3020, 3440, 3560, 3860, 4720, 4980, 5120, 5380, 5860, 5940, 6040 ]
+    },
+    {
+      "fr": "Elle alla s’asseoir auprès de ses sœurs, et leur fit mille honnêtetés : elle leur fit part des oranges et des citrons que le prince lui avait donnés, ce qui les étonna fort, car elles ne la reconnaissaient point.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Она пошла и села возле своих сестёр и оказала им тысячу любезностей. Она поделилась с ними апельсинами и лимонами, которые дал ей принц. Это их очень удивило, потому что они её не узнавали.",
+      "transcription": "Эль ала́ сасуа́р опрэ́ дё сэ сёр, э лёр фи миль онэтётэ́ : эль лёр фи пар дэ зора́н:ж э дэ ситро́н: кё лё прэн:с люи авэ́ донэ́, сё ки лэ зэтона́ фор, кар эль нё ля рёконэсэ́ пуэн:.",
+      "notes": [
+        {
+          "phrase": "mille honnêtetés",
+          "body": "Здесь honnêtetés — любезности, знаки внимания. Mille подчёркивает, как их было много."
+        },
+        {
+          "phrase": "elle leur fit part",
+          "body": "В этой сцене faire part de значит «поделиться чем-то». В сегодняшней речи оборот часто означает «сообщить о чём-то»."
+        }
+      ],
+      "take": "2fd0597695b5b06be078e3899a45662d143e5ad2598924c9eff60469abf83c9a",
+      "ms": 13224,
+      "starts": [ 100, 260, 420, 980, 1220, 1340, 1520, 2280, 2380, 2580, 2840, 3080, 4880, 5080, 5280, 5500, 5800, 6040, 6600, 6720, 6880, 7620, 7760, 7880, 8280, 8440, 8660, 9760, 9900, 10020, 10200, 10600, 11440, 11620, 11780, 11880, 11980, 12580 ]
+    },
+    {
+      "fr": "Lorsqu’elles l’admiraient ainsi, Cendrillon entendit sonner onze heures trois quarts : elle fit aussitôt une grande révérence à la compagnie, et s’en alla le plus vite qu’elle put.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Пока они так ею любовались, Золушка услышала, как часы пробили одиннадцать и три четверти. Она тотчас сделала глубокий реверанс всем собравшимся и ушла так быстро, как только могла.",
+      "transcription": "Лорскэ́ль ладмирэ́ эн:си́, Сан:дрийо́н: ан:тан:ди́ сонэ́ онз ёр труа кар : эль фи осито́ юн гран:д рэвэра́н:с а ля кон:паньи́, э сан: нала́ лё плю вит кэль пю.",
+      "notes": [
+        {
+          "phrase": "onze heures trois quarts",
+          "body": "Одиннадцать часов и три четверти часа — это без четверти двенадцать. До полуночи осталось пятнадцать минут."
+        },
+        {
+          "phrase": "s’en alla",
+          "body": "Прошедшее время от s’en aller, «уйти», «удалиться»."
+        }
+      ],
+      "take": "c0f9718069231c204c1d37f2f2b4b03747890a3d9eb016be8308d51352d1bf2f",
+      "ms": 11160,
+      "starts": [ 120, 560, 1100, 2200, 2840, 3320, 3780, 4040, 4220, 4500, 5640, 5840, 6100, 6640, 6840, 7200, 7720, 7780, 7880, 8920, 9060, 9300, 9520, 9720, 10020, 10300, 10540 ]
+    },
+    {
+      "fr": "Dès qu’elle fut arrivée, elle alla trouver sa marraine ; et après l’avoir remerciée, elle lui dit qu’elle souhaitait bien aller encore le lendemain au bal, parce que le fils du roi l’en avait priée.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Едва приехав, она пошла к своей крёстной и, поблагодарив её, сказала, что очень хотела бы и на следующий день поехать на бал, потому что сын короля её об этом просил.",
+      "transcription": "Дэ кэль фю таривэ́, эль ала́ трувэ́ са марэ́н ; э апрэ́ лавуа́р рёмэрсье́, эль люи ди кэль суэтэ́ бьэн: налэ́ ан:ко́р лё лан:дёма́н: о баль, парс кё лё фис дю руа лан: навэ́ прийэ́.",
+      "notes": [
+        {
+          "phrase": "après l’avoir remerciée",
+          "body": "После après действие, которое уже завершилось, передано формой avoir + participe passé. Сначала Золушка поблагодарила фею, затем заговорила о бале."
+        },
+        {
+          "phrase": "l’en avait priée",
+          "body": "L’ обозначает Золушку, а en — то, о чём принц её просил, то есть снова приехать на бал."
+        }
+      ],
+      "take": "9cf434f63636cdccae1e06e7d42b2c3f1b0ade5da94a16f2236e4be92cc635a8",
+      "ms": 11808,
+      "starts": [ 140, 300, 540, 740, 1700, 1880, 2040, 2420, 2560, 3740, 3880, 4180, 4480, 5640, 5820, 5960, 6140, 6360, 6780, 7060, 7300, 7700, 7820, 8320, 8420, 9300, 9540, 9680, 9840, 10120, 10260, 10680, 10900, 11100 ]
+    },
+    {
+      "fr": "Comme elle était occupée à raconter à sa marraine tout ce qui s’était passé au bal, les deux sœurs heurtèrent à la porte : Cendrillon leur alla ouvrir.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Пока она рассказывала крёстной обо всём, что произошло на балу, обе сестры постучали в дверь. Золушка пошла им открывать.",
+      "transcription": "Ком эль этэ́ токюпэ́ а ракон:тэ́ а са марэ́н ту сё ки сэтэ́ пасэ́ о баль, лэ дё сёр ёртэ́р а ля порт : Сан:дрийо́н: лёр ала́ уври́р.",
+      "notes": [
+        {
+          "phrase": "heurtèrent à la porte",
+          "body": "Старое выражение heurter à la porte означает «постучать в дверь». Сегодня чаще говорят frapper à la porte."
+        },
+        {
+          "phrase": "leur alla ouvrir",
+          "body": "В современном французском местоимение поставили бы перед ouvrir — alla leur ouvrir."
+        }
+      ],
+      "take": "af37c0d88070dad0eb37d204f17545327618a6aa9f66a3c4d0a05bfbb4954674",
+      "ms": 9552,
+      "starts": [ 80, 280, 400, 640, 1080, 1160, 1680, 1780, 1920, 2660, 2840, 2960, 3100, 3400, 3740, 3860, 4800, 4980, 5200, 5700, 6220, 6260, 6360, 7680, 8280, 8460, 8680 ]
+    },
+    {
+      "fr": "— Que vous êtes longtemps à revenir ! leur dit-elle en bâillant, en se frottant les yeux, et en s’étendant comme si elle n’eût fait que de se réveiller.",
+      "paragraph": true,
+      "voice": "lea",
+      "narration": "leur dit-elle en bâillant, en se frottant les yeux, et en s’étendant comme si elle n’eût fait que de se réveiller.",
+      "translation": "— Как же долго вы не возвращались! — сказала она им, зевая, протирая глаза и потягиваясь, словно только что проснулась.",
+      "transcription": "— Кё ву зэт лон:та́н: а рёвёни́р ! лёр ди-тэ́ль ан: байя́н:, ан: сё фрота́н: лэ зьё, э ан: сэтан:да́н: ком си эль ню фэ кё дё сё рэвэйе́.",
+      "notes": [
+        {
+          "phrase": "en bâillant, en se frottant les yeux, et en s’étendant",
+          "body": "Три оборота с en передают действия, сопровождающие речь. Золушка разыгрывает перед сёстрами целую сценку."
+        },
+        {
+          "phrase": "comme si elle n’eût fait que de se réveiller",
+          "body": "Comme si значит «как будто». Вся фраза передаёт вид человека, который едва успел проснуться."
+        }
+      ],
+      "take": "c3b93dfb7b92496959403c8a6be84816e6595e10959b45527364c04aaee1b104",
+      "ms": 9336,
+      "starts": [ 80, 220, 460, 760, 1340, 1440, 3032, 3232, 3612, 3712, 4592, 4712, 4832, 5272, 5492, 6192, 6332, 6452, 7052, 7292, 7412, 7572, 7752, 8052, 8172, 8332, 8452 ]
+    },
+    {
+      "fr": "Elle n’avait cependant pas eu envie de dormir depuis qu’elles s’étaient quittées.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "А между тем с тех пор, как они расстались, ей вовсе не хотелось спать.",
+      "transcription": "Эль навэ́ сёпан:да́н: па зю ан:ви́ дё дорми́р дёпюи́ кэль сэтэ́ китэ́.",
+      "notes": [
+        {
+          "phrase": "envie de dormir",
+          "body": "Avoir envie de dormir — «хотеть спать». В тексте глагол avoir стоит в форме n’avait pas eu."
+        },
+        {
+          "phrase": "depuis qu’elles s’étaient quittées",
+          "body": "Depuis que обозначает момент, с которого длится состояние. Se quitter — «расстаться»."
+        }
+      ],
+      "take": "20655c41ebd6af3c3e79561cdc72ae87d26c2e99aa0369fbe094a5d8161ca3ea",
+      "ms": 4848,
+      "starts": [ 400, 580, 860, 1320, 1580, 1700, 1960, 2060, 2600, 2900, 3120, 3400 ]
+    },
+    {
+      "fr": "— Si tu étais venu au bal, lui dit une de ses sœurs, tu ne t’y serais pas ennuyée : il est venu la plus belle princesse, la plus belle qu’on puisse jamais voir ; elle nous a fait mille civilités, elle nous a donné des oranges et des citrons.",
+      "paragraph": true,
+      "voice": "elder",
+      "narration": "lui dit une de ses sœurs,",
+      "translation": "— Если бы ты приехала на бал, — сказала ей одна из сестёр, — ты бы там не скучала. Приехала прекраснейшая принцесса, самая красивая, какую только можно увидеть! Она оказала нам тысячу любезностей, дала нам апельсинов и лимонов.",
+      "transcription": "— Си тю этэ́ вёню́ о баль, люи ди юн дё сэ сёр, тю нё ти сэрэ́ па зан:нюийэ́ : иль э вёню́ ля плю бэль прэн:сэ́с, ля плю бэль кон: пюис жамэ́ вуар ; эль ну за фэ миль сивилитэ́, эль ну за донэ́ дэ зора́н:ж э дэ ситро́н:.",
+      "notes": [
+        {
+          "phrase": "Si tu étais venu",
+          "body": "В издании 1886 года напечатано venu. По современным правилам при обращении к Золушке пишут venue. На слух обе формы совпадают."
+        },
+        {
+          "phrase": "tu ne t’y serais pas ennuyée",
+          "body": "Y значит «там», на балу. Вместе с условием в начале это предположение о прошлом."
+        },
+        {
+          "phrase": "mille civilités",
+          "body": "Civilités во множественном числе — знаки внимания, любезности."
+        }
+      ],
+      "take": "695321a25e58bbd8d39b7dd77b993fb9b997bdb30bc6723c6cd212f6c9c0b6b6",
+      "ms": 18624,
+      "starts": [ 160, 340, 520, 860, 1240, 1360, 2672, 2812, 3112, 3292, 3412, 3612, 4520, 4700, 4860, 5040, 5500, 5820, 7100, 7260, 7380, 7760, 7960, 8340, 8680, 9860, 10060, 10440, 10780, 10980, 11440, 11860, 12940, 13140, 13380, 13540, 13880, 14300, 15560, 15760, 16000, 16100, 16460, 16780, 17340, 17420, 17640 ]
+    },
+    {
+      "fr": "Cendrillon ne se sentait pas de joie.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Золушка не помнила себя от радости.",
+      "transcription": "Сан:дрийо́н: нё сё сан:тэ́ па дё жуа.",
+      "notes": [
+        {
+          "phrase": "ne se sentait pas de joie",
+          "body": "Та же фраза, что и при отъезде на бал. Теперь Золушка радуется, слушая, как сёстры хвалят неизвестную принцессу."
+        }
+      ],
+      "take": "ed28a26c557248cb96271ec70db1f35a26855a58d6951cfbeb65502e10e600a4",
+      "ms": 2712,
+      "starts": [ 180, 800, 960, 1120, 1500, 1680, 1820 ]
+    },
+    {
+      "fr": "Elle leur demanda le nom de cette princesse ; mais elles lui répondirent qu’on ne la connaissait pas ; que le fils du roi en était fort en peine, et qu’il donnerait toute chose au monde pour savoir qui elle était.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Она спросила их, как зовут эту принцессу. Но они ответили, что никто её не знает, что сын короля очень из-за этого огорчён и что он отдал бы всё на свете, лишь бы узнать, кто она.",
+      "transcription": "Эль лёр дёман:да́ лё нон: дё сэт прэн:сэ́с ; мэ эль люи рэпон:ди́р кон: нё ля конэсэ́ па ; кё лё фис дю руа ан: нэтэ́ фор ан: пэн, э киль донрэ́ тут шоз о мон:д пур савуа́р ки эль этэ́.",
+      "notes": [
+        {
+          "phrase": "en était fort en peine",
+          "body": "En указывает на причину беспокойства принца. Он не знает, кто была гостья."
+        },
+        {
+          "phrase": "il donnerait toute chose au monde",
+          "body": "Donnerait — условное наклонение. Принц отдал бы за ответ всё, что угодно."
+        }
+      ],
+      "take": "61d0e31533983c9ed3e1b4904d59d645f1a4caf64d5bcdde83103f3c24c7ad92",
+      "ms": 12576,
+      "starts": [ 120, 280, 460, 840, 1000, 1200, 1340, 1540, 2840, 3040, 3160, 3300, 3940, 4100, 4180, 4320, 4780, 5432, 5552, 5712, 5992, 6132, 6772, 6912, 7192, 7512, 7632, 8592, 8692, 8912, 9392, 9692, 10012, 10112, 10752, 10952, 11492, 11732, 11872 ]
+    },
+    {
+      "fr": "Cendrillon sourit et leur dit : « Elle était donc bien belle !",
+      "paragraph": true,
+      "voice": "lea",
+      "narration": "Cendrillon sourit et leur dit :",
+      "translation": "Золушка улыбнулась и сказала им: «Значит, она была очень красива!",
+      "transcription": "Сан:дрийо́н: сури́ э лёр ди : « Эль этэ́ дон:к бьэн: бэль !",
+      "notes": [
+        {
+          "phrase": "donc",
+          "body": "Здесь donc значит «значит», «стало быть». Золушка притворяется, что делает вывод из рассказа сестёр."
+        }
+      ],
+      "take": "f471f23e91a861aebe23ad0c21911496893d671cbe2666f66262c8cdb251db58",
+      "ms": 5064,
+      "starts": [ 200, 780, 1260, 1360, 1540, 2908, 3088, 3368, 3788, 4288 ]
+    },
+    {
+      "fr": "Mon Dieu, que vous êtes heureuses !",
+      "paragraph": false,
+      "voice": "lea",
+      "translation": "Боже мой, какие же вы счастливые!",
+      "transcription": "Мон: Дьё, кё ву зэт ёрё́з !",
+      "notes": [
+        {
+          "phrase": "que vous êtes heureuses",
+          "body": "Восклицание с que. У прилагательного heureuses окончание женского рода во множественном числе, так как Золушка обращается к обеим сёстрам."
+        }
+      ],
+      "take": "29a6d5fbae31393eb7d05becc18a06fec78da0f4f6520db631bf47a29f8c4399",
+      "ms": 4344,
+      "starts": [ 220, 560, 1740, 1940, 2200, 2540 ]
+    },
+    {
+      "fr": "Ne pourrais-je point la voir ?",
+      "paragraph": false,
+      "voice": "lea",
+      "translation": "Не могла бы я её увидеть?",
+      "transcription": "Нё пурэ́-жё пуэн: ля вуар ?",
+      "notes": [
+        {
+          "phrase": "Ne pourrais-je point",
+          "body": "Вежливый вопрос с обратным порядком слов. Сегодня вместо point чаще употребили бы pas."
+        }
+      ],
+      "take": "f952003497fb5067e5187198eecbd35840b18069746a3698d107d43baeca5878",
+      "ms": 2112,
+      "starts": [ 180, 340, 780, 1080, 1220 ]
+    },
+    {
+      "fr": "Hélas ! mademoiselle Javotte, prêtez-moi votre habit jaune, que vous mettez tous les jours. »",
+      "paragraph": false,
+      "voice": "lea",
+      "translation": "Ах, мадемуазель Жавотта, одолжите мне ваше жёлтое платье, которое вы носите каждый день».",
+      "transcription": "Эла́с ! мадмуазэ́ль Жаво́т, прэтэ́-муа вотр аби́ жон, кё ву мэтэ́ ту лэ жур. »",
+      "notes": [
+        {
+          "phrase": "prêtez-moi",
+          "body": "Prêter — дать на время. Тот, кто берёт взаймы, употребляет глагол emprunter."
+        },
+        {
+          "phrase": "tous les jours",
+          "body": "Все дни подряд, то есть ежедневно. Конечная s в tous перед les не произносится."
+        }
+      ],
+      "take": "d1a0b53e99994cb76d29e67f15d4b7b5467b11d3268f42e0dc3c3b014a4d5a17",
+      "ms": 7176,
+      "starts": [ 140, 1540, 2180, 3280, 3920, 4180, 4480, 5240, 5380, 5540, 5940, 6160, 6340 ]
+    },
+    {
+      "fr": "— Vraiment ! dit mademoiselle Javotte, je suis de cet avis.",
+      "paragraph": true,
+      "voice": "elder",
+      "narration": "dit mademoiselle Javotte,",
+      "translation": "— Ну конечно! — сказала мадемуазель Жавотта. — Я как раз такого мнения.",
+      "transcription": "— Врэма́н: ! ди мадмуазэ́ль Жаво́т, жё сюи дё сэт ави́.",
+      "notes": [
+        {
+          "phrase": "je suis de cet avis",
+          "body": "Буквально «я того же мнения». Жавотта говорит это с издёвкой, что становится ясно из следующей фразы."
+        }
+      ],
+      "take": "ed9911a9adfd89dd03ac01b7dd7f6f72a8a17b47327a99eb3ea1718d6f4feea6",
+      "ms": 5352,
+      "starts": [ 160, 1364, 1524, 2064, 3492, 3712, 3952, 4112, 4372 ]
+    },
+    {
+      "fr": "Prêter mon habit à un vilain Cucendron comme cela ! il faudrait que je fusse bien folle.",
+      "paragraph": false,
+      "voice": "elder",
+      "translation": "Одолжить моё платье такой противной Замарашке! Да для этого мне надо было бы совсем сойти с ума.",
+      "transcription": "Прэтэ́ мон: наби́ а эн: вилэ́н: Кюсан:дро́н: ком сёля́ ! иль фодрэ́ кё жё фюс бьэн: фоль.",
+      "notes": [
+        {
+          "phrase": "Prêter mon habit",
+          "body": "Инфинитив в начале восклицания выражает возмущение. По-русски похоже на «Чтобы я одолжила своё платье!»"
+        },
+        {
+          "phrase": "que je fusse",
+          "body": "Fusse — литературная форма глагола être после il faudrait que. В современной речи — que je sois."
+        }
+      ],
+      "take": "322cb6948340039085774aa0c9d8bd81f8eed6e28815bffb777d9e2dcd4f6c87",
+      "ms": 7272,
+      "starts": [ 560, 1060, 1300, 1660, 1780, 1960, 2540, 3300, 3600, 4520, 4680, 5080, 5200, 5400, 5720, 6140 ]
+    },
+    {
+      "fr": "Cendrillon s’attendait bien à ce refus, et elle en fut bien aise ; car elle aurait été grandement embarrassée, si sa sœur eût bien voulu lui prêter son habit.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Золушка вполне ожидала этого отказа и была ему очень рада, ведь она оказалась бы в большом затруднении, если бы сестра согласилась дать ей своё платье.",
+      "transcription": "Сан:дрийо́н: сатан:дэ́ бьэн: а сё рёфю́, э эль ан: фю бьэн: нэз ; кар эль орэ́ этэ́ гран:дёма́н: ан:барасэ́, си са сёр ю бьэн: вулю́ люи прэтэ́ сон: наби́.",
+      "notes": [
+        {
+          "phrase": "s’attendait bien à ce refus",
+          "body": "S’attendre à — «ожидать чего-то», «предвидеть». Bien показывает уверенность."
+        },
+        {
+          "phrase": "si sa sœur eût bien voulu",
+          "body": "Старинная форма условия о прошлом. Сегодня сказали бы si sa sœur avait bien voulu, «если бы сестра согласилась»."
+        }
+      ],
+      "take": "ab3f8b6f502ad8a955b2873356afc14fcda70511135278a2a2050ab8fd1dac66",
+      "ms": 9504,
+      "starts": [ 180, 680, 1120, 1420, 1540, 1640, 2600, 2700, 2840, 2940, 3140, 3460, 4420, 4600, 4720, 4960, 5220, 5820, 6780, 6920, 7140, 7460, 7640, 7900, 8180, 8360, 8740, 8940 ]
+    },
+    {
+      "fr": "Le lendemain, les deux sœurs furent au bal, et Cendrillon aussi, mais encore plus parée que la première fois.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "На другой день обе сестры были на балу, и Золушка тоже, но она была наряжена ещё богаче, чем в первый раз.",
+      "transcription": "Лё лан:дёма́н:, лэ дё сёр фюр о баль, э Сан:дрийо́н: оси́, мэ ан:ко́р плю парэ́ кё ля прёмьэ́р фуа.",
+      "notes": [
+        {
+          "phrase": "furent au bal",
+          "body": "Furent — форма être в passé simple. В таком рассказе можно перевести и «отправились на бал»."
+        }
+      ],
+      "take": "8c42bed6cc95d83895499973b08e8c02c9fdc3629f4a4b9246fbdc39eb4cfc90",
+      "ms": 7272,
+      "starts": [ 120, 240, 1240, 1420, 1640, 1960, 2240, 2320, 3160, 3320, 3820, 4740, 4960, 5300, 5680, 6040, 6160, 6280, 6680 ]
+    },
+    {
+      "fr": "Le fils du roi fut toujours auprès d’elle, et ne cessa de lui conter des douceurs.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Сын короля всё время оставался подле неё и не переставал говорить ей нежности.",
+      "transcription": "Лё фис дю руа фю тужу́р опрэ́ дэль, э нё сэса́ дё люи кон:тэ́ дэ дусё́р.",
+      "notes": [
+        {
+          "phrase": "conter des douceurs",
+          "body": "Буквально «рассказывать сладости». Так говорили об ухажёре, который шепчет ласковые слова."
+        }
+      ],
+      "take": "e5cfbace7e67f30190405debd31cc0bbab2113461d25bb48053b9b744170307c",
+      "ms": 5928,
+      "starts": [ 360, 520, 780, 940, 1260, 1480, 1900, 2160, 2860, 2980, 3160, 3580, 3700, 3880, 4260, 4400 ]
+    },
+    {
+      "fr": "La jeune demoiselle ne s’ennuyait point, et oublia ce que sa marraine lui avait recommandé ; de sorte qu’elle entendit sonner le premier coup de minuit, lorsqu’elle ne croyait pas qu’il fût encore onze heures ; elle se leva et s’enfuit aussi légèrement qu’aurait fait une biche.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Юная барышня ничуть не скучала и забыла, что наказывала ей крёстная. И вот она услышала первый удар полуночи, когда думала, что ещё и одиннадцати нет. Она встала и убежала так легко, как убежала бы лань.",
+      "transcription": "Ля жён дёмуазэ́ль нё сан:нюийэ́ пуэн:, э ублиа́ сё кё са марэ́н люи авэ́ рёкоман:дэ́ ; дё сорт кэль ан:тан:ди́ сонэ́ лё прёмье́ ку дё минюи́, лорскэ́ль нё круайэ́ па киль фю ан:ко́р онз ёр ; эль сё лёва́ э сан:фюи́ оси́ лежэрма́н: корэ́ фэ юн биш.",
+      "notes": [
+        {
+          "phrase": "ne s’ennuyait point",
+          "body": "Ne… point — усиленное отрицание, здесь «нисколько не скучала»."
+        },
+        {
+          "phrase": "qu’il fût encore onze heures",
+          "body": "Fût — старинная форма сослагательного наклонения от être после отрицания ne croyait pas."
+        },
+        {
+          "phrase": "qu’aurait fait une biche",
+          "body": "Faire заменяет уже названное действие. Лань так же легко пустилась бы в бегство."
+        }
+      ],
+      "take": "fa9f6c7c904befcd5cdbae8ca77ffbd544a4146a5d119e329346600512a801c9",
+      "ms": 16200,
+      "starts": [ 120, 300, 560, 1160, 1320, 1840, 2700, 2860, 3320, 3420, 3580, 3720, 4160, 4320, 4580, 5644, 5824, 6164, 6344, 6784, 7084, 7184, 7584, 7744, 7844, 8704, 9104, 9184, 9584, 9764, 9944, 10164, 10544, 10764, 11904, 12084, 12224, 12984, 13124, 13684, 14024, 14724, 15004, 15244, 15404 ]
+    },
+    {
+      "fr": "Le prince la suivit, mais il ne put l’attraper.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Принц последовал за ней, но не сумел её поймать.",
+      "transcription": "Лё прэн:с ля сюиви́, мэ иль нё пю латрапэ́.",
+      "notes": [
+        {
+          "phrase": "ne put",
+          "body": "Passé simple от pouvoir. В книжной речи pas после этого глагола можно опустить."
+        }
+      ],
+      "take": "2647867451961ac15a7bae233bbfb56ae13e6296317cfe31ad0301dd7bc2b4e1",
+      "ms": 4104,
+      "starts": [ 140, 260, 680, 780, 1880, 2100, 2240, 2400, 2600 ]
+    },
+    {
+      "fr": "Elle laissa tomber une de ses pantoufles de verre, que le prince ramassa bien soigneusement.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Она обронила одну из своих стеклянных туфелек, которую принц очень бережно поднял.",
+      "transcription": "Эль лэса́ тон:бэ́ юн дё сэ пан:ту́фль дё вэр, кё лё прэн:с рамаса́ бьэн: суаньёзма́н:.",
+      "notes": [
+        {
+          "phrase": "laissa tomber",
+          "body": "Laisser tomber — буквально «дать упасть». Здесь Золушка теряет туфельку на бегу."
+        }
+      ],
+      "take": "3d4da17d12ed30be242a697de9b824f77d609b05c6e8b83baf1b9964f53b7771",
+      "ms": 5736,
+      "starts": [ 100, 200, 600, 1100, 1300, 1420, 1580, 2120, 2240, 3140, 3260, 3380, 3820, 4380, 4720 ]
+    },
+    {
+      "fr": "Cendrillon arriva chez elle bien essoufflée, sans carrosse, sans laquais, et avec ses méchants habits, rien ne lui étant resté de toute sa magnificence qu’une de ses petites pantoufles, la pareille de celle qu’elle avait laissé tomber.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Золушка прибежала домой совсем запыхавшись, без кареты, без лакеев и в своей убогой одежде. От всего её великолепия у неё осталась лишь одна из маленьких туфелек, пара к той, которую она обронила.",
+      "transcription": "Сан:дрийо́н: арива́ шэ зэль бьэн: нэсуфлэ́, сан: каро́с, сан: лакэ́, э авэ́к сэ мэша́н: заби́, рьэн: нё люи эта́н: рэстэ́ дё тут са маньифиса́н:с кюн дё сэ пёти́т пан:ту́фль, ля парэ́й дё сэль кэль авэ́ лэсэ́ тон:бэ́.",
+      "notes": [
+        {
+          "phrase": "méchants habits",
+          "body": "Méchants о вещах значит «плохонькие», «жалкие»."
+        },
+        {
+          "phrase": "la pareille de celle",
+          "body": "La pareille — вторая такая же вещь из пары. Celle указывает на потерянную туфельку."
+        }
+      ],
+      "take": "c70ffdaa99765be32988c931021187fab3c7edb0fba1bb500f5d871ed792fb14",
+      "ms": 15000,
+      "starts": [ 180, 760, 1080, 1360, 1580, 1860, 3000, 3200, 4100, 4300, 5260, 5400, 5720, 5880, 6380, 7192, 7492, 7632, 7792, 8052, 8492, 8672, 8912, 9072, 10272, 10552, 10712, 10892, 11272, 12472, 12632, 13112, 13312, 13592, 13792, 13972, 14232 ]
+    },
+    {
+      "fr": "On demanda aux gardes de la porte du palais s’ils n’avaient point vu sortir une princesse : ils dirent qu’ils n’avaient vu sortir personne qu’une jeune fille fort mal vêtue, qui avait plus l’air d’une paysanne que d’une demoiselle.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "У стражников у ворот дворца спросили, не видели ли они, как выходила принцесса. Они сказали, что не видели, чтобы кто-нибудь выходил, кроме одной девушки, очень бедно одетой, которая больше походила на крестьянку, чем на барышню.",
+      "transcription": "Он: дёман:да́ о гард дё ля порт дю палэ́ силь навэ́ пуэн: вю сорти́р юн прэн:сэ́с : иль дир киль навэ́ вю сорти́р пэрсо́н кюн жён фий фор маль вэтю́, ки авэ́ плю лэр дюн пэиза́н кё дюн дёмуазэ́ль.",
+      "notes": [
+        {
+          "phrase": "vu sortir une princesse",
+          "body": "После voir действие передают инфинитивом. Принцесса сама выходит, а стражники это видят."
+        },
+        {
+          "phrase": "avait plus l’air d’une paysanne",
+          "body": "Avoir l’air de — «выглядеть как», «походить на». Plus… que вводит сравнение."
+        }
+      ],
+      "take": "659805837b1b4a2c3d88af357197290be20f11cb5a7db0dde05308ba1807cf5b",
+      "ms": 12768,
+      "starts": [ 120, 240, 720, 840, 1200, 1300, 1440, 1760, 1900, 2740, 2940, 3240, 3520, 3640, 4160, 4300, 5420, 5580, 5860, 6020, 6280, 6380, 6880, 7420, 7680, 7940, 8260, 8520, 8720, 9560, 9740, 9980, 10320, 10560, 10800, 11420, 11560, 11780 ]
+    },
+    {
+      "fr": "Quand ses deux sœurs revinrent du bal, Cendrillon leur demanda si elles s’étaient encore bien diverties, et si la belle dame y avait été : elles lui dirent que oui, mais qu’elle s’était enfuie lorsque minuit avait sonné, et si promptement, qu’elle avait laissé tomber une de ses petites pantoufles de verre, la plus jolie du monde ; que le fils du roi l’avait ramassée, et qu’il n’avait fait que la regarder tout le reste du bal, et qu’assurément il était fort amoureux de la belle personne à qui appartenait la petite pantoufle.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Когда обе сестры вернулись с бала, Золушка спросила их, хорошо ли они и на этот раз повеселились и была ли там прекрасная дама. Они сказали ей, что да, но что та убежала, когда пробило полночь, да так поспешно, что обронила одну из своих маленьких стеклянных туфелек, самую прелестную на свете. Они рассказали, что сын короля её поднял и весь остаток бала только и делал, что смотрел на неё, и что он, несомненно, очень влюблён в красавицу, которой принадлежала туфелька.",
+      "transcription": "Кан: сэ дё сёр рёвэн:р дю баль, Сан:дрийо́н: лёр дёман:да́ си эль сэтэ́ тан:ко́р бьэн: дивэрти́, э си ля бэль дам и авэ́ этэ́ : эль люи дир кё уи, мэ кэль сэтэ́ тан:фюи́ лорскё минюи́ авэ́ сонэ́, э си прон:тма́н:, кэль авэ́ лэсэ́ тон:бэ́ юн дё сэ пёти́т пан:ту́фль дё вэр, ля плю жоли́ дю мон:д ; кё лё фис дю руа лавэ́ рамасэ́, э киль навэ́ фэ кё ля рёгардэ́ ту лё рэст дю баль, э касюрэма́н: иль этэ́ фор тамурё́ дё ля бэль пэрсо́н а ки апартёнэ́ ля пёти́т пан:ту́фль.",
+      "notes": [
+        {
+          "phrase": "y avait été",
+          "body": "Y заменяет au bal. Золушка спрашивает, была ли красавица там, на балу."
+        },
+        {
+          "phrase": "n’avait fait que la regarder",
+          "body": "Ne faire que + глагол — «только и делать, что…». La здесь означает туфельку."
+        },
+        {
+          "phrase": "à qui appartenait la petite pantoufle",
+          "body": "Appartenir à quelqu’un — «принадлежать кому-либо». Подлежащее la petite pantoufle стоит после глагола."
+        }
+      ],
+      "take": "afff06bd884fe0e2100f5952a50a759693518bada296e549b1bb89a8c2c8cfc9",
+      "ms": 31752,
+      "starts": [ 80, 280, 460, 680, 1000, 1420, 1560, 2500, 3040, 3220, 3760, 3860, 4040, 4360, 4700, 4940, 6020, 6160, 6300, 6460, 6720, 7160, 7280, 7560, 8260, 8420, 8560, 8820, 9020, 9660, 9820, 10020, 10400, 10840, 11260, 11700, 11940, 12920, 13160, 13340, 14360, 14560, 14760, 15020, 15540, 15720, 15860, 16040, 16460, 16980, 17080, 17920, 18120, 18460, 18800, 18940, 19784, 19904, 20064, 20324, 20464, 20744, 21004, 22144, 22244, 22424, 22724, 22904, 23044, 23164, 23784, 24004, 24104, 24444, 24584, 25544, 25704, 26784, 26924, 27244, 27604, 28004, 28104, 28244, 28484, 29344, 29464, 29664, 30264, 30364, 30764 ]
+    },
+    {
+      "fr": "Elles dirent vrai ; car, peu de jours après, le fils du roi fit publier à son de trompe qu’il épouserait celle dont le pied serait bien juste à la pantoufle.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Они сказали правду, ибо несколько дней спустя сын короля велел под звуки трубы объявить, что женится на той, чья нога придётся точно по туфельке.",
+      "transcription": "Эль дир врэ ; кар, пё дё жур апрэ́, лё фис дю руа фи пюблийэ́ а сон: дё трон:п киль эпузёрэ́ сэль дон: лё пьэ сэрэ́ бьэн: жюст а ля пан:ту́фль.",
+      "notes": [
+        {
+          "phrase": "fit publier à son de trompe",
+          "body": "Faire publier — «велеть объявить во всеуслышание». Звуком трубы глашатай созывал слушателей."
+        },
+        {
+          "phrase": "celle dont le pied",
+          "body": "Буквально «та, у которой нога». Dont связывает pied с его обладательницей."
+        }
+      ],
+      "take": "4d0d584fcc3365e635597fe59ce94fd5564029335f2e6674efa7bd355fbccb4e",
+      "ms": 10104,
+      "starts": [ 100, 320, 580, 1340, 1780, 1960, 2080, 2300, 3160, 3380, 3660, 3780, 4100, 4320, 4880, 4980, 5160, 5280, 6040, 6280, 6900, 7200, 7360, 7500, 7820, 8140, 8540, 8920, 8980, 9080 ]
+    },
+    {
+      "fr": "On commença à l’essayer aux princesses, ensuite aux duchesses et à toute la cour ; mais inutilement.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Стали примерять её принцессам, потом герцогиням и всему двору, но безуспешно.",
+      "transcription": "Он: коман:са́ а лэсэйэ́ о прэн:сэ́с, ан:сюи́т о дюшэ́с э а тут ля кур ; мэ инютильма́н:.",
+      "notes": [
+        {
+          "phrase": "l’essayer aux princesses",
+          "body": "L’ заменяет la pantoufle. Принцессам примеряют туфельку."
+        }
+      ],
+      "take": "14b4a1fd4bf0237f55ed229b4ee8d9cf51c8a22d85188a88047bcb84c3a5c711",
+      "ms": 6984,
+      "starts": [ 120, 220, 700, 760, 1220, 1320, 2520, 2960, 3080, 3900, 4020, 4120, 4380, 4500, 5540, 5940 ]
+    },
+    {
+      "fr": "On la porta chez les deux sœurs, qui firent tout leur possible pour faire entrer leur pied dans la pantoufle ; mais elles ne purent en venir à bout.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Её отнесли к двум сёстрам, которые сделали всё возможное, чтобы втиснуть ногу в туфельку, но так и не смогли этого добиться.",
+      "transcription": "Он: ля порта́ шэ лэ дё сёр, ки фир ту лёр поси́бль пур фэр ан:трэ́ лёр пьэ дан: ля пан:ту́фль ; мэ эль нё пюр ан: вёни́р а бу.",
+      "notes": [
+        {
+          "phrase": "firent tout leur possible",
+          "body": "Faire tout son possible — «сделать всё, что в твоих силах»."
+        },
+        {
+          "phrase": "en venir à bout",
+          "body": "Устойчивое выражение со значением «справиться с чем-то», «добиться своего»."
+        }
+      ],
+      "take": "17e4b1c2d14a181e9c3a43918ac61fd6de5dbe718bfbd0499886abdf4fa04c1c",
+      "ms": 8064,
+      "starts": [ 120, 220, 320, 700, 860, 1000, 1180, 1980, 2140, 2440, 2640, 2800, 3340, 3520, 3740, 4040, 4220, 4460, 4600, 4680, 6000, 6260, 6400, 6560, 6960, 7060, 7360, 7460 ]
+    },
+    {
+      "fr": "Cendrillon, qui les regardait, et qui reconnut sa pantoufle, dit en riant : « Que je voie si elle ne me serait pas bonne ! »",
+      "paragraph": true,
+      "voice": "lea",
+      "narration": "Cendrillon, qui les regardait, et qui reconnut sa pantoufle, dit en riant :",
+      "translation": "Золушка, которая смотрела на них и узнала свою туфельку, сказала со смехом: «Дайте-ка я посмотрю, не придётся ли она мне впору!»",
+      "transcription": "Сан:дрийо́н:, ки лэ рёгардэ́, э ки рёконю́ са пан:ту́фль, ди тан: рийа́н: : « Кё жё вуа си эль нё мё сэрэ́ па бон ! »",
+      "notes": [
+        {
+          "phrase": "Que je voie",
+          "body": "Que с глаголом в subjonctif выражает пожелание. Здесь «дайте-ка я посмотрю»."
+        },
+        {
+          "phrase": "si elle ne me serait pas bonne",
+          "body": "Bonne о туфельке означает «подходящая по размеру». Отрицательный вопрос звучит как робкое предположение."
+        }
+      ],
+      "take": "ff000ce938a92c3d7b5806dddedd0bbdf8b6abfc7d288c7961f19ab613b8a0af",
+      "ms": 8880,
+      "starts": [ 200, 1080, 1240, 1360, 2220, 2340, 2500, 2960, 3080, 4100, 4360, 4480, 5892, 6072, 6292, 6712, 6852, 7032, 7152, 7352, 7692, 7972 ]
+    },
+    {
+      "fr": "Ses sœurs se mirent à rire et à se moquer d’elle.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Сёстры её принялись смеяться и насмехаться над ней.",
+      "transcription": "Сэ сёр сё мир а рир э а сё мокэ́ дэль.",
+      "notes": [
+        {
+          "phrase": "se mirent à",
+          "body": "Passé simple от se mettre à, «начать что-то делать»."
+        }
+      ],
+      "take": "7bdacdefa20390882508948a1c55779e7e7dcb8a617bf4253a4bfe9f59c98b28",
+      "ms": 3696,
+      "starts": [ 360, 560, 860, 980, 1280, 1340, 1720, 1800, 1860, 2040, 2380 ]
+    },
+    {
+      "fr": "Le gentilhomme qui faisait l’essai de la pantoufle ayant regardé attentivement Cendrillon, et la trouvant fort belle, dit que cela était très-juste, et qu’il avait ordre de l’essayer à toutes les filles.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Дворянин, который примерял туфельку, внимательно посмотрел на Золушку и, найдя её очень красивой, сказал, что это вполне справедливо и что ему приказано примерить туфельку всем девушкам.",
+      "transcription": "Лё жан:тийо́м ки фёзэ́ лэсэ́ дё ля пан:ту́фль эйа́н: рёгардэ́ атан:тивма́н: Сан:дрийо́н:, э ля трува́н: фор бэль, ди кё сёля́ этэ́ трэ-жюст, э киль авэ́ ордр дё лэсэйэ́ а тут лэ фий.",
+      "notes": [
+        {
+          "phrase": "ayant regardé",
+          "body": "Сложное причастие указывает на уже совершённое действие. Дворянин сперва присмотрелся к Золушке и затем ответил."
+        },
+        {
+          "phrase": "avait ordre de",
+          "body": "Avoir ordre de faire quelque chose — «иметь приказ что-то сделать»."
+        }
+      ],
+      "take": "87c378925a4dd67dd6df172e416788626f7404d89aa00720ad94fd114608edab",
+      "ms": 12504,
+      "starts": [ 120, 280, 900, 1060, 1380, 1720, 1820, 1940, 2940, 3240, 3800, 4560, 5680, 5780, 5880, 6300, 6600, 7500, 7680, 7860, 8140, 8400, 9500, 9600, 9780, 10120, 10440, 10560, 11220, 11400, 11680, 11800 ]
+    },
+    {
+      "fr": "Il fit asseoir Cendrillon, et, approchant la pantoufle de son petit pied, il vit qu’elle y entrait sans peine, et qu’elle y était juste comme si elle eût été de cire.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Он усадил Золушку и, поднеся туфельку к её маленькой ножке, увидел, что ножка без труда вошла в туфельку и та пришлась в точности по ноге, словно была из воска.",
+      "transcription": "Иль фи тасуа́р Сан:дрийо́н:, э, апроша́н: ля пан:ту́фль дё сон: пёти́ пьэ, иль ви кэль и ан:трэ́ сан: пэн, э кэль и этэ́ жюст ком си эль ю этэ́ дё сир.",
+      "notes": [
+        {
+          "phrase": "fit asseoir",
+          "body": "Faire asseoir quelqu’un — «усадить кого-либо», буквально «сделать так, чтобы кто-то сел»."
+        },
+        {
+          "phrase": "comme si elle eût été de cire",
+          "body": "Сегодня сказали бы comme si elle avait été de cire. Туфелька так точно повторяла форму ножки, словно её вылепили из воска."
+        }
+      ],
+      "take": "591a824453999fdf813f9dc270399d2261512dc4380cd29298e96fa66f38217b",
+      "ms": 11256,
+      "starts": [ 120, 280, 500, 940, 1980, 2560, 3100, 3220, 3840, 3960, 4140, 4460, 5440, 5640, 5840, 6060, 6160, 6600, 6840, 7720, 7840, 8060, 8140, 8500, 9260, 9540, 9720, 9860, 10020, 10260, 10460 ]
+    },
+    {
+      "fr": "L’étonnement des deux sœurs fut grand, mais plus grand encore quand Cendrillon tira de sa poche l’autre petite pantoufle, qu’elle mit à son pied.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Удивление обеих сестёр было велико, но ещё больше оно стало, когда Золушка вынула из кармана другую туфельку и надела её на ногу.",
+      "transcription": "Летонёма́н: дэ дё сёр фю гран:, мэ плю гран: тан:ко́р кан: Сан:дрийо́н: тира́ дё са пош лотр пёти́т пан:ту́фль, кэль ми а сон: пьэ.",
+      "notes": [
+        {
+          "phrase": "tira de sa poche",
+          "body": "Tirer de значит «вынуть из». Здесь речь о второй туфельке, которая осталась у Золушки."
+        }
+      ],
+      "take": "c3cd0bf9ef0e8c7f51553f55ed9b8fca9765b41d991a9753aa086e5e5f4d9690",
+      "ms": 9504,
+      "starts": [ 140, 720, 900, 1120, 1460, 1660, 2520, 2680, 2960, 3260, 3980, 4220, 4800, 5140, 5260, 5440, 6080, 6540, 6960, 8020, 8280, 8540, 8620, 8840 ]
+    },
+    {
+      "fr": "Là-dessus arriva la marraine, qui, ayant donné un coup de sa baguette sur les habits de Cendrillon, les fit devenir encore plus magnifiques que tous les autres.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Тут явилась крёстная и, коснувшись палочкой нарядов Золушки, сделала их ещё великолепнее всех прежних.",
+      "transcription": "Ля-дёсю́ арива́ ля марэ́н, ки, эйа́н: донэ́ эн: ку дё са багэ́т сюр лэ заби́ дё Сан:дрийо́н:, лэ фи дёвёни́р ан:ко́р плю маньифи́к кё ту лэ зотр.",
+      "notes": [
+        {
+          "phrase": "Là-dessus arriva la marraine",
+          "body": "Là-dessus в начале фразы значит «тут», «в этот самый момент». Сначала названо действие, затем тот, кто его совершил."
+        },
+        {
+          "phrase": "les fit devenir",
+          "body": "Les заменяет les habits. Буквально «сделала так, что они стали»."
+        }
+      ],
+      "take": "98f4f9658fd8c4a2205fb2be5a5fc48cf174c3a78df447e011fed21675f3a894",
+      "ms": 9552,
+      "starts": [ 120, 780, 1100, 1220, 2140, 2540, 2800, 3100, 3240, 3420, 3540, 3680, 4100, 4260, 4440, 4680, 4800, 5840, 6000, 6180, 6780, 7200, 7500, 8220, 8460, 8640, 8840 ]
+    },
+    {
+      "fr": "Alors ses deux sœurs la reconnurent pour la belle personne qu’elles avaient vue au bal.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Тогда обе сестры узнали в ней красавицу, которую видели на балу.",
+      "transcription": "Ало́р сэ дё сёр ля рёконю́р пур ля бэль пэрсо́н кэль завэ́ вю о баль.",
+      "notes": [
+        {
+          "phrase": "la reconnurent pour",
+          "body": "Reconnaître quelqu’un pour… — «узнать в ком-то…», «признать кого-то за…»."
+        }
+      ],
+      "take": "32021882ad2c7d8854863cff2cdc4ac102f7d2b5297f07b524f9ec6843ca97f4",
+      "ms": 4656,
+      "starts": [ 120, 420, 600, 860, 1180, 1300, 1940, 2100, 2280, 2540, 3120, 3380, 3620, 3800, 3900 ]
+    },
+    {
+      "fr": "Elles se jetèrent à ses pieds, pour lui demander pardon de tous les mauvais traitements qu’elles lui avaient fait souffrir.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Они бросились к её ногам, чтобы просить у неё прощения за все обиды, которые они заставили её вынести.",
+      "transcription": "Эль сё жётэ́р а сэ пьэ, пур люи дёман:дэ́ пардо́н: дё ту лэ мовэ́ трэтма́н: кэль люи авэ́ фэ суфри́р.",
+      "notes": [
+        {
+          "phrase": "se jetèrent à ses pieds",
+          "body": "Se jeter aux pieds de quelqu’un — «броситься кому-то в ноги»."
+        },
+        {
+          "phrase": "fait souffrir",
+          "body": "Здесь faire souffrir значит «заставить страдать», «причинить страдания»."
+        }
+      ],
+      "take": "ef22ac405e517e7d53640fbe5410c40092df7a1911d5b8b45dab672eccbc78a2",
+      "ms": 6144,
+      "starts": [ 100, 300, 440, 900, 960, 1160, 1800, 1980, 2100, 2520, 3000, 3220, 3440, 3580, 3860, 4400, 4620, 4780, 5020, 5200 ]
+    },
+    {
+      "fr": "Cendrillon les releva et leur dit, en les embrassant, qu’elle leur pardonnait de bon cœur, qu’elle les priait de l’aimer bien toujours.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Золушка подняла их и, обнимая, сказала им, что от всего сердца их прощает и просит всегда крепко её любить.",
+      "transcription": "Сан:дрийо́н: лэ рёлёва́ э лёр ди, ан: лэ зан:браса́н:, кэль лёр пардонэ́ дё бон: кёр, кэль лэ прийэ́ дё лэмэ́ бьэн: тужу́р.",
+      "notes": [
+        {
+          "phrase": "les releva et leur dit",
+          "body": "В первой части «подняла кого?» — les. Во второй «сказала кому?» — leur. Оба местоимения обозначают сестёр."
+        },
+        {
+          "phrase": "de bon cœur",
+          "body": "От чистого сердца, искренне и охотно."
+        }
+      ],
+      "take": "b79b3dd1797727157a37047272d84146ba5f02ef08c6cd53ddce7427b653d294",
+      "ms": 8520,
+      "starts": [ 180, 680, 820, 1660, 1760, 1960, 2460, 2560, 2740, 3860, 4080, 4280, 4780, 4900, 5160, 6080, 6300, 6460, 6920, 7000, 7320, 7600 ]
+    },
+    {
+      "fr": "On la mena chez le jeune prince parée comme elle était.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Её повели к молодому принцу прямо в том наряде, в каком она была.",
+      "transcription": "Он: ля мёна́ шэ лё жён прэн:с парэ́ ком эль этэ́.",
+      "notes": [
+        {
+          "phrase": "parée comme elle était",
+          "body": "Золушку повели как была, во всём её великолепном наряде."
+        }
+      ],
+      "take": "3497a4682ec105d00f4418a073ed1656d1045c3a6a6abd5df65cea89929090de",
+      "ms": 3744,
+      "starts": [ 160, 260, 380, 700, 880, 1000, 1260, 1720, 2120, 2300, 2420 ]
+    },
+    {
+      "fr": "Il la trouva encore plus belle que jamais, et peu de jours après, il l’épousa.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Он нашёл её ещё прекраснее, чем когда-либо, и несколько дней спустя женился на ней.",
+      "transcription": "Иль ля трува́ ан:ко́р плю бэль кё жамэ́, э пё дё жур апрэ́, иль лепуза́.",
+      "notes": [
+        {
+          "phrase": "plus belle que jamais",
+          "body": "В сравнении que jamais означает «чем когда-либо»."
+        },
+        {
+          "phrase": "il l’épousa",
+          "body": "Épouser quelqu’un употребляется без предлога. По-русски «жениться на ком-то» или «выйти за кого-то замуж»."
+        }
+      ],
+      "take": "81550da6326baf2379bb9a36f5d926b85fdcf667f53cf376ce9fb387bab0bc37",
+      "ms": 4992,
+      "starts": [ 120, 240, 360, 760, 1100, 1360, 1580, 1720, 2620, 2760, 2940, 3060, 3280, 3980, 4140 ]
+    },
+    {
+      "fr": "Cendrillon, qui était aussi bonne que belle, fit loger ses deux sœurs au palais, et les maria dès le même jour à deux grands seigneurs de la cour.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Золушка, которая была столь же добра, сколь и красива, велела поселить обеих сестёр во дворце и в тот же день выдала их замуж за двух знатных придворных.",
+      "transcription": "Сан:дрийо́н:, ки этэ́ оси́ бон кё бэль, фи ложэ́ сэ дё сёр о палэ́, э лэ марийа́ дэ лё мэм жур а дё гран: сэньё́р дё ля кур.",
+      "notes": [
+        {
+          "phrase": "aussi bonne que belle",
+          "body": "Aussi… que… приравнивает одно качество к другому. Доброта Золушки не уступала её красоте."
+        },
+        {
+          "phrase": "dès le même jour",
+          "body": "Dès подчёркивает, как скоро это произошло, «уже в тот же день»."
+        }
+      ],
+      "take": "92619a8f72811195deb28b6582e25e7cbd158aa88cd5200e45112d3c89152751",
+      "ms": 9312,
+      "starts": [ 180, 1040, 1200, 1460, 1760, 2080, 2240, 3060, 3240, 3560, 3740, 3940, 4220, 4300, 5120, 5220, 5360, 5860, 6060, 6180, 6440, 7120, 7320, 7540, 7840, 8280, 8360, 8500 ]
+    }
+  ]
+}

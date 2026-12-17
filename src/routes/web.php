@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\App\User\ProfileController;
+use App\Http\Controllers\App\BookController;
+use App\Http\Controllers\App\BookBookmarkController;
+use App\Http\Controllers\Admin\BookEditorController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -39,6 +42,16 @@ use Inertia\Inertia;
 // });
 
 // Pages menu
+Route::controller(BookController::class)->prefix('books')->name('books.')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::middleware(['auth', 'throttle:90,1,book-bookmarks'])->group(function () {
+        Route::get('bookmarks', [BookBookmarkController::class, 'index'])->name('bookmarks');
+        Route::match(['put', 'delete'], '{slug}/bookmark', [BookBookmarkController::class, 'update'])
+            ->where('slug', '[a-z0-9][a-z0-9-]{0,99}')->name('bookmark');
+    });
+    Route::get('{slug}/{number}', 'read')->where(['slug' => '[a-z0-9-]+', 'number' => '[1-9][0-9]{0,3}'])->name('read');
+    Route::get('{slug}/{number}/audio', 'audio')->where(['slug' => '[a-z0-9-]+', 'number' => '[1-9][0-9]{0,3}'])->name('audio');
+});
 Route::get('/', [\App\Http\Controllers\App\IndexController::class, 'index'])->name('index');
 Route::get('/grammar', [\App\Http\Controllers\App\GrammarController::class, 'index'])->name('grammar');
 Route::get('/grammar/item/{id}', [\App\Http\Controllers\App\GrammarController::class, 'show'])->name('grammar.show');
@@ -70,7 +83,7 @@ Route::get('song/show/{id}', [\App\Http\Controllers\App\Song\SongController::cla
 Route::get('word/learning-write', [\App\Http\Controllers\App\Word\WordController::class, 'exercise'])->defaults('mode', 'writing');
 Route::get('word/test-yourself', [\App\Http\Controllers\App\Word\WordController::class, 'exercise'])->defaults('mode', 'listening');
 Route::put('word/exercise-dictionary', [\App\Http\Controllers\App\Word\WordController::class, 'updateExerciseDictionary'])->middleware('auth');
-Route::get('word/search', [\App\Http\Controllers\App\Word\WordController::class, 'search'])->name('word.search');
+Route::get('word/search', [\App\Http\Controllers\App\Word\WordController::class, 'redirectToDictionary']);
 
 // Post
 Route::get('/post/show/{id}', [\App\Http\Controllers\App\PostController::class, 'show'])->whereNumber('id')->name('post.show');
@@ -109,6 +122,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 // Admin
 Route::middleware(['auth', 'verified', 'is-admin'])->group(function () {
+    Route::controller(BookEditorController::class)->prefix('admin/books')->group(function () {
+        Route::get('/', 'index')->name('admin.books');
+        Route::get('chapter', 'chapter');
+        Route::post('save', 'save');
+        Route::get('audio/{take}', 'audio')->where('take', '[a-f0-9]{64}');
+        Route::get('export', 'export');
+        Route::post('import', 'import');
+        if (app()->environment('local')) {
+            Route::post('generate', 'generate');
+        }
+    });
     Route::get('/admin', [\App\Http\Controllers\Admin\IndexController::class, 'index'])->name('admin.index');
     Route::get('/admin/feedback', [\App\Http\Controllers\Admin\FeedbackController::class, 'index'])->name('admin.feedback');
     Route::post('/admin/feedback/{feedback}/read', [\App\Http\Controllers\Admin\FeedbackController::class, 'updateReadStatus'])

@@ -9,7 +9,6 @@ use App\Http\Resources\App\User\UserShowResource;
 use App\Http\Resources\PaginateResource;
 use App\Services\App\ProverbService;
 use App\Services\App\UserService;
-use App\Services\App\WordService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -20,10 +19,8 @@ class UserController extends Controller
     public function index(
         Request $request,
         UserService $userService,
-        WordService $wordService,
         ProverbService $proverbService,
     ) {
-        $words = $wordService->wordsRandom();
         $proverb = $proverbService->proverbRandomOne();
         $authUser = Helper::getUserData();
         $search = $request->query('search');
@@ -32,7 +29,6 @@ class UserController extends Controller
         $pagination = PaginateResource::make($users);
 
         return Inertia::render('User/Users', [
-            'words' => $words,
             'proverb' => $proverb,
             'authUser' => $authUser,
             'users' => UserResource::collection($users->items()),
@@ -44,11 +40,9 @@ class UserController extends Controller
     public function show(
         int $id,
         UserService $userService,
-        WordService $wordService,
         ProverbService $proverbService
     )
     {
-        $words = $wordService->wordsRandom();
         $proverb = $proverbService->proverbRandomOne();
         $authUser = Helper::getUserData();
         $user = $userService->getById($id);
@@ -59,7 +53,6 @@ class UserController extends Controller
 //        dd($user->toArray());
 
         return Inertia::render('User/UserShow', [
-            'words' => $words,
             'proverb' => $proverb,
             'authUser' => $authUser,
             'user' => UserShowResource::make($user->toArray()),

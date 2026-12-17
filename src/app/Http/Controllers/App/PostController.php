@@ -13,7 +13,7 @@ use App\Services\App\PostComment\PostCommentService;
 use App\Services\App\Post\PostService;
 use App\Services\App\Post\PostStatusService;
 use App\Services\App\ProverbService;
-use App\Services\App\WordService;
+use App\Services\App\WordExerciseDictionary;
 use App\Support\CookiePreferences;
 use App\Support\InertiaSeoMeta;
 use Illuminate\Http\JsonResponse;
@@ -121,20 +121,19 @@ class PostController extends Controller
 
     /**
      * @param int $id
-     * @param WordService $wordService
+     * @param WordExerciseDictionary $dictionary
      * @param ProverbService $proverbService
      * @return Response
      */
     public function show(
         int $id,
-        WordService $wordService,
+        WordExerciseDictionary $dictionary,
         ProverbService $proverbService,
         PostService $postService,
         PostCommentService $postCommentService
     ): Response
     {
         $authUser = Helper::getUserData();
-        $words = $wordService->wordsRandom();
         $proverb = $proverbService->proverbRandomOne();
         $post = $postService->getPostByIdAvailable($id);
 
@@ -151,7 +150,7 @@ class PostController extends Controller
 
         return InertiaSeoMeta::render('Post/PostShow', [
             'authUser' => $authUser,
-            'words' => $words,
+            'wordTraining' => fn () => $dictionary->batch(request()->user(), 'preview'),
             'proverb' => $proverb,
             'post' => PostShowResource::make($post)->resolve(),
             'comments' => PostShowCommentResource::collection($comments),

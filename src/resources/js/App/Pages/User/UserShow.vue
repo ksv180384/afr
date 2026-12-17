@@ -13,7 +13,6 @@ import SeoHead from '@/App/Components/Seo/SeoHead.vue';
 
 const props = defineProps({
   authUser: { type: Object, default: null },
-  words: { type: Array, default: () => [] },
   proverb: { type: Object, default: null },
   user: { type: Object, required: true },
 });
@@ -31,7 +30,7 @@ const contacts = computed(() => channels.filter(({ field }) => props.user[field]
 </script>
 
 <template>
-  <DefaultLayout :auth-user="authUser" :words="words" :proverb="proverb">
+  <DefaultLayout :auth-user="authUser" :proverb="proverb">
     <SeoHead
       :title="`Пользователь ${user.name}`"
       :description="`Пользователь ${user.name}`"

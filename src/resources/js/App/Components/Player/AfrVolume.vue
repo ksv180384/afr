@@ -1,122 +1,52 @@
 <script setup>
-import { ref, onMounted, onUnmounted, watch, computed } from 'vue';
-import { Icon } from '@iconify/vue';
+import { ref } from 'vue';
+import AfrButton from '@/App/Components/Form/AfrButton.vue';
+import AfrDialog from '@/App/Components/Dialog/AfrDialog.vue';
+import DailyPracticeIcon from '@/App/Components/Learning/DailyPracticeIcon.vue';
+import VolumeSlider from './VolumeSlider.vue';
+import { useAudioVolume } from './useAudioVolume.js';
 
-const props = defineProps({
-  volume: { type: Number, default: 100 },
-});
-const emits = defineEmits(['change']);
-
-onMounted(() => {
-  document.addEventListener('mouseup', volumePointEnd);
-  document.addEventListener('mousemove', volumePointMoveAction);
-});
-onUnmounted(() => {
-  document.removeEventListener('mouseup', volumePointEnd);
-  document.removeEventListener('mousemove', volumePointMoveAction);
-});
-
-const volumePointInfo = computed(() => {
-  let val = parseInt(Math.abs(volumePoint.value - 100));
-  if(!val){
-    return 0;
-  }
-  return val;
-});
-
-const volumePoint = ref(parseInt(Math.abs(props.volume - 100)));
-const volumePointMove = ref(false);
-const volumePointMoveStartPosition = ref(0);
-const volumeProgressPositionTop = ref(0);
-const volumeProgressHeight = ref(0);
-const refVolumePoint = ref(null);
-const refVolumeProgress = ref(null);
-
-const volumePointStart = (e) => {
-  volumePointMove.value = true;
-  volumePointMoveStartPosition.value = e.pageY;
-  const rectProgress = refVolumeProgress.value.getBoundingClientRect();
-  volumeProgressHeight.value = rectProgress.height;
-  volumeProgressPositionTop.value = rectProgress.top;
-}
-
-const volumePointEnd = () => {
-  volumePointMove.value = false;
-  volumePointMoveStartPosition.value = 0;
-}
-
-const volumePointMoveAction = (e) => {
-  if(volumePointMove.value){
-    const pos = ((e.pageY - volumeProgressPositionTop.value) / (volumeProgressHeight.value / 100)).toFixed(2);
-
-    if(pos < 0 ){
-      volumePoint.value = 0;
-    }
-    else if(pos > 100){
-      volumePoint.value = 100;
-    }
-    else {
-      volumePoint.value = pos;
-    }
-  }
-}
-
-watch(
-  () => volumePointInfo.value,
-  () => {
-    emits('change', volumePointInfo.value);
-  }
-);
+defineProps({ inlineOnDesktop: Boolean, showValue: Boolean });
+const { percent } = useAudioVolume();
+const open = ref(false);
 </script>
 
 <template>
-  <div class="afr-player-volume-container">
-    <div class="afr-player-volume">
-      <Icon icon="mingcute:volume-line" />
-    </div>
-    <div class="afr-volume-control">
-      <div ref="refVolumeProgress" class="afr-volume-progress">
-        <div
-          ref="refVolumePoint"
-          class="afr-volume-point"
-          :style="{ top: `${volumePoint}%` }"
-          @mousedown="volumePointStart"
-        >
-          <div v-if="volumePointMove" class="afr-volume-info">{{ volumePointInfo }}</div>
-        </div>
-      </div>
-    </div>
+  <div class="site-volume" :class="{ responsive: inlineOnDesktop }">
+    <volume-slider v-if="inlineOnDesktop" class="inline-slider" />
+    <afr-button class="volume-trigger" text aria-haspopup="dialog" :aria-expanded="open"
+      :aria-label="'Громкость на сайте, ' + percent + '%'" title="Громкость на сайте" @click="open = true">
+      <daily-practice-icon :name="percent ? 'volume' : 'muted'" />
+      <span v-if="showValue">{{ percent }}%</span>
+    </afr-button>
+    <afr-dialog v-model="open" width="23rem">
+      <template #header>Громкость на сайте</template>
+      <volume-slider />
+      <p class="volume-hint">Общая для книг, практики, словаря и других записей в этом браузере.</p>
+    </afr-dialog>
   </div>
 </template>
 
 <style scoped>
-.afr-player-volume-container{
-  @apply text-[22px] w-[60px] h-[60px] flex items-center justify-center relative cursor-pointer;
+.site-volume { min-width:0; color:var(--volume-color,#075985); }
+.site-volume .volume-trigger {
+  height:44px;
+  min-width:42px;
+  padding:0 7px;
+  gap:5px;
+  border-radius:12px;
+  border:0;
+  color:inherit;
+  font-size:.8rem;
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
 }
-
-.afr-volume-control{
-  @apply absolute flex-col w-12 h-[200px] -top-[200px] bg-white rounded-xl shadow-lg py-4 z-[2];
-  display: flex;
-}
-
-.afr-player-volume-container .afr-volume-control{
-  @apply hidden;
-}
-
-.afr-player-volume-container:hover .afr-volume-control{
-  @apply flex;
-}
-
-.afr-volume-progress{
-  @apply w-[8px] bg-blue-200 flex-grow rounded-xl mx-auto relative;
-}
-
-.afr-volume-point{
-  @apply absolute left-1/2 w-[18px] h-[18px] bg-blue-400 shadow-xl rounded-full cursor-pointer select-none;
-  transform: translate(-50%, -9px);
-}
-
-.afr-volume-info{
-  @apply py-1 bg-white text-xs text-center ms-9 w-[30px] rounded;
+.volume-trigger :deep(svg) { margin:0; width:20px; height:20px; }
+.volume-trigger:focus-visible { outline:2px solid currentColor; outline-offset:1px; }
+.volume-hint { margin-top:.4rem; color:#526a80; font-size:.84rem; line-height:1.55; }
+.site-volume .inline-slider { display:none; }
+@media(min-width:1024px) {
+  .site-volume.responsive .volume-trigger { display:none; }
+  .site-volume.responsive .inline-slider { display:flex; }
 }
 </style>

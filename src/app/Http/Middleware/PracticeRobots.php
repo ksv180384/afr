@@ -12,7 +12,7 @@ class PracticeRobots
         $response = $next($request);
         if ($request->routeIs('info.privacy-policy', 'info.personal-data-consent', 'info.terms-user')) {
             $response->headers->set('X-Robots-Tag', 'noindex, follow');
-        } elseif ($request->is('daily', 'daily/*', 'profile', 'profile/*', 'admin', 'admin/*', 'search', 'song/search*', 'word/search')) {
+        } elseif ($request->is('daily', 'daily/*', 'profile', 'profile/*', 'admin', 'admin/*', 'search', 'song/search*')) {
             $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
         }
 

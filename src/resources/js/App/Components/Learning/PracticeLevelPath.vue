@@ -1,4 +1,5 @@
 <script setup>
+import AfrVolume from '../Player/AfrVolume.vue';
 import { computed, onBeforeUnmount, onMounted, ref, toRaw, watch } from 'vue';
 import PracticeTopicPicker from './PracticeTopicPicker.vue';
 import PracticePathIcon from './PracticePathIcon.vue';
@@ -155,6 +156,7 @@ onBeforeUnmount(() => {
             :current-level="currentLevel" :route-level="route.level.id" :topic="topic" :number="topicIndex + 1"
             @click="emit('topics', $event)" />
         </h2>
+        <afr-volume class="path-volume" />
       </header>
       <ol class="lesson-path">
         <li
@@ -261,8 +263,18 @@ onBeforeUnmount(() => {
   justify-content: center;
   min-height: var(--practice-topic-heading-height);
 }
+.path-volume {
+  --volume-color: #365e52;
+  flex: none;
+  margin-left: 8px;
+  background: white;
+  border: 1px solid #d8e4df;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px #25475b0d;
+}
 .topic-divider h2 {
   display: grid;
+  min-width: 0;
   max-width: min(100%, 32rem);
   margin: 0;
 }

@@ -11,24 +11,20 @@ use App\Http\Resources\App\SongShowResource;
 use App\Services\App\ProverbService;
 use App\Services\App\Song\SongService;
 use App\Services\App\SongComment\SongCommentService;
-use App\Services\App\WordService;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class LyricsController extends Controller
 {
     public function index(
-        WordService $wordService,
         ProverbService $proverbService,
         SongService $songService,
     ): Response {
         $authUser = Helper::getUserData();
-        $words = $wordService->wordsRandom();
         $proverb = $proverbService->proverbRandomOne();
         $artists = $songService->getArtistsSongs();
 
         return Inertia::render('Lyrics/Lyrics', [
-            'words' => $words,
             'proverb' => $proverb,
             'authUser' => $authUser,
             'artists' => ArtistIndexResource::collection($artists),
@@ -37,12 +33,10 @@ class LyricsController extends Controller
 
     public function artist(
         int $id,
-        WordService $wordService,
         ProverbService $proverbService,
         SongService $songService,
     ): Response {
         return Inertia::render('Lyrics/ArtistShow', [
-            'words' => $wordService->wordsRandom(),
             'proverb' => $proverbService->proverbRandomOne(),
             'authUser' => Helper::getUserData(),
             'artist' => ArtistShowResource::make($songService->getArtistWithSongs($id)),

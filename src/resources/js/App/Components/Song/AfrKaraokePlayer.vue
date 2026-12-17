@@ -1,9 +1,11 @@
 <script setup>
+import { useMediaVolume } from '@/App/Components/Player/useAudioVolume.js';
 import { Link, usePage } from '@inertiajs/vue3';
-import { ref, computed, nextTick, onBeforeUnmount, onMounted, watch } from 'vue';
+import { ref, computed, nextTick, onBeforeUnmount, watch } from 'vue';
 import { Icon } from '@iconify/vue';
 import axios from 'axios';
 import Modal from '@/App/Components/Modal.vue';
+import VolumeSlider from '@/App/Components/Player/VolumeSlider.vue';
 import AfrProgressBar from '@/App/Components/Player/AfrProgressBar.vue';
 
 const props = defineProps({
@@ -23,6 +25,7 @@ const audioUrl = ref(null);
 const fileName = ref('');
 const fileInputRef = ref(null);
 const audioRef = ref(null);
+useMediaVolume(audioRef);
 const audioFile = ref(null);
 const isPlaying = ref(false);
 const currentTime = ref(0);
@@ -41,25 +44,6 @@ let uploadStarted = false;
 let rafId = null;
 
 const DURATION_TOLERANCE_SEC = 2;
-
-const STORAGE_KEY = 'player-volume';
-const savedVolume = () => {
-  const v = localStorage.getItem(STORAGE_KEY);
-  if (v == null) return 1;
-  const n = parseFloat(v);
-  return Number.isFinite(n) && n >= 0 && n <= 1 ? n : 1;
-};
-const volume = ref(1);
-onMounted(() => { try { volume.value=savedVolume(); } catch {} });
-const setVolume = (v) => {
-  const val = Math.max(0, Math.min(1, v));
-  volume.value = val;
-  localStorage.setItem(STORAGE_KEY, String(val));
-  if (audioRef.value) audioRef.value.volume = val;
-};
-watch(volume, (v) => {
-  if (audioRef.value) audioRef.value.volume = v;
-}, { immediate: true });
 
 watch(activeLanguage, () => nextTick(updateHighlightPosition));
 
@@ -292,14 +276,9 @@ const seekAudio = (position) => {
   nextTick(() => updateHighlightPosition(t, true));
 };
 
-const changeVolume = (val) => {
-  setVolume(val / 100);
-};
-
 const onLoadedMetadata = () => {
   if (audioRef.value) {
     duration.value = audioRef.value.duration;
-    audioRef.value.volume = volume.value;
     const versions = props.lyricsVersions.length ? props.lyricsVersions : [{
       id: null,
       is_main: true,
@@ -517,17 +496,7 @@ const canSaveToServer=computed(()=>!!page.props?.auth?.user?.id);
               </div>
             </div>
 
-            <div class="afr-karaoke-volume">
-              <Icon icon="mingcute:volume-line" class="text-[22px] shrink-0" />
-              <input
-                type="range"
-                min="0"
-                max="100"
-                :value="volume * 100"
-                class="afr-karaoke-volume-slider"
-                @input="changeVolume(Number($event.target.value))"
-              >
-            </div>
+            <volume-slider compact class="afr-karaoke-volume" />
           </div>
         </div>
 
@@ -612,25 +581,18 @@ const canSaveToServer=computed(()=>!!page.props?.auth?.user?.id);
 }
 
 .afr-player-controls {
-  @apply flex flex-row justify-center items-center px-4 text-[32px] bg-blue-50;
+  @apply flex flex-row justify-center items-center px-1 sm:px-4 text-[32px] bg-blue-50;
 }
 
 .afr-player-btn {
-  @apply px-3 lg:px-2 py-4 lg:py-3 cursor-pointer hover:bg-blue-100;
+  @apply px-1.5 sm:px-3 lg:px-2 py-4 lg:py-3 cursor-pointer hover:bg-blue-100;
 }
 
 .afr-track-time {
   @apply text-xs lg:text-sm flex justify-start items-center flex-1;
 }
 
-.afr-karaoke-volume {
-  @apply flex items-center gap-2 w-24 shrink-0;
-}
-
-.afr-karaoke-volume-slider {
-  @apply flex-1 min-w-0 h-1.5 rounded-full cursor-pointer;
-  accent-color: #38bdf8;
-}
+.afr-karaoke-volume { @apply w-24 shrink-0 sm:w-32; }
 
 .lang-tabs {
   @apply flex gap-1 bg-blue-100 rounded-lg p-1;

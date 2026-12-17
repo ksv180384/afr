@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\Learning\PersonalVocabulary;
+use App\Models\Post\Post;
+use App\Models\Post\PostStatus;
 use App\Models\Proverb;
 use App\Models\User\User;
 use App\Models\Word\Word;
@@ -27,6 +29,29 @@ it('serves the site dictionary to guests and accounts without words', function (
                 ->assertJsonPath('dictionary.has_personal', false)->assertJsonPath($path, 'pomme');
         }
     }
+});
+
+it('shares the homepage exercise dictionary with individual posts and the profile', function () {
+    $this->withoutVite();
+    $post = Post::create([
+        'title' => 'Paris', 'user_id' => $this->owner->id,
+        'status_id' => PostStatus::idFor(PostStatus::PUBLISHED_ALIAS),
+        'preview' => 'Paris', 'content' => '<p>Paris !</p>',
+    ]);
+    $url = route('post.show', $post);
+    $this->get($url)->assertInertia(fn (Assert $page) => $page->missing('words')
+        ->where('wordTraining.dictionary.source', 'site')->where('wordTraining.words.0.word', 'pomme'));
+
+    $this->actingAs($this->owner);
+    foreach ([$url, '/profile'] as $path) {
+        $this->get($path)->assertInertia(fn (Assert $page) => $page->missing('words')
+            ->where('wordTraining.dictionary.source', 'personal')
+            ->where('wordTraining.words.0.word', 'maison')->has('wordTraining.words.0.recordings'));
+    }
+    $this->from($url)->put('/word/exercise-dictionary', ['source' => 'site'], ['X-Inertia' => 'true'])
+        ->assertStatus(303)->assertRedirect($url);
+    $this->actingAs($this->owner->fresh())->get('/profile')->assertInertia(fn (Assert $page) => $page
+        ->where('wordTraining.dictionary.source', 'site')->where('wordTraining.words.0.word', 'pomme'));
 });
 
 it('shows up to seven words on the homepage and remembers changes made there', function () {

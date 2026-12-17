@@ -1,7 +1,10 @@
 <script setup>
 import { computed, getCurrentInstance, inject, onBeforeUnmount, onMounted, ref } from 'vue';
 import DailyPracticeIcon from './DailyPracticeIcon.vue';
+import VolumeSlider from '../Player/VolumeSlider.vue';
+import { useAudioVolume } from '../Player/useAudioVolume.js';
 
+const { percent } = useAudioVolume();
 const props = defineProps({ popover: Boolean, compact: Boolean });
 const player = inject('practiceAudioPlayer', null);
 const root = ref(null);
@@ -33,13 +36,21 @@ const setPace = value => { pace.value = value; player.configure({pace: value}); 
 
 <template>
   <details v-if="player" ref="root" class="audio-preferences" :class="{ popover, compact }" @keydown.esc.stop.prevent="close">
-    <summary ref="trigger" :aria-label="compact ? 'Голос и темп' : undefined" :title="compact ? 'Голос и темп' : undefined"><daily-practice-icon name="clock" /><span v-if="!compact">Голос и темп</span><daily-practice-icon v-if="!compact" name="chevron" class="settings-chevron" /></summary>
+    <summary ref="trigger" :aria-label="'Настройки звука, громкость ' + percent + '%'" title="Громкость, голос и темп">
+      <daily-practice-icon :name="percent ? 'volume' : 'muted'" />
+      <span v-if="!compact">Звук</span>
+      <daily-practice-icon v-if="!compact" name="chevron" class="settings-chevron" />
+    </summary>
     <div class="audio-preference-panel">
       <header class="settings-header">
-        <h2>Голос и темп</h2>
+        <h2>Настройки звука</h2>
         <button type="button" class="settings-close" aria-label="Закрыть настройки озвучивания" @click="close"><daily-practice-icon name="close" /></button>
       </header>
       <div class="settings-content">
+        <div class="volume-field">
+          <h3>Громкость на сайте</h3>
+          <volume-slider />
+        </div>
         <div v-if="player.lookupRecording" class="voice-field">
           <label :for="fieldId + '-recording'">Голос записи</label>
           <div class="voice-select">
@@ -96,7 +107,7 @@ details[open] > summary .settings-chevron { transform: rotate(-90deg); }
 .settings-close:hover { background: #edf3f9; }
 .settings-content { display: grid; gap: 1.1rem; padding: 1rem; }
 .voice-field { display: grid; gap: .4rem; min-width: 0; }
-.voice-field > label, legend { font-size: .8rem; font-weight: 650; color: #4a657e; }
+.volume-field h3, .voice-field > label, legend { font-size: .8rem; font-weight: 650; color: #4a657e; }
 .voice-select { position: relative; min-width: 0; }
 .voice-select select { display: block; width: 100%; min-width: 0; min-height: 44px; padding: .6rem 2rem .6rem .75rem; appearance: none; background: #f8fafc; background-image: none; border: 1px solid #d2deea; border-radius: .6rem; color: #284b6b; font-size: .85rem; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
 .voice-select select:disabled { color: #8b9bab; background: #f5f7fa; }
@@ -115,5 +126,10 @@ details[open] > summary .settings-chevron { transform: rotate(-90deg); }
 .settings-footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem 1rem; border-top: 1px solid #e9eff5; background: #f8fafc; }
 .settings-footer span { color: #7b8d9f; font-size: .7rem; }
 .settings-footer button { flex: 0 0 auto; width: auto; min-height: 36px; padding: .4rem .75rem; border-radius: .5rem; background: #165ca7; color: white; font-size: .8rem; font-weight: 650; white-space: nowrap; }
-@media (max-width: 420px) { summary { gap: .3rem; padding-inline: .35rem; } summary > svg:first-child { display: none; } .settings-content { padding: .85rem; } }
+@media (max-width: 420px) { summary { gap: .3rem; padding-inline: .35rem; } .settings-content { padding: .85rem; } }
+@media (max-width: 360px) {
+  .pace-option { padding-inline: .4rem; }
+  .pace-title { font-size: .75rem; }
+  .pace-title > svg { width: 12px; }
+}
 </style>

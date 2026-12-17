@@ -26,6 +26,7 @@ class InertiaSeoMeta
                     'canonicalUrl' => $meta['canonicalUrl'],
                     'noIndex' => $meta['noIndex'],
                     'jsonLd' => $meta['jsonLd'],
+                    'ogImage' => $meta['imageUrl'],
                 ],
             ],
         ]);
@@ -44,7 +45,7 @@ class InertiaSeoMeta
             'description' => 'Изучайте французский язык: грамматика, уроки и словарь с переводом и транскрипцией.',
             'canonicalUrl' => $canonicalUrl,
             'imageUrl' => asset('img/og-default.jpg'),
-            'noIndex' => $request->is('daily', 'daily/*', 'profile', 'profile/*', 'admin', 'admin/*', 'search', 'song/search*', 'word/search'),
+            'noIndex' => $request->is('daily', 'daily/*', 'profile', 'profile/*', 'admin', 'admin/*', 'search', 'song/search*'),
             'jsonLd' => null,
             'pageType' => $component,
             'h1' => null,
@@ -54,6 +55,7 @@ class InertiaSeoMeta
             return [
                 ...$meta,
                 ...$pageSeo['head'],
+                'imageUrl' => $pageSeo['head']['ogImage'] ?? $meta['imageUrl'],
                 'title' => $pageSeo['head']['title'].' | '.self::BRAND,
                 'h1' => $pageSeo['h1'],
             ];
@@ -75,6 +77,8 @@ class InertiaSeoMeta
         }
 
         $meta = match ($component) {
+            'Books/Index' => BookSeo::index($meta, $props['books']),
+            'Books/Read' => BookSeo::chapter($meta, $props['book'], $props['chapter']),
             'Info/LegalDocument' => [
                 ...$meta,
                 'title' => $page['props']['title'].' — apprendrefr.ru',

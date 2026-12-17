@@ -1,4 +1,5 @@
 <script setup>
+import { useMediaVolume } from '@/App/Components/Player/useAudioVolume.js';
 import { ref } from 'vue';
 import { useMediaQuery } from '@vueuse/core';
 import { Head, router } from '@inertiajs/vue3';
@@ -15,6 +16,8 @@ const props = defineProps({
   filters: { type: Object, default: () => ({}) },
 });
 
+const audio = ref(null);
+useMediaVolume(audio);
 const fileDialogVisible = ref(false);
 const selectedLog = ref(null);
 const excludeAdmin = ref(Boolean(props.filters.exclude_admin));
@@ -178,7 +181,7 @@ const deleteFile = async (log) => {
             {{ selectedLog.file_name }}<template v-if="selectedLog.file_size_formatted"> · {{ selectedLog.file_size_formatted }}</template>
           </div>
         </div>
-        <audio :key="selectedLog.id" controls class="w-full" :src="selectedLog.file_url" />
+        <audio ref="audio" :key="selectedLog.id" controls class="w-full" :src="selectedLog.file_url" />
         <div class="mt-4 flex justify-end">
           <el-button type="danger" plain @click="deleteFile(selectedLog)">
             Удалить файл

@@ -1,3 +1,4 @@
+import { siteVolume } from '../App/Learning/audioVolume.js';
 import { push } from 'notivue';
 
 /**
@@ -31,7 +32,7 @@ export const speak = (word, lang = 'fr-FR') => {
   speech.lang = lang;
   speech.rate = .8;
   speech.pitch = 1;
-  speech.volume = 1;
+  speech.volume = siteVolume().value;
   speech.text = word;
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(speech);

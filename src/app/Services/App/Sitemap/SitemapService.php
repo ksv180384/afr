@@ -4,6 +4,7 @@ namespace App\Services\App\Sitemap;
 
 use App\Models\Post\Post;
 use App\Models\Word\Word;
+use App\Services\Books\BookLibrary;
 use DateTimeInterface;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
@@ -26,6 +27,12 @@ class SitemapService
         $sitemap = Sitemap::create();
 
         $this->addStaticPages($sitemap);
+        $sitemap->add(Url::create(route('books.index')));
+        foreach (app(BookLibrary::class)->catalog() as $book) {
+            foreach ($book['chapters'] as $chapter) {
+                $sitemap->add(Url::create(route('books.read', [$book['slug'], $chapter['number']])));
+            }
+        }
         $this->addPosts($sitemap);
         foreach (app(\App\Services\Learning\PublicPracticeCatalog::class)->sitemapEntries() as $entry) {
             $sitemap->add($this->makeUrlTag(\App\Services\Learning\PracticeUrls::absolute($entry['path']),

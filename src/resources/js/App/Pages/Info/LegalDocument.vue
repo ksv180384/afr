@@ -9,13 +9,12 @@ defineProps({
   revision: String,
   content: String,
   authUser: Object,
-  words: Array,
   proverb: Object,
 });
 </script>
 
 <template>
-  <DefaultLayout :auth-user="authUser" :words="words" :proverb="proverb">
+  <DefaultLayout :auth-user="authUser" :proverb="proverb">
     <SeoHead :title="title + ' — apprendrefr.ru'" :description="title + ' сайта apprendrefr.ru'" :no-index="true" />
     <article class="legal-document">
       <header>

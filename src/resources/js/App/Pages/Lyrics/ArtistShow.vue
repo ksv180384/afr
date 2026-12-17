@@ -8,7 +8,6 @@ import ArtistAvatar from '@/App/Pages/Lyrics/Components/ArtistAvatar.vue';
 
 const props = defineProps({
   authUser: { type: Object, default: null },
-  words: { type: Array, default: [] },
   proverb: { type: Object, default: {} },
   artist: { type: Object, required: true },
 });
@@ -77,7 +76,6 @@ const songsLabel = (count) => {
 <template>
   <default-layout
     :auth-user="authUser"
-    :words="words"
     :proverb="proverb"
   >
     <seo-head

@@ -118,6 +118,11 @@ def qwen_dialogue(lines, seed):
 
 def drama_dialogue(lines, seed, voices=("lea", "paul")):
     slots = {("Léa" if voice == "lea" else "Paul"): index for index, voice in enumerate(voices)}
+    script = "\n".join(f"<|speaker:{slots[role]}|> {line} [language: fr]" for role, line in lines)
+    return drama_graph(script, seed, voices, REFERENCES)
+
+
+def drama_graph(script, seed, voices, references):
     graph = {
         "model": {"class_type": "Drama3Loader", "inputs": {
             "model_name": DRAMA_MODEL, "experts": "in RAM", "expert_cache_gb": 0.0,
@@ -127,11 +132,11 @@ def drama_dialogue(lines, seed, voices=("lea", "paul")):
     inputs = {
         "model": ["model", 0], "seed": seed, "temperature": 1.0, "top_p": 0.9, "top_k": 0,
         "max_frames": 0, "split_long_text": True, "speakers": "one take per line", "voice_guidance": 0.0,
-        "text": "\n".join(f"<|speaker:{slots[role]}|> {line} [language: fr]" for role, line in lines),
+        "text": script,
     }
-    # Keep both reference branches in every prompt so ComfyUI retains their cached
+    # Keep reference branches in every prompt so ComfyUI retains their cached
     # encodings across runs of a single speaker. Only connected voices are executed.
-    for index, (voice, (filename, transcript)) in enumerate(REFERENCES.items()):
+    for index, (voice, (filename, transcript)) in enumerate(references.items()):
         source = f"audio{index}"
         graph[source] = {"class_type": "LoadAudio", "inputs": {"audio": filename}}
         graph[voice] = {"class_type": "Drama3EncodeVoice", "inputs": {

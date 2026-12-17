@@ -1,0 +1,63 @@
+{
+  "slug": "le-chat-botte",
+  "number": 2,
+  "title": "Кот в сапогах",
+  "fr": "Maître Chat ou le Chat botté",
+  "author": "Шарль Перро",
+  "source": "https://fr.wikisource.org/wiki/Contes_des_f%C3%A9es_%28Montr%C3%A9al%2C_1886%29/Le_Chat_Bott%C3%A9",
+  "chapter": "Мораль",
+  "sentences": [
+    {
+      "fr": "Quelque grand que soit l’avantage\nDe jouir d’un riche héritage\nVenant à nous de père en fils,",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Как ни велико преимущество\nВладеть богатым наследством,\nКоторое переходит к нам от отца к сыну,",
+      "transcription": "Кэльк гран: кё суа лаван:та́ж\nДё жуи́р дэн: риш эрита́ж\nВёна́н: та ну дё пэр ан: фис,",
+      "notes": [
+        {
+          "phrase": "Quelque grand que soit",
+          "body": "Quelque перед прилагательным в сочетании с que и subjonctif означает «как бы ни». Мысль продолжается в следующих трёх строках."
+        },
+        {
+          "phrase": "jouir d’un riche héritage",
+          "body": "Jouir de — «пользоваться», «обладать». Речь о благах, которые даёт наследство."
+        },
+        {
+          "phrase": "de père en fils",
+          "body": "Устойчивое выражение «от отца к сыну», «из поколения в поколение»."
+        }
+      ],
+      "take": "af90e2e0d4e0f0a11f3f6781505a7c5a3b91e0635033e7eefcae6c081eeba74b",
+      "ms": 5592,
+      "starts": [ 80, 460, 780, 940, 1160, 1700, 1860, 2200, 2400, 2700, 3620, 4000, 4080, 4280, 4440, 4660, 4780 ]
+    },
+    {
+      "fr": "Aux jeunes gens pour l’ordinaire,\nL’industrie et le savoir-faire\nValent mieux que des biens acquis.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Для молодых людей обыкновенно\nНаходчивость и умение вести дела\nЦеннее уже нажитого добра.",
+      "transcription": "О жён жан: пур лординэ́р,\nЛэн:дюстри́ э лё савуа́р-фэр\nВаль мьё кё дэ бьэн: заки́.",
+      "notes": [
+        {
+          "phrase": "pour l’ordinaire",
+          "body": "Старинный вариант d’ordinaire, «обычно», «как правило»."
+        },
+        {
+          "phrase": "L’industrie",
+          "body": "У Перро это изобретательность, умение найти способ добиться своего. Именно это качество проявил кот."
+        },
+        {
+          "phrase": "le savoir-faire",
+          "body": "Практическая сноровка. Слово сложилось из savoir и faire, буквально «уметь делать»."
+        },
+        {
+          "phrase": "Valent mieux que",
+          "body": "Valoir mieux que — «быть ценнее, полезнее чего-то». Глагол стоит во множественном числе, потому что сравниваются с наследством два качества."
+        }
+      ],
+      "take": "435e2286cc239aae2700e24f065933a39fcbeea18e118d1a58dc80f381f64176",
+      "ms": 6096,
+      "starts": [ 120, 240, 560, 800, 980, 2040, 2820, 2920, 3060, 4200, 4460, 4780, 4900, 5060, 5380 ]
+    }
+  ]
+}

@@ -1,0 +1,1336 @@
+{
+  "slug": "boule-de-suif",
+  "number": 4,
+  "title": "Пышка",
+  "fr": "Boule de suif",
+  "author": "Ги де Мопассан",
+  "source": "https://fr.wikisource.org/wiki/Les_Soir%C3%A9es_de_M%C3%A9dan/Boule_de_suif",
+  "chapter": "Корзина Пышки",
+  "sentences": [
+    {
+      "fr": "La voiture allait si lentement qu’à dix heures du matin on n’avait pas fait quatre lieues.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Экипаж двигался так медленно, что к десяти часам утра не проехали и четырёх лье.",
+      "transcription": "Ля вуатю́р алэ́ си лан:тма́н: ка ди зёр дю матэ́н: он: навэ́ па фэ катр льё.",
+      "notes": [
+        {
+          "phrase": "on n’avait pas fait",
+          "body": "Здесь faire с указанием расстояния значит «преодолеть»."
+        }
+      ],
+      "take": "3ca24cd07db2df87c4583f621f975c66c60a22f7590dcf797b5676aa431e19c4",
+      "ms": 5400,
+      "starts": [ 120, 240, 660, 940, 1080, 1900, 2140, 2400, 2600, 2700, 3480, 3580, 3880, 4060, 4380, 4760 ]
+    },
+    {
+      "fr": "Les hommes descendirent trois fois pour monter des côtes à pied.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Мужчины трижды выходили, чтобы пешком подняться в гору.",
+      "transcription": "Лэ зом дэсан:ди́р труа фуа пур мон:тэ́ дэ кот а пье.",
+      "notes": [
+        {
+          "phrase": "des côtes",
+          "body": "Подъёмы, склоны холмов."
+        }
+      ],
+      "take": "dae7358baa92ef24bdb607107ab32986e7722cef42723cdd5ded28b8a965d0bc",
+      "ms": 3504,
+      "starts": [ 120, 320, 560, 1140, 1460, 1800, 2000, 2340, 2480, 2760, 2820 ]
+    },
+    {
+      "fr": "On commençait à s’inquiéter, car on devait déjeuner à Tôtes et l’on désespérait maintenant d’y parvenir avant la nuit.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Начинали беспокоиться, ведь завтракать полагалось в Тоте, а теперь уже теряли надежду добраться туда до ночи.",
+      "transcription": "Он: коман:сэ́ а сэн:кьэтэ́, кар он: дёвэ́ дэжёнэ́ а Тот э лон: дэзэспэрэ́ мэн:тна́н: ди парвёни́р ава́н: ля нюи.",
+      "notes": [
+        {
+          "phrase": "d’y parvenir",
+          "body": "Добраться туда. Местоимение y заменяет название городка."
+        }
+      ],
+      "take": "5514208875255dba976641ae9c573503651ded1d7dc952b7d54677c831f79213",
+      "ms": 6576,
+      "starts": [ 120, 220, 680, 760, 1740, 1920, 2000, 2280, 2720, 2840, 3620, 3700, 3860, 4520, 4960, 5100, 5660, 5880, 5980 ]
+    },
+    {
+      "fr": "Chacun guettait pour apercevoir un cabaret sur la route, quand la diligence sombra dans un amoncellement de neige, et il fallut deux heures pour la dégager.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Каждый высматривал на дороге хоть какой-нибудь кабачок, когда дилижанс провалился в сугроб и понадобилось два часа, чтобы его вытащить.",
+      "transcription": "Шакэ́н: гэтэ́ пур апэрсёвуа́р эн: кабарэ́ сюр ля рут, кан: ля дилижа́н:с сон:бра́ дан: зэн: намон:сэльма́н: дё нэж, э иль фалю́ дё зёр пур ля дэгажэ́.",
+      "notes": [
+        {
+          "phrase": "il fallut",
+          "body": "Прошедшее время от безличного il faut, «потребовалось»."
+        }
+      ],
+      "take": "596c30768e39b5d8b30bc6e2a0c1ec4fd883f5279dacccd8abe4a4317c017a15",
+      "ms": 9624,
+      "starts": [ 160, 560, 960, 1160, 1820, 1940, 2440, 2600, 2720, 3560, 3740, 3880, 4560, 5000, 5240, 5400, 6100, 6200, 7300, 7400, 7540, 7940, 8220, 8520, 8680, 8800 ]
+    },
+    {
+      "fr": "L’appétit grandissait, troublait les esprits ; et aucune gargote, aucun marchand de vin ne se montraient, l’approche des Prussiens et le passage des troupes françaises affamées ayant effrayé toutes les industries.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Аппетит рос, мутил рассудок, а ни одной харчевни, ни одного виноторговца не показывалось. Приближение пруссаков и проход голодных французских войск распугали всех промышлявших торговлей.",
+      "transcription": "Лапэти́ гран:дисэ́, трублэ́ лэ зэспри́ ; э окю́н гарго́т, окэ́н: марша́н: дё вэн: нё сё мон:трэ́, лапро́ш дэ Прюсьэ́н: э лё паса́ж дэ труп фран:сэ́з афамэ́ эйа́н: эфрэйэ́ тут лэ зэн:дюстри́.",
+      "notes": [
+        {
+          "phrase": "gargote",
+          "body": "Дешёвая харчевня, часто с плохой кухней."
+        },
+        {
+          "phrase": "ayant effrayé",
+          "body": "Причастие передаёт причину отсутствия торговцев."
+        }
+      ],
+      "take": "0d01ea80065149c59f24f35fbdaf10261f13b80a509c1acf8f86f8121d0bd58f",
+      "ms": 14592,
+      "starts": [ 140, 680, 1780, 2300, 2480, 3520, 3760, 4180, 5140, 5520, 5940, 6100, 6320, 6480, 6620, 7860, 8400, 8560, 9380, 9480, 9600, 10120, 10260, 10600, 11280, 12180, 12560, 13240, 13540, 13720 ]
+    },
+    {
+      "fr": "Les messieurs coururent aux provisions dans les fermes au bord du chemin, mais ils n’y trouvèrent pas même de pain, car le paysan défiant cachait ses réserves dans la crainte d’être pillé par les soldats qui, n’ayant rien à se mettre sous la dent, prenaient par force ce qu’ils découvraient.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Господа побежали за съестным на придорожные фермы, но не нашли там даже хлеба, ибо недоверчивый крестьянин прятал свои запасы, боясь, что его ограбят солдаты, которые, не имея ничего, что можно было бы положить на зуб, силой забирали всё найденное.",
+      "transcription": "Лэ мэсьё́ курю́р о провизьо́н: дан: лэ фэрм о бор дю шёмэ́н:, мэ иль ни трувэ́р па мэм дё пэн:, кар лё пэиза́н: дэфя́н: кашэ́ сэ рэзэ́рв дан: ля крэн:т дэтр пийэ́ пар лэ сольда́ ки, нэйа́н: рьэн: а сё мэтр су ля дан:, прёнэ́ пар форс сё киль дэкуврэ́.",
+      "notes": [
+        {
+          "phrase": "rien à se mettre sous la dent",
+          "body": "Ни крошки съестного. Дословно «нечего положить под зуб»."
+        }
+      ],
+      "take": "e6c9aa191ef91582845e6278735faf58f13c72b278ce4869e9490084c3fd9ce8",
+      "ms": 16896,
+      "starts": [ 140, 280, 720, 1220, 1300, 1860, 2000, 2120, 2600, 2720, 2940, 3080, 4120, 4340, 4480, 4560, 5020, 5220, 5480, 5680, 6368, 6568, 6708, 7208, 8008, 8408, 8568, 9328, 9488, 9608, 10048, 10428, 10828, 10988, 11128, 11848, 12268, 12648, 12948, 13048, 13188, 13528, 13708, 13828, 14488, 14868, 15128, 15668, 15788, 16008 ]
+    },
+    {
+      "fr": "Vers une heure de l’après-midi, Loiseau annonça que décidément il se sentait un rude creux dans l’estomac.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Около часу пополудни Луазо объявил, что у него, право, порядком подвело живот.",
+      "transcription": "Вэр юн ёр дё ляпрэ́-миди́, Луазо́ анон:са́ кё дэсидэма́н: иль сё сан:тэ́ эн: рюд крё дан: лэстома́.",
+      "notes": [
+        {
+          "phrase": "un rude creux dans l’estomac",
+          "body": "Сильное чувство голода, буквально «изрядная пустота в желудке»."
+        }
+      ],
+      "take": "5af644e0d2a2a092862634817613ae30516660a317e4e816c555ea33a0daef86",
+      "ms": 6792,
+      "starts": [ 120, 340, 460, 600, 680, 1860, 2400, 2880, 3100, 4180, 4320, 4500, 5000, 5200, 5540, 5800, 5960 ]
+    },
+    {
+      "fr": "Tout le monde souffrait comme lui depuis longtemps ; et le violent besoin de manger, augmentant toujours, avait tué les conversations.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Все уже давно страдали так же, как он, и всё возраставшая острая потребность поесть убила разговоры.",
+      "transcription": "Ту лё мон:д суфрэ́ ком люи дёпюи́ лон:та́н: ; э лё вьола́н: бёзуэ́н: дё ман:жэ́, огман:та́н: тужу́р, авэ́ тюэ лэ кон:вэрсасьо́н:.",
+      "notes": [
+        {
+          "phrase": "avait tué les conversations",
+          "body": "Разговоры совсем заглохли. Автор уподобляет голод живой силе."
+        }
+      ],
+      "take": "a7343f34cddb3c26a994aca568682746b535fdb5b45d0df77c3dd26ac609db16",
+      "ms": 8424,
+      "starts": [ 80, 280, 400, 720, 1160, 1400, 1620, 1960, 3040, 3160, 3280, 3700, 4140, 4240, 4980, 5560, 6460, 6780, 7160, 7300 ]
+    },
+    {
+      "fr": "De temps en temps, quelqu’un bâillait ; un autre presque aussitôt l’imitait ; et chacun, à tour de rôle, suivant son caractère, son savoir-vivre et sa position sociale, ouvrait la bouche avec fracas ou modestement en portant vite sa main devant le trou béant d’où sortait une vapeur.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Время от времени кто-нибудь зевал, другой почти сразу же следовал его примеру, и каждый по очереди, сообразно своему характеру, воспитанию и общественному положению, разевал рот с шумом или скромно, поспешно прикрывая рукой зияющую дыру, откуда выходил пар.",
+      "transcription": "Дё тан: ан: тан:, кэлькэ́н: байэ́ ; эн: нотр прэскё́ осито́ лимитэ́ ; э шакэ́н:, а тур дё роль, сюива́н: сон: карактэ́р, сон: савуа́р-вивр э са позисьо́н: сося́ль, уврэ́ ля буш авэ́к фрака́ у модэстма́н: ан: порта́н: вит са мэн: дёва́н: лё тру бэа́н: ду сортэ́ юн вапё́р.",
+      "notes": [
+        {
+          "phrase": "à tour de rôle",
+          "body": "Поочерёдно, один за другим."
+        },
+        {
+          "phrase": "son savoir-vivre",
+          "body": "Умение держаться в обществе, хорошие манеры."
+        }
+      ],
+      "take": "1a2f404e4793f858becc6c00d519471ed6c24404755f4b09a4770e2461393267",
+      "ms": 19200,
+      "starts": [ 140, 280, 520, 620, 1320, 1740, 2860, 3060, 3420, 3800, 4240, 5340, 5480, 6080, 6200, 6440, 6560, 7280, 7700, 7860, 9040, 9240, 10060, 10160, 10280, 10780, 11900, 12220, 12340, 12640, 12880, 13760, 13880, 14980, 15080, 15520, 15780, 15940, 16180, 16460, 16580, 16840, 17500, 17700, 18100, 18240 ]
+    },
+    {
+      "fr": "Boule de suif, à plusieurs reprises, se pencha comme si elle cherchait quelque chose sous ses jupons.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Пышка несколько раз нагибалась, словно что-то искала у себя под юбками.",
+      "transcription": "Буль дё сюиф, а плюзьё́р рёпри́з, сё пан:ша́ ком си эль шэршэ́ кэлькё́ шоз су сэ жюпо́н:.",
+      "notes": [
+        {
+          "phrase": "à plusieurs reprises",
+          "body": "Несколько раз, неоднократно."
+        }
+      ],
+      "take": "501ebc35439bf3c2f478fe5d4dc1a7a6ca9e8d59c40ed4f719cad64ad1f9f615",
+      "ms": 6192,
+      "starts": [ 160, 380, 540, 1040, 1140, 1580, 2600, 2740, 3200, 3440, 3540, 3720, 4120, 4500, 5080, 5300, 5460 ]
+    },
+    {
+      "fr": "Elle hésitait une seconde, regardait ses voisins, puis se redressait tranquillement.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Она секунду колебалась, смотрела на соседей и затем спокойно выпрямлялась.",
+      "transcription": "Эль эзитэ́ юн сёго́н:д, рёгардэ́ сэ вуазэ́н:, пюи сё рёдрэсэ́ тран:кильма́н:.",
+      "notes": [
+        {
+          "phrase": "se redressait",
+          "body": "Возвращалась в прямое положение. Imparfait передаёт повторение."
+        }
+      ],
+      "take": "004e95b038712f9d8774d245750159ed55f55a05ab554ade33c5ae8c1de9b073",
+      "ms": 5736,
+      "starts": [ 100, 280, 760, 940, 2040, 2540, 2680, 3680, 3960, 4120, 4660 ]
+    },
+    {
+      "fr": "Les figures étaient pâles et crispées.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Лица были бледны и напряжены.",
+      "transcription": "Лэ фигю́р этэ́ паль э криспэ́.",
+      "notes": [
+        {
+          "phrase": "crispées",
+          "body": "Застывшие от напряжения, сведённые судорогой."
+        }
+      ],
+      "take": "f1b9be75726e25fe847f61a3f69d856624333dcf0906232c0107a1ea6b366cb5",
+      "ms": 2472,
+      "starts": [ 140, 300, 760, 1040, 1380, 1460 ]
+    },
+    {
+      "fr": "Loiseau affirma qu’il payerait mille francs un jambonneau.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Луазо заявил, что отдал бы тысячу франков за свиную рульку.",
+      "transcription": "Луазо́ афирма́ киль пэйрэ́ миль фран: эн: жан:боно́.",
+      "notes": [
+        {
+          "phrase": "un jambonneau",
+          "body": "Свиная рулька, часто подаваемая холодной."
+        }
+      ],
+      "take": "d84d2870bf0981af793b3a6c217684a12535b219dcdfdd676f085c8ebad297f3",
+      "ms": 3264,
+      "starts": [ 100, 520, 1000, 1240, 1660, 1880, 2280, 2400 ]
+    },
+    {
+      "fr": "Sa femme fit un geste comme pour protester ; puis elle se calma.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Жена его сделала движение, словно собираясь возразить, затем успокоилась.",
+      "transcription": "Са фам фи эн: жэст ком пур протэстэ́ ; пюи эль сё кальма́.",
+      "notes": [
+        {
+          "phrase": "comme pour protester",
+          "body": "Как бы в знак протеста."
+        }
+      ],
+      "take": "644a02491d5f44192a72326987c3b4aa5fca906c86637d8021ca84d0687b93a6",
+      "ms": 4584,
+      "starts": [ 160, 280, 600, 860, 980, 1420, 1640, 1820, 3180, 3460, 3640, 3800 ]
+    },
+    {
+      "fr": "Elle souffrait toujours en entendant parler d’argent gaspillé, et ne comprenait même pas les plaisanteries sur ce sujet.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Она всегда страдала, слыша о зря потраченных деньгах, и не понимала даже шуток на эту тему.",
+      "transcription": "Эль суфрэ́ тужу́р ан: нан:тан:да́н: парлэ́ даржа́н: гаспийэ́, э нё кон:прёнэ́ мэм па лэ плэзан:тёри́ сюр сё сюжэ́.",
+      "notes": [
+        {
+          "phrase": "en entendant parler d’argent",
+          "body": "Слыша разговоры о деньгах. Entendre parler de значит «слышать о»."
+        }
+      ],
+      "take": "457837b08ec338e1d7124b88dc3a572d646dfd51b83e7deef7dd92c45d492741",
+      "ms": 6624,
+      "starts": [ 100, 300, 700, 1220, 1340, 1720, 2060, 2440, 3580, 3700, 3820, 4300, 4580, 4780, 4940, 5580, 5760, 5900 ]
+    },
+    {
+      "fr": "— « Le fait est que je ne me sens pas bien, dit le comte, comment n’ai-je pas songé à apporter des provisions. »",
+      "voice": "king",
+      "narration": "dit le comte,",
+      "paragraph": false,
+      "translation": "— Дело в том, что я нехорошо себя чувствую, — сказал граф. — Как же я не подумал взять с собой провизии!",
+      "transcription": "— « Лё фэ э кё жё нё мё сан:с па бьэн:, ди лё кон:т, кома́н: нэ-ж па сон:жэ́ а апортэ́ дэ провизьо́н:. »",
+      "notes": [
+        {
+          "phrase": "Le fait est que",
+          "body": "Дело в том, что… Так вводят объяснение."
+        }
+      ],
+      "take": "a2ecbad15f49cd9c8c588b3126c98ebf56f81a580bebd2c829a6c3bff7feec95",
+      "ms": 8496,
+      "starts": [ 140, 340, 740, 1120, 1300, 1460, 1560, 1760, 2040, 2260, 3404, 3564, 3684, 4588, 5148, 5488, 5708, 6348, 6468, 7108, 7288 ]
+    },
+    {
+      "fr": "— Chacun se faisait le même reproche.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Каждый упрекал себя в том же.",
+      "transcription": "— Шакэ́н: сё фёзэ́ лё мэм рёпро́ш.",
+      "notes": [
+        {
+          "phrase": "se faisait le même reproche",
+          "body": "Faire un reproche à quelqu’un значит «упрекать кого-либо». Здесь упрекают себя."
+        }
+      ],
+      "take": "772f2c8023d12e9a577bfa0d037d86aa5654a3c7db95e49a993ff785feb109ed",
+      "ms": 2352,
+      "starts": [ 140, 560, 700, 1020, 1120, 1380 ]
+    },
+    {
+      "fr": "Cependant Cornudet avait une gourde pleine de rhum ; il en offrit ; on refusa froidement.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Между тем у Корнюде была полная фляжка рома. Он предложил его остальным. От него холодно отказались.",
+      "transcription": "Сёпан:да́н: Корнюдэ́ авэ́ юн гурд плэн дё ром ; иль ан: нофри́ ; он: рёфюза́ фруадма́н:.",
+      "notes": [
+        {
+          "phrase": "il en offrit",
+          "body": "Предложил немного рома. En заменяет du rhum."
+        }
+      ],
+      "take": "509ea0df3e4e75e23775cde97304a7fea8596cf223cdfcc77c299b4e2eb4f0c9",
+      "ms": 6384,
+      "starts": [ 180, 700, 1300, 1580, 1760, 2180, 2500, 2640, 3540, 3680, 3800, 4780, 4940, 5460 ]
+    },
+    {
+      "fr": "Loiseau seul en accepta deux gouttes, et, lorsqu’il rendit la gourde, il remercia :",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Один Луазо согласился принять пару капель и, возвращая фляжку, поблагодарил:",
+      "transcription": "Луазо́ сёль ан: наксэпта́ дё гут, э, лорски́ль ран:ди́ ля гурд, иль рёмэрся́ :",
+      "notes": [
+        {
+          "phrase": "deux gouttes",
+          "body": "Две капли, то есть совсем немного."
+        }
+      ],
+      "take": "2608c96d3bd43d6ab3e82f96bf0046003fec4a3f3941f852b9fe168074baa8dc",
+      "ms": 6288,
+      "starts": [ 120, 520, 860, 1000, 1540, 1740, 2720, 3440, 3880, 4220, 4320, 5160, 5340 ]
+    },
+    {
+      "fr": "« C’est bon tout de même, ça réchauffe, et ça trompe l’appétit. »",
+      "voice": "cat",
+      "paragraph": false,
+      "translation": "— Всё-таки хорошо, и согревает, и заглушает голод.",
+      "transcription": "« Сэ бон: ту дё мэм, са рэшо́ф, э са трон:п лапэти́. »",
+      "notes": [
+        {
+          "phrase": "ça trompe l’appétit",
+          "body": "Буквально «это обманывает аппетит», на время притупляет голод."
+        }
+      ],
+      "take": "4716b52058376c7135d3d60defd649575c4de715319fa67c91534ef6dfddf168",
+      "ms": 6288,
+      "starts": [ 220, 520, 840, 1040, 1140, 2260, 2420, 4020, 4200, 4440, 5020 ]
+    },
+    {
+      "fr": "— L’alcool le mit en belle humeur et il proposa de faire comme sur le petit navire de la chanson : de manger le plus gras des voyageurs.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Спиртное привело его в весёлое расположение духа, и он предложил поступить как на кораблике из песенки, съесть самого толстого из путешественников.",
+      "transcription": "— Лалько́ль лё ми ан: бэль юмё́р э иль пропоза́ дё фэр ком сюр лё пёти́ нави́р дё ля шан:со́н: : дё ман:жэ́ лё плю гра дэ вуайажё́р.",
+      "notes": [
+        {
+          "phrase": "le petit navire de la chanson",
+          "body": "Намёк на песню «Il était un petit navire», где голодные моряки бросают жребий, кого съесть."
+        }
+      ],
+      "take": "4f809316c9cc533f06fcc965742f68fc16d62021c3718a249bb7b0e9b15b734c",
+      "ms": 8472,
+      "starts": [ 140, 660, 780, 1000, 1160, 1360, 2160, 2280, 2380, 2880, 3000, 3340, 3580, 3800, 3900, 4200, 4560, 4660, 4760, 5840, 6020, 6480, 6660, 6940, 7260, 7400 ]
+    },
+    {
+      "fr": "Cette allusion indirecte à Boule de suif choqua les gens bien élevés.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Этот косвенный намёк на Пышку возмутил воспитанных людей.",
+      "transcription": "Сэт алюзьо́н: эн:дирэ́кт а Буль дё сюиф шока́ лэ жан: бьэн: нэльвэ́.",
+      "notes": [
+        {
+          "phrase": "allusion",
+          "body": "Намёк. То, на что намекают, вводится предлогом à."
+        }
+      ],
+      "take": "f7854eaf8f6434995a3c4ed9015088fd3496c3501adc630a951ffdde9b12bef7",
+      "ms": 4488,
+      "starts": [ 160, 400, 920, 1500, 1580, 1820, 1980, 2760, 3120, 3300, 3500, 3760 ]
+    },
+    {
+      "fr": "On ne répondit pas ; Cornudet seul eut un sourire.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Никто не ответил, один Корнюде улыбнулся.",
+      "transcription": "Он: нё рэпон:ди́ па ; Корнюдэ́ сёль ю эн: сури́р.",
+      "notes": [
+        {
+          "phrase": "eut un sourire",
+          "body": "Буквально «у него появилась улыбка»."
+        }
+      ],
+      "take": "eb6fb6dde70cea4cb5d094aab07c7dab6d34411866f34340de54c88e76dc5edf",
+      "ms": 4104,
+      "starts": [ 140, 240, 360, 840, 1780, 2460, 2760, 3040, 3140 ]
+    },
+    {
+      "fr": "Les deux bonnes sœurs avaient cessé de marmotter leur rosaire, et, les mains enfoncées dans leurs grandes manches, elles se tenaient immobiles, baissant obstinément les yeux, offrant sans doute au Ciel la souffrance qu’il leur envoyait.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Обе монахини перестали бормотать молитвы по чёткам и, спрятав руки в широкие рукава, сидели неподвижно, упорно опустив глаза, принося, должно быть, Небу в дар страдание, которое оно им посылало.",
+      "transcription": "Лэ дё бон сёр авэ́ сэсэ́ дё мармотэ́ лёр розэ́р, э, лэ мэн: ан:фон:сэ́ дан: лёр гран:д ман:ш, эль сё тёнэ́ имоби́ль, бэса́н: обстинэма́н: лэ йё, офра́н: сан: дут о Сьэль ля суфра́н:с киль лёр ан:вуайэ́.",
+      "notes": [
+        {
+          "phrase": "avaient cessé de",
+          "body": "Перестали что-то делать. После cesser de идёт инфинитив."
+        },
+        {
+          "phrase": "leur rosaire",
+          "body": "Здесь молитвы, которые читают, перебирая чётки."
+        }
+      ],
+      "take": "43d2d2a4598c5326efc1504bb7f75233fd4d06cc6e5c9344d160efc698e18e14",
+      "ms": 15000,
+      "starts": [ 120, 280, 440, 680, 1060, 1340, 1680, 1780, 2300, 2480, 3620, 4300, 4500, 4800, 5400, 5540, 5700, 6080, 7180, 7380, 7480, 7880, 8960, 9480, 10180, 10400, 11220, 11640, 11860, 12080, 12220, 12940, 13140, 13800, 13980, 14180 ]
+    },
+    {
+      "fr": "Enfin, à trois heures, comme on se trouvait au milieu d’une plaine interminable, sans un seul village en vue, Boule de suif se baissant vivement, retira de sous la banquette un large panier couvert d’une serviette blanche.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Наконец, в три часа, когда ехали посреди нескончаемой равнины и в поле зрения не было ни одной деревни, Пышка, проворно нагнувшись, извлекла из-под скамьи широкую корзину, накрытую белой салфеткой.",
+      "transcription": "Ан:фэ́н:, а труа зёр, ком он: сё трувэ́ о мильё́ дюн плэн эн:тэрмина́бль, сан: зэн: сёль виля́ж ан: вю, Буль дё сюиф сё бэса́н: вивма́н:, рётира́ дё су ля бан:кэ́т эн: ларж паньэ́ кувэ́р дюн сэрвьэ́т блан:ш.",
+      "notes": [
+        {
+          "phrase": "en vue",
+          "body": "В пределах видимости."
+        },
+        {
+          "phrase": "de sous la banquette",
+          "body": "Два предлога передают одно русское «из-под скамьи»."
+        }
+      ],
+      "take": "6809ad2310e339939bce3ac3171203f4a3d6e43bd6b232226e63ca223a1e1302",
+      "ms": 14472,
+      "starts": [ 120, 920, 1020, 1380, 2060, 2260, 2360, 2480, 2860, 2960, 3300, 3520, 3960, 5200, 5480, 5660, 5900, 6260, 6380, 7184, 7404, 7564, 8144, 8284, 8704, 9744, 10184, 10364, 10524, 10624, 11404, 11584, 12024, 12504, 12964, 13184, 13624 ]
+    },
+    {
+      "fr": "Elle en sortit d’abord une petite assiette de faïence, une fine timbale en argent, puis une vaste terrine dans laquelle deux poulets entiers, tout découpés, avaient confi sous leur gelée ; et l’on apercevait encore dans le panier d’autres bonnes choses enveloppées, des pâtés, des fruits, des friandises, les provisions préparées pour un voyage de trois jours afin de ne point toucher à la cuisine des auberges.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Сперва она вынула оттуда маленькую фаянсовую тарелку, изящный серебряный стаканчик, затем вместительную миску, в которой под слоем желе покоились два целых, уже разрезанных на куски цыплёнка. В корзине видны были и другие завёрнутые лакомства, паштеты, фрукты, сласти, запасы на три дня пути, приготовленные с тем, чтобы вовсе не прикасаться к стряпне постоялых дворов.",
+      "transcription": "Эль ан: сорти́ дабо́р юн пёти́т асьэ́т дё файа́н:с, юн фин тэн:ба́ль ан: наржа́н:, пюи юн васт тэри́н дан: лакэ́ль дё пулэ́ ан:тьэ́, ту дэкупэ́, авэ́ кон:фи́ су лёр жёлэ́ ; э лон: напэрсёвэ́ ан:ко́р дан: лё паньэ́ дотр бон шоз ан:влопэ́, дэ патэ́, дэ фрюи, дэ фриан:ди́з, лэ провизьо́н: прэпарэ́ пур эн: вуайа́ж дё труа жур афэ́н: дё нё пуэн: тушэ́ а ля кюизи́н дэ зобэ́рж.",
+      "notes": [
+        {
+          "phrase": "une fine timbale",
+          "body": "Здесь тонкий металлический стаканчик без ручки."
+        },
+        {
+          "phrase": "afin de ne point toucher",
+          "body": "С тем, чтобы совсем не притрагиваться. Point усиливает отрицание."
+        }
+      ],
+      "take": "14823c13933fb5de75cf26dc55a42a2f44d53fcb550cd1508f2872b37467e47a",
+      "ms": 26520,
+      "starts": [ 100, 280, 360, 680, 1020, 1180, 1500, 1860, 2000, 3040, 3300, 3620, 4080, 4200, 5240, 5560, 5780, 6220, 6920, 7080, 7560, 7780, 8180, 8840, 9040, 10060, 10360, 10840, 11040, 11220, 11908, 12028, 12188, 12728, 13128, 13288, 13368, 14148, 14588, 14888, 15308, 16588, 16768, 17768, 17968, 18948, 19128, 20400, 20560, 21100, 21600, 21760, 21880, 22300, 22420, 22720, 23520, 23820, 23940, 24080, 24420, 24820, 24880, 25000, 25500, 25680 ]
+    },
+    {
+      "fr": "Quatre goulots de bouteilles passaient entre les paquets de nourriture.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Между свёртками со съестным торчали четыре бутылочных горлышка.",
+      "transcription": "Катр гуло́ дё бутэ́й пасэ́ ан:тр лэ пакэ́ дё нуритю́р.",
+      "notes": [
+        {
+          "phrase": "goulots",
+          "body": "Узкие горлышки сосудов."
+        }
+      ],
+      "take": "0bd908006f1d88bf340eecb0c2c86aba2bb21430a3876641c3d419c4930a7ed7",
+      "ms": 3792,
+      "starts": [ 80, 480, 780, 900, 1460, 1900, 2140, 2300, 2660, 2740 ]
+    },
+    {
+      "fr": "Elle prit une aile de poulet et, délicatement, se mit à la manger avec un de ces petits pains qu’on appelle « Régence » en Normandie.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Она взяла куриное крылышко и изящно принялась есть его с одной из тех булочек, которые в Нормандии называют «Регентство».",
+      "transcription": "Эль при юн эль дё пулэ́ э, дэликатма́н:, сё ми а ля ман:жэ́ авэ́к эн: дё сэ пёти́ пэн: кон: напэ́ль « Рэжа́н:с » ан: Норман:ди́.",
+      "notes": [
+        {
+          "phrase": "se mit à la manger",
+          "body": "Начала есть его. La заменяет une aile, «крылышко»."
+        }
+      ],
+      "take": "17cc2b5fa5f0c156229da875c18c8c9b1aa38d5d6469e29984ef576ccd1c738b",
+      "ms": 8184,
+      "starts": [ 100, 280, 520, 660, 800, 920, 1740, 1960, 3240, 3380, 3580, 3640, 3780, 4300, 4680, 4800, 4940, 5100, 5460, 5720, 5900, 6420, 7220, 7320 ]
+    },
+    {
+      "fr": "Tous les regards étaient tendus vers elle.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Все взоры были устремлены на неё.",
+      "transcription": "Ту лэ рёга́р этэ́ тан:дю́ вэр эль.",
+      "notes": [
+        {
+          "phrase": "tendus vers",
+          "body": "Обращённые, устремлённые к кому-либо."
+        }
+      ],
+      "take": "0c8a37345ef302cddb8f6b4e51ce0bb94c6490dd8974b1279cc1ea17eb06a193",
+      "ms": 2472,
+      "starts": [ 80, 260, 380, 900, 1200, 1580, 1840 ]
+    },
+    {
+      "fr": "Puis l’odeur se répandit, élargissant les narines, faisant venir aux bouches une salive abondante avec une contraction douloureuse de la mâchoire sous les oreilles.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Затем разнёсся запах, от которого ноздри расширялись, рты наполнялись слюной, а челюсти под ушами болезненно сводило.",
+      "transcription": "Пюи лодё́р сё рэпан:ди́, эларжиса́н: лэ нари́н, фёза́н: вёни́р о буш юн сали́в абон:да́н:т авэ́к юн кон:траксьо́н: дулурё́з дё ля машуа́р су лэ зорэ́й.",
+      "notes": [
+        {
+          "phrase": "faisant venir",
+          "body": "Вызывая появление чего-либо. Здесь о слюне, набегающей в рот."
+        }
+      ],
+      "take": "9fedb8cb3d9412280d5b7f60d86c91880972ab733937b9a58a42bc06341cae06",
+      "ms": 10512,
+      "starts": [ 80, 340, 800, 960, 1860, 2580, 2700, 3540, 3880, 4260, 4360, 4780, 5000, 5520, 6560, 6840, 7020, 7800, 8500, 8600, 8720, 9340, 9520, 9700 ]
+    },
+    {
+      "fr": "Le mépris des dames pour cette fille devenait féroce, comme une envie de la tuer, ou de la jeter en bas de la voiture, dans la neige, elle, sa timbale, son panier et ses provisions.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Презрение дам к этой девице становилось свирепым, похожим на желание убить её или вышвырнуть из экипажа в снег, её саму, её стаканчик, корзину и припасы.",
+      "transcription": "Лё мэпри́ дэ дам пур сэт фий дёвнэ́ фэро́с, ком юн ан:ви́ дё ля тюэ, у дё ля жётэ́ ан: ба дё ля вуатю́р, дан: ля нэж, эль, са тэн:ба́ль, сон: паньэ́ э сэ провизьо́н:.",
+      "notes": [
+        {
+          "phrase": "une envie de",
+          "body": "Желание что-либо сделать, порыв."
+        }
+      ],
+      "take": "ce3cb8c986acc205f21485dd281154077625fac436cf86110235eb9be287bd89",
+      "ms": 12432,
+      "starts": [ 120, 260, 680, 840, 1180, 1340, 1600, 1920, 2460, 3480, 3700, 3900, 4260, 4360, 4520, 5424, 5504, 5604, 5764, 6124, 6244, 6404, 6484, 6564, 7524, 7704, 7804, 8784, 9404, 9544, 10364, 10564, 11244, 11364, 11504 ]
+    },
+    {
+      "fr": "Mais Loiseau dévorait des yeux la terrine de poulet.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Но Луазо пожирал глазами миску с цыплятами.",
+      "transcription": "Мэ Луазо́ дэворэ́ дэ йё ля тэри́н дё пулэ́.",
+      "notes": [
+        {
+          "phrase": "dévorait des yeux",
+          "body": "Жадно разглядывал, буквально «пожирал глазами»."
+        }
+      ],
+      "take": "464c9285721070dcdf11168bff45f956b7e3cd33451d467b27591ecb831d8612",
+      "ms": 3216,
+      "starts": [ 120, 300, 860, 1380, 1640, 1820, 1980, 2400, 2540 ]
+    },
+    {
+      "fr": "Il dit :",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Он сказал:",
+      "transcription": "Иль ди :",
+      "notes": [
+        {
+          "phrase": "dit",
+          "body": "Формы настоящего и простого прошедшего времени здесь совпадают. В повествовании читаем «сказал»."
+        }
+      ],
+      "take": "1dca47f8bd464ccc6827bed74b4e3c10fe87796e5a15240db466623c18f31abe",
+      "ms": 912,
+      "starts": [ 120, 280 ]
+    },
+    {
+      "fr": "— « À la bonne heure, madame a eu plus de précaution que nous.",
+      "voice": "cat",
+      "paragraph": false,
+      "translation": "— Вот это хорошо! Сударыня оказалась предусмотрительнее нас.",
+      "transcription": "— « А ля бон ёр, мада́м а ю плюс дё прэкосьо́н: кё ну.",
+      "notes": [
+        {
+          "phrase": "À la bonne heure",
+          "body": "Возглас одобрения «вот и прекрасно!»."
+        }
+      ],
+      "take": "03c1b66da7922f3e42010ecfe2608ae004f3c2fc06ac9290bf700c76e748f3a5",
+      "ms": 5280,
+      "starts": [ 120, 220, 420, 740, 1700, 2240, 2380, 2600, 3040, 3220, 4140, 4360 ]
+    },
+    {
+      "fr": "Il y a des personnes qui savent toujours penser à tout. »",
+      "voice": "cat",
+      "paragraph": false,
+      "translation": "Есть люди, которые всегда умеют обо всём подумать.",
+      "transcription": "Иль игрэ́к а дэ пэрсо́н ки сав тужу́р пан:сэ́ а ту. »",
+      "notes": [
+        {
+          "phrase": "penser à tout",
+          "body": "Предусмотреть всё, ничего не упустить."
+        }
+      ],
+      "take": "a5b50bde01da957211720ff81986feb8203228a1f5828be901a9477e62900681",
+      "ms": 4200,
+      "starts": [ 140, 320, 420, 520, 720, 1460, 1700, 2140, 2820, 3400, 3540 ]
+    },
+    {
+      "fr": "— Elle leva la tête vers lui :",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Она подняла голову и посмотрела на него:",
+      "transcription": "— Эль лёва́ ля тэт вэр люи :",
+      "notes": [
+        {
+          "phrase": "vers lui",
+          "body": "В его сторону, к нему."
+        }
+      ],
+      "take": "7dd302a18212c4166c4fc7a69692c4870d62e5a1535adf20438ad442302970d2",
+      "ms": 1920,
+      "starts": [ 100, 320, 600, 740, 1040, 1240 ]
+    },
+    {
+      "fr": "— « Si vous en désirez, monsieur ?",
+      "voice": "lea",
+      "paragraph": false,
+      "translation": "— Не желаете ли, сударь?",
+      "transcription": "— « Си ву зан: дэзирэ́, мёсьё́ ?",
+      "notes": [
+        {
+          "phrase": "Si vous en désirez",
+          "body": "Вежливое предложение в форме незаконченного условия «если вы хотите немного…»."
+        }
+      ],
+      "take": "c571244bed2f219b22087d7dd9ae734647da0ed277c4e67a85efe54c912f0919",
+      "ms": 1920,
+      "starts": [ 120, 280, 500, 620, 1100 ]
+    },
+    {
+      "fr": "C’est dur de jeûner depuis le matin. »",
+      "voice": "lea",
+      "paragraph": false,
+      "translation": "Тяжело с самого утра ничего не есть.",
+      "transcription": "Сэ дюр дё жёнэ́ дёпюи́ лё матэ́н:. »",
+      "notes": [
+        {
+          "phrase": "jeûner",
+          "body": "Поститься или просто обходиться без еды."
+        }
+      ],
+      "take": "29348a278862717f6ea697ff2455002890c56e1746d376acb4670bc652da0c09",
+      "ms": 2760,
+      "starts": [ 160, 440, 860, 1060, 1480, 1820, 1920 ]
+    },
+    {
+      "fr": "— Il salua :",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Он поклонился:",
+      "transcription": "— Иль салюа́ :",
+      "notes": [
+        {
+          "phrase": "salua",
+          "body": "Saluer здесь означает ответить учтивым поклоном."
+        }
+      ],
+      "take": "511b24ccdc3fd44ecf220d24af62a6c0192b1e8dc2e9c67ec25635f98608fffc",
+      "ms": 1176,
+      "starts": [ 100, 280 ]
+    },
+    {
+      "fr": "— « Ma foi, franchement, je ne refuse pas, je n’en peux plus.",
+      "voice": "cat",
+      "paragraph": false,
+      "translation": "— Право, откровенно говоря, не откажусь, я больше не в силах.",
+      "transcription": "— « Ма фуа, фран:шма́н:, жё нё рёфю́з па, жё нан: пё плю.",
+      "notes": [
+        {
+          "phrase": "je n’en peux plus",
+          "body": "Устойчивое выражение «у меня больше нет сил»."
+        }
+      ],
+      "take": "7a0f7aa9d82b0628a1a8fad0c0e5f2af0dbe7ef814df0514c6321bb1d9939d0a",
+      "ms": 6624,
+      "starts": [ 180, 480, 1480, 2800, 3000, 3140, 3880, 4740, 5000, 5360, 5740 ]
+    },
+    {
+      "fr": "À la guerre comme à la guerre, n’est-ce pas, madame ? »",
+      "voice": "cat",
+      "paragraph": false,
+      "translation": "На войне как на войне, не правда ли, сударыня?",
+      "transcription": "А ля гэр ком а ля гэр, нэс па, мада́м ? »",
+      "notes": [
+        {
+          "phrase": "À la guerre comme à la guerre",
+          "body": "Пословицей оправдывают необходимость приспосабливаться к обстоятельствам."
+        }
+      ],
+      "take": "04aa30d7f5d6f03a0363e111cb8aa0e8053889cef60dc1d2042d20558a62607f",
+      "ms": 4056,
+      "starts": [ 120, 200, 440, 940, 1200, 1240, 1440, 2420, 2800, 3060 ]
+    },
+    {
+      "fr": "— Et, jetant un regard circulaire, il ajouta :",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "И, обведя всех взглядом, добавил:",
+      "transcription": "— Э, жёта́н: эн: рёга́р сиркюлэ́р, иль ажута́ :",
+      "notes": [
+        {
+          "phrase": "jetant un regard circulaire",
+          "body": "Окинув взглядом всех вокруг."
+        }
+      ],
+      "take": "13907732b03872811bdb283a889753b81cc681d803af35ca16a119aff4bf7b17",
+      "ms": 4008,
+      "starts": [ 160, 960, 1380, 1500, 1880, 3020, 3160 ]
+    },
+    {
+      "fr": "— « Dans des moments comme celui-ci on est bien aise de trouver des gens qui vous obligent. »",
+      "voice": "cat",
+      "paragraph": false,
+      "translation": "— В такие минуты очень рад встретить людей, которые оказывают тебе услугу.",
+      "transcription": "— « Дан: дэ мома́н: ком сёлюи́-си он: нэ бьэн: нэз дё трувэ́ дэ жан: ки ву зобли́ж. »",
+      "notes": [
+        {
+          "phrase": "bien aise",
+          "body": "Очень рад."
+        },
+        {
+          "phrase": "qui vous obligent",
+          "body": "Obliger здесь значит «оказать услугу, выручить»."
+        }
+      ],
+      "take": "f2688da7e4bbf62f66f5c5d614c476e1226030ac22939fda696ccffe89603b09",
+      "ms": 7128,
+      "starts": [ 200, 440, 660, 1160, 1480, 2740, 2960, 3160, 3740, 4100, 4260, 4760, 5060, 5400, 5620, 5940 ]
+    },
+    {
+      "fr": "— Il avait un journal qu’il étendit pour ne point tacher son pantalon, et sur la pointe d’un couteau toujours logé dans sa poche, il enleva une cuisse toute vernie de gelée, la dépeça des dents, puis la mâcha avec une satisfaction si évidente qu’il y eut dans la voiture un grand soupir de détresse.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "У него была газета, которую он расстелил, чтобы не запачкать брюки, и на кончике ножа, всегда обитавшего у него в кармане, он подцепил ножку, всю словно покрытую лаком из желе, разорвал её зубами и стал жевать с таким явным удовольствием, что по экипажу пронёсся глубокий вздох отчаяния.",
+      "transcription": "— Иль авэ́ эн: журна́ль киль этан:ди́ пур нё пуэн: ташэ́ сон: пан:тало́н:, э сюр ля пуэн:т дэн: куто́ тужу́р ложэ́ дан: са пош, иль ан:льва́ юн кюис тут вэрни́ дё жёлэ́, ля дэпса́ дэ дан:, пюи ля маша́ авэ́к юн сатисфаксьо́н: си эвида́н:т киль игрэ́к ю дан: ля вуатю́р эн: гран: супи́р дё дэтрэ́с.",
+      "notes": [
+        {
+          "phrase": "pour ne point tacher",
+          "body": "Чтобы не испачкать. Обе части отрицания стоят перед инфинитивом."
+        },
+        {
+          "phrase": "si évidente qu’il y eut",
+          "body": "Столь явным, что раздался… Si… que передаёт следствие."
+        }
+      ],
+      "take": "414d0762db7b1bc00d1b08bee587cbd484152dec7493550bb0223c85fb63c403",
+      "ms": 19728,
+      "starts": [ 100, 240, 480, 600, 1140, 1360, 1840, 2020, 2180, 2460, 2820, 2980, 4180, 4300, 4500, 4660, 5060, 5260, 5800, 6240, 6540, 6700, 6820, 7752, 7912, 8252, 8412, 8812, 9092, 9492, 9632, 10572, 10792, 11312, 11472, 12272, 12472, 12612, 13072, 13312, 13492, 14412, 14752, 15832, 16092, 16152, 16272, 16412, 16492, 17472, 17652, 18092, 18612, 18732 ]
+    },
+    {
+      "fr": "Mais Boule de suif, d’une voix humble et douce proposa aux bonnes sœurs de partager sa collation.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "А Пышка тихим и кротким голосом предложила монахиням разделить с ней скромную трапезу.",
+      "transcription": "Мэ Буль дё сюиф, дюн вуа эн:бль э дус пропоза́ о бон сёр дё партажэ́ са коласьо́н:.",
+      "notes": [
+        {
+          "phrase": "sa collation",
+          "body": "Лёгкая еда между основными приёмами пищи."
+        }
+      ],
+      "take": "6a1818c913cbf651a6cd65b6d2e686ed4d7d4db002fa4cc369b12c08dc1cf4fd",
+      "ms": 6576,
+      "starts": [ 120, 300, 560, 700, 1580, 1820, 2160, 2540, 2660, 3500, 4080, 4200, 4480, 4800, 4980, 5520, 5660 ]
+    },
+    {
+      "fr": "Elles acceptèrent toutes les deux instantanément, et, sans lever les yeux, se mirent à manger très vite après avoir balbutié des remerciements.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Обе тотчас согласились и, пробормотав слова благодарности, не поднимая глаз, принялись очень быстро есть.",
+      "transcription": "Эль заксэптэ́р тут лэ дё зэн:стан:танэма́н:, э, сан: лёвэ́ лэ йё, сё мир а ман:жэ́ трэ вит апрэ́ авуа́р бальбюсьэ́ дэ рёмэрсима́н:.",
+      "notes": [
+        {
+          "phrase": "après avoir balbutié",
+          "body": "После того как пролепетали. Инфинитив прошедшего времени обозначает предшествующее действие."
+        }
+      ],
+      "take": "4c02c9026f37413e054dd03b049f93e1e383e611f21ed9bec67be45e2861a14c",
+      "ms": 9024,
+      "starts": [ 120, 340, 920, 1160, 1280, 1560, 2860, 3400, 3620, 3860, 4080, 4760, 4900, 5220, 5280, 5660, 5960, 6560, 6920, 7220, 7880, 8040 ]
+    },
+    {
+      "fr": "Cornudet ne refusa pas non plus les offres de sa voisine, et l’on forma avec les religieuses une sorte de table en développant des journaux sur les genoux.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Корнюде тоже не отклонил предложения соседки, и вместе с монахинями они соорудили нечто вроде стола, развернув на коленях газеты.",
+      "transcription": "Корнюдэ́ нё рёфюза́ па нон: плю лэ зофр дё са вуази́н, э лон: форма́ авэ́к лэ рёлижьё́з юн сорт дё табль ан: дэвлопа́н: дэ журно́ сюр лэ жёну́.",
+      "notes": [
+        {
+          "phrase": "non plus",
+          "body": "«Тоже» в отрицательной фразе."
+        }
+      ],
+      "take": "8413d868569472fb5ca55bdd3c35784c9acbfb4e8094810074154bb7a792fa93",
+      "ms": 9624,
+      "starts": [ 60, 560, 720, 1120, 1320, 1480, 1720, 1940, 2240, 2340, 2460, 3600, 3700, 3860, 4260, 4520, 4660, 5740, 5960, 6300, 6480, 7260, 7400, 7960, 8140, 8580, 8800, 8940 ]
+    },
+    {
+      "fr": "Les bouches s’ouvraient et se fermaient sans cesse, avalaient, mastiquaient, engloutissaient férocement.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Рты беспрестанно открывались и закрывались, глотали, жевали, свирепо поглощали пищу.",
+      "transcription": "Лэ буш суврэ́ э сё фэрмэ́ сан: сэс, авалэ́, мастикэ́, ан:глутисэ́ фэросма́н:.",
+      "notes": [
+        {
+          "phrase": "engloutissaient",
+          "body": "Жадно проглатывали, словно поглощали без остатка."
+        }
+      ],
+      "take": "adc290945a6b08f4e4568a2f94be69c01f64daee0bbd16b31802d8275a08a1c1",
+      "ms": 6384,
+      "starts": [ 120, 300, 660, 1160, 1280, 1440, 1860, 2080, 2840, 3580, 4580, 5380 ]
+    },
+    {
+      "fr": "Loiseau, dans son coin, travaillait dur, et, à voix basse, il engageait sa femme à l’imiter.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Луазо в своём углу усердно трудился и вполголоса уговаривал жену последовать его примеру.",
+      "transcription": "Луазо́, дан: сон: куэн:, травайэ́ дюр, э, а вуа бас, иль ан:гажэ́ са фам а лимитэ́.",
+      "notes": [
+        {
+          "phrase": "travaillait dur",
+          "body": "Буквально «усердно работал». Так рассказчик описывает его аппетит."
+        }
+      ],
+      "take": "3c7dfb548e80084a29777cb656143c6dc09035e64a301fe75cc8b8aa8187d487",
+      "ms": 7272,
+      "starts": [ 140, 840, 1040, 1220, 1960, 2500, 3300, 3800, 3900, 4160, 5120, 5320, 5780, 5960, 6300, 6360 ]
+    },
+    {
+      "fr": "Elle résista longtemps, puis, après une crispation qui lui parcourut les entrailles, elle céda.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Она долго сопротивлялась, потом, когда судорога пробежала у неё по внутренностям, уступила.",
+      "transcription": "Эль рэзиста́ лон:та́н:, пюи, апрэ́ юн криспасьо́н: ки люи паркурю́ лэ зан:тра́й, эль сэда́.",
+      "notes": [
+        {
+          "phrase": "elle céda",
+          "body": "Поддалась уговорам, сдалась."
+        }
+      ],
+      "take": "d0daed70445fb265ae8a28082ecc3ccc8c38215959c751ca52013e6d0f05fc86",
+      "ms": 7176,
+      "starts": [ 80, 300, 820, 1900, 2700, 3080, 3240, 4040, 4180, 4360, 4920, 5080, 6140, 6440 ]
+    },
+    {
+      "fr": "Alors son mari, arrondissant sa phrase, demanda à leur « charmante compagne » si elle lui permettait d’offrir un petit morceau à Madame Loiseau.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Тогда её муж, изящно закругляя фразу, спросил у их «очаровательной спутницы», позволит ли она ему предложить маленький кусочек госпоже Луазо.",
+      "transcription": "Ало́р сон: мари́, арон:диса́н: са фраз, дёман:да́ а лёр « шарма́н:т кон:па́нь » си эль люи пэрмэтэ́ дофри́р эн: пёти́ морсо́ а Мада́м Луазо́.",
+      "notes": [
+        {
+          "phrase": "arrondissant sa phrase",
+          "body": "Придавая словам гладкую и учтивую форму."
+        }
+      ],
+      "take": "6d68e30ec64b6a01229485182837ffb4ae0064e3c96bf9ad249be5bb9a42bf34",
+      "ms": 8928,
+      "starts": [ 120, 420, 580, 1300, 1900, 2040, 2880, 3380, 3440, 3720, 4260, 5320, 5460, 5540, 5740, 6240, 6700, 6860, 7180, 7720, 7780, 8120 ]
+    },
+    {
+      "fr": "Elle dit :",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Она сказала:",
+      "transcription": "Эль ди :",
+      "notes": [
+        {
+          "phrase": "Elle dit",
+          "body": "Буквально «она сказала». Здесь вводит ответ на просьбу."
+        }
+      ],
+      "take": "269cac486871fdfb00e3c105322dd601be9f98a452e2234925057442af88f76b",
+      "ms": 1440,
+      "starts": [ 100, 300 ]
+    },
+    {
+      "fr": "— « Mais oui, certainement, monsieur, »",
+      "voice": "lea",
+      "paragraph": false,
+      "translation": "— Ну да, конечно, сударь, —",
+      "transcription": "— « Мэ уи, сэртэнма́н:, мёсьё́, »",
+      "notes": [
+        {
+          "phrase": "Mais oui",
+          "body": "Уверенное, ободряющее согласие «ну конечно»."
+        }
+      ],
+      "take": "62574aae7d8c7bf89c110d62586571ee7af9447e0c580e32f12ade4eecd3ecc7",
+      "ms": 2568,
+      "starts": [ 120, 340, 1100, 1780 ]
+    },
+    {
+      "fr": "avec un sourire aimable, et tendit la terrine.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "с приветливой улыбкой и протянула миску.",
+      "transcription": "авэ́к эн: сури́р эма́бль, э тан:ди́ ля тэри́н.",
+      "notes": [
+        {
+          "phrase": "tendit",
+          "body": "От tendre, здесь «протянуть кому-либо»."
+        }
+      ],
+      "take": "e356a32733f1add940128c4cbbb9d772460b33e486c91f8e552bd6fa0f7cbf61",
+      "ms": 3504,
+      "starts": [ 120, 400, 560, 1060, 1920, 2080, 2480, 2600 ]
+    },
+    {
+      "fr": "Un embarras se produisit lorsqu’on eut débouché la première bouteille de bordeaux : il n’y avait qu’une timbale.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Когда откупорили первую бутылку бордо, возникло затруднение. Стаканчик был всего один.",
+      "transcription": "Эн: нан:бара́ сё продюизи́ лорско́н: ю дэбушэ́ ля прёмьэ́р бутэ́й дё бордо́ : иль ни авэ́ кюн тэн:ба́ль.",
+      "notes": [
+        {
+          "phrase": "lorsqu’on eut débouché",
+          "body": "Книжная форма passé antérieur показывает, какое действие завершилось первым."
+        }
+      ],
+      "take": "c5761461bdfdc469a61e4e4c64dd65cd7132c1453343512e081d4c78d22bb52d",
+      "ms": 6792,
+      "starts": [ 120, 300, 740, 900, 1480, 1940, 2040, 2560, 2700, 3180, 3600, 3680, 4860, 5020, 5160, 5540, 5860 ]
+    },
+    {
+      "fr": "On se la passa après l’avoir essuyée.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Его передавали друг другу, предварительно вытерев.",
+      "transcription": "Он: сё ля паса́ апрэ́ лавуа́р эсюийэ́.",
+      "notes": [
+        {
+          "phrase": "On se la passa",
+          "body": "Se значит «друг другу», а la заменяет la timbale."
+        }
+      ],
+      "take": "e21737f1f46fb433664df8001ef7cba0818438c21b87fc3dcc0fe1dde589730a",
+      "ms": 2448,
+      "starts": [ 120, 240, 380, 480, 980, 1280, 1560 ]
+    },
+    {
+      "fr": "Cornudet seul, par galanterie sans doute, posa ses lèvres à la place humide encore des lèvres de sa voisine.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Один Корнюде, вероятно из галантности, приложился губами к тому месту, ещё влажному от губ его соседки.",
+      "transcription": "Корнюдэ́ сёль, пар галан:три́ сан: дут, поза́ сэ лэвр а ля пляс юми́д ан:ко́р дэ лэвр дё са вуази́н.",
+      "notes": [
+        {
+          "phrase": "par galanterie",
+          "body": "Из галантности. Par указывает на побуждение."
+        }
+      ],
+      "take": "90a122a37c8c34d7d0fdd47e37de7730c353c3d12115e0c861fafd18945dd1e9",
+      "ms": 7368,
+      "starts": [ 80, 540, 1500, 1720, 2300, 2480, 3380, 3680, 3900, 4320, 4380, 4500, 4900, 5300, 5720, 5860, 6220, 6340, 6460 ]
+    },
+    {
+      "fr": "Alors, entourés de gens qui mangeaient, suffoqués par les émanations des nourritures, le comte et la comtesse de Bréville, ainsi que Monsieur et Madame Carré-Lamadon souffrirent ce supplice odieux qui a gardé le nom de Tantale.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "И вот, окружённые жующими людьми, задыхаясь от запахов съестного, граф и графиня де Бревиль, а также господин и госпожа Карре-Ламадон испытывали ту ужасную пытку, за которой сохранилось имя Тантала.",
+      "transcription": "Ало́р, ан:турэ́ дё жан: ки ман:жэ́, сюфокэ́ пар лэ зэманасьо́н: дэ нуритю́р, лё кон:т э ля кон:тэ́с дё Брэви́ль, эн:си́ кё Мёсьё́ э Мада́м Карэ́-ламадо́н: суфри́р сё сюпли́с одьё́ ки а гардэ́ лё нон: дё Тан:та́ль.",
+      "notes": [
+        {
+          "phrase": "ce supplice odieux",
+          "body": "Невыносимая мука."
+        },
+        {
+          "phrase": "Tantale",
+          "body": "По греческому мифу Тантал страдал от голода и жажды рядом с плодами и водой, которые ускользали от него."
+        }
+      ],
+      "take": "3e0a2bbd58153ac0c004574c37d283e793111098982a2a044850084d20418acb",
+      "ms": 15192,
+      "starts": [ 120, 900, 1340, 1480, 1720, 1880, 2800, 3420, 3560, 3740, 4340, 4460, 5540, 5720, 6160, 6260, 6360, 6840, 6940, 8080, 8400, 8560, 9140, 9240, 9620, 10820, 11360, 11540, 12220, 12960, 13120, 13220, 13600, 13740, 13960, 14160 ]
+    },
+    {
+      "fr": "Tout d’un coup la jeune femme du manufacturier poussa un soupir qui fit retourner les têtes ; elle était aussi blanche que la neige du dehors ; ses yeux se fermèrent, son front tomba ; elle avait perdu connaissance.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Вдруг молодая жена фабриканта испустила вздох, заставивший всех обернуться. Она была бела, как снег за окном, глаза её закрылись, голова склонилась, она лишилась чувств.",
+      "transcription": "Ту дэн: ку ля жён фам дю манюфактюрьэ́ пуса́ эн: супи́р ки фи рётурнэ́ лэ тэт ; эль этэ́ тоси́ блан:ш кё ля нэж дю дёо́р ; сэ йё сё фэрмэ́р, сон: фрон: тон:ба́ ; эль авэ́ пэрдю́ конэса́н:с.",
+      "notes": [
+        {
+          "phrase": "poussa un soupir",
+          "body": "Испустила вздох."
+        },
+        {
+          "phrase": "avait perdu connaissance",
+          "body": "Потеряла сознание. В этом выражении connaissance употребляется без артикля."
+        }
+      ],
+      "take": "4b1fbaebb3fe774b4761d880bf84e45d9a9430502dbea251b760c797ee03bec0",
+      "ms": 14400,
+      "starts": [ 60, 220, 380, 960, 1120, 1360, 1640, 1740, 2600, 3000, 3140, 3960, 4140, 4360, 4880, 5000, 5864, 6044, 6304, 6604, 7084, 7184, 7324, 7664, 7784, 9124, 9384, 9564, 9704, 10844, 11044, 11384, 12584, 12744, 12964, 13304 ]
+    },
+    {
+      "fr": "Son mari, affolé, implorait le secours de tout le monde.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Обезумевший от страха муж её умолял всех о помощи.",
+      "transcription": "Сон: мари́, афолэ́, эн:плорэ́ лё сёку́р дё ту лё мон:д.",
+      "notes": [
+        {
+          "phrase": "implorait le secours",
+          "body": "Молил о помощи. Implorer передаёт отчаянную просьбу."
+        }
+      ],
+      "take": "46274695b85f779661b593fb747337b325fe22ef3926ded3ac925eb779b53722",
+      "ms": 4296,
+      "starts": [ 180, 360, 1040, 1920, 2460, 2620, 3080, 3260, 3440, 3520 ]
+    },
+    {
+      "fr": "Chacun perdait l’esprit, quand la plus âgée des bonnes sœurs, soutenant la tête de la malade, glissa entre ses lèvres la timbale de Boule de suif et lui fit avaler quelques gouttes de vin.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Все растерялись, когда старшая из монахинь, поддерживая голову больной, вложила ей между губ стаканчик Пышки и заставила проглотить несколько капель вина.",
+      "transcription": "Шакэ́н: пэрдэ́ лэспри́, кан: ля плю зажэ́ дэ бон сёр, сутна́н: ля тэт дё ля мала́д, глиса́ ан:тр сэ лэвр ля тэн:ба́ль дё Буль дё сюиф э люи фи авалэ́ кэльк гут дё вэн:.",
+      "notes": [
+        {
+          "phrase": "lui fit avaler",
+          "body": "Дала ей проглотить. Lui указывает, кто совершает действие avaler."
+        }
+      ],
+      "take": "5ffd45e66a7ca14db1735cd5bd85c0ff3346cbff632b60f5e15c33a1703dd994",
+      "ms": 11352,
+      "starts": [ 140, 540, 880, 1800, 1980, 2080, 2320, 2580, 2700, 2940, 3680, 4100, 4240, 4560, 4660, 4760, 5680, 6140, 6420, 6580, 7020, 7200, 7700, 7860, 8100, 8260, 9000, 9100, 9300, 9540, 9920, 10320, 10600, 10740 ]
+    },
+    {
+      "fr": "La jolie dame remua, ouvrit les yeux, sourit et déclara d’une voix mourante qu’elle se sentait fort bien maintenant.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Хорошенькая дама пошевелилась, открыла глаза, улыбнулась и умирающим голосом объявила, что теперь чувствует себя превосходно.",
+      "transcription": "Ля жоли́ дам рёмюа́, уври́ лэ йё, сури́ э дэклара́ дюн вуа мура́н:т кэль сё сан:тэ́ фор бьэн: мэн:тна́н:.",
+      "notes": [
+        {
+          "phrase": "d’une voix mourante",
+          "body": "Слабеющим, едва слышным голосом."
+        }
+      ],
+      "take": "c7bfd9ef4dea46d74f7d2fe60711b571826ff3674c4f032fa47e05ad0682ac8f",
+      "ms": 8184,
+      "starts": [ 140, 280, 540, 800, 1760, 2100, 2320, 3160, 4180, 4300, 4740, 4980, 5200, 6040, 6260, 6380, 6820, 7120, 7400 ]
+    },
+    {
+      "fr": "Mais afin que cela ne se renouvelât plus, la religieuse la contraignit à boire un plein verre de bordeaux, et elle ajouta :",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Но чтобы это больше не повторилось, монахиня заставила её выпить полный стакан бордо и добавила:",
+      "transcription": "Мэ афэ́н: кё сёля́ нё сё рёнувла́ плю, ля рёлижьё́з ля кон:трэ́нь а буар эн: плэн: вэр дё бордо́, э эль ажута́ :",
+      "notes": [
+        {
+          "phrase": "afin que cela ne se renouvelât plus",
+          "body": "Чтобы это больше не повторилось. После afin que следует сослагательное наклонение."
+        }
+      ],
+      "take": "f581210cc88e3fa782319c33b6025a7b6a1e5113a3f2ebdc50aaa359c236b957",
+      "ms": 7368,
+      "starts": [ 100, 260, 540, 700, 940, 1080, 1220, 1680, 2520, 2640, 3240, 3380, 3960, 4060, 4380, 4540, 4860, 5120, 5220, 6280, 6380, 6520 ]
+    },
+    {
+      "fr": "— « C’est la faim, pas autre chose. »",
+      "voice": "fairy",
+      "paragraph": false,
+      "translation": "— Это от голода, и только.",
+      "transcription": "— « Сэ ля фэн:, па отр шоз. »",
+      "notes": [
+        {
+          "phrase": "pas autre chose",
+          "body": "Буквально «ничто другое», то есть единственная причина."
+        }
+      ],
+      "take": "4ac53dc4bff7aacea7b033403c9bb3940c7ec862be4170c7e7c270bea249346e",
+      "ms": 3216,
+      "starts": [ 160, 360, 560, 1620, 1880, 2300 ]
+    },
+    {
+      "fr": "Alors Boule de suif, rougissante et embarrassée, balbutia en regardant les quatre voyageurs restés à jeun :",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Тогда Пышка, краснея и смущаясь, пролепетала, глядя на четверых путешественников, всё ещё ничего не евших:",
+      "transcription": "Ало́р Буль дё сюиф, ружиса́н:т э ан:барасэ́, бальбюся́ ан: рёгарда́н: лэ катр вуайажё́р рэстэ́ а жён :",
+      "notes": [
+        {
+          "phrase": "à jeun",
+          "body": "Натощак, с пустым желудком."
+        }
+      ],
+      "take": "0bd2ea588b75da0b00d46f5a0349eeec7a8e3848631818b8c35ab605f2ab4fbb",
+      "ms": 7368,
+      "starts": [ 120, 520, 760, 920, 1800, 2520, 2620, 3820, 4520, 4640, 5140, 5280, 5620, 6260, 6660, 6780 ]
+    },
+    {
+      "fr": "— « Mon Dieu, si j’osais offrir à ces messieurs et à ces dames… »",
+      "voice": "lea",
+      "paragraph": false,
+      "translation": "— Боже мой, если бы я осмелилась предложить этим господам и дамам…",
+      "transcription": "— « Мон: Дьё, си жозэ́ офри́р а сэ мэсьё́ э а сэ дам… »",
+      "notes": [
+        {
+          "phrase": "si j’osais",
+          "body": "Если бы я решилась… Условие остаётся недосказанным из робости."
+        }
+      ],
+      "take": "880f6aa37e32494e1eef1306ddfdb137dbb4d4a7891317b8bbc23a5c1e5ab520",
+      "ms": 7176,
+      "starts": [ 280, 620, 2000, 2220, 2740, 3260, 3400, 3640, 4420, 4520, 4680, 4920 ]
+    },
+    {
+      "fr": "Elle se tut, craignant un outrage.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Она замолчала, боясь оскорбления.",
+      "transcription": "Эль сё тю, крэнья́н: эн: нутра́ж.",
+      "notes": [
+        {
+          "phrase": "craignant",
+          "body": "Опасаясь. Причастие настоящего времени от craindre."
+        }
+      ],
+      "take": "786e9bdee11a35fbe7aff8fc355c09c69c57fd0b0492a02105356c9744c98c36",
+      "ms": 2664,
+      "starts": [ 100, 300, 480, 1220, 1660, 1780 ]
+    },
+    {
+      "fr": "Loiseau prit la parole :",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Луазо взял слово:",
+      "transcription": "Луазо́ при ля паро́ль :",
+      "notes": [
+        {
+          "phrase": "prit la parole",
+          "body": "Вступил в разговор, заговорил."
+        }
+      ],
+      "take": "a73e73cf8b8b22cc76b94fb2f64ba7453dab38fab0197015fb74cc5b260ca312",
+      "ms": 1776,
+      "starts": [ 160, 620, 820, 920 ]
+    },
+    {
+      "fr": "— « Eh parbleu, dans des cas pareils tout le monde est frère et doit s’aider.",
+      "voice": "cat",
+      "paragraph": false,
+      "translation": "— Да помилуйте, в таких случаях все люди братья и должны помогать друг другу.",
+      "transcription": "— « Э парблё́, дан: дэ ка парэ́й ту лё мон:д э фрэр э дуа сэдэ́.",
+      "notes": [
+        {
+          "phrase": "parbleu",
+          "body": "Старинное восклицание, выражающее уверенность или удивление."
+        }
+      ],
+      "take": "700de6272cd7b7486736c2a589fa6fa06220b3e2939a60670e0b12e9f1e262b4",
+      "ms": 6792,
+      "starts": [ 120, 500, 1640, 1880, 2120, 2340, 3220, 3440, 3660, 4020, 4120, 5080, 5260, 5700 ]
+    },
+    {
+      "fr": "Allons, mesdames, pas de cérémonie, acceptez, que diable !",
+      "voice": "cat",
+      "paragraph": false,
+      "translation": "Ну же, сударыни, без церемоний, соглашайтесь, чёрт возьми!",
+      "transcription": "Ало́н:, мэда́м, па дё сэрэмони́, аксэптэ́, кё дябль !",
+      "notes": [
+        {
+          "phrase": "pas de cérémonie",
+          "body": "Не церемоньтесь, бросьте условности."
+        }
+      ],
+      "take": "d1a3fc9c0f8294aa78a988f575524f6ba716f148592dda710e2cf1f515228a15",
+      "ms": 6288,
+      "starts": [ 140, 700, 1820, 2040, 2300, 3800, 4880, 5120 ]
+    },
+    {
+      "fr": "Savons-nous si nous trouverons seulement une maison où passer la nuit ?",
+      "voice": "cat",
+      "paragraph": false,
+      "translation": "Разве мы знаем, найдём ли хоть дом, где переночевать?",
+      "transcription": "Саво́н:-ну си ну трувро́н: сёльма́н: юн мэзо́н: у пасэ́ ля нюи ?",
+      "notes": [
+        {
+          "phrase": "si nous trouverons",
+          "body": "В косвенном вопросе si значит «ли», поэтому после него возможно будущее время."
+        }
+      ],
+      "take": "b5fe5e4cb11eea7cbca91f11675a606aeee1f71c7c886dff054ee991b6cfbe31",
+      "ms": 5688,
+      "starts": [ 260, 1080, 1260, 1460, 2240, 3000, 3260, 4080, 4280, 4760, 4940 ]
+    },
+    {
+      "fr": "Du train dont nous allons nous ne serons pas à Tôtes avant demain midi. »",
+      "voice": "cat",
+      "paragraph": false,
+      "translation": "Этак мы и до завтрашнего полудня в Тот не попадём.",
+      "transcription": "Дю трэн: дон: ну зало́н: ну нё сёро́н: па а Тот ава́н: дёмэ́н: миди́. »",
+      "notes": [
+        {
+          "phrase": "Du train dont nous allons",
+          "body": "При той скорости, с какой мы едем. Train здесь означает темп."
+        }
+      ],
+      "take": "c1af31c551dce6e968df3a6056076780d0cf2ecce2fda25f43b00b08d3478fb0",
+      "ms": 6888,
+      "starts": [ 180, 420, 840, 1060, 1360, 2260, 2460, 2700, 3200, 3580, 3780, 4680, 5300, 5860 ]
+    },
+    {
+      "fr": "— On hésitait, personne n’osant assumer la responsabilité du « oui ».",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Все колебались, никто не решался взять на себя ответственность за это «да».",
+      "transcription": "— Он: нэзитэ́, пэрсо́н ноза́н: асюмэ́ ля рэспон:сабилитэ́ дю « уи ».",
+      "notes": [
+        {
+          "phrase": "personne n’osant",
+          "body": "Так как никто не смел. У причастия здесь собственное подлежащее."
+        }
+      ],
+      "take": "0ae15d9afd318d2ceabaea957a1d5e3d7b7a64914a202bdbc17183e4e7c043ea",
+      "ms": 4536,
+      "starts": [ 120, 260, 1300, 1820, 2200, 2620, 2740, 3680, 3860 ]
+    },
+    {
+      "fr": "Mais le comte trancha la question.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Но граф решил вопрос.",
+      "transcription": "Мэ лё кон:т тран:ша́ ля кэстьо́н:.",
+      "notes": [
+        {
+          "phrase": "trancha la question",
+          "body": "Положил конец колебаниям твёрдым решением."
+        }
+      ],
+      "take": "6d823b44c2689c2ed9272bc321eb03eb9abd3b3345d255bfa74720974e82be5b",
+      "ms": 2256,
+      "starts": [ 100, 260, 380, 820, 1280, 1400 ]
+    },
+    {
+      "fr": "Il se tourna vers la grosse fille intimidée, et prenant son grand air de gentilhomme, il lui dit :",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Он повернулся к смущённой толстушке и, приняв свой величественный дворянский вид, сказал ей:",
+      "transcription": "Иль сё турна́ вэр ля грос фий эн:тимидэ́, э прёна́н: сон: гран: тэр дё жан:тийо́м, иль люи ди :",
+      "notes": [
+        {
+          "phrase": "prenant son grand air",
+          "body": "Напуская на себя важность."
+        }
+      ],
+      "take": "1fec9d6801f7902112bbb4297928b8452032358d3355e157b0a7fa7d0674f53d",
+      "ms": 6480,
+      "starts": [ 100, 240, 400, 760, 940, 1060, 1440, 1700, 2960, 3120, 3560, 3740, 4120, 4320, 4440, 5620, 5800, 5960 ]
+    },
+    {
+      "fr": "— « Nous acceptons avec reconnaissance, madame. »",
+      "voice": "king",
+      "paragraph": false,
+      "translation": "— Мы с благодарностью принимаем ваше предложение, сударыня.",
+      "transcription": "— « Ну заксэпто́н: авэ́к рёконэса́н:с, мада́м. »",
+      "notes": [
+        {
+          "phrase": "avec reconnaissance",
+          "body": "С благодарностью, с признательностью."
+        }
+      ],
+      "take": "5a49286eba9555cd989a0e968dda2a491efee8d041ac548f724459dbb3ea5cb4",
+      "ms": 3552,
+      "starts": [ 140, 460, 1200, 1520, 2560 ]
+    },
+    {
+      "fr": "Le premier pas seul coûtait.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Труден был лишь первый шаг.",
+      "transcription": "Лё прёмье́ па сёль кутэ́.",
+      "notes": [
+        {
+          "phrase": "Le premier pas seul coûtait",
+          "body": "Вариант пословицы «труден только первый шаг». Coûter здесь означает «стоить усилий»."
+        }
+      ],
+      "take": "3ea4b0e4232050a50fff63a5988a66710269c0e231eb6e0a8861bf0c6787c41b",
+      "ms": 2160,
+      "starts": [ 140, 280, 700, 920, 1320 ]
+    },
+    {
+      "fr": "Une fois le Rubicon passé on s’en donna carrément.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Перейдя Рубикон, все уж дали себе полную волю.",
+      "transcription": "Юн фуа лё Рюбико́н: пасэ́ он: сан: дона́ карэма́н:.",
+      "notes": [
+        {
+          "phrase": "le Rubicon passé",
+          "body": "Перейти Рубикон значит сделать решительный шаг, после которого нет пути назад."
+        },
+        {
+          "phrase": "on s’en donna carrément",
+          "body": "Разговорное выражение «оторвались от души», здесь о еде."
+        }
+      ],
+      "take": "c88ec412cbc353504a1fb5e4608845bfdf287645f65ca50fb872e07ccdba36a2",
+      "ms": 3552,
+      "starts": [ 120, 320, 560, 700, 1160, 2000, 2140, 2320, 2700 ]
+    },
+    {
+      "fr": "Le panier fut vidé.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Корзина была опустошена.",
+      "transcription": "Лё паньэ́ фю видэ́.",
+      "notes": [
+        {
+          "phrase": "fut vidé",
+          "body": "Страдательный залог. Акцент на результате действия."
+        }
+      ],
+      "take": "1c64016f41eb14e6e7ab89acc24507fa06139adfec0ee734e882c8d2427785cc",
+      "ms": 1656,
+      "starts": [ 120, 280, 660, 860 ]
+    },
+    {
+      "fr": "Il contenait encore un pâté de foies gras, un pâté de mauviettes, un morceau de langue fumée, des poires de Crassane, un pavé de Pont-l’Évêque, des petits-fours et une tasse pleine de cornichons et d’oignons au vinaigre : Boule de suif, comme toutes les femmes, adorant les crudités.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "В ней были ещё паштет из гусиной печёнки, паштет из жаворонков, кусок копчёного языка, груши сорта крассан, брусок сыра пон-л’эвек, мелкие пирожные и полная чашка корнишонов и луковиц в уксусе, ибо Пышка, как все женщины, обожала сырые овощи.",
+      "transcription": "Иль кон:тнэ́ ан:ко́р эн: патэ́ дё фуа гра, эн: патэ́ дё мовьэ́т, эн: морсо́ дё лан:г фюмэ́, дэ пуар дё Краса́н, эн: павэ́ дё Пон:-лэвэ́к, дэ пёти́-фур э юн тас плэн дё корнишо́н: э доньо́н: о винэ́гр : Буль дё сюиф, ком тут лэ фам, адора́н: лэ крюдитэ́.",
+      "notes": [
+        {
+          "phrase": "un pavé",
+          "body": "Буквально «булыжник», здесь квадратный брусок сыра."
+        },
+        {
+          "phrase": "des petits-fours",
+          "body": "Маленькие пирожные или печенья на один укус."
+        }
+      ],
+      "take": "0fb1f5bb3c53a14c6942dc1685bb31781ef14448720f64cd029e2ed94c14dd6f",
+      "ms": 18480,
+      "starts": [ 120, 260, 680, 1040, 1180, 1480, 1600, 1800, 2600, 2720, 3040, 3140, 4180, 4320, 4700, 4820, 5080, 6040, 6220, 6600, 6700, 7800, 7960, 8360, 8520, 9672, 9852, 10672, 10812, 10952, 11332, 11672, 11812, 12492, 12612, 13052, 13132, 14432, 14692, 14832, 15512, 15792, 16052, 16172, 16912, 17392, 17532 ]
+    }
+  ]
+}

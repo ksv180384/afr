@@ -1,0 +1,59 @@
+{
+  "slug": "cendrillon",
+  "number": 3,
+  "title": "Золушка",
+  "fr": "Cendrillon ou la petite pantoufle de verre",
+  "author": "Шарль Перро",
+  "source": "https://fr.wikisource.org/wiki/Histoires_ou_Contes_du_temps_pass%C3%A9_%281697%29/Original/Cendrillon",
+  "chapter": "Другая мораль",
+  "sentences": [
+    {
+      "fr": "C’est sans doute un grand avantage\nD’avoir de l’esprit, du courage,\nDe la naissance, du bon sens,\nEt d’autres semblables talents\nQu’on reçoit du Ciel en partage ;",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Несомненно, большое преимущество —\nИметь ум, мужество,\nЗнатное происхождение, здравый смысл\nИ другие подобные дарования,\nЧто достаются нам в удел от Неба.",
+      "transcription": "Сэ сан: дут эн: гран: таван:та́ж\nДавуа́р дё лэспри́, дю кура́ж,\nДё ля нэса́н:с, дю бон: сан:с,\nЭ дотр сан:бла́бль тала́н:\nКон: рёсуа́ дю Сьель ан: парта́ж ;",
+      "notes": [
+        {
+          "phrase": "sans doute",
+          "body": "Здесь выражение сохраняет буквальный смысл «без сомнения»."
+        },
+        {
+          "phrase": "De la naissance",
+          "body": "Avoir de la naissance — происходить из знатного рода."
+        },
+        {
+          "phrase": "en partage",
+          "body": "Recevoir en partage — «получить в удел». Эти дары человеку даются от рождения."
+        }
+      ],
+      "take": "b801f239ad5591582467f31fb3326bca62433390e1b60e22222fd1b3a3d97d61",
+      "ms": 12000,
+      "starts": [ 160, 340, 540, 800, 940, 1320, 2020, 2400, 2520, 3640, 3820, 4940, 5060, 5180, 6220, 6420, 6700, 7600, 7760, 8240, 8880, 9640, 9820, 10280, 10500, 10860, 10960 ]
+    },
+    {
+      "fr": "Mais vous aurez beau les avoir,\nPour votre avancement ce seront choses vaines\nSi vous n’avez, pour les faire valoir,\nOu des parrains, ou des marraines.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Но пусть вы и обладаете всеми этими дарами,\nДля вашего продвижения они будут бесполезны,\nЕсли у вас, чтобы придать им вес, нет\nНи крёстных отцов, ни крёстных матерей.",
+      "transcription": "Мэ ву зорэ́ бо лэ завуа́р,\nПур вотр аван:сма́н: сё сёро́н: шоз вэн\nСи ву навэ́, пур лэ фэр валуа́р,\nУ дэ парэ́н:, у дэ марэ́н.",
+      "notes": [
+        {
+          "phrase": "vous aurez beau les avoir",
+          "body": "Avoir beau + инфинитив означает, что даже это не поможет. Здесь «сколько бы дарований у вас ни было»."
+        },
+        {
+          "phrase": "les faire valoir",
+          "body": "Faire valoir ses talents — «показать свои таланты с лучшей стороны», «добиться, чтобы их оценили»."
+        },
+        {
+          "phrase": "Ou des parrains, ou des marraines",
+          "body": "За крёстными отцами и матерями угадываются влиятельные покровители. Так Перро иронизирует над тем, как достигают успеха в свете."
+        }
+      ],
+      "take": "c2baa67e8dc3f8083532a342a7fc883d5fe4b5d7fab855ff97ac85f95d8aca3b",
+      "ms": 9816,
+      "starts": [ 100, 280, 460, 700, 840, 1020, 2080, 2280, 2540, 3120, 3280, 3620, 3980, 5020, 5160, 5320, 5880, 6060, 6200, 6420, 7540, 7640, 7800, 8720, 8820, 8960 ]
+    }
+  ]
+}

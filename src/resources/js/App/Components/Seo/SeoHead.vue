@@ -38,6 +38,7 @@ const jsonLdScript = computed(() => {
     <meta head-key="og:title" property="og:title" :content="escapeHtml(resolvedOgTitle)" />
     <meta v-if="resolvedOgDescription" head-key="og:description" property="og:description" :content="escapeHtml(resolvedOgDescription)" />
     <meta v-if="ogImage" head-key="og:image" property="og:image" :content="escapeHtml(ogImage)" />
+    <meta v-if="ogImage" head-key="twitter:image" name="twitter:image" :content="escapeHtml(ogImage)" />
     <meta head-key="twitter:title" name="twitter:title" :content="escapeHtml(resolvedOgTitle)" />
     <meta v-if="resolvedOgDescription" head-key="twitter:description" name="twitter:description" :content="escapeHtml(resolvedOgDescription)" />
     <component v-if="jsonLdScript" :is="'script'" head-key="jsonld" type="application/ld+json" >{{ jsonLdScript }}</component>

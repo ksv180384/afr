@@ -1,0 +1,83 @@
+{
+  "slug": "cendrillon",
+  "number": 2,
+  "title": "Золушка",
+  "fr": "Cendrillon ou la petite pantoufle de verre",
+  "author": "Шарль Перро",
+  "source": "https://fr.wikisource.org/wiki/Contes_des_f%C3%A9es_%28Montr%C3%A9al%2C_1886%29/Cendrillon",
+  "chapter": "Мораль",
+  "sentences": [
+    {
+      "fr": "La beauté, pour le sexe, est un rare trésor ;\nDe l’admirer jamais on ne se lasse ;\nMais ce qu’on nomme bonne grâce,\nEst sans prix, et vaut mieux encor.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Красота для женщин — редкое сокровище,\nЕю любоваться никогда не устают.\nНо то, что называют обаянием,\nБесценно и стоит ещё дороже.",
+      "transcription": "Ля ботэ́, пур лё сэкс, э тэн: рар трезо́р ;\nДё ладмирэ́ жамэ́ он: нё сё лас ;\nМэ сё кон: ном бон грас,\nЭ сан: при, э во мьё ан:ко́р.",
+      "notes": [
+        {
+          "phrase": "le sexe",
+          "body": "Старинное сокращение le beau sexe, «прекрасный пол»."
+        },
+        {
+          "phrase": "bonne grâce",
+          "body": "Здесь и обаяние, и приветливость, и умение держаться с людьми."
+        },
+        {
+          "phrase": "encor",
+          "body": "Поэтическое написание encore. Так созвучие trésor и encor заметно и на письме."
+        }
+      ],
+      "take": "2321fe4eec3e40af77fe7d1cac6ba7684222f849436fe552c16ccde3c77d5847",
+      "ms": 11688,
+      "starts": [ 120, 280, 1020, 1200, 1380, 2160, 2340, 2480, 2840, 4180, 4300, 5000, 5480, 5560, 5700, 5820, 7020, 7200, 7340, 7520, 7840, 8100, 8980, 9200, 9420, 10120, 10240, 10440, 10780 ]
+    },
+    {
+      "fr": "C’est ce qu’à Cendrillon fit avoir sa marraine,\nEn la dressant, en l’instruisant\nTant et si bien qu’elle en fit une reine ;\nCar ainsi sur ce conte on va moralisant.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Вот чем наделила Золушку её крёстная,\nВоспитывая её, наставляя её\nТак усердно и так хорошо, что сделала из неё королеву.\nИбо вот какую мораль выводят из этой сказки.",
+      "transcription": "Сэ сё ка Сан:дрийо́н: фи тавуа́р са марэ́н,\nАн: ля дрэса́н:, ан: лэн:стрюиза́н:\nТан: э си бьэн: кэль ан: фи тюн рэн ;\nКар эн:си́ сюр сё кон:т он: ва морализа́н:.",
+      "notes": [
+        {
+          "phrase": "fit avoir sa marraine",
+          "body": "Буквально «её крёстная сделала так, чтобы у неё это было». Речь об обаянии из предыдущей строфы."
+        },
+        {
+          "phrase": "en fit une reine",
+          "body": "Faire de quelqu’un une reine — «сделать из кого-то королеву». En заменяет de Cendrillon."
+        },
+        {
+          "phrase": "on va moralisant",
+          "body": "Старинное сочетание aller с причастием на -ant. Автор подводит читателя к выводу."
+        }
+      ],
+      "take": "22d9bee7fb317dd6be97e01575df5945db6f78e2be71679ce652da9fccdf3787",
+      "ms": 11304,
+      "starts": [ 140, 320, 440, 660, 1280, 1500, 1820, 1960, 2980, 3100, 3200, 4240, 4360, 5160, 5500, 5660, 5820, 6420, 6640, 6740, 7000, 7180, 8320, 8540, 8900, 9100, 9260, 9940, 10060, 10260 ]
+    },
+    {
+      "fr": "Belles, ce don vaut mieux que d’être bien coiffées ;\nPour engager un cœur, pour en venir à bout,\nLa bonne grâce est le vrai don des Fées,\nSans elle on ne peut rien, avec elle on peut tout.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Красавицы, этот дар ценнее хорошей причёски.\nЧтобы пленить сердце, чтобы этого добиться,\nОбаяние — вот истинный дар фей.\nБез него ничего нельзя, с ним можно всё.",
+      "transcription": "Бэль, сё дон: во мьё кё дэтр бьэн: куафэ́ ;\nПур ан:гажэ́ эн: кёр, пур ан: вёни́р а бу,\nЛя бон грас э лё врэ дон: дэ Фэ,\nСан: зэль он: нё пё рьэн:, авэ́к эль он: пё ту.",
+      "notes": [
+        {
+          "phrase": "Belles",
+          "body": "Прилагательное выступает как существительное. Поэт обращается к красавицам."
+        },
+        {
+          "phrase": "engager un cœur",
+          "body": "В языке любовной поэзии это значит «привлечь к себе чьё-то сердце», «внушить любовь»."
+        },
+        {
+          "phrase": "Sans elle",
+          "body": "Elle указывает на la bonne grâce. По-русски «обаяние» среднего рода, поэтому «без него»."
+        }
+      ],
+      "take": "30490b11e22a70829deec3f75ae37d97987788c31a1510e02bd2624ed74318e7",
+      "ms": 15072,
+      "starts": [ 180, 1320, 1500, 1760, 2000, 2280, 2420, 2780, 3100, 4460, 4680, 5160, 5320, 6080, 6300, 6400, 6800, 6920, 7820, 8040, 8360, 8940, 9060, 9220, 9540, 9780, 10040, 11140, 11480, 11660, 11760, 11900, 12060, 13120, 13520, 14080, 14220, 14480 ]
+    }
+  ]
+}

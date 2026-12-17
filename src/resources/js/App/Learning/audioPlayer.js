@@ -1,3 +1,5 @@
+import { bindAudioVolume, siteVolume } from './audioVolume.js';
+
 const frenchVoices = voices => voices.filter(({lang}) => /^fr(?:[-_]|$)/i.test(lang));
 const voiceKey = voice => voice.voiceURI || voice.name + ':' + voice.lang;
 const preferencesKey = 'practice-audio-preferences';
@@ -39,11 +41,13 @@ export const createAudioPlayer = ({ environment = () => globalThis, resolveAsset
     const deliberate = pace === 'deliberate';
     let done = false;
     let media;
+    let unbindVolume;
     let ownsSpeech = false;
     let timer;
     const finish = (state, message = '') => {
       if (done) return;
       done = true;
+      unbindVolume?.();
       env.clearTimeout(timer);
       if (media) {
         media.onplaying = media.onended = media.onerror = media.onwaiting = media.onstalled = null;
@@ -68,6 +72,7 @@ export const createAudioPlayer = ({ environment = () => globalThis, resolveAsset
         media = new env.Audio(url);
         media.preload = 'none';
       }
+      unbindVolume = bindAudioVolume(media, env);
       media.playbackRate = slow ? (deliberate ? 0.6 : 0.7) : (deliberate ? 0.85 : 1);
       media.onplaying = () => { if (!done) { env.clearTimeout(timer); onState({ state: 'playing', message: '' }); } };
       media.onended = () => finish('idle');
@@ -93,6 +98,8 @@ export const createAudioPlayer = ({ environment = () => globalThis, resolveAsset
 
     // A mobile browser can require speak() to run during the tap, before voiceschanged.
     const utterance = new env.SpeechSynthesisUtterance(audio.text);
+    const volume = siteVolume(env);
+    utterance.volume = volume.value;
     utterance.lang = voice?.lang ?? language;
     if (voice) utterance.voice = voice;
     utterance.rate = slow ? (deliberate ? 0.55 : 0.65) : (deliberate ? 0.8 : 0.9);
@@ -105,6 +112,7 @@ export const createAudioPlayer = ({ environment = () => globalThis, resolveAsset
     };
     timer = env.setTimeout(failed, timeoutMs);
     ownsSpeech = true;
+    if (volume.value) unbindVolume = volume.subscribe(level => { if (!level) stop(); });
     try { speech.speak(utterance); } catch { failed(); }
   };
   return { play, stop, preferences, configure, watchVoices, lookupRecording, recordingUrl };

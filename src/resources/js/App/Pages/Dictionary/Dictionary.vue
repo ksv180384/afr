@@ -6,6 +6,7 @@ import SeoHead from '@/App/Components/Seo/SeoHead.vue';
 import Pagination from '@/App/Components/Pagination/Pagination.vue';
 import AfrButton from '@/App/Components/Form/AfrButton.vue';
 import AfrSelect from '@/App/Components/Form/Select/AfrSelect.vue';
+import AfrVolume from '@/App/Components/Player/AfrVolume.vue';
 import AfrPlayerWord from '@/App/Components/AfrPlayerWord.vue';
 import AfrWordDialog from '@/App/Components/Words/AfrWordDialog.vue';
 import DictionarySearch from '@/App/Components/Words/DictionarySearch.vue';
@@ -121,9 +122,12 @@ onBeforeUnmount(() => {
 
       <section class="catalog" aria-labelledby="catalog-heading" :aria-busy="busy">
         <div class="catalog-toolbar">
-          <div class="catalog-heading" role="status">
-            <h2 id="catalog-heading">{{ query.text ? 'Результаты поиска' : 'Слова по алфавиту' }}</h2>
-            <span>{{ formattedTotal }}</span>
+          <div class="catalog-title">
+            <div class="catalog-heading" role="status">
+              <h2 id="catalog-heading">{{ query.text ? 'Результаты поиска' : 'Слова по алфавиту' }}</h2>
+              <span>{{ formattedTotal }}</span>
+            </div>
+            <AfrVolume class="dictionary-volume" inline-on-desktop show-value />
           </div>
           <Pagination v-if="pagination.last_page > 1" :current-page="pagination.current_page"
             :last-page="pagination.last_page" :disabled="busy" route-name="dictionary" />
@@ -191,6 +195,8 @@ onBeforeUnmount(() => {
 .speech-filter :deep(select) { @apply min-h-10 pl-3 text-sm; }
 .catalog { @apply mt-6; }
 .catalog-toolbar { @apply mb-3 flex flex-wrap items-center justify-between gap-2; }
+.catalog-title { @apply flex items-center justify-between gap-2 sm:gap-4; }
+.dictionary-volume { @apply shrink-0 rounded-xl border border-sky-100 bg-white shadow-sm lg:w-56 lg:pr-3; }
 .catalog-heading { @apply flex flex-wrap items-baseline gap-x-3 gap-y-1; }
 .catalog-heading h2 { @apply text-xl font-bold tracking-tight text-sky-950 sm:text-2xl; }
 .catalog-heading span { @apply text-sm text-slate-600; }
@@ -218,6 +224,8 @@ onBeforeUnmount(() => {
 .empty-state a, .article-link { @apply inline-flex min-h-11 items-center gap-2 font-semibold text-sky-800 underline underline-offset-4; }
 .article-link svg { @apply size-4; }
 @media (max-width: 639px) {
+  .catalog-title { width:100%; }
+  .catalog-heading { @apply min-w-0; }
   .dictionary-cover::before { left: 30%; opacity: .48; }
   .language-filter, .speech-filter { @apply w-full justify-between; }
   .language-options button, .speech-filter :deep(select) { @apply min-h-11; }

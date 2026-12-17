@@ -10,7 +10,6 @@ use App\Http\Resources\PaginateResource;
 use App\Models\Player\PlayerSearchSong;
 use App\Services\App\ProverbService;
 use App\Services\App\Song\SongService;
-use App\Services\App\WordService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -21,14 +20,12 @@ class SongController extends Controller
     /**
      * @param Request $request
      * @param SongService $songService
-     * @param WordService $wordService
      * @param ProverbService $proverbService
      * @return \Inertia\Response
      */
     public function search(
         Request $request,
         SongService $songService,
-        WordService $wordService,
         ProverbService $proverbService
     ): Response
     {
@@ -36,12 +33,10 @@ class SongController extends Controller
 
         $authUser = Helper::getUserData();
         $songsSearch = $songService->getSongsPagination(SongService::SONGS_PAGINATE);
-        $words = $wordService->wordsRandom();
         $proverb = $proverbService->proverbRandomOne();
 
         return Inertia::render('Song/SearchSong', [
             'authUser' => $authUser,
-            'words' => $words,
             'proverb' => $proverb,
             'searchText' => $searchText,
             'songsSearch' => SearchSongResource::collection($songsSearch->items()),

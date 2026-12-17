@@ -5,7 +5,6 @@ namespace App\Http\Controllers\App\Info;
 use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
 use App\Services\App\ProverbService;
-use App\Services\App\WordService;
 use App\Support\LegalDocuments;
 use Carbon\CarbonImmutable;
 use Inertia\Inertia;
@@ -13,7 +12,7 @@ use Inertia\Response;
 
 class InfoController extends Controller
 {
-    public function show(string $document, WordService $words, ProverbService $proverbs): Response
+    public function show(string $document, ProverbService $proverbs): Response
     {
         $title = LegalDocuments::TITLES[$document];
 
@@ -22,7 +21,6 @@ class InfoController extends Controller
             'document' => $document,
             'revision' => CarbonImmutable::parse(LegalDocuments::VERSION)->locale('ru')->isoFormat('D MMMM YYYY [года]'),
             'content' => view('legal.'.$document)->render(),
-            'words' => $words->wordsRandom(),
             'proverb' => $proverbs->proverbRandomOne(),
             'authUser' => Helper::getUserData(),
         ]);

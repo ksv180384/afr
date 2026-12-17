@@ -18,6 +18,7 @@ from urllib.parse import parse_qs, urlsplit
 import lameenc
 import miniaudio
 
+import books
 import comfy
 import dialogues
 
@@ -264,13 +265,18 @@ class Api(BaseHTTPRequestHandler):
                              "failed": totals["failed"], "message": connection_error if totals["total"] > totals["failed"] else ""})
 
     def do_POST(self):
-        if self.path not in ("/jobs", "/jobs/stop", "/jobs/remove-recordings", "/dialogues", "/dialogues/bulk", "/dialogues/stop"):
+        if self.path not in ("/books", "/jobs", "/jobs/stop", "/jobs/remove-recordings", "/dialogues", "/dialogues/bulk", "/dialogues/stop"):
             return self.reply(404, {})
         try:
             size = int(self.headers.get("Content-Length", 0))
             if not 0 < size <= 16 * 1024 * 1024:
                 return self.reply(413, {})
             data = json.loads(self.rfile.read(size))
+            if self.path == "/books":
+                try:
+                    return self.reply(200, books.excerpt(data))
+                except (URLError, TimeoutError) as exc:
+                    return self.reply(422, {"message": f"Проверьте подключение к ComfyUI. {exc}"})
             if self.path == "/jobs/stop":
                 return self.reply(200, {"stopped": stop_recordings()})
             if self.path == "/jobs/remove-recordings":

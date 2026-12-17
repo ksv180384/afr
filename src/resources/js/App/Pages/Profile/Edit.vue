@@ -24,7 +24,7 @@ import InputError from "@/App/Components/InputError.vue";
 
 const props = defineProps({
   authUser: { type: Object, default: null },
-  words: { type: Array, default: [] },
+  wordTraining: { type: Object, required: true },
   proverb: { type: Object, default: {} },
   mustVerifyEmail: { type: Boolean, },
   user: { type: Object, },
@@ -130,7 +130,7 @@ const removeAvatar = async () => {
 
   <default-layout
     :auth-user="authUser"
-    :words="words"
+    :word-training="wordTraining"
     :proverb="proverb"
   >
 

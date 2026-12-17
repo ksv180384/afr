@@ -1,0 +1,727 @@
+{
+  "slug": "boule-de-suif",
+  "number": 2,
+  "title": "Пышка",
+  "fr": "Boule de suif",
+  "author": "Ги де Мопассан",
+  "source": "https://fr.wikisource.org/wiki/Les_Soir%C3%A9es_de_M%C3%A9dan/Boule_de_suif",
+  "chapter": "Дилижанс",
+  "sentences": [
+    {
+      "fr": "Enfin, comme les envahisseurs, bien qu’assujétissant la ville à leur inflexible discipline, n’avaient accompli aucune des horreurs que la renommée leur faisait commettre tout le long de leur marche triomphale, on s’enhardit, et le besoin du négoce travailla de nouveau le cœur des commerçants du pays.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Наконец, поскольку захватчики, хоть и подчинили город своей непреклонной дисциплине, не совершили ни одного из тех ужасов, которые молва приписывала им на всём пути их победного шествия, люди осмелели, и жажда торговли вновь зашевелилась в сердцах здешних купцов.",
+      "transcription": "Ан:фэ́н:, ком лэ зан:ваисё́р, бьэн: касюжэтиса́н: ля виль а лёр эн:флэкси́бль дисипли́н, навэ́ акон:пли́ окю́н дэ зорё́р кё ля рёномэ́ лёр фёзэ́ комэ́тр ту лё лон: дё лёр марш трион:фа́ль, он: сан:нарди́, э лё бёзуэ́н: дю нэго́с травайа́ дё нуво́ лё кёр дэ комэрса́н: дю пэи́.",
+      "notes": [
+        {
+          "phrase": "la renommée leur faisait commettre",
+          "body": "Молва приписывала им эти поступки."
+        },
+        {
+          "phrase": "on s’enhardit",
+          "body": "Люди набрались смелости."
+        }
+      ],
+      "take": "675a0150bbc8325573d01bb716c71930a25d0b081f65e6f7db49b7911a4b5db5",
+      "ms": 18144,
+      "starts": [ 140, 1020, 1240, 1400, 2560, 2820, 3660, 3780, 4200, 4260, 4480, 5160, 6400, 6720, 7320, 7800, 8020, 8500, 8620, 8740, 9200, 9380, 9700, 10320, 10520, 10660, 10880, 10980, 11180, 11540, 12748, 12888, 13908, 14008, 14128, 14528, 14648, 15188, 15708, 15848, 16208, 16388, 16668, 16828, 17388, 17488 ]
+    },
+    {
+      "fr": "Quelques-uns avaient de gros intérêts engagés au Havre que l’armée française occupait, et ils voulurent tenter de gagner ce port en allant par terre à Dieppe où ils s’embarqueraient.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "У некоторых были вложены большие деньги в Гавре, занятом французской армией, и они захотели попытаться добраться до этого порта, доехав по суше до Дьепа, где сели бы на судно.",
+      "transcription": "Кэльк-зэн: авэ́ дё гро эн:тэрэ́ ан:гажэ́ о Авр кё лармэ́ фран:сэ́з окюпэ́, э иль вулю́р тан:тэ́ дё ганьэ́ сё пор ан: нала́н: пар тэр а Дьэп у иль сан:баркёрэ́.",
+      "notes": [
+        {
+          "phrase": "par terre",
+          "body": "По суше."
+        },
+        {
+          "phrase": "s’embarqueraient",
+          "body": "Будущее с точки зрения прошлого. Посадка на судно ещё только в планах."
+        }
+      ],
+      "take": "31364849d75f65c3fcf75b215893b7e050acf88c7cb14a4824220383738d16fd",
+      "ms": 10368,
+      "starts": [ 80, 740, 960, 1060, 1420, 1820, 2260, 2340, 3000, 3120, 3400, 3880, 4980, 5100, 5220, 5580, 5940, 6040, 6400, 6560, 7240, 7380, 7620, 7840, 8100, 8200, 9060, 9160, 9340 ]
+    },
+    {
+      "fr": "On employa l’influence des officiers allemands dont on avait fait la connaissance, et une autorisation de départ fut obtenue du général en chef.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Пустили в ход влияние немецких офицеров, с которыми успели познакомиться, и от главнокомандующего было получено разрешение на отъезд.",
+      "transcription": "Он: нан:плуайа́ лэн:флюа́н:с дэ зофисьэ́ альма́н: дон: тон: навэ́ фэ ля конэса́н:с, э юн оторизасьо́н: дё дэпа́р фю обтню́ дю жэнэра́ль ан: шэф.",
+      "notes": [
+        {
+          "phrase": "fait la connaissance",
+          "body": "Faire la connaissance de quelqu’un значит «познакомиться с кем-либо»."
+        }
+      ],
+      "take": "c27820cf7ecc892a8df94477f193b87101ba2313290be48ad63552a22d68fc2f",
+      "ms": 9168,
+      "starts": [ 120, 280, 740, 1440, 1620, 2140, 2860, 3100, 3220, 3440, 3580, 3680, 5020, 5160, 5300, 6000, 6100, 6960, 7180, 7700, 7820, 8280, 8380 ]
+    },
+    {
+      "fr": "Donc, une grande diligence à quatre chevaux ayant été retenue pour ce voyage, et dix personnes s’étant fait inscrire chez le voiturier, on résolut de partir un mardi matin, avant le jour, pour éviter tout rassemblement.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Итак, когда для поездки был заказан большой дилижанс в четыре лошади и у возчика записались десять человек, решили выехать во вторник утром, до рассвета, чтобы избежать всякого скопления народа.",
+      "transcription": "Дон:к, юн гран:д дилижа́н:с а катр шёво́ эйа́н: этэ́ рётню́ пур сё вуайа́ж, э ди пэрсо́н сэта́н: фэ эн:скри́р шэ лё вуатюрьэ́, он: рэзолю́ дё парти́р эн: марди́ матэ́н:, ава́н: лё жур, пур эвитэ́ ту расан:блёма́н:.",
+      "notes": [
+        {
+          "phrase": "s’étant fait inscrire",
+          "body": "Буквально «попросив записать себя»."
+        },
+        {
+          "phrase": "avant le jour",
+          "body": "До наступления дня, затемно."
+        }
+      ],
+      "take": "3a76f2e66a67e3ec5e928dd676a9171e1204cb8367f89d569835626d3ddf8159",
+      "ms": 13800,
+      "starts": [ 140, 980, 1180, 1500, 2120, 2240, 2580, 3120, 3380, 3600, 4080, 4260, 4380, 5500, 5660, 5860, 6360, 6660, 6880, 7380, 7540, 7640, 8660, 8800, 9200, 9280, 9760, 9840, 10140, 10820, 11080, 11200, 11880, 12100, 12580, 12760 ]
+    },
+    {
+      "fr": "Depuis quelque temps déjà la gelée avait durci la terre, et le lundi, vers trois heures, de gros nuages noirs venant du Nord apportèrent la neige qui tomba sans interruption pendant toute la soirée et toute la nuit.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Мороз уже с некоторых пор сковал землю, а в понедельник около трёх часов большие чёрные тучи, пришедшие с севера, принесли снег, который шёл непрерывно весь вечер и всю ночь.",
+      "transcription": "Дёпюи́ кэлькё́ тан: дэжа́ ля жёлэ́ авэ́ дюрси́ ля тэр, э лё лэн:ди́, вэр труа зёр, дё гро нюаж нуар вёна́н: дю Нор апортэ́р ля нэж ки тон:ба́ сан: зэн:тэрюпсьо́н: пан:да́н: тут ля суарэ́ э тут ля нюи.",
+      "notes": [
+        {
+          "phrase": "vers trois heures",
+          "body": "Vers перед временем означает «приблизительно, около»."
+        }
+      ],
+      "take": "504eb511cf4f1f3aaa8a518a99decfea316cab928d82b46d63dc53f0e4cccd4d",
+      "ms": 14904,
+      "starts": [ 120, 420, 740, 980, 1780, 1960, 2280, 2520, 2900, 3040, 4120, 4240, 4340, 5240, 5460, 5780, 7172, 7332, 7612, 7992, 8392, 8692, 8792, 9552, 10072, 10192, 10592, 10752, 11212, 11472, 12172, 12532, 12812, 12952, 13712, 13912, 14172, 14292 ]
+    },
+    {
+      "fr": "À quatre heures et demie du matin les voyageurs se réunirent dans la cour de l’Hôtel de Normandie, où l’on devait monter en voiture.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "В половине пятого утра путешественники собрались во дворе гостиницы «Нормандия», где им предстояло сесть в экипаж.",
+      "transcription": "А катр ёр э дёми́ дю матэ́н: лэ вуайажё́р сё рэюни́р дан: ля кур дё лотэ́ль дё Норман:ди́, у лон: дёвэ́ мон:тэ́ ан: вуатю́р.",
+      "notes": [
+        {
+          "phrase": "quatre heures et demie",
+          "body": "К четырём часам прибавляется половина часа. По-русски «половина пятого»."
+        }
+      ],
+      "take": "f79213d24339f7a7bf6b7922ba54479ee3a5e17845a29a9a4a8f25f014dfaddb",
+      "ms": 7488,
+      "starts": [ 120, 240, 520, 700, 760, 980, 1120, 2020, 2180, 2760, 2880, 3400, 3520, 3660, 3920, 4040, 4420, 4520, 5600, 5680, 5840, 6120, 6480, 6600 ]
+    },
+    {
+      "fr": "Ils étaient encore pleins de sommeil, et grelottaient de froid sous leurs couvertures.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Они были ещё совсем сонные и дрожали от холода под своими одеялами.",
+      "transcription": "Иль зэтэ́ ан:ко́р плэн: дё сомэ́й, э грёлотэ́ дё фруа су лёр кувэртю́р.",
+      "notes": [
+        {
+          "phrase": "grelottaient de froid",
+          "body": "Дрожали, стучали зубами от холода."
+        }
+      ],
+      "take": "c8e825c1b867f416905497d7e9037b3c2652c44c0a9242e43c37fb15171ce029",
+      "ms": 4944,
+      "starts": [ 120, 300, 540, 880, 1160, 1300, 2280, 2420, 3000, 3120, 3540, 3700, 3860 ]
+    },
+    {
+      "fr": "On se voyait mal dans l’obscurité ; et l’entassement des lourds vêtements d’hiver faisait ressembler tous ces corps à des curés obèses avec leurs longues soutanes.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "В темноте друг друга различали плохо, а груда тяжёлых зимних одежд придавала всем этим фигурам сходство с тучными священниками в длинных сутанах.",
+      "transcription": "Он: сё вуайэ́ маль дан: лобскюритэ́ ; э лан:тасма́н: дэ лур вэтма́н: дивэ́р фёзэ́ рёсан:блэ́ ту сэ кор а дэ кюрэ́ обэ́з авэ́к лёр лон:г сута́н.",
+      "notes": [
+        {
+          "phrase": "faisait ressembler",
+          "body": "Придавала сходство. Ressembler требует предлога à."
+        }
+      ],
+      "take": "933738e6d8b095ec89145e7ae382e4e3bd849fb811edbccdff38ea24bf0233ee",
+      "ms": 9960,
+      "starts": [ 100, 220, 360, 680, 920, 1080, 2460, 2560, 3220, 3380, 3680, 4060, 4880, 5180, 5720, 5920, 6120, 6480, 6540, 6700, 7220, 8080, 8360, 8600, 8960 ]
+    },
+    {
+      "fr": "Mais deux hommes se reconnurent, un troisième les aborda, ils causèrent :",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Но двое мужчин узнали друг друга, третий подошёл к ним, и они разговорились.",
+      "transcription": "Мэ дё зом сё рёконю́р, эн: труазьэ́м лэ заборда́, иль козэ́р :",
+      "notes": [
+        {
+          "phrase": "les aborda",
+          "body": "Aborder quelqu’un значит «подойти к кому-либо, чтобы заговорить»."
+        }
+      ],
+      "take": "2001af76f0e41ba07ddd1d4e365340ae16bfcf6bc48c096602837cdbf7de04aa",
+      "ms": 5040,
+      "starts": [ 120, 300, 540, 800, 920, 2100, 2220, 2760, 2940, 3960, 4140 ]
+    },
+    {
+      "fr": "— « J’emmène ma femme, »",
+      "voice": "king",
+      "paragraph": false,
+      "translation": "— Я везу с собой жену,",
+      "transcription": "— « Жан:мэ́н ма фам, »",
+      "notes": [
+        {
+          "phrase": "J’emmène",
+          "body": "Emmener значит «брать с собой», обычно о людях или животных."
+        }
+      ],
+      "take": "bede806500162d8f846c7d7c388bb745c8f710ec0284a8ec68c8ed3ce9ecc6a8",
+      "ms": 1776,
+      "starts": [ 180, 680, 900 ]
+    },
+    {
+      "fr": "— dit l’un.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "— сказал один.",
+      "transcription": "— ди лэн:.",
+      "notes": [
+        {
+          "phrase": "l’un",
+          "body": "Один из названных мужчин."
+        }
+      ],
+      "take": "0eb1e7caf8ece5acb3c9b627492f10289f8d68da5d64e25b8a19ec97f36a4287",
+      "ms": 960,
+      "starts": [ 140, 320 ]
+    },
+    {
+      "fr": "— « J’en fais autant. »",
+      "voice": "cat",
+      "paragraph": false,
+      "translation": "— Я тоже.",
+      "transcription": "— « Жан: фэ ота́н:. »",
+      "notes": [
+        {
+          "phrase": "J’en fais autant",
+          "body": "Целиком означает «я поступаю так же»."
+        }
+      ],
+      "take": "febc956ed1b88288d44fa01c75d26f013dbd528de0f6c04489b206812e826bcd",
+      "ms": 1656,
+      "starts": [ 200, 520, 800 ]
+    },
+    {
+      "fr": "— « Et moi aussi. »",
+      "voice": "jeweller",
+      "paragraph": false,
+      "translation": "— И я тоже.",
+      "transcription": "— « Э муа оси́. »",
+      "notes": [
+        {
+          "phrase": "moi aussi",
+          "body": "В короткой реплике употребляется самостоятельная форма местоимения moi."
+        }
+      ],
+      "take": "e68b19db76cefcb83b6accb6a7092c1e75be50dc1c64dd5b5f10df3ec3a0ff3f",
+      "ms": 1320,
+      "starts": [ 140, 260, 460 ]
+    },
+    {
+      "fr": "— Le premier ajouta :",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Первый добавил:",
+      "transcription": "— Лё прёмье́ ажута́ :",
+      "notes": [
+        {
+          "phrase": "ajouta",
+          "body": "Passé simple от ajouter, здесь «добавить к сказанному»."
+        }
+      ],
+      "take": "d68da32e7575107cd615d4d5f4d1808451f648bcd991e2690675a468cb13c9b8",
+      "ms": 1728,
+      "starts": [ 120, 240, 820 ]
+    },
+    {
+      "fr": "— « Nous ne reviendrons pas à Rouen, et si les Prussiens approchent du Havre nous gagnerons l’Angleterre. »",
+      "voice": "king",
+      "paragraph": false,
+      "translation": "— Мы в Руан не вернёмся, а если пруссаки подойдут к Гавру, переберёмся в Англию.",
+      "transcription": "— « Ну нё рёвьэн:дро́н: па а Руа́н:, э си лэ Прюсьэ́н: апро́ш дю Авр ну ганьёро́н: лан:глётэ́р. »",
+      "notes": [
+        {
+          "phrase": "si les Prussiens approchent",
+          "body": "В условии с si настоящее время передаёт возможное будущее."
+        }
+      ],
+      "take": "08d564eb733ab6713e6e56fa3c46eee8886e9ac6280ab00659006cb828ded622",
+      "ms": 8064,
+      "starts": [ 140, 300, 460, 1320, 1700, 1800, 2640, 2840, 3000, 3200, 3960, 4500, 4700, 5500, 5760, 6560 ]
+    },
+    {
+      "fr": "— Tous avaient les mêmes projets, étant de complexion semblable.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "У всех были одни и те же планы, так как и склада они были сходного.",
+      "transcription": "— Тус авэ́ лэ мэм прожэ́, эта́н: дё кон:плэксьо́н: сан:бла́бль.",
+      "notes": [
+        {
+          "phrase": "de complexion semblable",
+          "body": "Сходного нрава, темперамента."
+        }
+      ],
+      "take": "8571e14e68890644abbdc1f163cbdcbd19011befffc16b215f9a3c1f77aab750",
+      "ms": 4056,
+      "starts": [ 120, 540, 780, 900, 1120, 1880, 2220, 2360, 3040 ]
+    },
+    {
+      "fr": "Cependant on n’attelait pas la voiture.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Между тем экипаж всё не запрягали.",
+      "transcription": "Сёпан:да́н: он: натлэ́ па ля вуатю́р.",
+      "notes": [
+        {
+          "phrase": "n’attelait",
+          "body": "Atteler la voiture значит «запрягать лошадей в экипаж»."
+        }
+      ],
+      "take": "1296ac1ce5a7802e0dfc290107166a6031ca3bcfcb10d9101b4df99aa107bb40",
+      "ms": 2256,
+      "starts": [ 180, 740, 820, 1180, 1320, 1400 ]
+    },
+    {
+      "fr": "Une petite lanterne que portait un valet d’écurie sortait de temps à autre d’une porte obscure pour disparaître immédiatement dans une autre.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Маленький фонарь в руках конюха время от времени появлялся из одной тёмной двери, чтобы тотчас скрыться в другой.",
+      "transcription": "Юн пёти́т лан:тэ́рн кё портэ́ эн: валэ́ дэкюри́ сортэ́ дё тан: а отр дюн порт обскю́р пур диспарэ́тр имэдятма́н: дан: зюн отр.",
+      "notes": [
+        {
+          "phrase": "de temps à autre",
+          "body": "Порой, время от времени."
+        }
+      ],
+      "take": "dfc1404bea08427727f097ab828703b41a270d558cb7acaf42984ac4bf24b849",
+      "ms": 8064,
+      "starts": [ 120, 280, 620, 1120, 1260, 1680, 1800, 2080, 2920, 3320, 3460, 3720, 3860, 4160, 4380, 4660, 5480, 5680, 6460, 7120, 7320, 7480 ]
+    },
+    {
+      "fr": "Des pieds de chevaux frappaient la terre, amortis par le fumier des litières ; et une voix d’homme parlant aux bêtes et jurant s’entendait au fond du bâtiment.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Лошадиные копыта стучали о землю, и навоз на подстилке приглушал стук, а из глубины постройки слышался мужской голос, обращавшийся к животным и бранившийся.",
+      "transcription": "Дэ пьэ дё шёво́ фрапэ́ ля тэр, аморти́ пар лё фюмьэ́ дэ литьэ́р ; э юн вуа дом парла́н: о бэт э жюра́н: сан:тан:дэ́ о фон: дю батима́н:.",
+      "notes": [
+        {
+          "phrase": "s’entendait",
+          "body": "Был слышен. Возвратная форма имеет страдательное значение."
+        }
+      ],
+      "take": "14f5adac30d5fb2b9cff3ada1c5125b17e2d4a6dd3ee54d499efd4de984aab80",
+      "ms": 9624,
+      "starts": [ 140, 320, 580, 720, 1100, 1500, 1600, 2320, 2840, 3020, 3140, 3600, 3720, 4880, 5000, 5160, 5420, 5800, 6260, 6380, 6840, 6980, 7760, 8320, 8480, 8700, 8820 ]
+    },
+    {
+      "fr": "Un léger murmure de grelots annonça qu’on maniait les harnais ; ce murmure devint bientôt un frémissement clair et continu, rythmé par le mouvement de l’animal, s’arrêtant parfois, puis reprenant dans une brusque secousse qu’accompagnait le bruit mat d’un sabot ferré battant le sol.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Лёгкое позвякивание бубенцов возвестило, что взялись за сбрую. Вскоре этот тихий звук перешёл в чистую непрерывную трель в такт движениям животного, порой замиравшую и затем вновь начинавшуюся от резкого толчка, которому сопутствовал глухой стук подкованного копыта о землю.",
+      "transcription": "Эн: лэжэ́ мюрмю́р дё грёло́ анон:са́ кон: маньэ́ лэ арнэ́ ; сё мюрмю́р дёвэ́н: бьэн:то́ эн: фрэмисма́н: клэр э кон:тиню́, ритмэ́ пар лё мувма́н: дё ланима́ль, сарэта́н: парфуа́, пюи рёпрёна́н: дан: зюн брюск сёку́с какон:паньэ́ лё брюи мат дэн: сабо́ фэрэ́ бата́н: лё соль.",
+      "notes": [
+        {
+          "phrase": "grelots",
+          "body": "Маленькие круглые бубенцы на упряжи."
+        },
+        {
+          "phrase": "le bruit mat",
+          "body": "Глухой, приглушённый звук."
+        }
+      ],
+      "take": "d127e8bcae35359d85bc06e30f79ecc1fb1bb00bf44ea2158522f1e11bffc740",
+      "ms": 18576,
+      "starts": [ 140, 260, 660, 1140, 1260, 2060, 2540, 2740, 3120, 3260, 4500, 4640, 5200, 5480, 5920, 6060, 6780, 7300, 7440, 8516, 8956, 9116, 9216, 9636, 9736, 10916, 11376, 12356, 12576, 13116, 13316, 13476, 13936, 14816, 15476, 15576, 15876, 16256, 16476, 16856, 17316, 17656, 17816 ]
+    },
+    {
+      "fr": "La porte subitement se ferma.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Дверь внезапно захлопнулась.",
+      "transcription": "Ля порт сюбитма́н: сё фэрма́.",
+      "notes": [
+        {
+          "phrase": "se ferma",
+          "body": "Дверь закрылась. В центре внимания само движение двери."
+        }
+      ],
+      "take": "3d8bdeffe80c4ea5b7036f5caa7c1812c1b7d451fac763b1f731fbd032150c9f",
+      "ms": 2448,
+      "starts": [ 120, 280, 820, 1440, 1580 ]
+    },
+    {
+      "fr": "Tout bruit cessa.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Всякий шум прекратился.",
+      "transcription": "Ту брюи сэса́.",
+      "notes": [
+        {
+          "phrase": "Tout bruit",
+          "body": "Tout перед существительным без артикля значит «всякий, любой»."
+        }
+      ],
+      "take": "abe9dd413542a3650bacb0ccd4d60e62c6615ab2b4059821eea1d35adc27f0fd",
+      "ms": 1512,
+      "starts": [ 100, 300, 700 ]
+    },
+    {
+      "fr": "Les bourgeois gelés s’étaient tus ; ils demeuraient immobiles et roidis.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Озябшие буржуа умолкли и стояли неподвижные, окоченевшие.",
+      "transcription": "Лэ буржуа́ жёлэ́ сэтэ́ тю ; иль дёмёрэ́ имоби́ль э руади́.",
+      "notes": [
+        {
+          "phrase": "s’étaient tus",
+          "body": "От se taire, «замолчать». Они умолкли к этому моменту."
+        },
+        {
+          "phrase": "roidis",
+          "body": "Старинное написание raidis, «застывшие»."
+        }
+      ],
+      "take": "09125ef94b19942e2e846bd75170e8bb1868ee7c5001a97dd0d829da4ea744c2",
+      "ms": 5136,
+      "starts": [ 120, 300, 820, 1280, 1640, 2520, 2700, 3260, 4100, 4240 ]
+    },
+    {
+      "fr": "Un rideau de flocons blancs ininterrompu miroitait sans cesse en descendant vers la terre ; il effaçait les formes, poudrait les choses d’une mousse de glace ; et l’on n’entendait plus dans le grand silence de la ville calme et ensevelie sous l’hiver que ce froissement vague innommable et flottant de la neige qui tombe, plutôt sensation que bruit, entremêlement d’atomes légers qui semblaient emplir l’espace, couvrir le monde.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Сплошная завеса белых хлопьев непрестанно мерцала, опускаясь на землю. Она стирала очертания, припудривала всё ледяной пеной, и в великой тишине затихшего, погребённого под зимой города слышался лишь этот смутный, невыразимый, плывущий шелест падающего снега, скорее ощущение, чем звук, сплетение лёгких частиц, которые словно заполняли пространство, покрывали мир.",
+      "transcription": "Эн: ридо́ дё флоко́н: блан: инэн:тэрон:пю́ мируатэ́ сан: сэс ан: дэсан:да́н: вэр ля тэр ; иль эфасэ́ лэ форм, пудрэ́ лэ шоз дюн мус дё глас ; э лон: нан:тан:дэ́ плю дан: лё гран: сила́н:с дё ля виль кальм э ан:сёвли́ су ливэ́р кё сё фруасма́н: ваг инома́бль э флота́н: дё ля нэж ки тон:б, плюто́ сан:сасьо́н: кё брюи, ан:трёмэльма́н: дато́м лэжэ́ ки сан:блэ́ ан:пли́р лэспа́с, куври́р лё мон:д.",
+      "notes": [
+        {
+          "phrase": "l’on n’entendait plus",
+          "body": "В сочетании с последующим que значит «теперь слышался лишь»."
+        },
+        {
+          "phrase": "plutôt sensation que bruit",
+          "body": "Скорее ощущение, чем шум. Plutôt… que сопоставляет два описания."
+        }
+      ],
+      "take": "a17c8e6779b4073e04a1d10c3b937b18c678fd5552c9937dcef94a5418ae5d01",
+      "ms": 28344,
+      "starts": [ 140, 260, 620, 760, 1180, 1580, 2760, 3440, 3720, 4180, 4300, 4800, 4980, 5080, 6280, 6420, 6860, 6980, 7760, 8180, 8360, 8800, 9040, 9360, 9480, 10488, 10588, 10728, 11188, 11468, 11608, 11708, 12028, 12508, 12608, 12728, 13008, 13448, 13508, 14088, 14248, 15288, 15448, 15608, 16268, 17008, 17948, 18108, 18668, 18768, 18908, 19228, 19408, 20264, 20704, 21364, 21524, 22684, 23384, 23864, 24604, 24764, 25244, 25744, 26904, 27444, 27564 ]
+    },
+    {
+      "fr": "L’homme reparut, avec sa lanterne, tirant au bout d’une corde un cheval triste qui ne venait pas volontiers.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Человек вновь появился с фонарём, ведя на конце верёвки печальную лошадь, которая шла неохотно.",
+      "transcription": "Лом рёпарю́, авэ́к са лан:тэ́рн, тира́н: о бу дюн корд эн: шёва́ль трист ки нё вёнэ́ па волон:тьэ́.",
+      "notes": [
+        {
+          "phrase": "au bout d’une corde",
+          "body": "На конце верёвки."
+        }
+      ],
+      "take": "2152731d268e310c511ea79463291dc532a6b7baf547c3400f4de16d995f1dca",
+      "ms": 8064,
+      "starts": [ 160, 480, 1560, 1840, 1940, 3220, 3640, 3740, 3900, 4140, 4940, 5060, 5480, 6420, 6580, 6700, 6980, 7120 ]
+    },
+    {
+      "fr": "Il le plaça contre le timon, attacha les traits, tourna longtemps autour pour assurer les harnais, car il ne pouvait se servir que d’une main, l’autre portant sa lumière.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Он поставил её у дышла, приладил постромки, долго ходил вокруг, поправляя упряжь, потому что мог действовать лишь одной рукой, в другой он держал фонарь.",
+      "transcription": "Иль лё пласа́ кон:тр лё тимо́н:, аташа́ лэ трэ, турна́ лон:та́н: оту́р пур асюрэ́ лэ арнэ́, кар иль нё пувэ́ сё сэрви́р кё дюн мэн:, лотр порта́н: са люмьэ́р.",
+      "notes": [
+        {
+          "phrase": "ne pouvait se servir que d’une main",
+          "body": "Мог пользоваться лишь одной рукой. Se servir de значит «пользоваться»."
+        }
+      ],
+      "take": "6a839ed78a27c3b2ca8b9a2685ccb1730de6406ee8bc6ee4a47845f4fc3b565a",
+      "ms": 11016,
+      "starts": [ 120, 260, 400, 840, 1140, 1260, 2220, 2640, 2780, 3660, 4040, 4560, 5060, 5260, 5660, 5780, 6720, 6920, 7020, 7140, 7480, 7600, 8020, 8160, 8420, 9120, 9600, 10000, 10120 ]
+    },
+    {
+      "fr": "Comme il allait chercher la seconde bête, il remarqua tous ces voyageurs immobiles, déjà blancs de neige, et leur dit :",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Собравшись идти за второй лошадью, он заметил всех этих неподвижных путешественников, уже белых от снега, и сказал им:",
+      "transcription": "Ком иль алэ́ шэршэ́ ля сёго́н:д бэт, иль рёмарка́ ту сэ вуайажё́р имоби́ль, дэжа́ блан: дё нэж, э лёр ди :",
+      "notes": [
+        {
+          "phrase": "allait chercher",
+          "body": "Aller chercher значит «пойти за кем-либо или чем-либо»."
+        }
+      ],
+      "take": "4684f550cb8807b07c912bb0c54710c2996b56c2d339f9bd957210587ebcc6ee",
+      "ms": 7872,
+      "starts": [ 80, 300, 420, 620, 1020, 1180, 1580, 2540, 2680, 3240, 3460, 3620, 4240, 5180, 5600, 5920, 6020, 6940, 7040, 7240 ]
+    },
+    {
+      "fr": "— « Pourquoi ne montez-vous pas dans la voiture, vous serez à l’abri, au moins. »",
+      "voice": "villager",
+      "paragraph": false,
+      "translation": "— Отчего же вы не садитесь в экипаж? Там вы по крайней мере будете под крышей.",
+      "transcription": "— « Пуркуа́ нё мон:тэ́-ву па дан: ля вуатю́р, ву сёрэ́ а лабри́, о муэн:. »",
+      "notes": [
+        {
+          "phrase": "à l’abri",
+          "body": "В укрытии, здесь от снега."
+        },
+        {
+          "phrase": "au moins",
+          "body": "По крайней мере, хотя бы."
+        }
+      ],
+      "take": "3bfcb445f381fbe73a0069e6b438d0ee623f40b2dd6ccb6b23f7c14373c4626f",
+      "ms": 5400,
+      "starts": [ 80, 640, 820, 1460, 1680, 1820, 1940, 3080, 3340, 3760, 3840, 4560, 4680 ]
+    },
+    {
+      "fr": "Ils n’y avaient pas songé, sans doute, et ils se précipitèrent.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Они, должно быть, об этом не подумали и бросились к экипажу.",
+      "transcription": "Иль ни авэ́ па сон:жэ́, сан: дут, э иль сё прэсипитэ́р.",
+      "notes": [
+        {
+          "phrase": "n’y avaient pas songé",
+          "body": "Y заменяет à cela в выражении songer à cela, «подумать об этом»."
+        }
+      ],
+      "take": "80c8acbd3e81319162aca5f30bea5c660390d5a7c147c852801930a8eb235d9e",
+      "ms": 3696,
+      "starts": [ 100, 240, 360, 540, 700, 1160, 1340, 2100, 2220, 2360, 2500 ]
+    },
+    {
+      "fr": "Les trois hommes installèrent leurs femmes dans le fond, montèrent ensuite ; puis les autres formes indécises et voilées prirent à leur tour les dernières places sans échanger une parole.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Трое мужчин усадили своих жён в глубине экипажа, потом сели сами. Затем остальные неясные, закутанные фигуры в свой черёд заняли последние места, не обменявшись ни словом.",
+      "transcription": "Лэ труа зом эн:сталэ́р лёр фам дан: лё фон:, мон:тэ́р ан:сюи́т ; пюи лэ зотр форм эн:дэси́з э вуалэ́ прир а лёр тур лэ дэрньэ́р плас сан: зэшан:жэ́ юн паро́ль.",
+      "notes": [
+        {
+          "phrase": "sans échanger une parole",
+          "body": "Не обмолвившись ни словом. После sans стоит инфинитив."
+        }
+      ],
+      "take": "5063f32c51e0f754386e4a8325b9900ea4dd2c039e7f6c08c277b3c09b95f3be",
+      "ms": 11448,
+      "starts": [ 140, 280, 560, 900, 1400, 1580, 1860, 2000, 2140, 2900, 3420, 4600, 4860, 5040, 5340, 5800, 6480, 6620, 7420, 7800, 7880, 8080, 8380, 8540, 8960, 9680, 9960, 10420, 10600 ]
+    },
+    {
+      "fr": "Le plancher était couvert de paille où les pieds s’enfoncèrent.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Пол был устлан соломой, в которой утонули ноги.",
+      "transcription": "Лё план:шэ́ этэ́ кувэ́р дё пай у лэ пьэ сан:фон:сэ́р.",
+      "notes": [
+        {
+          "phrase": "s’enfoncèrent",
+          "body": "Погрузились глубоко во что-либо, здесь в солому."
+        }
+      ],
+      "take": "2abac0d4e7f8f810ece66de15d9c7efe52df94d7a5d99103ee523bb88887641e",
+      "ms": 3912,
+      "starts": [ 120, 240, 740, 1000, 1400, 1540, 2240, 2340, 2480, 2780 ]
+    },
+    {
+      "fr": "Les dames du fond, ayant apporté des petites chaufferettes en cuivre avec un charbon chimique, allumèrent ces appareils, et, pendant quelque temps, à voix basse, elles en énumérèrent les avantages, se répétant des choses qu’elles savaient déjà depuis longtemps.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Дамы, сидевшие в глубине, принесли с собой маленькие медные грелки с химическим углём. Они зажгли эти приборы и некоторое время вполголоса перечисляли их достоинства, повторяя друг другу вещи, давно им известные.",
+      "transcription": "Лэ дам дю фон:, эйа́н: апортэ́ дэ пёти́т шофрэ́т ан: кюивр авэ́к эн: шарбо́н: шими́к, алюмэ́р сэ запарэ́й, э, пан:да́н: кэлькё́ тан:, а вуа бас, эль зан: нэнюмэрэ́р лэ заван:та́ж, сё рэпэта́н: дэ шоз кэль савэ́ дэжа́ дёпюи́ лон:та́н:.",
+      "notes": [
+        {
+          "phrase": "à voix basse",
+          "body": "Тихо, вполголоса."
+        },
+        {
+          "phrase": "en énumérèrent les avantages",
+          "body": "Перечислили их преимущества. En отсылает к грелкам."
+        }
+      ],
+      "take": "049cd106d4a4343c349c581a9205e872d7161f094322e221add0254c9bd3b69b",
+      "ms": 16080,
+      "starts": [ 140, 320, 580, 760, 1400, 1680, 2120, 2240, 2620, 3140, 3260, 3760, 4020, 4140, 4560, 5520, 6020, 6180, 7220, 8048, 8368, 8708, 9208, 9308, 9548, 10588, 10828, 10968, 11568, 11708, 12908, 13028, 13508, 13648, 14048, 14288, 14588, 14968, 15288 ]
+    },
+    {
+      "fr": "Enfin, la diligence étant attelée avec six chevaux au lieu de quatre à cause du tirage plus pénible, une voix du dehors demanda :",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Наконец, когда в дилижанс запрягли шесть лошадей вместо четырёх, потому что тащить его было тяжелее, снаружи чей-то голос спросил:",
+      "transcription": "Ан:фэ́н:, ля дилижа́н:с эта́н: татлэ́ авэ́к си шёво́ о льё дё катр а коз дю тира́ж плю пэни́бль, юн вуа дю дёо́р дёман:да́ :",
+      "notes": [
+        {
+          "phrase": "au lieu de",
+          "body": "Вместо."
+        },
+        {
+          "phrase": "à cause du",
+          "body": "Указывает на причину, здесь на трудности в пути."
+        }
+      ],
+      "take": "9514b3b9755525037b04470a8caa19c1459f87da09d118be9e40a87da51d0bcb",
+      "ms": 8616,
+      "starts": [ 120, 960, 1120, 1680, 2000, 2400, 2740, 2920, 3420, 3500, 3660, 3820, 4540, 4600, 4920, 5060, 5520, 5720, 6840, 7020, 7260, 7380, 7760 ]
+    },
+    {
+      "fr": "— « Tout le monde est-il monté ? »",
+      "voice": "villager",
+      "paragraph": false,
+      "translation": "— Все сели?",
+      "transcription": "— « Ту лё мон:д э-тиль мон:тэ́ ? »",
+      "notes": [
+        {
+          "phrase": "Tout le monde est-il monté",
+          "body": "Tout le monde означает «все», но глагол и местоимение стоят в единственном числе."
+        }
+      ],
+      "take": "c0ec29055df982da935daaeafd45a3861962f81c4a6e5470ebdee7f8fb2cd3bd",
+      "ms": 2112,
+      "starts": [ 80, 280, 380, 700, 1060 ]
+    },
+    {
+      "fr": "— Une voix du dedans répondit :",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Изнутри другой голос ответил:",
+      "transcription": "— Юн вуа дю дёда́н: рэпон:ди́ :",
+      "notes": [
+        {
+          "phrase": "du dedans",
+          "body": "Изнутри, из экипажа."
+        }
+      ],
+      "take": "dc7af02cee668607f292fbcc8ab399ddc50a91248c529325113c4598396b604b",
+      "ms": 2064,
+      "starts": [ 120, 320, 600, 760, 1140 ]
+    },
+    {
+      "fr": "— « Oui. »",
+      "voice": "king",
+      "paragraph": false,
+      "translation": "— Да.",
+      "transcription": "— « Уи. »",
+      "notes": [
+        {
+          "phrase": "Oui",
+          "body": "Утвердительный ответ на вопрос без отрицания."
+        }
+      ],
+      "take": "811b603c362a0b2b2141f05cc582038dacff0b04e6210a52cf37212a00643363",
+      "ms": 912,
+      "starts": [ 280 ]
+    },
+    {
+      "fr": "— On partit.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Тронулись.",
+      "transcription": "— Он: парти́.",
+      "notes": [
+        {
+          "phrase": "On partit",
+          "body": "Неопределённое on позволяет не называть путешественников снова."
+        }
+      ],
+      "take": "cd4835a610bd6e414ae5d461ce5a743b517c6f0a3936c91508b25557bedd3be3",
+      "ms": 1008,
+      "starts": [ 100, 220 ]
+    },
+    {
+      "fr": "La voiture avançait lentement, lentement, à tout petits pas.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "Экипаж двигался медленно, медленно, крошечными шажками.",
+      "transcription": "Ля вуатю́р аван:сэ́ лан:тма́н:, лан:тма́н:, а ту пёти́ па.",
+      "notes": [
+        {
+          "phrase": "à tout petits pas",
+          "body": "Очень маленькими шагами. Tout усиливает petits."
+        }
+      ],
+      "take": "bf7ab1d63c351d61f8ace2cffc6aab2c3613061128b08b22f33aba5d50c860ee",
+      "ms": 4992,
+      "starts": [ 140, 260, 880, 1400, 2500, 3720, 3900, 4100, 4420 ]
+    },
+    {
+      "fr": "Les roues s’enfonçaient dans la neige ; le coffre entier geignait avec des craquements sourds ; les bêtes glissaient, soufflaient, fumaient ; et le fouet gigantesque du cocher claquait sans repos, voltigeait de tous les côtés, se nouant et se déroulant comme un serpent mince, et cinglant brusquement quelque croupe rebondie qui se tendait alors sous un effort plus violent.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Колёса вязли в снегу, весь кузов стонал и глухо потрескивал, лошади скользили, тяжело дышали, от них шёл пар, а огромный кнут кучера без устали щёлкал, летал во все стороны, свиваясь и развиваясь, словно тонкая змея, и внезапно хлестал по какому-нибудь округлому крупу, который тут же напрягался от ещё большего усилия.",
+      "transcription": "Лэ ру сан:фон:сэ́ дан: ля нэж ; лё кофр ан:тьэ́ жиньэ́ авэ́к дэ кракма́н: сур ; лэ бэт глисэ́, суфлэ́, фюмэ́ ; э лё фуэ жиган:тэ́ск дю кошэ́ клакэ́ сан: рёпо́, вольтижэ́ дё ту лэ котэ́, сё нуан: э сё дэрула́н: ком эн: сэрпа́н: мэн:с, э сэн:гла́н: брюскёма́н: кэлькё́ круп рёбон:ди́ ки сё тан:дэ́ ало́р су зэн: нэфо́р плю вьола́н:.",
+      "notes": [
+        {
+          "phrase": "fumaient",
+          "body": "Буквально «дымились». Так описан пар от разгорячённых лошадей."
+        },
+        {
+          "phrase": "sans repos",
+          "body": "Без передышки, беспрестанно."
+        }
+      ],
+      "take": "4782dfdb8f753655a8abe2389d04531e3bdf0f60ad3db26b1e511ee0503f32b5",
+      "ms": 23640,
+      "starts": [ 120, 300, 520, 1120, 1240, 1320, 2220, 2380, 2820, 3340, 3820, 4040, 4180, 4760, 5800, 5980, 6380, 7360, 8240, 9360, 9480, 9640, 10000, 10780, 10920, 11400, 11980, 12200, 13116, 13736, 13896, 14096, 14216, 15016, 15176, 15656, 15776, 15956, 16476, 16676, 16816, 17236, 18016, 18216, 18656, 19316, 19696, 20056, 20896, 21056, 21216, 21656, 21996, 22196, 22336, 22696, 22916 ]
+    },
+    {
+      "fr": "Mais le jour imperceptiblement grandissait.",
+      "voice": "paul",
+      "paragraph": true,
+      "translation": "А между тем незаметно светало.",
+      "transcription": "Мэ лё жур эн:пэрсэптиблёма́н: гран:дисэ́.",
+      "notes": [
+        {
+          "phrase": "le jour imperceptiblement grandissait",
+          "body": "Буквально «день незаметно рос». Дневного света становилось больше."
+        }
+      ],
+      "take": "1f74221874587375bfd290396467e624870ba98443baba31a7a29a855efdf0d2",
+      "ms": 2808,
+      "starts": [ 100, 240, 360, 780, 1820 ]
+    },
+    {
+      "fr": "Ces flocons légers qu’un voyageur, Rouennais pur sang, avait comparés à une pluie de coton, ne tombaient plus.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Лёгкие хлопья, которые один из путешественников, коренной руанец, сравнил с дождём из ваты, больше не падали.",
+      "transcription": "Сэ флоко́н: лэжэ́ кэн: вуайажё́р, Руанэ́ пюр сан:, авэ́ кон:парэ́ а юн плюи дё кото́н:, нё тон:бэ́ плю.",
+      "notes": [
+        {
+          "phrase": "pur sang",
+          "body": "Буквально «чистой крови», здесь с оттенком иронии о происхождении."
+        }
+      ],
+      "take": "54c710a8ab43c41f2d6b3c00495cb6277ae832e80a0bf84ec5568cc31666ff11",
+      "ms": 7536,
+      "starts": [ 140, 320, 760, 1200, 1380, 2400, 2960, 3280, 3900, 4140, 4640, 4700, 4940, 5280, 5440, 6380, 6580, 6940 ]
+    },
+    {
+      "fr": "Une lueur sale filtrait à travers de gros nuages obscurs et lourds qui rendaient plus éclatante la blancheur de la campagne où apparaissaient tantôt une ligne de grands arbres vêtus de givre, tantôt une chaumière avec un capuchon de neige.",
+      "voice": "paul",
+      "paragraph": false,
+      "translation": "Грязноватый свет просачивался сквозь большие тёмные тяжёлые тучи, от которых ещё ярче сияла белизна полей, где показывались то ряд высоких деревьев, одетых инеем, то хижина под снежным капюшоном.",
+      "transcription": "Юн люё́р саль фильтрэ́ а травэ́р дё гро нюаж обскю́р э лур ки ран:дэ́ плю зэклата́н:т ля блан:шё́р дё ля кан:па́нь у апарэсэ́ тан:то́ юн линь дё гран: зарбр вэтю́ дё живр, тан:то́ юн шомьэ́р авэ́к эн: капюшо́н: дё нэж.",
+      "notes": [
+        {
+          "phrase": "tantôt",
+          "body": "Повтор tantôt… tantôt передаёт чередование «то… то…»."
+        },
+        {
+          "phrase": "une chaumière",
+          "body": "Небольшой деревенский дом под соломенной крышей."
+        }
+      ],
+      "take": "d49ebc4705216c10d835a2b0218e4f08526c4197868f90651d7f8c3903d0af3c",
+      "ms": 15504,
+      "starts": [ 120, 320, 780, 1180, 1700, 1760, 2140, 2280, 2580, 3120, 3660, 3820, 4700, 4860, 5220, 5500, 6120, 6240, 6840, 6940, 7040, 8160, 8280, 8880, 9440, 9640, 10000, 10140, 10580, 10980, 11320, 11480, 12416, 12896, 13096, 13696, 13936, 14056, 14576, 14696 ]
+    }
+  ]
+}

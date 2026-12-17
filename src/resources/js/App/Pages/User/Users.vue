@@ -13,7 +13,6 @@ import AfrUserCard from '@/App/Pages/User/Components/AfrUserCard.vue';
 
 const props = defineProps({
   authUser: { type: Object, default: null },
-  words: { type: Array, default: () => [] },
   proverb: { type: Object, default: null },
   users: { type: Array, required: true },
   pagination: { type: Object, required: true },
@@ -37,7 +36,7 @@ const pageControls = computed(() => ({
 </script>
 
 <template>
-  <DefaultLayout :auth-user="authUser" :words="words" :proverb="proverb">
+  <DefaultLayout :auth-user="authUser" :proverb="proverb">
     <SeoHead title="Пользователи" description="Каталог участников сайта" :no-index="true" />
 
     <main class="directory">

@@ -1,0 +1,763 @@
+{
+  "slug": "le-petit-chaperon-rouge",
+  "number": 1,
+  "title": "Красная Шапочка",
+  "fr": "Le Petit Chaperon rouge",
+  "author": "Шарль Перро",
+  "source": "https://fr.wikisource.org/wiki/%C5%92uvres_choisies_de_Charles_Perrault%2C_%C3%A9dition_1826/Contes_de_ma_m%C3%A8re_l%E2%80%99Oye/Le_Petit_Chaperon_Rouge",
+  "chapter": "Сказка",
+  "sentences": [
+    {
+      "fr": "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Жила-была в деревне маленькая девочка, самая смышлёная, какую только можно было встретить. Мать была от неё без ума, а бабушка и того больше.",
+      "transcription": "Иль этэ́ тюн фуа юн пёти́т фий дё виля́ж, ля плю зэвэйе́ кон: ню сю вуар : са мэр ан: нэтэ́ фоль, э са мэр-гра́н: плю фоль ан:ко́р.",
+      "notes": [
+        {
+          "phrase": "Il était une fois",
+          "body": "Так традиционно начинают сказки. По-русски мы говорим «жил-был» или «жила-была»."
+        },
+        {
+          "phrase": "en était folle",
+          "body": "Être fou de quelqu’un значит «быть без ума от кого-то». Местоимение en заменяет de cette petite fille."
+        },
+        {
+          "phrase": "mère-grand",
+          "body": "Старинное название бабушки. Сегодня говорят grand-mère."
+        }
+      ],
+      "take": "059392dfe737722a6e49830ae366f21f272d5438e15c4a057fc05439b5c4833f",
+      "ms": 9552,
+      "starts": [ 40, 160, 400, 580, 960, 1180, 1560, 1780, 1900, 2840, 3040, 3460, 3940, 4160, 4260, 4420, 5660, 5800, 6100, 6220, 6480, 7220, 7340, 7480, 8120, 8440, 8700 ]
+    },
+    {
+      "fr": "Cette bonne femme lui fit faire un petit chaperon rouge, qui lui seyait si bien, que partout on l’appelait le petit Chaperon rouge.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Эта добрая женщина велела сшить для неё маленькую красную шапочку, которая так ей шла, что повсюду её называли Красной Шапочкой.",
+      "transcription": "Сэт бон фам люи фи фэр эн: пёти́ шапёро́н: руж, ки люи сэйэ́ си бьэ́н:, кё парту́ он: ляплэ́ лё пёти́ Шапёро́н: руж.",
+      "notes": [
+        {
+          "phrase": "fit faire",
+          "body": "Первое faire стоит в прошедшем времени. Конструкция faire faire означает «поручить кому-то сделать»."
+        },
+        {
+          "phrase": "chaperon",
+          "body": "В старину так называли головной убор с капюшоном."
+        },
+        {
+          "phrase": "seyait",
+          "body": "Форма глагола seoir. О вещи, которая кому-то к лицу, сейчас обычно говорят aller bien."
+        }
+      ],
+      "take": "478e96079c41a05276b685bcc89927c7333e5bb4e9037f37d456bdace6ebc6df",
+      "ms": 9072,
+      "starts": [ 100, 380, 640, 1060, 1260, 1440, 1700, 1800, 2120, 2600, 3340, 3500, 3680, 4200, 4400, 5080, 5280, 5940, 6060, 6980, 7240, 7720, 8260 ]
+    },
+    {
+      "fr": "Un jour, sa mère, ayant fait des galettes, lui dit :",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Однажды мать, приготовив лепёшки, сказала ей…",
+      "transcription": "Эн: жур, са мэр, эйа́н: фэ дэ галэ́т, люи ди :",
+      "notes": [
+        {
+          "phrase": "ayant fait",
+          "body": "Сначала мать испекла лепёшки, затем заговорила с дочкой. Ayant fait передаёт предшествующее действие."
+        }
+      ],
+      "take": "4ab077f919f91097eae481635c0b6739c888e644fcce273778cd28c5c2c23b77",
+      "ms": 3864,
+      "starts": [ 80, 200, 1080, 1200, 1920, 2120, 2280, 2400, 2980, 3200 ]
+    },
+    {
+      "fr": "« Va voir comment se porte ta mère-grand ; car on m’a dit qu’elle était malade : porte-lui une galette et ce petit pot de beurre. »",
+      "paragraph": false,
+      "voice": "lea",
+      "translation": "— Ступай посмотри, как поживает твоя бабушка, ведь мне сказали, что она больна. Отнеси ей лепёшку и этот маленький горшочек масла.",
+      "transcription": "« Ва вуар кома́н: сё порт та мэр-гра́н: ; кар он: ма ди кэль этэ́ мала́д : порт-люи юн галэ́т э сё пёти́ по дё бёр. »",
+      "notes": [
+        {
+          "phrase": "comment se porte",
+          "body": "Se porter означает «чувствовать себя». Так спрашивают о здоровье."
+        },
+        {
+          "phrase": "porte-lui",
+          "body": "В утвердительном повелительном предложении lui стоит после глагола. Здесь это «отнеси ей»."
+        }
+      ],
+      "take": "d546593f56870ce84164d98a405e73d9c6b9e4c6884a91c3e98423ffb47d5e4e",
+      "ms": 8256,
+      "starts": [ 100, 300, 640, 1000, 1160, 1520, 1680, 2800, 3020, 3100, 3260, 3440, 3660, 3920, 5120, 5740, 5880, 6560, 6700, 6860, 7220, 7400, 7520 ]
+    },
+    {
+      "fr": "Le petit Chaperon rouge partit aussitôt pour aller chez sa mère-grand, qui demeurait dans un autre village.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Красная Шапочка тотчас же отправилась к бабушке, которая жила в другой деревне.",
+      "transcription": "Лё пёти́ Шапёро́н: руж парти́ осито́ пур алэ́ шэ са мэр-гра́н:, ки дёмёрэ́ дан: зэн: но́тр виля́ж.",
+      "notes": [
+        {
+          "phrase": "chez sa mère-grand",
+          "body": "Chez перед именем или названием человека обозначает его дом. Здесь речь о направлении «к бабушке»."
+        }
+      ],
+      "take": "dd2fa8c163cc97ba1c59a066e7353501f88577d2267dcf74033e7e6e53fbaaf0",
+      "ms": 6024,
+      "starts": [ 20, 160, 480, 960, 1320, 1760, 2300, 2500, 2700, 2860, 2980, 3880, 4020, 4480, 4640, 4820, 5100 ]
+    },
+    {
+      "fr": "En passant dans un bois, elle rencontra compère le Loup, qui eut bien envie de la manger ; mais il n’osa, à cause de quelques bûcherons qui étaient dans la forêt.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Проходя через лесок, она встретила кума Волка, которому очень захотелось её съесть. Но он не посмел из-за нескольких дровосеков, которые были в лесу.",
+      "transcription": "Ан: паса́н: дан: зэн: буа, эль ран:кон:тра́ кон:пэ́р лё Лу, ки ю бьэн: ан:ви́ дё ля ман:жэ́ ; мэ иль но́за, а коз дё кэльк бюшро́н: ки этэ́ дан: ля форэ́.",
+      "notes": [
+        {
+          "phrase": "compère",
+          "body": "В сказках это фамильярное обращение к зверю, как русское «кум»."
+        },
+        {
+          "phrase": "eut bien envie de",
+          "body": "Avoir envie de значит «хотеть». Eut — форма avoir в литературном прошедшем времени, а bien усиливает желание."
+        }
+      ],
+      "take": "d4a4e59366eda15ffb83e0bf1050b6cc3c2cac45ad1664629d99818501882ddc",
+      "ms": 10392,
+      "starts": [ 80, 200, 560, 760, 900, 1660, 1860, 2440, 2920, 3100, 3820, 4040, 4180, 4520, 4800, 4880, 5000, 6100, 6320, 6460, 7380, 7480, 7760, 7880, 8280, 9040, 9220, 9460, 9580, 9660 ]
+    },
+    {
+      "fr": "Il lui demanda où elle allait.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Он спросил её, куда она идёт.",
+      "transcription": "Иль люи дёман:да́ у эль алэ́.",
+      "notes": [
+        {
+          "phrase": "lui demanda",
+          "body": "По-французски demander à quelqu’un буквально значит «задать кому-то вопрос». Поэтому здесь lui, хотя по-русски мы говорим «спросил её»."
+        }
+      ],
+      "take": "68f3f22539316cff93ecf54987f3047e406c1ce96250e587d91e57c7504f98cf",
+      "ms": 1896,
+      "starts": [ 100, 220, 380, 980, 1100, 1260 ]
+    },
+    {
+      "fr": "La pauvre enfant, qui ne savait pas qu’il était dangereux de s’arrêter à écouter un loup, lui dit :",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Бедная девочка, которая не знала, что опасно останавливаться и слушать волка, сказала ему…",
+      "transcription": "Ля повр ан:фа́н:, ки нё савэ́ па киль этэ́ дан:жёрё́ дё сарэтэ́ а экутэ́ эн: лу, люи ди :",
+      "notes": [
+        {
+          "phrase": "il était dangereux de",
+          "body": "Безличный оборот «было опасно». Местоимение il никого конкретно не обозначает."
+        }
+      ],
+      "take": "9332c9229fc34cc871444837f519031a771301431ffed6c8b78af6c0ff55d4a9",
+      "ms": 6480,
+      "starts": [ 100, 280, 660, 1600, 1740, 1860, 2220, 2400, 2600, 2840, 3360, 3500, 4060, 4160, 4620, 4760, 5600, 5840 ]
+    },
+    {
+      "fr": "« Je vais voir ma mère-grand, et lui porter une galette avec un petit pot de beurre que ma mère lui envoie.",
+      "paragraph": false,
+      "voice": "lea",
+      "translation": "— Я иду повидать бабушку и отнести ей лепёшку с маленьким горшочком масла, который посылает ей моя мама.",
+      "transcription": "« Жё вэ вуар ма мэр-гра́н:, э люи портэ́ юн галэ́т авэ́к эн: пёти́ по дё бёр кё ма мэр люи ан:вуа́.",
+      "notes": [
+        {
+          "phrase": "lui envoie",
+          "body": "Lui означает «ей», то есть бабушке. Подлежащее здесь ma mère."
+        }
+      ],
+      "take": "0daa15023302466ecaf57162e8ebb6d78c26408634833147f57ff538b0229077",
+      "ms": 6192,
+      "starts": [ 80, 220, 380, 640, 780, 1700, 1820, 1960, 2360, 2540, 3160, 3460, 3640, 4000, 4180, 4320, 4700, 4840, 5020, 5300, 5480 ]
+    },
+    {
+      "fr": "— Demeure-t-elle bien loin ? lui dit le Loup.",
+      "paragraph": false,
+      "voice": "wolf",
+      "translation": "— Далеко ли она живёт? — сказал ей Волк.",
+      "transcription": "— Дёмёр-т-эль бьэн: луэ́н: ? люи ди лё Лу.",
+      "notes": [
+        {
+          "phrase": "Demeure-t-elle",
+          "body": "В вопросе подлежащее elle идёт после глагола. Между двумя гласными добавляется соединительное t."
+        }
+      ],
+      "narration": "lui dit le Loup.",
+      "take": "bb966515b61b2d9199a0376e5c6b67cc408f982b47d3b19f8f2235b497ca0e9b",
+      "ms": 4704,
+      "starts": [ 140, 1580, 2240, 3620, 3820, 3980, 4100 ]
+    },
+    {
+      "fr": "— Oh ! oui, lui dit le petit Chaperon rouge ; c’est par-delà le moulin que vous voyez tout là-bas, là-bas, à la première maison du village.",
+      "paragraph": false,
+      "voice": "lea",
+      "translation": "— О да! — сказала ему Красная Шапочка. — Это за мельницей, которую вы видите вон там, далеко-далеко, в первом доме деревни.",
+      "transcription": "— О ! уи, люи ди лё пёти́ Шапёро́н: руж ; сэ пар-дёля́ лё мулэ́н: кё ву вуайе́ ту ля-ба́, ля-ба́, а ля прёмьэ́р мэзо́н: дю виля́ж.",
+      "notes": [
+        {
+          "phrase": "par-delà",
+          "body": "По ту сторону, дальше чего-либо. До бабушкиного дома нужно пройти за мельницу."
+        }
+      ],
+      "narration": "lui dit le petit Chaperon rouge ;",
+      "take": "e0eac38c2bee6ed79d846072d444837431eed28a31c55f168dc30a2c326dbaf8",
+      "ms": 9312,
+      "starts": [ 0, 820, 1340, 1620, 1800, 1920, 2220, 2680, 3540, 3740, 4220, 4360, 4720, 4860, 5020, 5420, 5600, 6520, 7180, 7260, 7420, 7940, 8280, 8400 ]
+    },
+    {
+      "fr": "— Eh bien ! dit le Loup, je veux l’aller voir aussi : je m’y en vais par ce chemin-ci, et toi par ce chemin-là ; et nous verrons à qui plus tôt y sera. »",
+      "paragraph": true,
+      "voice": "wolf",
+      "translation": "— Что ж! — сказал Волк. — Я тоже хочу пойти повидать её. Я пойду туда по этой дорожке, а ты по той. И посмотрим, кто раньше там будет.",
+      "transcription": "— Э бьэ́н: ! ди лё Лу, жё вё лялэ́ вуар оси́ : жё ми ан: вэ пар сё шёмэ́н:-си, э туа пар сё шёмэ́н:-ля ; э ну вэро́н: а ки плю то и сёра́. »",
+      "notes": [
+        {
+          "phrase": "l’aller voir",
+          "body": "Старый порядок слов. Сегодня сказали бы aller la voir. Местоимение la относится к бабушке."
+        },
+        {
+          "phrase": "ce chemin-ci",
+          "body": "Частицы -ci и -là противопоставляют две дороги. Эта поближе, та подальше."
+        }
+      ],
+      "narration": "dit le Loup,",
+      "take": "3ba337e5bb1494d1cacbcb5997267b8565062476f3e5be4c3fbfa44ed6214431",
+      "ms": 15336,
+      "starts": [ 140, 350, 1680, 1840, 1940, 2880, 3000, 3140, 3440, 3940, 5520, 5680, 5880, 6060, 6320, 6600, 6820, 8540, 8720, 9320, 9640, 9900, 11760, 11880, 12100, 12660, 12860, 13140, 13580, 13960, 14180 ]
+    },
+    {
+      "fr": "Le Loup se mit à courir de toute sa force par le chemin qui était le plus court ; et la petite fille s’en alla par le chemin le plus long, s’amusant à cueillir des noisettes, à courir après des papillons, et à faire des bouquets des petites fleurs qu’elle rencontrait.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Волк пустился бежать изо всех сил по самой короткой дорожке, а девочка пошла по самой длинной, забавляясь тем, что собирала лесные орехи, бегала за бабочками и составляла букеты из маленьких цветов, которые ей попадались.",
+      "transcription": "Лё Лу сё ми а кури́р дё тут са форс пар лё шёмэ́н: ки этэ́ лё плю кур ; э ля пёти́т фий сан: нала́ пар лё шёмэ́н: лё плю лон:, самюза́н: а кёйи́р дэ нуазэ́т, а кури́р апрэ́ дэ папийо́н:, э а фэр дэ букэ́ дэ пёти́т флёр кэль ран:кон:трэ́.",
+      "notes": [
+        {
+          "phrase": "se mit à courir",
+          "body": "Se mettre à перед глаголом означает начало действия. Волк побежал."
+        },
+        {
+          "phrase": "s’en alla",
+          "body": "Форма s’en aller, то есть «уйти, отправиться»."
+        },
+        {
+          "phrase": "courir après",
+          "body": "Бежать за кем-то или чем-то, пытаться догнать."
+        }
+      ],
+      "take": "e74ab8ce1d538aef642e18cc610eab9d9ddfca6055fe9156749cc64d6e4daf15",
+      "ms": 14376,
+      "starts": [ 60, 220, 440, 580, 760, 840, 1260, 1420, 1660, 1800, 2220, 2380, 2500, 2900, 3040, 3260, 3340, 3540, 4700, 4800, 4900, 5280, 5520, 5740, 5920, 6100, 6240, 6560, 6660, 6900, 7640, 8140, 8220, 8580, 8720, 9540, 9620, 10080, 10340, 10480, 11340, 11440, 11500, 11760, 11920, 12360, 12500, 12880, 13240, 13460 ]
+    },
+    {
+      "fr": "Le Loup ne fut pas long-tems à arriver à la maison de la mère-grand ; il heurte, toc, toc.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Волк быстро добрался до дома бабушки и вот уже стучит. Тук-тук!",
+      "transcription": "Лё Лу нё фю па лон:-та́н: а аривэ́ а ля мэзо́н: дё ля мэр-гра́н: ; иль ёрт, ток, ток.",
+      "notes": [
+        {
+          "phrase": "ne fut pas long-tems à",
+          "body": "Буквально «ему не понадобилось много времени, чтобы…». Современное написание наречия — longtemps."
+        },
+        {
+          "phrase": "il heurte",
+          "body": "Рассказчик переходит от прошедшего времени к настоящему, словно мы сами слышим стук."
+        }
+      ],
+      "take": "def2cce89be00f2ec0af309a5cd085fd7c9ca1ed207efdaa7e82df617d15893b",
+      "ms": 6240,
+      "starts": [ 40, 200, 400, 560, 740, 900, 1380, 1420, 1840, 1900, 2000, 2340, 2440, 2540, 3780, 4040, 4920, 5540 ]
+    },
+    {
+      "fr": "« Qui est là ?",
+      "paragraph": false,
+      "voice": "lea",
+      "translation": "— Кто там?",
+      "transcription": "« Ки э ля ?",
+      "notes": [
+        {
+          "phrase": "Qui est là",
+          "body": "Буквально «кто здесь?». Так спрашивают, когда слышат стук в дверь."
+        }
+      ],
+      "take": "70a5ae8abe07aeb2545dc68b980266eebbaed85d0147f02dccd9d617017f7b6f",
+      "ms": 960,
+      "starts": [ 60, 180, 320 ]
+    },
+    {
+      "fr": "— C’est votre fille le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie. »",
+      "paragraph": false,
+      "voice": "wolf",
+      "translation": "— Это ваша дочка Красная Шапочка, — сказал Волк, подделывая её голос, — которая принесла вам лепёшку и маленький горшочек масла, что посылает вам моя мама.",
+      "transcription": "— Сэ вотр фий лё пёти́ Шапёро́н: руж, ди лё Лу ан: кон:трэфёза́н: са вуа, ки ву запо́рт юн галэ́т э эн: пёти́ по дё бёр, кё ма мэр ву зан:вуа́. »",
+      "notes": [
+        {
+          "phrase": "votre fille",
+          "body": "Буквально «ваша дочь». В этом издании и Волк, и сама девочка употребляют именно fille."
+        },
+        {
+          "phrase": "en contrefaisant sa voix",
+          "body": "Contrefaire la voix de quelqu’un значит «подражать чьему-то голосу»."
+        }
+      ],
+      "narration": "dit le Loup en contrefaisant sa voix,",
+      "take": "1e89cf54eef03033eabe5249b7db057b4dc80de0810fe86b8b048a4434849d43",
+      "ms": 13848,
+      "starts": [ 180, 400, 960, 1480, 1700, 2260, 2980, 4360, 4540, 4680, 4900, 5060, 5740, 5880, 6880, 7080, 7360, 7980, 8260, 9260, 9420, 9600, 10100, 10380, 10560, 11620, 11800, 12000, 12480, 12760 ]
+    },
+    {
+      "fr": "La bonne mère-grand, qui était dans son lit, à cause qu’elle se trouvait un peu mal, lui cria :",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Добрая бабушка, которая лежала в постели, потому что ей немного нездоровилось, крикнула ему…",
+      "transcription": "Ля бон мэр-гра́н:, ки этэ́ дан: сон: ли, а коз кэль сё трувэ́ эн: пё маль, люи крийа́ :",
+      "notes": [
+        {
+          "phrase": "à cause qu’elle",
+          "body": "Так раньше говорили «потому что». В современной речи чаще употребляют parce que."
+        }
+      ],
+      "take": "f0741523b779a6bc2b03dfc811b3211f36bc04b299115c8f41ec476c16abac16",
+      "ms": 6216,
+      "starts": [ 100, 280, 520, 1420, 1580, 1840, 1980, 2180, 2900, 3000, 3300, 3480, 3600, 3960, 4060, 4220, 5080, 5340 ]
+    },
+    {
+      "fr": "« Tire la chevillette, la bobinette cherra. »",
+      "paragraph": false,
+      "voice": "lea",
+      "translation": "— Потяни за колышек, задвижка упадёт.",
+      "transcription": "« Тир ля шёвийэ́т, ля бобинэ́т шэра́. »",
+      "notes": [
+        {
+          "phrase": "chevillette",
+          "body": "Маленький колышек, часть старинного дверного запора."
+        },
+        {
+          "phrase": "la bobinette cherra",
+          "body": "Bobinette — деревянная щеколда. Cherra — будущее время старого глагола choir, «падать». Сегодня сказали бы tombera."
+        }
+      ],
+      "take": "8ebd533d33cd77ccd2566ed6ecea605a463840e1b5931a86a6f5fa62022c8c6e",
+      "ms": 3288,
+      "starts": [ 40, 340, 480, 1480, 1720, 2440 ]
+    },
+    {
+      "fr": "— Le Loup tira la chevillette, et la porte s’ouvrit.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Волк потянул за колышек, и дверь открылась.",
+      "transcription": "— Лё Лу тира́ ля шёвийэ́т, э ля порт суври́.",
+      "notes": [
+        {
+          "phrase": "s’ouvrit",
+          "body": "Форма s’ouvrir в passé simple. Дверь открылась."
+        }
+      ],
+      "take": "46e50fed11d4a17aadb9d14a61ec4727d7fb647ece7614ef91d1c8733c3ec290",
+      "ms": 3504,
+      "starts": [ 80, 240, 460, 780, 920, 2040, 2140, 2280, 2700 ]
+    },
+    {
+      "fr": "Il se jeta sur la bonne femme, et la dévora en moins de rien ; car il y avait plus de trois jours qu’il n’avait mangé.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Он бросился на добрую женщину и в мгновение ока проглотил её, ведь он не ел уже больше трёх дней.",
+      "transcription": "Иль сё жёта́ сюр ля бон фам, э ля дэвора́ ан: муэ́н: дё рьэ́н: ; кар иль и авэ́ плю дё труа жур киль навэ́ ман:жэ́.",
+      "notes": [
+        {
+          "phrase": "en moins de rien",
+          "body": "Устойчивое выражение «в мгновение ока», буквально «за время меньше, чем ничто»."
+        },
+        {
+          "phrase": "il y avait plus de trois jours",
+          "body": "Оборот указывает, сколько времени прошло с тех пор, как Волк последний раз ел."
+        }
+      ],
+      "take": "ada7b68d66b96a2398f22a89db7ab0582820d9ae9fee8c13cd125f246cb32c39",
+      "ms": 7032,
+      "starts": [ 80, 220, 420, 740, 960, 1040, 1260, 1960, 2080, 2220, 2740, 2880, 3100, 3220, 4100, 4300, 4400, 4440, 4700, 4940, 5080, 5460, 5820, 6020, 6280 ]
+    },
+    {
+      "fr": "Ensuite il ferma la porte, et s’alla coucher dans le lit de la mère-grand, en attendant le petit Chaperon rouge, qui, quelque temps après, vint heurter à la porte : toc, toc.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Затем он закрыл дверь и пошёл укладываться в бабушкину постель в ожидании Красной Шапочки, которая некоторое время спустя пришла постучать в дверь. Тук-тук!",
+      "transcription": "Ан:сюи́т иль фэрма́ ля порт, э сала́ кушэ́ дан: лё ли дё ля мэр-гра́н:, ан: натан:да́н: лё пёти́ Шапёро́н: руж, ки, кэльк тан: запрэ́, вэ́н: ёртэ́ а ля порт : ток, ток.",
+      "notes": [
+        {
+          "phrase": "s’alla coucher",
+          "body": "Сегодня обычно говорят alla se coucher. Возвратное местоимение se относится к coucher."
+        },
+        {
+          "phrase": "vint heurter",
+          "body": "Vint — форма venir. Вместе с инфинитивом означает «пришла постучать»."
+        }
+      ],
+      "take": "77a066fe04addf10162a6583805022330b70bff1289cdc58997b8696ab773089",
+      "ms": 10944,
+      "starts": [ 80, 600, 740, 1060, 1180, 1900, 2040, 2320, 2720, 2860, 2980, 3120, 3240, 3360, 4300, 4440, 4880, 5000, 5300, 5760, 6460, 6780, 7140, 7340, 8100, 8360, 8760, 8840, 8960, 9940, 10220 ]
+    },
+    {
+      "fr": "« Qui est là ? »",
+      "paragraph": true,
+      "voice": "wolf",
+      "translation": "— Кто там?",
+      "transcription": "« Ки э ля ? »",
+      "notes": [
+        {
+          "phrase": "Qui est là",
+          "body": "Теперь за дверью отвечает Волк. Он повторяет вопрос бабушки."
+        }
+      ],
+      "take": "91d033d2aeaad09444baf604a05a600d522564e0af5418b60a0e3ce8dc5d5c58",
+      "ms": 1752,
+      "starts": [ 80, 340, 480 ]
+    },
+    {
+      "fr": "Le petit Chaperon rouge, qui entendit la grosse voix du Loup, eut peur d’abord, mais croyant que sa mère-grand était enrhumée, répondit :",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Красная Шапочка, услышав грубый голос Волка, сперва испугалась, но, думая, что бабушка простужена, ответила…",
+      "transcription": "Лё пёти́ Шапёро́н: руж, ки ан:тан:ди́ ля грос вуа дю Лу, ю пёр дабо́р, мэ круайа́н: кё са мэр-гра́н: этэ́ ан:рюмэ́, рэпон:ди́ :",
+      "notes": [
+        {
+          "phrase": "eut peur",
+          "body": "Avoir peur значит «бояться». В этом месте eut peur передаёт внезапный испуг."
+        },
+        {
+          "phrase": "enrhumée",
+          "body": "От слова rhume, «насморк, простуда». Окончание -ée согласуется с mère-grand."
+        }
+      ],
+      "take": "e31b2fb6ae6a24d1730095965e23052508947e69dec15d06533d2fe3423498f6",
+      "ms": 9264,
+      "starts": [ 40, 180, 520, 1020, 1680, 1860, 2340, 2480, 2900, 3120, 3260, 3820, 3980, 4300, 5440, 5960, 6420, 6540, 6680, 7180, 7480, 8320 ]
+    },
+    {
+      "fr": "« C’est votre fille, le petit Chaperon rouge, qui vous apporte une galette et un petit pot de beurre que ma mère vous envoie. »",
+      "paragraph": false,
+      "voice": "lea",
+      "translation": "— Это ваша дочка Красная Шапочка, которая принесла вам лепёшку и маленький горшочек масла, что посылает вам моя мама.",
+      "transcription": "« Сэ вотр фий, лё пёти́ Шапёро́н: руж, ки ву запо́рт юн галэ́т э эн: пёти́ по дё бёр кё ма мэр ву зан:вуа́. »",
+      "notes": [
+        {
+          "phrase": "vous apporte",
+          "body": "В конце vous перед гласным слышится «з». Такое же связывание есть в vous envoie."
+        }
+      ],
+      "take": "14c01e4d8258cb6b1cf473ffcbbcc8808e513a120c80359ad6606f544a65304a",
+      "ms": 7872,
+      "starts": [ 80, 260, 580, 1340, 1500, 1900, 2440, 3360, 3520, 3720, 4120, 4320, 4960, 5080, 5220, 5580, 5740, 5900, 6380, 6520, 6680, 6980, 7160 ]
+    },
+    {
+      "fr": "Le Loup lui cria, en adoucissant un peu sa voix :",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Волк крикнул ей, немного смягчив голос…",
+      "transcription": "Лё Лу люи крийа́, ан: надусиса́н: эн: пё са вуа :",
+      "notes": [
+        {
+          "phrase": "en adoucissant",
+          "body": "En с причастием на -ant показывает, как именно Волк это сделал. Adoucir значит «смягчать»."
+        }
+      ],
+      "take": "033f981686bbd0ca001eebaaef5110507fa198979e8ddebdd5cdc9c6aebe895a",
+      "ms": 3408,
+      "starts": [ 100, 260, 480, 680, 1520, 1660, 2320, 2420, 2600, 2760 ]
+    },
+    {
+      "fr": "« Tire la chevillette, la bobinette cherra. »",
+      "paragraph": false,
+      "voice": "wolf",
+      "translation": "— Потяни за колышек, задвижка упадёт.",
+      "transcription": "« Тир ля шёвийэ́т, ля бобинэ́т шэра́. »",
+      "notes": [
+        {
+          "phrase": "la bobinette cherra",
+          "body": "Волк повторяет слова бабушки. Cherra — «упадёт», по-современному tombera."
+        }
+      ],
+      "take": "f227627e208ed3a00d53ced7ef971a5159e8f21c19dfbc6b469c05b752b0364d",
+      "ms": 5136,
+      "starts": [ 100, 540, 800, 2520, 2760, 3840 ]
+    },
+    {
+      "fr": "Le petit Chaperon rouge tira la chevillette, et la porte s’ouvrit.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Красная Шапочка потянула за колышек, и дверь открылась.",
+      "transcription": "Лё пёти́ Шапёро́н: руж тира́ ля шёвийэ́т, э ля порт суври́.",
+      "notes": [
+        {
+          "phrase": "tira",
+          "body": "Tirer означает «тянуть». Это форма прошедшего времени, а в предыдущей реплике tire означает приказ «потяни»."
+        }
+      ],
+      "take": "36fa43d7747ed9d6830757f399d5f33db39ec3b46b09922f6f5ce70d94af6aee",
+      "ms": 5088,
+      "starts": [ 60, 200, 560, 1040, 1720, 2100, 2280, 3420, 3540, 3740, 4240 ]
+    },
+    {
+      "fr": "Le Loup, la voyant entrer, lui dit en se cachant dans le lit, sous la couverture :",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Волк, видя, как она входит, сказал ей, прячась в постели под одеялом…",
+      "transcription": "Лё Лу, ля вуайа́н: ан:трэ́, люи ди ан: сё каша́н: дан: лё ли, су ля кувэртю́р :",
+      "notes": [
+        {
+          "phrase": "la voyant entrer",
+          "body": "La заменяет девочку. Voir quelqu’un entrer означает «видеть, как кто-то входит»."
+        }
+      ],
+      "take": "9c024f5d91133e9b8958650d9fbe989393b783d2086abe5fcf6143f8bb8a7f99",
+      "ms": 5184,
+      "starts": [ 60, 220, 880, 1000, 1320, 2140, 2340, 2540, 2640, 2800, 3200, 3360, 3480, 3900, 4060, 4140 ]
+    },
+    {
+      "fr": "« Mets la galette et le petit pot de beurre sur la huche, et viens te coucher avec moi. »",
+      "paragraph": false,
+      "voice": "wolf",
+      "translation": "— Положи лепёшку и маленький горшочек масла на ларь и иди ложись со мной.",
+      "transcription": "« Мэ ля галэ́т э лё пёти́ по дё бёр сюр ля юш, э вьэ́н: тё кушэ́ авэ́к муа. »",
+      "notes": [
+        {
+          "phrase": "huche",
+          "body": "Большой деревянный ларь для хранения хлеба. Перед словом сохраняется артикль la."
+        },
+        {
+          "phrase": "viens te coucher",
+          "body": "Viens — повелительная форма venir. Вместе с te coucher получается «иди ложись»."
+        }
+      ],
+      "take": "32ebd1bbc0673e61a7b31613e67758df5d5ac962c3230ca1eb84e2f39a036451",
+      "ms": 9216,
+      "starts": [ 180, 480, 680, 2020, 2160, 2320, 2780, 3020, 3220, 3760, 4040, 4300, 6080, 6280, 6740, 6980, 7720, 8180 ]
+    },
+    {
+      "fr": "Le petit Chaperon rouge se déshabille, et va se mettre dans le lit, où elle fut bien étonnée de voir comment sa mère-grand était faite en son déshabillé.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Красная Шапочка раздевается и идёт ложиться в постель. Там она очень удивилась, увидев, как выглядит бабушка в домашнем наряде.",
+      "transcription": "Лё пёти́ Шапёро́н: руж сё дэзаби́й, э ва сё мэтр дан: лё ли, у эль фю бьэн: нэтонэ́ дё вуар кома́н: са мэр-гра́н: этэ́ фэт ан: сон: дэзабийэ́.",
+      "notes": [
+        {
+          "phrase": "en son déshabillé",
+          "body": "Здесь déshabillé — существительное со значением «домашняя одежда»."
+        },
+        {
+          "phrase": "était faite",
+          "body": "О человеке être fait в таком контексте означает «быть сложенным, выглядеть»."
+        }
+      ],
+      "take": "016cde95604718501421a7d757c2c688bc4582fc8a21bae0feebfb3fb2d4697c",
+      "ms": 10392,
+      "starts": [ 100, 240, 540, 1000, 1680, 1820, 3120, 3220, 3400, 3540, 3900, 4060, 4200, 5080, 5180, 5340, 5600, 5920, 6340, 6480, 6880, 7240, 7400, 8320, 8660, 9100, 9220, 9400 ]
+    },
+    {
+      "fr": "Elle lui dit :",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Она сказала ей…",
+      "transcription": "Эль люи ди :",
+      "notes": [
+        {
+          "phrase": "lui",
+          "body": "Местоимение может означать и «ей», и «ему». Девочка думает, что говорит с бабушкой."
+        }
+      ],
+      "take": "4f07e50f148a236f1f2e502a18ee390f4c4a5ce8ac4e75eb16b608ea229ce0f9",
+      "ms": 1008,
+      "starts": [ 60, 240, 400 ]
+    },
+    {
+      "fr": "« Ma mère-grand, que vous avez de grands bras !",
+      "paragraph": true,
+      "voice": "lea",
+      "translation": "— Бабушка, какие у вас большие руки!",
+      "transcription": "« Ма мэр-гра́н:, кё ву завэ́ дё гран: бра !",
+      "notes": [
+        {
+          "phrase": "que vous avez",
+          "body": "Que в начале восклицания выражает удивление. Между vous и avez произносится «з»."
+        },
+        {
+          "phrase": "de grands bras",
+          "body": "Перед прилагательным во множественном числе des обычно сокращается до de."
+        }
+      ],
+      "take": "44efa795c1e604d1f3aa083f31f4ddb53110e95dd848d0975d78ee6428637fe7",
+      "ms": 3984,
+      "starts": [ 100, 340, 1340, 1540, 1800, 2080, 2280, 2860 ]
+    },
+    {
+      "fr": "— C’est pour mieux t’embrasser, ma fille !",
+      "paragraph": true,
+      "voice": "wolf",
+      "translation": "— Это чтобы лучше тебя обнять, доченька!",
+      "transcription": "— Сэ пур мьё тан:брасэ́, ма фий !",
+      "notes": [
+        {
+          "phrase": "t’embrasser",
+          "body": "Волк говорит о руках, bras. Здесь embrasser сохраняет значение «обнять». В современной речи это слово часто означает «поцеловать»."
+        }
+      ],
+      "take": "aee51d570814c019958aa3c797741ce681f6ccf1f47c49dba8fe1669a92ad80c",
+      "ms": 3840,
+      "starts": [ 180, 400, 740, 1180, 2320, 2640 ]
+    },
+    {
+      "fr": "— Ma mère-grand, que vous avez de grandes jambes !",
+      "paragraph": true,
+      "voice": "lea",
+      "translation": "— Бабушка, какие у вас большие ноги!",
+      "transcription": "— Ма мэр-гра́н:, кё ву завэ́ дё гран:д жан:б !",
+      "notes": [
+        {
+          "phrase": "grandes jambes",
+          "body": "Jambe женского рода. В grandes слышно «д», а в grands bras эта согласная не звучала."
+        }
+      ],
+      "take": "0ca8bdbc6c6ebd50de0fb08ef19273217d0fe9ec1d860096b43ce56085a227dd",
+      "ms": 4056,
+      "starts": [ 80, 380, 1500, 1680, 1920, 2220, 2460, 3140 ]
+    },
+    {
+      "fr": "— C’est pour mieux courir, mon enfant !",
+      "paragraph": true,
+      "voice": "wolf",
+      "translation": "— Это чтобы лучше бегать, дитя моё!",
+      "transcription": "— Сэ пур мьё кури́р, мон: нан:фа́н: !",
+      "notes": [
+        {
+          "phrase": "mon enfant",
+          "body": "Когда следующее слово начинается с гласного, в mon enfant слышно связующее «н»."
+        }
+      ],
+      "take": "131db319651832267606ac82db9f9aedcff674aed3ececa52f08aaab0709d46f",
+      "ms": 4200,
+      "starts": [ 240, 480, 820, 1260, 2440, 2780 ]
+    },
+    {
+      "fr": "— Ma mère-grand, que vous avez de grandes oreilles !",
+      "paragraph": true,
+      "voice": "lea",
+      "translation": "— Бабушка, какие у вас большие уши!",
+      "transcription": "— Ма мэр-гра́н:, кё ву завэ́ дё гран:д зорэ́й !",
+      "notes": [
+        {
+          "phrase": "grandes oreilles",
+          "body": "На стыке прилагательного и существительного слышится «з». Oreille значит «ухо»."
+        }
+      ],
+      "take": "4d2f2d79c9c3f65f89db682b9741eb58fe67ff97a576d3db3053319edc33f193",
+      "ms": 4152,
+      "starts": [ 100, 320, 1420, 1620, 1880, 2240, 2420, 3120 ]
+    },
+    {
+      "fr": "— C’est pour mieux écouter, mon enfant !",
+      "paragraph": true,
+      "voice": "wolf",
+      "translation": "— Это чтобы лучше слушать, дитя моё!",
+      "transcription": "— Сэ пур мьё зэкутэ́, мон: нан:фа́н: !",
+      "notes": [
+        {
+          "phrase": "écouter",
+          "body": "Écouter значит «слушать», а entendre — «слышать»."
+        }
+      ],
+      "take": "cdfaabbc9f044a1ce4d8591ce945acdc927eeda0c90834d8b8f887d411ec4e59",
+      "ms": 4632,
+      "starts": [ 220, 460, 840, 1380, 2440, 2780 ]
+    },
+    {
+      "fr": "— Ma mère-grand, que vous avez de grands yeux !",
+      "paragraph": true,
+      "voice": "lea",
+      "translation": "— Бабушка, какие у вас большие глаза!",
+      "transcription": "— Ма мэр-гра́н:, кё ву завэ́ дё гран: зьё !",
+      "notes": [
+        {
+          "phrase": "yeux",
+          "body": "У слова œil, «глаз», особая форма множественного числа — yeux. В grands yeux слышится «з»."
+        }
+      ],
+      "take": "36e1acf7ab673ee434f18cf1fbbab72d2ea5dec72f96dbd877aea00a1e75ad9e",
+      "ms": 4344,
+      "starts": [ 100, 400, 1720, 1920, 2180, 2480, 2720, 3440 ]
+    },
+    {
+      "fr": "— C’est pour mieux voir, mon enfant !",
+      "paragraph": true,
+      "voice": "wolf",
+      "translation": "— Это чтобы лучше видеть, дитя моё!",
+      "transcription": "— Сэ пур мьё вуар, мон: нан:фа́н: !",
+      "notes": [
+        {
+          "phrase": "pour mieux voir",
+          "body": "Pour перед инфинитивом указывает на цель. Mieux значит «лучше»."
+        }
+      ],
+      "take": "0d608f62c44e171cf1e2ee3bf558fb40296ec492ee6d0d441058d5477df3e418",
+      "ms": 4248,
+      "starts": [ 200, 420, 820, 1280, 2480, 2860 ]
+    },
+    {
+      "fr": "— Ma mère-grand, que vous avez de grandes dents !",
+      "paragraph": true,
+      "voice": "lea",
+      "translation": "— Бабушка, какие у вас большие зубы!",
+      "transcription": "— Ма мэр-гра́н:, кё ву завэ́ дё гран:д дан: !",
+      "notes": [
+        {
+          "phrase": "dents",
+          "body": "Слово dent женского рода. Конечные t и s здесь не произносятся."
+        }
+      ],
+      "take": "8ea429757eba64c6b7655cf902d227a45aff6159b129b8b81e4416449f5a348d",
+      "ms": 4152,
+      "starts": [ 120, 320, 1520, 1700, 1960, 2260, 2520, 3340 ]
+    },
+    {
+      "fr": "— C’est pour te manger ! »",
+      "paragraph": true,
+      "voice": "wolf",
+      "translation": "— Это чтобы тебя съесть!",
+      "transcription": "— Сэ пур тё ман:жэ́ ! »",
+      "notes": [
+        {
+          "phrase": "pour te manger",
+          "body": "Местоимение te стоит перед инфинитивом manger и обозначает того, кого собираются съесть."
+        }
+      ],
+      "take": "9a610b3666194fc856276789dcebc4dc5e842a9d7db4893c35dea649633f4e29",
+      "ms": 3408,
+      "starts": [ 820, 1060, 1380, 1700 ]
+    },
+    {
+      "fr": "Et en disant ces mots, ce méchant loup se jeta sur le petit Chaperon rouge, et la mangea.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "И, произнося эти слова, этот злой волк бросился на Красную Шапочку и съел её.",
+      "transcription": "Э ан: диза́н: сэ мо, сё мэша́н: лу сё жёта́ сюр лё пёти́ Шапёро́н: руж, э ля ман:жа́.",
+      "notes": [
+        {
+          "phrase": "en disant",
+          "body": "Говорить и бросаться на девочку Волк начинает одновременно."
+        },
+        {
+          "phrase": "la mangea",
+          "body": "La заменяет девочку. Буква e перед a сохраняет звучание «ж» в форме mangea."
+        }
+      ],
+      "take": "34a3aaf859361f1a022abc6726433b82e383a8a6f55e25ae1a198095abd71e96",
+      "ms": 6720,
+      "starts": [ 60, 220, 340, 740, 900, 1680, 1860, 2340, 2600, 2840, 3220, 3460, 3600, 3940, 4420, 5460, 5580, 5700 ]
+    }
+  ]
+}

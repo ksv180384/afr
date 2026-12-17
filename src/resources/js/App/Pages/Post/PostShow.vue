@@ -11,7 +11,7 @@ import AfrInputErrorMessage from '@/App/Components/Form/AfrInputErrorMessage.vue
 const props = defineProps({
   pageSeo: { type: Object, required: true },
   authUser: { type: Object, default: null },
-  words: { type: Array, required: true },
+  wordTraining: { type: Object, required: true },
   proverb: { type: Object, default: null },
   post: { type: Object, required: true },
   comments: { type: Array, default: [] },
@@ -35,7 +35,7 @@ const submitComment = () => {
 <template>
   <default-layout
     :auth-user="authUser"
-    :words="words"
+    :word-training="wordTraining"
     :proverb="proverb"
   >
     <SeoHead v-bind="pageSeo.head" />

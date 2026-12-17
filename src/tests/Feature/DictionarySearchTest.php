@@ -3,6 +3,25 @@
 use App\Models\Word\Word;
 use App\Models\Word\WordsPartOfSpeech;
 
+it('permanently redirects old word searches to the first page of dictionary results', function (string $text, string $lang) {
+    $this->withoutVite();
+    $url = '/word/search?text='.rawurlencode($text).'&page=4';
+    $response = $this->get($url)->assertStatus(301)->assertRedirectToRoute('dictionary', ['text' => $text]);
+
+    $this->get($response->headers->get('Location'))->assertOk()->assertInertia(fn ($page) => $page
+        ->component('Dictionary/Dictionary', false)->where('query.text', $text)
+        ->where('lang', $lang)->where('pagination.current_page', 1));
+})->with([
+    ['bonjour', 'fr'],
+    ['à côté', 'fr'],
+    ['добрый день', 'ru'],
+    ['café + thé & sucre', 'fr'],
+]);
+
+it('redirects empty or malformed old searches to the dictionary without a filter', function (string $suffix) {
+    $this->get('/word/search'.$suffix)->assertStatus(301)->assertRedirectToRoute('dictionary');
+})->with(['', '?text=', '?text=%20', '?text%5B%5D=bonjour']);
+
 it('finds accented French words and Russian translations in the filtered dictionary', function () {
     $this->withoutVite();
     $noun = WordsPartOfSpeech::create(['title' => 'Существительное']);

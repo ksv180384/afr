@@ -7,7 +7,6 @@ import Pagination from '@/App/Components/Pagination/Pagination.vue';
 
 const props = defineProps({
   authUser: { type: Object, default: null },
-  words: { type: Array, default: [] },
   proverb: { type: Object, default: {} },
   searchText: { type: String, default: '' },
   songsSearch: { type: Array, default: null },
@@ -18,7 +17,6 @@ const props = defineProps({
 <template>
   <default-layout
     :auth-user="authUser"
-    :words="words"
     :proverb="proverb"
   >
     <seo-head

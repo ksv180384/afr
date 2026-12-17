@@ -1,0 +1,91 @@
+{
+  "slug": "le-petit-chaperon-rouge",
+  "number": 2,
+  "title": "Красная Шапочка",
+  "fr": "Le Petit Chaperon rouge",
+  "author": "Шарль Перро",
+  "source": "https://fr.wikisource.org/wiki/%C5%92uvres_choisies_de_Charles_Perrault%2C_%C3%A9dition_1826/Contes_de_ma_m%C3%A8re_l%E2%80%99Oye/Le_Petit_Chaperon_Rouge",
+  "chapter": "Мораль",
+  "sentences": [
+    {
+      "fr": "On voit ici, que de jeunes enfans,\nSurtout de jeunes filles,\nBelles, bien faites et gentilles,\nFont très-mal d’écouter toutes sortes de gens,\nEt que ce n’est pas chose étrange,\nS’il en est tant que le loup mange.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Мы видим здесь, что маленькие дети, особенно юные девушки, красивые, стройные и милые, очень дурно поступают, слушая всяких людей, и что нет ничего странного в том, что волк съедает стольких из них.",
+      "transcription": "Он: вуа иси́, кё дё жён зан:фа́н:,\nСюрту́ дё жён фий,\nБэль, бьэн: фэт э жан:ти́й,\nФон: трэ-маль дэкутэ́ тут сорт дё жан:,\nЭ кё сё нэ па шоз этра́н:ж,\nСиль ан: нэ тан: кё лё лу ман:ж.",
+      "notes": [
+        {
+          "phrase": "enfans",
+          "body": "Старое написание enfants, «дети». В этом издании некоторые слова во множественном числе пишутся без t."
+        },
+        {
+          "phrase": "il en est tant",
+          "body": "Буквально «их так много». En отсылает к детям и девушкам, о которых говорится выше."
+        }
+      ],
+      "take": "79c33fc7df1fcc77ccead65d623aed9a2a58fa6fb37b3a644c8e31a3943d5b2d",
+      "ms": 15312,
+      "starts": [ 0, 200, 440, 1260, 1400, 1600, 1940, 2880, 3300, 3420, 3700, 4600, 5280, 5640, 6100, 6220, 7480, 7700, 8340, 8900, 9240, 9600, 9760, 10780, 10880, 11040, 11160, 11360, 11560, 11840, 13040, 13260, 13380, 13540, 13840, 14000, 14180, 14400 ]
+    },
+    {
+      "fr": "Je dis le loup, car tous les loups\nNe sont pas de la même sorte ;",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Я говорю «волк», ведь не все волки одной породы.",
+      "transcription": "Жё ди лё лу, кар ту лэ лу\nНё сон: па дё ля мэм сорт ;",
+      "notes": [
+        {
+          "phrase": "tous les loups",
+          "body": "В сочетании с ne… pas смысл частично отрицательный — «не все волки». Волками автор называет и людей."
+        }
+      ],
+      "take": "03551038c8c1e8f3f63901d8a5827c0325bdb8029b315dcc47778592ba4a0e2b",
+      "ms": 3696,
+      "starts": [ 80, 220, 360, 480, 1220, 1440, 1640, 1780, 1960, 2060, 2300, 2480, 2560, 2660, 2900 ]
+    },
+    {
+      "fr": "Il en est d’une humeur accorte,\nSans bruit, sans fiel et sans courroux,\nQui, privés, complaisans et doux,\nSuivent les jeunes demoiselles\nJusque dans les maisons, jusque dans les ruelles.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Есть среди них и такие, кто обходителен нравом, тих, без злобы и без гнева, кто, будучи ручным, услужливым и ласковым, следует за юными барышнями до самых домов, до самых постелей.",
+      "transcription": "Иль ан: нэ дюн юмё́р ако́рт,\nСан: брюи, сан: фьэль э сан: куру́,\nКи, привэ́, кон:плэза́н: э ду,\nСюив лэ жён дёмуазэ́ль\nЖюскё дан: лэ мэзо́н:, жюскё дан: лэ рюэ́ль.",
+      "notes": [
+        {
+          "phrase": "privés",
+          "body": "Здесь старое значение «приручённые, ручные». Оно продолжает сравнение людей с волками."
+        },
+        {
+          "phrase": "ruelles",
+          "body": "В старом французском так называли и узкое пространство между кроватью и стеной. Волки добираются даже туда."
+        },
+        {
+          "phrase": "sans fiel",
+          "body": "Буквально «без желчи». В переносном смысле — «без злобы»."
+        }
+      ],
+      "take": "708a292a975ef616298cf76c566544f456a4821e5c4dc02d02ffe90330c97bf8",
+      "ms": 14424,
+      "starts": [ 40, 200, 340, 460, 660, 1080, 2280, 2500, 3300, 3520, 4220, 4420, 4620, 5640, 6220, 7160, 7960, 8140, 9060, 9460, 9640, 9960, 11120, 11560, 11720, 11840, 12840, 13280, 13440, 13560 ]
+    },
+    {
+      "fr": "Mais, hélas ! qui ne sait que ces loups doucereux,\nDe tous les loups sont les plus dangereux ?",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Но, увы, кто не знает, что эти слащавые волки из всех волков самые опасные?",
+      "transcription": "Мэ, эла́с ! ки нё сэ кё сэ лу дусёрё́,\nДё ту лэ лу сон: лэ плю дан:жёрё́ ?",
+      "notes": [
+        {
+          "phrase": "doucereux",
+          "body": "Приторно ласковые. В отличие от doux, это слово намекает на неискренность."
+        },
+        {
+          "phrase": "qui ne sait",
+          "body": "Риторический вопрос. Автор подразумевает, что это всем известно."
+        }
+      ],
+      "take": "a116b334a3f5e1fa7a00525958e38439c3237d83a22e71b7cc24f6955f562241",
+      "ms": 6816,
+      "starts": [ 40, 660, 1840, 2020, 2220, 2460, 2660, 2840, 3120, 4180, 4440, 4640, 4820, 5140, 5340, 5500, 5820 ]
+    }
+  ]
+}

@@ -26,10 +26,11 @@
     <meta inertia="og:url" property="og:url" content="{{ $seo['canonicalUrl'] }}" />
     <meta inertia="og:title" property="og:title" content="{{ $seo['title'] }}" />
     <meta inertia="og:description" property="og:description" content="{{ $seo['description'] }}" />
-    <meta property="og:image" content="{{ $seo['imageUrl'] }}" />
+    <meta inertia="og:image" property="og:image" content="{{ $seo['imageUrl'] }}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
+    <meta inertia="twitter:image" name="twitter:image" content="{{ $seo['imageUrl'] }}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta inertia="twitter:title" name="twitter:title" content="{{ $seo['title'] }}" />
     <meta inertia="twitter:description" name="twitter:description" content="{{ $seo['description'] }}" />
@@ -86,7 +87,9 @@
 @endisset
 
 @if (empty($__inertiaSsrResponse) || ! isset($page['props']['pageSeo']))
-@if ($seo['pageType'] === 'Info/LegalDocument')
+@if (in_array($seo['pageType'], ['Books/Index', 'Books/Read'], true))
+    @include('seo.books-noscript', ['books' => $page['props']['books'] ?? [], 'book' => $page['props']['book'] ?? null, 'chapter' => $page['props']['chapter'] ?? null])
+@elseif ($seo['pageType'] === 'Info/LegalDocument')
     <noscript>
         <article lang="ru" style="max-width:48rem;margin:auto;padding:1rem">
             <h1>{{ $page['props']['title'] }}</h1>

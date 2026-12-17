@@ -3,11 +3,9 @@ import PostFilters from '@/App/Components/Post/PostFilters.vue';
 import Pagination from '@/App/Components/Pagination/Pagination.vue';
 import DefaultLayout from '@/App/Layouts/DefaultLayout.vue';
 import AfrPostItem from '@/App/Components/Post/AfrPostItem.vue';
-import AfrWordTraining from '@/App/Components/Words/AfrWordTraining.vue';
-import { provideHomeWordTraining } from '@/App/Learning/useHomeWordTraining.js';
 import SeoHead from '@/App/Components/Seo/SeoHead.vue';
 
-const props = defineProps({
+defineProps({
   pageSeo: { type: Object, required: true },
   availableTags: { type: Array, required: true },
   selectedTags: { type: Array, required: true },
@@ -17,15 +15,14 @@ const props = defineProps({
   posts: { type: Array, required: true },
   paginate: { type: Object, required: true },
 });
-provideHomeWordTraining(props);
 </script>
 
 <template>
 <default-layout class="home-layout" show-daily-practice
   :auth-user="authUser"
+  :word-training="wordTraining"
   :proverb="proverb"
 >
-  <template #sidebar><afr-word-training /></template>
   <SeoHead v-bind="pageSeo.head" />
 
   <main class="post-feed">

@@ -1,0 +1,1250 @@
+{
+  "slug": "le-chat-botte",
+  "number": 1,
+  "title": "Кот в сапогах",
+  "fr": "Maître Chat ou le Chat botté",
+  "author": "Шарль Перро",
+  "source": "https://fr.wikisource.org/wiki/Contes_des_f%C3%A9es_%28Montr%C3%A9al%2C_1886%29/Le_Chat_Bott%C3%A9",
+  "chapter": "Сказка",
+  "sentences": [
+    {
+      "fr": "Un meunier ne laissa pour tous biens à trois enfants qu’il avait que son moulin, son âne et son chat.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Один мельник оставил троим своим детям из всего добра только мельницу, осла и кота.",
+      "transcription": "Эн: мёньэ́ нё лэса́ пур ту бьэн: а труа зан:фа́н: киль авэ́ кё сон: мулэ́н:, сон: нан э сон: ша.",
+      "notes": [
+        {
+          "phrase": "ne laissa",
+          "body": "Laissa — прошедшее время passé simple от laisser. В паре с que перед son moulin частица ne даёт значение «оставил только»."
+        },
+        {
+          "phrase": "pour tous biens",
+          "body": "Так подводят итог всему имуществу человека. Здесь «из всего добра», «вот и всё наследство»."
+        },
+        {
+          "phrase": "à trois enfants qu’il avait",
+          "body": "À указывает, кому досталось наследство. Qu’il avait буквально значит «которые у него были»."
+        }
+      ],
+      "take": "9137269304e901a4e290f5955ba948f47d06979174d8c2b28a442d73108ed3fb",
+      "ms": 7320,
+      "starts": [ 140, 240, 780, 920, 1240, 1540, 1740, 2160, 2260, 2660, 3040, 3260, 4040, 4240, 4460, 5360, 5640, 6380, 6500, 6740 ]
+    },
+    {
+      "fr": "Le partage fut bientôt fait, ni le notaire ni le procureur n’y furent appelés ; ils auraient eu bientôt mangé tout le pauvre patrimoine.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Раздел был вскоре окончен. Ни нотариуса, ни поверенного к нему не позвали. Они бы очень скоро проели всё это скудное наследство.",
+      "transcription": "Лё парта́ж фю бьэн:то́ фэ, ни лё нотэ́р ни лё прокюрё́р ни фюр таплэ́ ; иль зорэ́ ю бьэн:то́ ман:жэ́ ту лё повр патримуа́н.",
+      "notes": [
+        {
+          "phrase": "ni le notaire ni le procureur",
+          "body": "Ni… ni… — «ни… ни…». Во времена Перро procureur могло означать поверенного, который вёл чужие судебные дела."
+        },
+        {
+          "phrase": "n’y furent appelés",
+          "body": "Y заменяет au partage. Пассивную форму буквально можно передать как «не были приглашены к разделу»."
+        },
+        {
+          "phrase": "ils auraient eu bientôt mangé",
+          "body": "Старинная форма подчёркивает, что дело было бы сделано очень быстро. Шутка в том, что гонорары съели бы всё наследство."
+        }
+      ],
+      "take": "969b02d8695620be777c7cb8076a8a00753f153b76152e2ec8fd4d9660c5f53f",
+      "ms": 9360,
+      "starts": [ 120, 260, 820, 1000, 1340, 2360, 2520, 2640, 3240, 3380, 3500, 4180, 4280, 4640, 5800, 6020, 6300, 6400, 6820, 7360, 7580, 7800, 8240 ]
+    },
+    {
+      "fr": "L’aîné eut le moulin, le second eut l’âne, et le troisième n’eut que le chat.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Старшему досталась мельница, второму — осёл, а третьему достался только кот.",
+      "transcription": "Лэнэ́ ю лё мулэ́н:, лё сёго́н: ю лан, э лё труазьэ́м ню кё лё ша.",
+      "notes": [
+        {
+          "phrase": "L’aîné",
+          "body": "Старший из детей. Артикль даёт возможность обойтись без слова fils."
+        },
+        {
+          "phrase": "eut",
+          "body": "Форма passé simple глагола avoir. Здесь братья получают свою долю, поэтому по-русски «досталось»."
+        }
+      ],
+      "take": "9b72450b07ab756aad85f9cd3c88c9cd57466f1a0e9c3ca91d59cd7edc62e72b",
+      "ms": 5880,
+      "starts": [ 140, 480, 780, 900, 1820, 2020, 2540, 2700, 3660, 3780, 3880, 4660, 4940, 5100, 5300 ]
+    },
+    {
+      "fr": "Ce dernier ne pouvait se consoler d’avoir un si pauvre lot.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Последний никак не мог утешиться оттого, что ему выпала такая жалкая доля.",
+      "transcription": "Сё дэрньэ́ нё пувэ́ сё кон:солэ́ давуа́р эн: си повр ло.",
+      "notes": [
+        {
+          "phrase": "Ce dernier",
+          "body": "Так указывают на последнего из только что перечисленных. Речь о младшем сыне."
+        },
+        {
+          "phrase": "un si pauvre lot",
+          "body": "Lot здесь значит «доля при разделе». Si перед прилагательным усиливает его значение."
+        }
+      ],
+      "take": "ab08bb9e650ef2938ead7df2ba4842ef7f9f4cec8cf861070164881e141699f7",
+      "ms": 3504,
+      "starts": [ 180, 320, 700, 820, 1160, 1300, 1800, 2140, 2320, 2480, 2920 ]
+    },
+    {
+      "fr": "— Mes frères, disait-il, pourront gagner leur vie honnêtement en se mettant ensemble ; pour moi, lorsque j’aurai mangé mon chat, et que je me serai fait un manchon de sa peau, il faudra que je meure de faim.",
+      "paragraph": true,
+      "voice": "marquis",
+      "narration": "disait-il,",
+      "translation": "— Мои братья, — говорил он, — смогут честно зарабатывать себе на жизнь, объединившись. Что же до меня, то, когда я съем своего кота и сделаю себе из его шкуры муфту, мне придётся умереть с голоду.",
+      "transcription": "— Мэ фрэр, дизэ́-тиль, пуро́н: ганьэ́ лёр ви онэтма́н: ан: сё мэта́н: ан:са́н:бль ; пур муа, лорскё жорэ́ ман:жэ́ мон: ша, э кё жё мё сэрэ́ фэ эн: ман:шо́н: дё са по, иль фодра́ кё жё мёр дё фэн:.",
+      "notes": [
+        {
+          "phrase": "gagner leur vie",
+          "body": "Gagner sa vie — «зарабатывать себе на жизнь». У братьев есть мельница и осёл, с которыми они могут работать сообща."
+        },
+        {
+          "phrase": "lorsque j’aurai mangé",
+          "body": "Futur antérieur передаёт действие, которое к будущему моменту уже завершится. По-русски достаточно «когда я съем»."
+        },
+        {
+          "phrase": "un manchon",
+          "body": "Муфта — меховая трубка, в которую с двух сторон вставляли руки, чтобы их согреть."
+        },
+        {
+          "phrase": "il faudra que je meure",
+          "body": "Il faudra — «придётся». После il faut que ставят subjonctif, поэтому от mourir здесь форма meure."
+        }
+      ],
+      "take": "bfe23d17f6c2b24446d5837a8c5a6aa89a1b0cabac836e906658e948c821c3ff",
+      "ms": 14736,
+      "starts": [ 140, 340, 1364, 2432, 2752, 3112, 3312, 3572, 4312, 4472, 4592, 4992, 6412, 6672, 7552, 7952, 8272, 8632, 8892, 9612, 9732, 9852, 9992, 10152, 10492, 10732, 10872, 11332, 11492, 11732, 12692, 12852, 13272, 13432, 13592, 13892, 14092 ]
+    },
+    {
+      "fr": "Le chat, qui entendait ce discours, mais qui n’en fit pas semblant, lui dit d’un air posé et sérieux : « Ne vous affligez point, mon maître ; vous n’avez qu’à me donner un sac et me faire faire une paire de bottes pour aller dans les broussailles, et vous verrez que vous n’êtes pas si mal partagé que vous le croyez. »",
+      "paragraph": true,
+      "voice": "cat",
+      "narration": "Le chat, qui entendait ce discours, mais qui n’en fit pas semblant, lui dit d’un air posé et sérieux :",
+      "translation": "Кот, который слышал эту речь, но не подал виду, сказал ему с невозмутимым и серьёзным видом: «Не печальтесь, хозяин мой. Вам стоит только дать мне мешок да заказать для меня пару сапог, чтобы ходить по зарослям, и вы увидите, что при разделе вас не так уж обделили, как вы думаете».",
+      "transcription": "Лё ша, ки ан:тан:дэ́ сё диску́р, мэ ки нан: фи па сан:бла́н:, люи ди дэн: нэр позэ́ э серьё́ : « Нё ву зафлижэ́ пуэн:, мон: мэтр ; ву навэ́ ка мё донэ́ эн: сак э мё фэр фэр юн пэр дё бот пур алэ́ дан: лэ бруса́й, э ву вэрэ́ кё ву нэт па си маль партажэ́ кё ву лё круайэ́. »",
+      "notes": [
+        {
+          "phrase": "n’en fit pas semblant",
+          "body": "Здесь ne pas faire semblant de означает «не показать, что заметил». Кот всё слышал, но виду не подал."
+        },
+        {
+          "phrase": "vous n’avez qu’à",
+          "body": "N’avoir qu’à + глагол — «стоит только», «достаточно»."
+        },
+        {
+          "phrase": "me faire faire",
+          "body": "Первое faire значит «поручить», второе — «сделать». Хозяин должен заказать сапоги у мастера."
+        },
+        {
+          "phrase": "si mal partagé",
+          "body": "Être mal partagé — получить плохую долю. Выражение прямо связано с разделом наследства."
+        }
+      ],
+      "take": "e795abf8f31fd819d8b08363cefa3a77d65b710f323bb3b4c5231d4b80cf6fc1",
+      "ms": 23304,
+      "starts": [ 120, 320, 860, 1060, 1480, 1580, 2500, 2700, 2840, 3000, 3180, 3360, 4300, 4540, 4720, 4920, 5100, 5660, 5800, 7356, 7556, 7876, 8536, 9016, 9256, 10636, 10836, 11236, 11436, 11616, 12196, 12436, 13236, 13376, 13556, 13896, 14216, 14496, 14816, 15036, 15776, 16056, 16336, 16516, 16676, 18276, 18456, 18656, 19256, 19456, 19656, 19976, 20276, 20536, 20936, 21776, 21956, 22136, 22316 ]
+    },
+    {
+      "fr": "Quoique le maître du chat ne fit pas grand fond là-dessus, il lui avait vu faire tant de tours de souplesse pour prendre des rats et des souris, comme quand il se pendait par les pieds ou qu’il se cachait dans la farine pour faire le mort, qu’il ne désespéra pas d’en être secouru dans sa misère.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Хотя хозяин кота и не очень на это рассчитывал, он видел, как ловко тот пускался на всякие хитрости, чтобы ловить крыс и мышей, например повисал на лапах или прятался в муке, притворяясь мёртвым. Поэтому он не терял надежды получить от кота помощь в своей нужде.",
+      "transcription": "Куак лё мэтр дю ша нё фи па гран: фон: ля-дёсю́, иль люи авэ́ вю фэр тан: дё тур дё суплэ́с пур пран:др дэ ра э дэ сури́, ком кан: тиль сё пан:дэ́ пар лэ пьэ у киль сё кашэ́ дан: ля фари́н пур фэр лё мор, киль нё дэзэспэра́ па дан: нэтр сёкурю́ дан: са мизэ́р.",
+      "notes": [
+        {
+          "phrase": "ne fit pas grand fond là-dessus",
+          "body": "Faire fond sur quelque chose — «полагаться на что-то». В издании напечатано fit, по современной норме после quoique здесь пишут fît. Обе формы звучат одинаково."
+        },
+        {
+          "phrase": "tours de souplesse",
+          "body": "Ловкие проделки. В слове souplesse соединяются гибкость тела и изворотливость ума."
+        },
+        {
+          "phrase": "faire le mort",
+          "body": "Буквально «изображать мертвеца», то есть притвориться мёртвым."
+        },
+        {
+          "phrase": "d’en être secouru",
+          "body": "En здесь отсылает к коту. Être secouru — «получить помощь», «быть вырученным»."
+        }
+      ],
+      "take": "05e57e8e99a06cbe6ed5c19ff58dfc9ea0c148d6d0f3489a52601d4e6417ce11",
+      "ms": 17040,
+      "starts": [ 80, 440, 560, 900, 1080, 1280, 1420, 1640, 1820, 2120, 2360, 3660, 3760, 3940, 4180, 4340, 4680, 4900, 5080, 5380, 5540, 6480, 6680, 7140, 7320, 7680, 7780, 7940, 8764, 8984, 9204, 9344, 9504, 9884, 10024, 10144, 10784, 10884, 11064, 11264, 11624, 11744, 11844, 12304, 12464, 12664, 12784, 13664, 13864, 14004, 14704, 14904, 15084, 15384, 15884, 16064, 16164 ]
+    },
+    {
+      "fr": "Lorsque le chat eut ce qu’il avait demandé, il se botta bravement ; et, mettant son sac à son cou, il en prit les cordons avec ses deux pattes de devant, et s’en alla dans une garenne où il y avait grand nombre de lapins.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Когда кот получил то, что просил, он молодцевато натянул сапоги и, повесив мешок на шею, взялся за его завязки обеими передними лапами и отправился в охотничьи угодья, где водилось множество кроликов.",
+      "transcription": "Лорскё лё ша ю сё киль авэ́ дёман:дэ́, иль сё бота́ бравма́н: ; э, мэта́н: сон: сак а сон: ку, иль ан: при лэ кордо́н: авэ́к сэ дё пат дё дёва́н:, э сан: нала́ дан: зюн гарэ́н у иль и авэ́ гран: нон:бр дё лапэ́н:.",
+      "notes": [
+        {
+          "phrase": "se botta bravement",
+          "body": "Se botter — надеть сапоги. Bravement здесь передаёт бравый, молодцеватый вид кота."
+        },
+        {
+          "phrase": "il en prit les cordons",
+          "body": "En заменяет du sac. Кот взял завязки мешка."
+        },
+        {
+          "phrase": "une garenne",
+          "body": "Участок земли, где держали диких кроликов. Так называли и сами кроличьи угодья."
+        }
+      ],
+      "take": "757c4d1f7fd9d86cd4de325cb896de053038921f685010b2638f757b17537863",
+      "ms": 14400,
+      "starts": [ 120, 500, 680, 1000, 1140, 1260, 1440, 1640, 2600, 2780, 3000, 3440, 4600, 5220, 5640, 5860, 6100, 6180, 6420, 7220, 7380, 7480, 7700, 7840, 8360, 8640, 8840, 9060, 9380, 9480, 10340, 10480, 10720, 10940, 11160, 11340, 12200, 12300, 12460, 12520, 12820, 13160, 13520, 13640 ]
+    },
+    {
+      "fr": "Il mit du son et des lacerons dans son sac, et, s’étendant comme s’il eût été mort, il attendit que quelque jeune lapin, peu instruit encore des ruses de ce monde, vînt se fourrer dans son sac pour manger ce qu’il y avait mis.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Он положил в мешок отрубей и осота и, растянувшись, словно мёртвый, стал ждать, пока какой-нибудь молодой кролик, ещё мало знакомый с хитростями этого мира, заберётся к нему в мешок, чтобы съесть то, что он туда положил.",
+      "transcription": "Иль ми дю сон: э дэ ласро́н: дан: сон: сак, э, сэтан:да́н: ком силь ю этэ́ мор, иль атан:ди́ кё кэльк жён лапэ́н:, пё эн:стрюи́ ан:ко́р дэ рюз дё сё мон:д, вэн: сё фурэ́ дан: сон: сак пур ман:жэ́ сё киль и авэ́ ми.",
+      "notes": [
+        {
+          "phrase": "du son",
+          "body": "Son с артиклем du здесь означает отруби. В следующем сочетании son sac то же по звучанию слово значит «его»."
+        },
+        {
+          "phrase": "des lacerons",
+          "body": "Старинное написание названия растения laiteron, осота. Его давали кроликам в корм."
+        },
+        {
+          "phrase": "vînt se fourrer",
+          "body": "Vînt — форма venir в imparfait du subjonctif после attendit que. Se fourrer dans — «забраться внутрь»."
+        }
+      ],
+      "take": "2cc78d2a50f447ed5b2a42c27f80696f6eeb6af3b0bdc297fbc0bf5a0e2b1d02",
+      "ms": 14856,
+      "starts": [ 120, 300, 480, 740, 1060, 1180, 1300, 1740, 1920, 2120, 3000, 3720, 4360, 4620, 4820, 4960, 5200, 6076, 6216, 6676, 6876, 7256, 7536, 8396, 8616, 9056, 9416, 9596, 9896, 10016, 10156, 11116, 11376, 11616, 11956, 12116, 12316, 13036, 13276, 13736, 13856, 14056, 14116, 14356 ]
+    },
+    {
+      "fr": "À peine fut-il couché, qu’il eut contentement : un jeune étourdi de lapin entra dans son sac, et le maître chat, tirant aussitôt les cordons, le prit et le tua sans miséricorde.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Едва он улёгся, как получил желаемое. Молодой кролик-простофиля забрался к нему в мешок, и господин кот, тотчас затянув завязки, поймал его и безжалостно убил.",
+      "transcription": "А пэн фю-тиль кушэ́, киль ю кон:тан:тёма́н: : эн: жён этурди́ дё лапэ́н: ан:тра́ дан: сон: сак, э лё мэтр ша, тира́н: осито́ лэ кордо́н:, лё при э лё тюа́ сан: мизэрико́рд.",
+      "notes": [
+        {
+          "phrase": "À peine fut-il couché",
+          "body": "À peine… que… — «едва… как…». После à peine в начале фразы подлежащее часто ставят за глаголом."
+        },
+        {
+          "phrase": "un jeune étourdi de lapin",
+          "body": "В обороте un étourdi de lapin сначала дана характеристика «растяпа», а затем назван сам кролик."
+        },
+        {
+          "phrase": "le maître chat",
+          "body": "Maître перед названием животного — почтительное и немного шутливое обращение, «господин кот»."
+        }
+      ],
+      "take": "fdd92d21363258433e8c3214bac2b0ed3823b7a6b6fcf86674abe32c8bee1e1a",
+      "ms": 14088,
+      "starts": [ 120, 300, 600, 1020, 1900, 2120, 2260, 3800, 4020, 4320, 4800, 4900, 5680, 6080, 6260, 6480, 7520, 7640, 7740, 8160, 8820, 9300, 9820, 9960, 10820, 11040, 11700, 11820, 12000, 12620, 12840 ]
+    },
+    {
+      "fr": "Tout glorieux de sa proie, il s’en alla chez le roi et demanda à lui parler.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Весь гордый своей добычей, он отправился к королю и попросил позволения поговорить с ним.",
+      "transcription": "Ту глорьё́ дё са пруа, иль сан: нала́ шэ лё руа э дёман:да́ а люи парлэ́.",
+      "notes": [
+        {
+          "phrase": "Tout glorieux de sa proie",
+          "body": "Tout перед прилагательным усиливает его значение. Кот очень горд тем, что поймал кролика."
+        },
+        {
+          "phrase": "demanda à lui parler",
+          "body": "Demander à + глагол — «попросить разрешения что-то сделать». Lui здесь значит «с ним», с королём."
+        }
+      ],
+      "take": "3ee97521f226935a7dd9bed597d2cf7293296257e710cbd1871cb606f6402082",
+      "ms": 5400,
+      "starts": [ 80, 300, 840, 980, 1140, 2100, 2280, 2520, 2720, 2880, 3000, 3700, 3840, 4340, 4380, 4600 ]
+    },
+    {
+      "fr": "On le fit monter à l’appartement de Sa Majesté, où étant entré, il fit une grande révérence au roi, et lui dit :",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Его провели наверх в покои Его Величества. Войдя туда, он низко поклонился королю и сказал ему:",
+      "transcription": "Он: лё фи мон:тэ́ а лапартёма́н: дё Са Мажэстэ́, у эта́н: тан:трэ́, иль фи юн гран:д рэвэра́н:с о руа, э люи ди :",
+      "notes": [
+        {
+          "phrase": "On le fit monter",
+          "body": "Faire monter — «велеть подняться», «провести наверх». Неопределённое on позволяет не называть слуг."
+        },
+        {
+          "phrase": "une grande révérence",
+          "body": "Глубокий церемонный поклон в знак почтения к королю."
+        }
+      ],
+      "take": "87e45048ea0a74f9c57ac4dd39cc4067ab6c4d0cdba1623955316b99d1fbc007",
+      "ms": 7128,
+      "starts": [ 100, 220, 320, 480, 840, 900, 1460, 1560, 1700, 2740, 2900, 3240, 4040, 4180, 4400, 4580, 4920, 5460, 5560, 6200, 6320, 6480 ]
+    },
+    {
+      "fr": "— Voilà, sire, un lapin de garenne que Monsieur le marquis de Carabas (c’était le nom qu’il prit en gré de donner à son maître) m’a chargé de vous présenter de sa part.",
+      "paragraph": true,
+      "voice": "cat",
+      "narration": "(c’était le nom qu’il prit en gré de donner à son maître)",
+      "translation": "— Вот, государь, дикий кролик, которого господин маркиз де Карабас (такое имя вздумалось ему дать своему хозяину) поручил мне преподнести вам от его имени.",
+      "transcription": "— Вуаля́, сир, эн: лапэ́н: дё гарэ́н кё Мёсьё́ лё марки́ дё Караба́ (сэтэ́ лё нон: киль при ан: грэ дё донэ́ а сон: мэтр) ма шаржэ́ дё ву прэзан:тэ́ дё са пар.",
+      "notes": [
+        {
+          "phrase": "sire",
+          "body": "Так подданный обращается к королю. По-русски «государь»."
+        },
+        {
+          "phrase": "Monsieur le marquis de Carabas",
+          "body": "Этот титул кот придумал для сына мельника. В печатном тексте Monsieur сокращено до M. В книге слово раскрыто для чтения вслух."
+        },
+        {
+          "phrase": "prit en gré",
+          "body": "Prendre en gré de faire quelque chose — старинный способ сказать «захотеть», «счесть за благо»."
+        },
+        {
+          "phrase": "de sa part",
+          "body": "От его имени. Кот уверяет, что подарок прислал маркиз."
+        }
+      ],
+      "take": "2ddf9846017d14373c999d8d3281145ea1f5cb165810e3d5e427f62f75af24e5",
+      "ms": 13176,
+      "starts": [ 200, 860, 1940, 2200, 2680, 2880, 3780, 4040, 4560, 4720, 5240, 5500, 6668, 6948, 7048, 7248, 7488, 7748, 7868, 8128, 8248, 8588, 8648, 8868, 9852, 10112, 10692, 10832, 11032, 11812, 11992, 12192 ]
+    },
+    {
+      "fr": "— Dis à ton maître, répondit le roi, que je le remercie et qu’il me fait plaisir.",
+      "paragraph": true,
+      "voice": "king",
+      "narration": "répondit le roi,",
+      "translation": "— Скажи своему хозяину, — ответил король, — что я его благодарю и что он доставляет мне удовольствие.",
+      "transcription": "— Ди а тон: мэтр, рэпон:ди́ лё руа, кё жё лё рёмэрси́ э киль мё фэ плэзи́р.",
+      "notes": [
+        {
+          "phrase": "Dis à ton maître",
+          "body": "Dis — повелительное наклонение от dire в форме на «ты». Кот обращается к королю на vous, а король к коту на tu."
+        },
+        {
+          "phrase": "je le remercie",
+          "body": "Remercier quelqu’un требует прямого дополнения. Le означает хозяина кота, которому передают благодарность."
+        }
+      ],
+      "take": "a5c1acdf05afc7ac745785ab1e0b737dffaa540f70223d700a6847c583a588bf",
+      "ms": 7152,
+      "starts": [ 200, 500, 600, 840, 1964, 2404, 2504, 3272, 3492, 3652, 3912, 5032, 5192, 5452, 5672, 5972 ]
+    },
+    {
+      "fr": "Une autre fois il alla se cacher dans un blé, tenant toujours son sac ouvert ; et lorsque deux perdrix y furent entrées, il tira les cordons et les prit toutes deux.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "В другой раз он отправился прятаться на пшеничном поле, всё время держа мешок открытым. Когда в него забрели две куропатки, он затянул завязки и поймал их обеих.",
+      "transcription": "Юн отр фуа иль ала́ сё кашэ́ дан: зэн: блэ, тёна́н: тужу́р сон: сак увэ́р ; э лорскё дё пэрдри́ и фюр тан:трэ́, иль тира́ лэ кордо́н: э лэ при тут дё.",
+      "notes": [
+        {
+          "phrase": "dans un blé",
+          "body": "Здесь un blé означает поле, засеянное пшеницей."
+        },
+        {
+          "phrase": "y furent entrées",
+          "body": "Y значит «туда», в мешок. Форма passé antérieur показывает, что обе куропатки уже вошли к тому моменту, когда кот затянул завязки."
+        },
+        {
+          "phrase": "toutes deux",
+          "body": "«Обе», «обеих». Слово perdrix женского рода, поэтому toutes."
+        }
+      ],
+      "take": "c2764563160a71ff27500920114ca7282096643a9f11fa63291d61fdc948a6d4",
+      "ms": 10704,
+      "starts": [ 120, 280, 540, 1120, 1260, 1440, 1580, 1940, 2140, 2260, 3020, 3380, 3820, 4000, 4240, 5320, 5420, 5860, 6060, 6580, 6640, 6980, 7780, 8000, 8340, 8480, 9280, 9400, 9540, 9860, 10200 ]
+    },
+    {
+      "fr": "Il alla ensuite les présenter au roi, comme il avait fait du lapin de garenne.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Затем он пошёл преподнести их королю, как уже поступил с диким кроликом.",
+      "transcription": "Иль ала́ ан:сюи́т лэ прэзан:тэ́ о руа, ком иль авэ́ фэ дю лапэ́н: дё гарэ́н.",
+      "notes": [
+        {
+          "phrase": "comme il avait fait du lapin",
+          "body": "Faire здесь заменяет уже названное действие. Кот и кролика прежде преподнёс королю."
+        }
+      ],
+      "take": "a74775c03949ac76e97527e4ac02781c3f2e2f33f05431b4ea3c09731c2f862e",
+      "ms": 4656,
+      "starts": [ 120, 260, 480, 940, 1060, 1580, 1680, 2580, 2760, 2880, 3100, 3280, 3380, 3700, 3800 ]
+    },
+    {
+      "fr": "Le roi reçut encore avec plaisir les deux perdrix, et lui fit donner à boire.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Король и на этот раз с удовольствием принял обеих куропаток и велел дать коту напиться.",
+      "transcription": "Лё руа рёсю́ ан:ко́р авэ́к плэзи́р лэ дё пэрдри́, э люи фи донэ́ а буар.",
+      "notes": [
+        {
+          "phrase": "lui fit donner à boire",
+          "body": "Faire donner — «велеть дать», à boire — «что-нибудь выпить». Местоимение lui относится к коту."
+        }
+      ],
+      "take": "ebebad776e2157ea75048f741d35606a2c6e42be51114245dff5c608d988ff87",
+      "ms": 4944,
+      "starts": [ 140, 300, 500, 920, 1260, 1480, 2020, 2180, 2340, 3300, 3420, 3580, 3780, 4060, 4140 ]
+    },
+    {
+      "fr": "Le chat continua ainsi, pendant deux ou trois mois, de porter de temps en temps au roi du gibier de la chasse de son maître.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Так кот и продолжал в течение двух или трёх месяцев время от времени приносить королю дичь с охоты своего хозяина.",
+      "transcription": "Лё ша кон:тинюа́ эн:си́, пан:да́н: дё у труа муа, дё портэ́ дё тан: зан: тан: о руа дю жибьэ́ дё ля шас дё сон: мэтр.",
+      "notes": [
+        {
+          "phrase": "continua ainsi",
+          "body": "Continuer de + глагол — продолжать что-то делать. Между continua и de porter вставлено указание времени."
+        },
+        {
+          "phrase": "de temps en temps",
+          "body": "Время от времени. Между temps и en слышится связующий звук «з»."
+        },
+        {
+          "phrase": "du gibier de la chasse de son maître",
+          "body": "Gibier — дичь. Кот сам добывал её и выдавал за охотничьи трофеи своего хозяина."
+        }
+      ],
+      "take": "d59b65d47d7b3012356f86f2dd1f6a10f114c8e447cb95da588cac17c796c6c7",
+      "ms": 7416,
+      "starts": [ 120, 320, 540, 1040, 1820, 2220, 2440, 2540, 2800, 3480, 3620, 4000, 4140, 4400, 4520, 4880, 5020, 5240, 5380, 5820, 5920, 6100, 6400, 6500, 6680 ]
+    },
+    {
+      "fr": "Un jour qu’il sut que le roi devait aller à la promenade sur le bord de la rivière, avec sa fille, la plus belle princesse du monde, il dit à son maître : « Si vous voulez suivre mon conseil, votre fortune est faite : vous n’avez qu’à vous baigner dans la rivière à l’endroit que je vous montrerai, et ensuite me laisser faire. »",
+      "paragraph": true,
+      "voice": "cat",
+      "narration": "Un jour qu’il sut que le roi devait aller à la promenade sur le bord de la rivière, avec sa fille, la plus belle princesse du monde, il dit à son maître :",
+      "translation": "Однажды, узнав, что король собирается на прогулку по берегу реки с дочерью, самой прекрасной принцессой на свете, кот сказал хозяину: «Если вы захотите последовать моему совету, ваше счастье устроено. Вам стоит только искупаться в реке там, где я вам укажу, а потом предоставить всё мне».",
+      "transcription": "Эн: жур киль сю кё лё руа дёвэ́ алэ́ а ля промна́д сюр лё бор дё ля ривьэ́р, авэ́к са фий, ля плю бэль прэн:сэ́с дю мон:д, иль ди а сон: мэтр : « Си ву вулэ́ сюивр мон: кон:сэ́й, вотр фортю́н э фэт : ву навэ́ ка ву бэньэ́ дан: ля ривьэ́р а лан:друа́ кё жё ву мон:трэрэ́, э ан:сюи́т мё лэсэ́ фэр. »",
+      "notes": [
+        {
+          "phrase": "Un jour qu’il sut",
+          "body": "Буквально «в один из дней, когда он узнал». Sut — форма passé simple глагола savoir."
+        },
+        {
+          "phrase": "devait aller",
+          "body": "Devoir в прошедшем времени часто передаёт намеченное действие. Король собирался на прогулку."
+        },
+        {
+          "phrase": "votre fortune est faite",
+          "body": "Faire fortune — разбогатеть, преуспеть. Кот обещает хозяину, что его будущее обеспечено."
+        },
+        {
+          "phrase": "me laisser faire",
+          "body": "Дать мне действовать по своему усмотрению, предоставить дело мне."
+        }
+      ],
+      "take": "dfa5284a37bc6200b6fe20aa2cbe6fdfc4ff3bcbdddeabe7c759468ff6838b8f",
+      "ms": 25392,
+      "starts": [ 120, 280, 600, 840, 1040, 1140, 1260, 1540, 1860, 2060, 2120, 2240, 2860, 3040, 3160, 3400, 3500, 3600, 4500, 4760, 4960, 5620, 5780, 6080, 6380, 6940, 7080, 8140, 8300, 8540, 8600, 8820, 9852, 10072, 10272, 10752, 11352, 11572, 12992, 13452, 14192, 14472, 15812, 16032, 16412, 16672, 17012, 17612, 17792, 17932, 19092, 19172, 19932, 20112, 20312, 20512, 22132, 22312, 23472, 23672, 24312 ]
+    },
+    {
+      "fr": "Le marquis de Carabas fit ce que son chat lui conseillait, sans savoir à quoi cela serait bon.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Маркиз де Карабас сделал то, что советовал ему кот, не зная, на что это могло бы сгодиться.",
+      "transcription": "Лё марки́ дё Караба́ фи сё кё сон: ша люи кон:сэйэ́, сан: савуа́р а куа сёля́ сэрэ́ бон:.",
+      "notes": [
+        {
+          "phrase": "à quoi cela serait bon",
+          "body": "Être bon à quelque chose — «годиться для чего-то». Вопрос à quoi передаёт недоумение маркиза."
+        }
+      ],
+      "take": "299c1f205c02f2c8fc61ffd3f642be163755be14b15038905666eb01d3904f38",
+      "ms": 6336,
+      "starts": [ 140, 260, 620, 760, 1680, 1900, 2000, 2160, 2400, 2580, 2800, 4020, 4220, 4820, 4980, 5260, 5540, 5840 ]
+    },
+    {
+      "fr": "Dans le temps qu’il se baignait, le roi vint à passer, et le chat se mit à crier de toute sa force : « Au secours ! au secours ! voilà Monsieur le marquis de Carabas qui se noie. »",
+      "paragraph": true,
+      "voice": "cat",
+      "narration": "Dans le temps qu’il se baignait, le roi vint à passer, et le chat se mit à crier de toute sa force :",
+      "translation": "В то время как он купался, королю случилось проезжать мимо, и кот принялся кричать изо всех сил: «На помощь! На помощь! Господин маркиз де Карабас тонет!»",
+      "transcription": "Дан: лё тан: киль сё бэньэ́, лё руа вэн: та пасэ́, э лё ша сё ми а криэ́ дё тут са форс : « О сёку́р ! о сёку́р ! вуаля́ Мёсьё́ лё марки́ дё Караба́ ки сё нуа. »",
+      "notes": [
+        {
+          "phrase": "vint à passer",
+          "body": "Venir à + глагол может обозначать случайное событие. Королю как раз случилось проезжать мимо."
+        },
+        {
+          "phrase": "se mit à crier",
+          "body": "Se mettre à — начать что-то делать. Mit — прошедшее время от mettre."
+        },
+        {
+          "phrase": "qui se noie",
+          "body": "Se noyer — «тонуть». В обороте voilà… qui… говорящий обращает внимание на то, что происходит прямо сейчас."
+        }
+      ],
+      "take": "a9d91a5c04f927da9c4691d3520b8b8762e58fe96f7837d997b74cd4ca73162d",
+      "ms": 12480,
+      "starts": [ 120, 300, 440, 640, 820, 1000, 1960, 2120, 2400, 2660, 2720, 3740, 3840, 4020, 4200, 4440, 4660, 4760, 5260, 5500, 5760, 5900, 6864, 7004, 7864, 8024, 9104, 9464, 9884, 10024, 10444, 10604, 11204, 11364, 11564 ]
+    },
+    {
+      "fr": "À ce cri, le roi mit la tête à la portière, et, reconnaissant le chat qui lui avait apporté tant de fois du gibier, il ordonna à ses gardes qu’on allât vite au secours de Monsieur le marquis de Carabas.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "При этом крике король высунул голову из дверцы кареты и, узнав кота, который столько раз приносил ему дичь, приказал своим стражникам поскорее идти на помощь господину маркизу де Карабасу.",
+      "transcription": "А сё кри, лё руа ми ля тэт а ля портьэ́р, э, рёконэса́н: лё ша ки люи авэ́ тапортэ́ тан: дё фуа дю жибьэ́, иль ордона́ а сэ гард кон: нала́ вит о сёку́р дё Мёсьё́ лё марки́ дё Караба́.",
+      "notes": [
+        {
+          "phrase": "mit la tête à la portière",
+          "body": "Portière — боковая дверца кареты. Король выглянул наружу, услышав крик."
+        },
+        {
+          "phrase": "qu’on allât",
+          "body": "После ordonner que нужен subjonctif. Allât — старинная форма глагола aller. Сейчас сказали бы qu’on aille."
+        },
+        {
+          "phrase": "au secours de",
+          "body": "Aller au secours de quelqu’un — «идти кому-то на помощь»."
+        }
+      ],
+      "take": "ceea19126ba518fe05126abeb17332d88cceb06ada424b6a7a2534925e0045d4",
+      "ms": 12384,
+      "starts": [ 100, 220, 360, 1160, 1320, 1560, 1680, 1820, 2080, 2120, 2220, 3280, 3800, 4440, 4620, 4840, 5000, 5120, 5360, 5860, 6080, 6220, 6460, 6600, 7620, 7780, 8220, 8320, 8480, 9160, 9340, 9560, 9880, 9980, 10460, 10580, 10960, 11040, 11440, 11540 ]
+    },
+    {
+      "fr": "Pendant qu’on retirait le pauvre marquis de la rivière, le chat, s’approchant du carrosse, dit au roi que, dans le temps que son maître se baignait, il était venu des voleurs qui avaient emporté ses habits, quoiqu’il eût crié au voleur de toutes ses forces ; le drôle les avait cachés sous une grosse pierre.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Пока бедного маркиза вытаскивали из реки, кот, подойдя к карете, сказал королю, что, пока его хозяин купался, пришли воры и унесли его одежду, хотя он изо всех сил кричал «Держи вора!». А плут сам спрятал одежду под большим камнем.",
+      "transcription": "Пан:да́н: кон: рётирэ́ лё повр марки́ дё ля ривьэ́р, лё ша, сапроша́н: дю каро́с, ди о руа кё, дан: лё тан: кё сон: мэтр сё бэньэ́, иль этэ́ вёню́ дэ волё́р ки авэ́ тан:портэ́ сэ заби́, куаки́ль ю криэ́ о волё́р дё тут сэ форс ; лё дроль лэ завэ́ кашэ́ су зюн грос пьэр.",
+      "notes": [
+        {
+          "phrase": "il était venu des voleurs",
+          "body": "В этой безличной конструкции il не называет человека. Кто пришёл, мы узнаём в конце оборота — des voleurs, «воры»."
+        },
+        {
+          "phrase": "crié au voleur",
+          "body": "Crier au voleur — кричать «Держи вора!», звать на помощь при краже."
+        },
+        {
+          "phrase": "le drôle",
+          "body": "Здесь drôle употреблено как существительное со значением «плут», «проказник». Автор раскрывает уловку кота."
+        },
+        {
+          "phrase": "les avait cachés",
+          "body": "Les заменяет les habits, «одежда». Поэтому cachés стоит во множественном числе."
+        }
+      ],
+      "take": "b1c664e2255f383168e8fc0144f28154dde2c23fa0ceb12a918f0b03c96a216a",
+      "ms": 19080,
+      "starts": [ 80, 400, 560, 1040, 1180, 1560, 1960, 2040, 2140, 3320, 3540, 4220, 4780, 4900, 5860, 6120, 6200, 6540, 7020, 7180, 7360, 7620, 7780, 7980, 8380, 8520, 9604, 9744, 10004, 10284, 10444, 10924, 11084, 11344, 11784, 11984, 13104, 13544, 13644, 14084, 14184, 14544, 14724, 15004, 15164, 16104, 16264, 16644, 16844, 17084, 17524, 17744, 17924, 18284 ]
+    },
+    {
+      "fr": "Le roi ordonna aussitôt aux officiers de sa garde-robe d’aller quérir un de ses plus beaux habits pour Monsieur le marquis de Carabas.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Король тотчас приказал служителям своего гардероба пойти за одним из самых красивых его нарядов для господина маркиза де Карабаса.",
+      "transcription": "Лё руа ордона́ осито́ о зофисьэ́ дё са гард-ро́б далэ́ кэри́р эн: дё сэ плю бо заби́ пур Мёсьё́ лё марки́ дё Караба́.",
+      "notes": [
+        {
+          "phrase": "aux officiers de sa garde-robe",
+          "body": "Так назывались придворные, ведавшие одеждой короля."
+        },
+        {
+          "phrase": "d’aller quérir",
+          "body": "Старинное aller quérir означает «пойти за чем-то и принести». Сегодня чаще говорят aller chercher."
+        }
+      ],
+      "take": "531b3bdf80faf2c335ccfa5b82074df07a26a37d54fbf40c51aa0036be02220b",
+      "ms": 7680,
+      "starts": [ 120, 260, 600, 1060, 1640, 1820, 2300, 2400, 2540, 3560, 3840, 4400, 4520, 4660, 4840, 5100, 5320, 5680, 5880, 6260, 6360, 6740, 6840 ]
+    },
+    {
+      "fr": "Le roi lui fit mille caresses, et comme les beaux habits qu’on venait de lui donner, relevaient sa bonne mine (car il était beau et bien fait de sa personne), la fille du roi le trouva fort à son gré, et le marquis de Carabas ne lui eut pas plus tôt jeté deux ou trois regards fort respectueux et un peu tendres, qu’elle en devint amoureuse à la folie.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Король осыпал его тысячей любезностей, и, поскольку красивый наряд, который ему только что дали, выгодно подчёркивал его приятную наружность (а он был красив и хорошо сложён), дочери короля он очень пришёлся по душе. Не успел маркиз де Карабас бросить на неё два или три очень почтительных и чуть нежных взгляда, как она безумно в него влюбилась.",
+      "transcription": "Лё руа люи фи миль карэ́с, э ком лэ бо заби́ кон: вёнэ́ дё люи донэ́, рёлёвэ́ са бон мин (кар иль этэ́ бо э бьэн: фэ дё са пэрсо́н), ля фий дю руа лё трува́ фор а сон: грэ, э лё марки́ дё Караба́ нё люи ю па плю то жётэ́ дё у труа рёга́р фор рэспэктюё́ э эн: пё тан:др, кэль ан: дёвэн: тамурё́з а ля фоли́.",
+      "notes": [
+        {
+          "phrase": "lui fit mille caresses",
+          "body": "Faire des caresses à quelqu’un здесь значит «ласково принять», «оказать множество знаков внимания»."
+        },
+        {
+          "phrase": "qu’on venait de lui donner",
+          "body": "Venir de + глагол указывает на только что совершённое действие. Наряд маркизу дали совсем недавно."
+        },
+        {
+          "phrase": "fort à son gré",
+          "body": "Trouver quelqu’un à son gré — счесть кого-то приятным, по своему вкусу."
+        },
+        {
+          "phrase": "ne lui eut pas plus tôt jeté",
+          "body": "В обороте ne… pas plus tôt… que одно событие едва успевает произойти, как за ним следует другое."
+        },
+        {
+          "phrase": "à la folie",
+          "body": "Буквально «до безумия». Так говорят о силе чувства."
+        }
+      ],
+      "take": "cef86ce9b4d986acb1b4a266c7e37161fb387afa99cf324b22423f494b95713e",
+      "ms": 22416,
+      "starts": [ 140, 300, 580, 820, 1080, 1360, 2500, 2640, 2860, 3020, 3280, 3600, 3780, 4100, 4180, 4340, 5120, 5620, 5780, 6040, 6820, 7040, 7160, 7440, 7720, 7860, 8180, 8400, 8500, 8640, 9888, 10068, 10308, 10448, 10768, 10908, 11348, 11668, 11768, 11948, 12908, 13008, 13108, 13508, 13628, 14528, 14668, 14888, 15048, 15248, 15488, 15688, 16168, 16488, 16588, 16908, 17368, 17668, 18568, 18708, 18828, 18988, 20028, 20248, 20328, 20828, 21468, 21528, 21708 ]
+    },
+    {
+      "fr": "Le roi voulut qu’il montât dans son carrosse et qu’il fût de la promenade.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Король пожелал, чтобы он сел в его карету и принял участие в прогулке.",
+      "transcription": "Лё руа вулю́ киль мон:та́ дан: сон: каро́с э киль фю дё ля промна́д.",
+      "notes": [
+        {
+          "phrase": "qu’il montât",
+          "body": "После vouloir que употребляют subjonctif. Современный вариант этой книжной формы — qu’il monte."
+        },
+        {
+          "phrase": "qu’il fût de la promenade",
+          "body": "Être de la promenade — «быть среди участников прогулки», «присоединиться к прогулке»."
+        }
+      ],
+      "take": "2015548ff936a0dfa5fa79dfe6f1deca9eb803337dbb5ad6d43fe5c12690d4af",
+      "ms": 4392,
+      "starts": [ 120, 300, 580, 860, 1100, 1460, 1620, 1780, 2660, 2760, 3020, 3220, 3320, 3420 ]
+    },
+    {
+      "fr": "Le chat, ravi de voir que son dessein commençait à réussir, prit les devants, et ayant rencontré des paysans qui fauchaient un pré, il leur dit : « Bonnes gens qui fauchez, si vous ne dites au roi que le pré que vous fauchez appartient à Monsieur le marquis de Carabas, vous serez tous hachés menu comme chair à pâté. »",
+      "paragraph": true,
+      "voice": "cat",
+      "narration": "Le chat, ravi de voir que son dessein commençait à réussir, prit les devants, et ayant rencontré des paysans qui fauchaient un pré, il leur dit :",
+      "translation": "Кот, в восторге оттого, что его замысел начинал удаваться, забежал вперёд и, повстречав крестьян, которые косили луг, сказал им: «Добрые люди, что косите здесь, если не скажете королю, что луг, который вы косите, принадлежит господину маркизу де Карабасу, всех вас мелко изрубят, как мясо на паштет».",
+      "transcription": "Лё ша, рави́ дё вуар кё сон: дэсэ́н: коман:сэ́ а рэюси́р, при лэ дёва́н:, э эйа́н: ран:кон:трэ́ дэ пэиза́н: ки фошэ́ эн: прэ, иль лёр ди : « Бон жан: ки фошэ́, си ву нё дит о руа кё лё прэ кё ву фошэ́ апартьэ́н: а Мёсьё́ лё марки́ дё Караба́, ву сэрэ́ тус ашэ́ мёню́ ком шэр а патэ́. »",
+      "notes": [
+        {
+          "phrase": "son dessein",
+          "body": "Dessein — «замысел», «намерение». Его легко спутать на слух с dessin, «рисунок»."
+        },
+        {
+          "phrase": "prit les devants",
+          "body": "Prendre les devants — «выйти вперёд», «опередить». Кот хочет заговорить с крестьянами до приезда короля."
+        },
+        {
+          "phrase": "Bonnes gens",
+          "body": "Старинное обращение «добрые люди». Перед gens здесь употребляется женская форма bonnes."
+        },
+        {
+          "phrase": "hachés menu comme chair à pâté",
+          "body": "Menu здесь наречие со значением «мелко». Кот грозит, что крестьян изрубят так мелко, как рубят мясо для начинки."
+        }
+      ],
+      "take": "dc0abf75f81a24260ac728a455aeac7b004b141e6f49e8c131ed2d625b91638b",
+      "ms": 23952,
+      "starts": [ 120, 340, 1020, 1320, 1440, 1700, 1840, 2000, 2420, 2920, 2980, 4000, 4260, 4400, 5280, 5480, 5780, 6280, 6420, 6940, 7120, 7520, 7640, 8320, 8460, 8660, 9504, 10004, 10344, 10584, 11864, 12064, 12264, 12524, 12864, 12984, 13424, 13604, 13824, 14224, 14404, 14644, 15564, 16444, 16644, 17224, 17424, 17964, 18204, 19424, 19684, 20204, 20804, 21364, 22044, 22464, 22804, 23004 ]
+    },
+    {
+      "fr": "Le roi ne manqua pas à demander aux faucheurs à qui était ce pré qu’ils fauchaient.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Король не преминул спросить у косарей, кому принадлежит луг, который они косят.",
+      "transcription": "Лё руа нё ман:ка́ па а дёман:дэ́ о фошё́р а ки этэ́ сё прэ киль фошэ́.",
+      "notes": [
+        {
+          "phrase": "ne manqua pas à demander",
+          "body": "В современном французском обычно говорят ne pas manquer de demander. Смысл тот же — «непременно спросить»."
+        },
+        {
+          "phrase": "à qui était ce pré",
+          "body": "Être à quelqu’un — принадлежать кому-либо. Буквально «кому принадлежал этот луг»."
+        }
+      ],
+      "take": "e3e36fefde9b613621b5bd36d8f969dcc06f92fbd2867585f3ddfa2a4233ce70",
+      "ms": 5280,
+      "starts": [ 140, 300, 540, 680, 1040, 1300, 1380, 1820, 1940, 2880, 3060, 3280, 3640, 3820, 4160, 4400 ]
+    },
+    {
+      "fr": "— C’est à Monsieur le marquis de Carabas, dirent-ils tous ensemble ; car la menace du chat leur avait fait peur.",
+      "paragraph": true,
+      "voice": "villager",
+      "narration": "dirent-ils tous ensemble ; car la menace du chat leur avait fait peur.",
+      "translation": "— Господину маркизу де Карабасу, — сказали они все разом, ибо угроза кота напугала их.",
+      "transcription": "— Сэ та Мёсьё́ лё марки́ дё Караба́, дир-тиль тус ан:са́н:бль ; кар ля мёна́с дю ша лёр авэ́ фэ пёр.",
+      "notes": [
+        {
+          "phrase": "C’est à",
+          "body": "В ответе C’est à… назван владелец. Буквально «это принадлежит…». Сами слова le pré, «луг», косари уже не повторяют."
+        },
+        {
+          "phrase": "leur avait fait peur",
+          "body": "Faire peur à quelqu’un — «напугать кого-то». Местоимение leur означает косарей."
+        }
+      ],
+      "take": "2d4865d0bc11d66c1353cc94cc33d8acf5fe30d7877e4c4a873382660d2d74d4",
+      "ms": 8064,
+      "starts": [ 180, 480, 580, 1260, 1440, 2020, 2260, 3480, 4020, 4280, 5320, 5520, 5640, 6080, 6300, 6740, 6940, 7140, 7300 ]
+    },
+    {
+      "fr": "— Vous avez là un bel héritage, dit le roi au marquis de Carabas.",
+      "paragraph": true,
+      "voice": "king",
+      "narration": "dit le roi au marquis de Carabas.",
+      "translation": "— Славное у вас тут владение, — сказал король маркизу де Карабасу.",
+      "transcription": "— Ву завэ́ ля эн: бэль эрита́ж, ди лё руа о марки́ дё Караба́.",
+      "notes": [
+        {
+          "phrase": "un bel héritage",
+          "body": "Héritage здесь означает земельное владение. Bel — форма beau перед гласным или немым h."
+        }
+      ],
+      "take": "9407a72d206700d8c60a25c96b39d40ad8cedd45aa191e5f6a47d254ec8bb234",
+      "ms": 5064,
+      "starts": [ 120, 380, 680, 1040, 1340, 1600, 3024, 3164, 3284, 3604, 3704, 4104, 4204 ]
+    },
+    {
+      "fr": "— Vous voyez, sire, répondit le marquis, c’est un pré qui ne manque point de rapporter abondamment toutes les années.",
+      "paragraph": true,
+      "voice": "marquis",
+      "narration": "répondit le marquis,",
+      "translation": "— Как видите, государь, — ответил маркиз, — этот луг каждый год неизменно приносит обильный доход.",
+      "transcription": "— Ву вуайэ́, сир, рэпон:ди́ лё марки́, сэ тэн: прэ ки нё ман:к пуэн: дё рапортэ́ абон:дама́н: тут лэ занэ́.",
+      "notes": [
+        {
+          "phrase": "ne manque point de",
+          "body": "Ne… point — книжный вариант отрицания ne… pas. Оборот целиком передаёт уверенность, что луг приносит доход безотказно."
+        },
+        {
+          "phrase": "rapporter abondamment",
+          "body": "Rapporter о земле или хозяйстве значит «приносить доход», «давать урожай». Здесь маркиз подыгрывает коту."
+        }
+      ],
+      "take": "c02897ad185017b485cebe1e1863c71650f599839b0684d49bff110430b86fb8",
+      "ms": 7560,
+      "starts": [ 140, 280, 780, 1672, 2152, 2232, 3212, 3412, 3532, 3832, 3992, 4112, 4432, 4752, 4872, 5572, 6372, 6652, 6852 ]
+    },
+    {
+      "fr": "Le maître chat, qui allait toujours devant, rencontra des moissonneurs, et leur dit : « Bonnes gens qui moissonnez, si vous ne dites que ces blés appartiennent à Monsieur le marquis de Carabas, vous serez tous hachés menu comme chair à pâté. »",
+      "paragraph": true,
+      "voice": "cat",
+      "narration": "Le maître chat, qui allait toujours devant, rencontra des moissonneurs, et leur dit :",
+      "translation": "Господин кот, который всё шёл впереди, встретил жнецов и сказал им: «Добрые люди, что жнёте здесь, если не скажете, что эти хлеба принадлежат господину маркизу де Карабасу, всех вас мелко изрубят, как мясо на паштет».",
+      "transcription": "Лё мэтр ша, ки алэ́ тужу́р дёва́н:, ран:кон:тра́ дэ муасонё́р, э лёр ди : « Бон жан: ки муасонэ́, си ву нё дит кё сэ блэ апартьэ́н а Мёсьё́ лё марки́ дё Караба́, ву сэрэ́ тус ашэ́ мёню́ ком шэр а патэ́. »",
+      "notes": [
+        {
+          "phrase": "des moissonneurs",
+          "body": "Moissonner — жать хлеба. Раньше кот говорил с косарями, которые косили траву, теперь перед ним жнецы."
+        },
+        {
+          "phrase": "ces blés",
+          "body": "Blés во множественном числе — хлеба на корню, поля со зреющим зерном."
+        },
+        {
+          "phrase": "vous serez tous hachés",
+          "body": "Будущее время в пассивном залоге. Буквально «вы все будете изрублены». Кот повторяет прежнюю угрозу почти слово в слово."
+        }
+      ],
+      "take": "a3617a37b50ff80024937d999812071c038c5b51d8e43bf5bfe98e4098b21c50",
+      "ms": 18864,
+      "starts": [ 140, 260, 600, 1360, 1540, 1760, 2100, 3120, 3660, 3800, 4920, 5020, 5200, 6044, 6544, 6884, 7124, 8744, 8924, 9124, 9324, 9684, 9904, 10184, 10684, 11484, 11604, 12104, 12284, 12804, 13004, 14304, 14584, 15124, 15724, 16364, 16964, 17404, 17764, 17964 ]
+    },
+    {
+      "fr": "Le roi, qui passa un moment après, voulut savoir à qui appartenaient les blés qu’il voyait.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Король, который проезжал мимо мгновение спустя, пожелал узнать, кому принадлежат хлеба, которые он видит.",
+      "transcription": "Лё руа, ки паса́ эн: мома́н: апрэ́, вулю́ савуа́р а ки апартёнэ́ лэ блэ киль вуайэ́.",
+      "notes": [
+        {
+          "phrase": "un moment après",
+          "body": "Вскоре после этого, буквально «мгновение спустя»."
+        },
+        {
+          "phrase": "à qui appartenaient les blés",
+          "body": "Подлежащее les blés стоит после глагола. По нему видно, почему у appartenaient окончание множественного числа."
+        }
+      ],
+      "take": "6a1a1fc44b9a745ae1fc6cfd25a46706d886971ffa155b0239ca6ce0e9176e53",
+      "ms": 5976,
+      "starts": [ 120, 280, 980, 1140, 1480, 1580, 1920, 2860, 3100, 3700, 3860, 4100, 4660, 4780, 5040, 5240 ]
+    },
+    {
+      "fr": "— C’est à Monsieur le marquis de Carabas, répondirent les moissonneurs.",
+      "paragraph": true,
+      "voice": "villager",
+      "narration": "répondirent les moissonneurs.",
+      "translation": "— Господину маркизу де Карабасу, — ответили жнецы.",
+      "transcription": "— Сэ та Мёсьё́ лё марки́ дё Караба́, рэпон:ди́р лэ муасонё́р.",
+      "notes": [
+        {
+          "phrase": "répondirent les moissonneurs",
+          "body": "В словах автора, следующих за репликой, глагол часто предшествует подлежащему. Répondirent — passé simple от répondre."
+        }
+      ],
+      "take": "af09d2afaf18b4f033b4689179a609d32b2cd516664875afebe218de214eb3e4",
+      "ms": 5184,
+      "starts": [ 180, 500, 560, 1300, 1500, 2120, 2380, 3548, 4128, 4208 ]
+    },
+    {
+      "fr": "Et le roi s’en réjouit encore avec le marquis.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "И король опять порадовался этому вместе с маркизом.",
+      "transcription": "Э лё руа сан: рэжуи́ ан:ко́р авэ́к лё марки́.",
+      "notes": [
+        {
+          "phrase": "s’en réjouit",
+          "body": "Se réjouir de quelque chose — «радоваться чему-то». En заменяет новость о том, кому принадлежат поля."
+        }
+      ],
+      "take": "1ccfc2a9a6573f1369074a450e2c72124d8b20b64319a2e7ea7973d0e8f0f72f",
+      "ms": 2856,
+      "starts": [ 100, 220, 360, 620, 840, 1280, 1720, 1960, 2060 ]
+    },
+    {
+      "fr": "Le chat, qui allait toujours devant le carrosse, disait toujours la même chose à tous ceux qu’il rencontrait ; et le roi était étonné des grands biens de Monsieur le marquis de Carabas.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Кот, который всё время шёл перед каретой, говорил одно и то же всем, кого встречал. А король дивился огромным богатствам господина маркиза де Карабаса.",
+      "transcription": "Лё ша, ки алэ́ тужу́р дёва́н: лё каро́с, дизэ́ тужу́р ля мэм шоз а ту сё киль ран:кон:трэ́ ; э лё руа этэ́ этонэ́ дэ гран: бьэн: дё Мёсьё́ лё марки́ дё Караба́.",
+      "notes": [
+        {
+          "phrase": "à tous ceux qu’il rencontrait",
+          "body": "Ceux означает «те», «те люди». Вместе с à весь оборот переводится «всем, кого он встречал»."
+        },
+        {
+          "phrase": "des grands biens",
+          "body": "Biens во множественном числе — имущество, владения. Des здесь образовалось из de и les после étonné de."
+        }
+      ],
+      "take": "21f06424dd17837fc8b517a653acb83222406f085a11c8f69d4973204d41cc1e",
+      "ms": 11400,
+      "starts": [ 140, 340, 1060, 1220, 1420, 1820, 2080, 2160, 3220, 3580, 3980, 4080, 4300, 4740, 4920, 5160, 5360, 5560, 6860, 6980, 7100, 7740, 8140, 8600, 8760, 9080, 9380, 9500, 9900, 10000, 10400, 10520 ]
+    },
+    {
+      "fr": "Le maître chat arriva enfin dans un beau château, dont le maître était un ogre, le plus riche qu’on eût jamais vu, car toutes les terres par où le roi avait passé étaient de la dépendance de ce château.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Наконец господин кот прибыл в прекрасный замок, хозяином которого был людоед, самый богатый, какого когда-либо видели, ибо все земли, по которым проехал король, входили во владения этого замка.",
+      "transcription": "Лё мэтр ша арива́ ан:фэ́н: дан: зэн: бо шато́, дон: лё мэтр этэ́ тэн: ногр, лё плю риш кон: ню жамэ́ вю, кар тут лэ тэр пар у лё руа авэ́ пасэ́ этэ́ дё ля дэпан:да́н:с дё сё шато́.",
+      "notes": [
+        {
+          "phrase": "dont le maître",
+          "body": "Dont заменяет de ce château. Le maître du château — «хозяин замка»."
+        },
+        {
+          "phrase": "par où",
+          "body": "Сочетание указывает на путь. Речь идёт о землях, через которые проезжала карета."
+        },
+        {
+          "phrase": "étaient de la dépendance de ce château",
+          "body": "Старинный оборот о землях, которые входили во владения замка. Так становится понятно, кому принадлежали и луг, и поля."
+        }
+      ],
+      "take": "b3018524f85cf75875e2a0002b43f61a5d7064167b343ac70fec2eade4169aed",
+      "ms": 12984,
+      "starts": [ 120, 240, 580, 900, 1340, 1740, 1940, 2100, 2300, 3300, 3460, 3580, 3960, 4260, 4480, 5440, 5600, 5920, 6280, 6500, 6640, 6980, 7980, 8240, 8520, 8660, 9040, 9220, 9300, 9440, 9700, 9940, 10720, 11000, 11080, 11220, 11920, 12060, 12200 ]
+    },
+    {
+      "fr": "Le chat eut soin de s’informer qui était cet ogre, et ce qu’il savait faire, et demanda à lui parler, disant qu’il n’avait pas voulu passer si près de son château sans avoir l’honneur de lui faire la révérence.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Кот позаботился разузнать, кто этот людоед и что он умеет делать, и попросил позволения поговорить с ним, сказав, что не пожелал пройти так близко от его замка, не удостоившись чести ему поклониться.",
+      "transcription": "Лё ша ю суэн: дё сэн:формэ́ ки этэ́ сэт огр, э сё киль савэ́ фэр, э дёман:да́ а люи парлэ́, диза́н: киль навэ́ па вулю́ пасэ́ си прэ дё сон: шато́ сан: завуа́р лонё́р дё люи фэр ля рэвэра́н:с.",
+      "notes": [
+        {
+          "phrase": "eut soin de s’informer",
+          "body": "Avoir soin de — позаботиться о чём-то, не забыть что-то сделать. Кот заранее разузнал о способностях хозяина."
+        },
+        {
+          "phrase": "ce qu’il savait faire",
+          "body": "Savoir + глагол означает «уметь». Кот выясняет, что умеет делать людоед."
+        },
+        {
+          "phrase": "sans avoir l’honneur",
+          "body": "Изящная формула учтивости. Кот представляет обычный поклон как честь, которую ему могут оказать."
+        }
+      ],
+      "take": "18e14d9db05be28593b195489f192e3ea089ba9c367928e7ea1eb04533e0837d",
+      "ms": 13200,
+      "starts": [ 120, 340, 600, 760, 1040, 1180, 1820, 2080, 2340, 2580, 3440, 3560, 3680, 3880, 4220, 5280, 5420, 5880, 5920, 6120, 7160, 7560, 7740, 8020, 8160, 8420, 8880, 9040, 9320, 9420, 9620, 10480, 10720, 11040, 11500, 11600, 11760, 12000, 12120 ]
+    },
+    {
+      "fr": "L’ogre le reçut aussi civilement que le peut un ogre, et le fit reposer.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Людоед принял его так учтиво, как только может людоед, и дал ему отдохнуть.",
+      "transcription": "Логр лё рёсю́ оси́ сивильма́н: кё лё пё эн: ногр, э лё фи рёпозэ́.",
+      "notes": [
+        {
+          "phrase": "aussi civilement que le peut un ogre",
+          "body": "Рассказчик с иронией оговаривает пределы учтивости людоеда. Le заменяет действие «принять гостя учтиво»."
+        },
+        {
+          "phrase": "le fit reposer",
+          "body": "Faire reposer quelqu’un здесь значит «дать кому-то отдохнуть»."
+        }
+      ],
+      "take": "ecf60fca6f506fc28d4f979f9512fcd9c2d72a40cb32514d76f58b40ce7a2459",
+      "ms": 5136,
+      "starts": [ 160, 600, 720, 1180, 1580, 2200, 2340, 2460, 2680, 2900, 3800, 3900, 4020, 4220 ]
+    },
+    {
+      "fr": "— On m’a assuré, dit le chat, que vous aviez le don de vous changer en toutes sortes d’animaux, que vous pouviez, par exemple, vous transformer en lion, en éléphant.",
+      "paragraph": true,
+      "voice": "cat",
+      "narration": "dit le chat,",
+      "translation": "— Меня уверяли, — сказал кот, — что у вас есть дар превращаться во всякого рода животных, что вы можете, например, обернуться львом, слоном.",
+      "transcription": "— Он: ма асюрэ́, ди лё ша, кё ву завьэ́ лё дон: дё ву шан:жэ́ ан: тут сорт данимо́, кё ву пувьэ́, пар эгза́н:пль, ву тран:сформэ́ ан: льон:, ан: нэлэфа́н:.",
+      "notes": [
+        {
+          "phrase": "On m’a assuré",
+          "body": "Говорящий ссылается на чужие слова, не уточняя, кто это сказал. По-русски «меня уверяли»."
+        },
+        {
+          "phrase": "vous changer en",
+          "body": "Se changer en и se transformer en значат «превратиться в кого-либо или во что-либо». Перро употребляет оба оборота в одной реплике."
+        }
+      ],
+      "take": "660163748c7cb80d79f0bf69b55eb70ca0d0d9c3621db036104c051a222c1fdb",
+      "ms": 15360,
+      "starts": [ 160, 300, 700, 2012, 2172, 2332, 3004, 3184, 3464, 3904, 4184, 4524, 4704, 4984, 5984, 6284, 6784, 7364, 8904, 9104, 9344, 9964, 10204, 11324, 11564, 12704, 12924, 13984, 14324 ]
+    },
+    {
+      "fr": "— Cela est vrai, répondit l’ogre brusquement, et pour vous le montrer, vous m’allez voir devenir un lion.",
+      "paragraph": true,
+      "voice": "ogre",
+      "narration": "répondit l’ogre brusquement,",
+      "translation": "— Это правда, — резко ответил людоед, — и, чтобы показать вам это, я сейчас на ваших глазах стану львом.",
+      "transcription": "— Сёля́ э врэ, рэпон:ди́ логр брюскёма́н:, э пур ву лё мон:трэ́, ву малэ́ вуар дёвёни́р эн: льон:.",
+      "notes": [
+        {
+          "phrase": "pour vous le montrer",
+          "body": "Два местоимения подряд. Vous — «вам», le — «это», то есть способность превращаться."
+        },
+        {
+          "phrase": "vous m’allez voir devenir",
+          "body": "Старинный порядок слов. Сегодня сказали бы vous allez me voir devenir un lion, буквально «вы сейчас увидите, как я стану львом»."
+        }
+      ],
+      "take": "67fa50982bab68c7257267e7bf8cb849bbdc9b7e4511351051893bf861acc261",
+      "ms": 8016,
+      "starts": [ 200, 480, 540, 1464, 1944, 2364, 3460, 3640, 3920, 4120, 4240, 5340, 5540, 5860, 6260, 6960, 7060 ]
+    },
+    {
+      "fr": "Le chat fut si effrayé de voir un lion devant lui, qu’il gagna aussitôt les gouttières, non sans peine et sans péril, à cause de ses bottes qui ne valaient rien pour marcher sur les tuiles.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Кот так испугался, увидев перед собой льва, что тотчас добрался до водосточных желобов, не без труда и не без опасности из-за своих сапог, которые совсем не годились для ходьбы по черепице.",
+      "transcription": "Лё ша фю си эфрэйэ́ дё вуар эн: льон: дёва́н: люи, киль ганя́ осито́ лэ гутьэ́р, нон: сан: пэн э сан: пэри́й, а коз дё сэ бот ки нё валэ́ рьэн: пур маршэ́ сюр лэ тюиль.",
+      "notes": [
+        {
+          "phrase": "gagna aussitôt les gouttières",
+          "body": "Gagner un lieu значит «добраться до какого-то места». Кот спасся у водосточных желобов на краю крыши."
+        },
+        {
+          "phrase": "non sans peine et sans péril",
+          "body": "Двойное отрицание подчёркивает, что коту пришлось трудно и он рисковал."
+        },
+        {
+          "phrase": "qui ne valaient rien pour",
+          "body": "Ne rien valoir pour — «совсем не годиться для». В зарослях сапоги пригодились, а на крыше стали помехой."
+        }
+      ],
+      "take": "69a2f5fde2edbcb4c508b2c6100314550528ec5edab2c62da40f423034ed9168",
+      "ms": 11064,
+      "starts": [ 120, 300, 460, 800, 980, 1500, 1600, 1860, 1960, 2220, 2520, 3180, 3380, 3820, 4320, 4440, 5540, 5800, 6020, 6320, 6440, 6620, 7480, 7560, 7860, 7980, 8180, 8560, 8700, 8800, 9100, 9440, 9640, 10020, 10180, 10320 ]
+    },
+    {
+      "fr": "Quelque temps après, le chat ayant vu que l’ogre avait repris sa première forme, descendit et avoua qu’il avait eu bien peur.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Некоторое время спустя кот, увидев, что людоед снова принял свой прежний облик, спустился и признался, что очень испугался.",
+      "transcription": "Кэльк тан: апрэ́, лё ша эйа́н: вю кё логр авэ́ рёпри́ са прёмьэ́р форм, дэсан:ди́ э авуа́ киль авэ́ ю бьэн: пёр.",
+      "notes": [
+        {
+          "phrase": "ayant vu",
+          "body": "Сложное причастие передаёт действие, которое уже совершилось. Кот сначала убедился, что льва больше нет, потом спустился."
+        },
+        {
+          "phrase": "avait eu bien peur",
+          "body": "Avoir peur значит «бояться», а bien усиливает чувство. Буквально «испытал сильный страх»."
+        }
+      ],
+      "take": "c224974f225d746212f72a890b95ffb9f2b330b71f5ce3bef42e99d34fae2f48",
+      "ms": 8232,
+      "starts": [ 80, 380, 580, 1480, 1680, 1900, 2200, 2420, 2560, 3000, 3220, 3600, 3740, 4180, 5080, 6060, 6200, 6620, 6820, 7040, 7160, 7460 ]
+    },
+    {
+      "fr": "— On m’a assuré encore, dit le chat, mais je ne saurais le croire, que vous aviez le pouvoir de prendre la forme des plus petits animaux, par exemple, de vous changer en un rat, ou une souris ; je vous avoue que je tiens cela tout à fait impossible.",
+      "paragraph": true,
+      "voice": "cat",
+      "narration": "dit le chat,",
+      "translation": "— Меня ещё уверяли, — сказал кот, — но я никак не могу этому поверить, что вы в силах принимать облик самых маленьких животных, например превратиться в крысу или мышь. Признаюсь вам, я считаю это совершенно невозможным.",
+      "transcription": "— Он: ма асюрэ́ ан:ко́р, ди лё ша, мэ жё нё сорэ́ лё круар, кё ву завьэ́ лё пувуа́р дё пран:др ля форм дэ плю пёти́ занимо́, пар эгза́н:пль, дё ву шан:жэ́ ан: нэн: ра, у юн сури́ ; жё ву заву́ кё жё тьэн: сёля́ тут а фэ эн:поси́бль.",
+      "notes": [
+        {
+          "phrase": "je ne saurais le croire",
+          "body": "Книжное je ne saurais + глагол означает «я никак не могу». Кот притворяется, будто сомневается в способностях людоеда."
+        },
+        {
+          "phrase": "prendre la forme",
+          "body": "Буквально «принять форму». В сказке речь о превращении в другое существо."
+        },
+        {
+          "phrase": "je tiens cela tout à fait impossible",
+          "body": "Tenir quelque chose pour impossible — считать что-то невозможным. В старом обороте у Перро предлог pour опущен."
+        }
+      ],
+      "take": "44bdeb2e409857b30ebe4f4fc06d1e461fc9decff557fd7986cd1ef064f8b66a",
+      "ms": 23856,
+      "starts": [ 140, 260, 640, 1380, 2688, 2848, 3008, 3840, 4120, 4300, 4660, 5140, 5320, 6560, 6760, 7100, 7560, 7820, 8680, 8900, 9520, 9840, 10440, 10720, 11200, 11960, 13068, 13308, 14428, 14608, 14848, 15588, 15848, 16068, 16948, 17088, 17428, 18868, 19068, 19368, 20088, 20268, 20488, 20868, 21408, 21768, 21888, 22388 ]
+    },
+    {
+      "fr": "— Impossible ! reprit l’ogre ; vous allez le voir.",
+      "paragraph": true,
+      "voice": "ogre",
+      "narration": "reprit l’ogre ;",
+      "translation": "— Невозможным! — подхватил людоед. — Сейчас увидите.",
+      "transcription": "— Эн:поси́бль ! рёпри́ логр ; ву залэ́ лё вуар.",
+      "notes": [
+        {
+          "phrase": "reprit l’ogre",
+          "body": "Reprendre в диалоге значит «снова заговорить», «подхватить». Людоед повторяет последнее слово кота."
+        },
+        {
+          "phrase": "vous allez le voir",
+          "body": "Aller + глагол передаёт ближайшее будущее. В ответ на сомнения кота людоед сразу берётся показать своё умение."
+        }
+      ],
+      "take": "654fc32c62412fb0e9a683537e864b03df324b777750e2a63794d2365ec31d75",
+      "ms": 4632,
+      "starts": [ 320, 1776, 2176, 3164, 3424, 3644, 3764 ]
+    },
+    {
+      "fr": "Et en même temps il se changea en une souris, qui se mit à courir sur le plancher.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "И в тот же миг он превратился в мышь, которая принялась бегать по полу.",
+      "transcription": "Э ан: мэм тан: иль сё шан:жа́ ан: нюн сури́, ки сё ми а кури́р сюр лё план:шэ́.",
+      "notes": [
+        {
+          "phrase": "en même temps",
+          "body": "Обычно «в то же время». Здесь людоед действует сразу же, едва закончив фразу."
+        },
+        {
+          "phrase": "le plancher",
+          "body": "Дощатый пол. Слово связано с planche, «доска»."
+        }
+      ],
+      "take": "7e0afe96056aa6e2446ac652e9fbe973b6dacc1d721a37118d1c94ae78bbc9ba",
+      "ms": 5136,
+      "starts": [ 120, 260, 320, 560, 920, 1040, 1220, 1740, 1880, 2100, 2840, 3000, 3160, 3320, 3500, 4000, 4180, 4280 ]
+    },
+    {
+      "fr": "Le chat ne l’eut pas plus tôt aperçue qu’il se jeta dessus et la mangea.",
+      "paragraph": false,
+      "voice": "paul",
+      "translation": "Не успел кот заметить её, как бросился на неё и съел.",
+      "transcription": "Лё ша нё лю па плю то апэрсю́ киль сё жёта́ дёсю́ э ля ман:жа́.",
+      "notes": [
+        {
+          "phrase": "ne l’eut pas plus tôt aperçue",
+          "body": "Ne… pas plus tôt… que… — «не успел… как…». Буква e в конце aperçue указывает на la souris, мышь."
+        },
+        {
+          "phrase": "se jeta dessus",
+          "body": "Se jeter sur — «броситься на». Dessus здесь заменяет sur la souris."
+        }
+      ],
+      "take": "ebcf2f1ca008fb71eaa249a6ad83dd8a9507aa371543cbb562c0ff5b58ae6965",
+      "ms": 5040,
+      "starts": [ 160, 400, 580, 740, 940, 1120, 1320, 1500, 2300, 2500, 2760, 3120, 3900, 4000, 4160 ]
+    },
+    {
+      "fr": "Cependant le roi, qui vit en passant le beau château de l’ogre, voulut entrer dedans.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Тем временем король, увидев на пути прекрасный замок людоеда, пожелал войти внутрь.",
+      "transcription": "Сёпан:да́н: лё руа, ки ви тан: паса́н: лё бо шато́ дё логр, вулю́ ан:трэ́ дёда́н:.",
+      "notes": [
+        {
+          "phrase": "Cependant",
+          "body": "В старинном повествовании часто значит «тем временем». Автор возвращает нас к королю, который продолжал путь."
+        },
+        {
+          "phrase": "en passant",
+          "body": "Gérondif от passer. Король увидел замок, проезжая мимо."
+        }
+      ],
+      "take": "b2482d7c7c5e1a09efffa9fadd151e0e54284c1ee604fabe319aa939e1c6e58b",
+      "ms": 5640,
+      "starts": [ 160, 640, 780, 1560, 1720, 1960, 2080, 2500, 2680, 2900, 3280, 3380, 4320, 4660, 4960 ]
+    },
+    {
+      "fr": "Le chat, qui entendit le bruit du carrosse qui passait sur le pont-levis, courut au-devant et dit au roi : « Votre Majesté soit la bienvenue dans ce château de Monsieur le marquis de Carabas. »",
+      "paragraph": true,
+      "voice": "cat",
+      "narration": "Le chat, qui entendit le bruit du carrosse qui passait sur le pont-levis, courut au-devant et dit au roi :",
+      "translation": "Кот, услышав шум кареты, которая ехала по подъёмному мосту, побежал навстречу и сказал королю: «Добро пожаловать, Ваше Величество, в этот замок господина маркиза де Карабаса».",
+      "transcription": "Лё ша, ки ан:тан:ди́ лё брюи дю каро́с ки пасэ́ сюр лё пон:-лёви́, куру́ о-дёва́н: э ди о руа : « Вотр Мажэстэ́ суа ля бьэн:вёню́ дан: сё шато́ дё Мёсьё́ лё марки́ дё Караба́. »",
+      "notes": [
+        {
+          "phrase": "le pont-levis",
+          "body": "Подъёмный мост у въезда в замок. Его можно было поднять и закрыть проход через ров."
+        },
+        {
+          "phrase": "courut au-devant",
+          "body": "Courir au-devant de quelqu’un — бежать кому-то навстречу. Из контекста понятно, что кот встречает короля."
+        },
+        {
+          "phrase": "Votre Majesté soit la bienvenue",
+          "body": "Торжественное приветствие. Majesté женского рода, поэтому la bienvenue употреблено даже при обращении к королю."
+        }
+      ],
+      "take": "3ff0bd510ccc9b408c602785a4b523e4f6306467f9d400fc7a6e72abf20d0a05",
+      "ms": 14208,
+      "starts": [ 120, 320, 1040, 1220, 1680, 1780, 2020, 2140, 2620, 2780, 3200, 3360, 3480, 4600, 5020, 5840, 5980, 6200, 6280, 7232, 7732, 8892, 9172, 9412, 10212, 10472, 10752, 11272, 11452, 12092, 12312, 12872, 13172 ]
+    },
+    {
+      "fr": "— Comment, monsieur le marquis, s’écria le roi, ce château est encore à vous ?",
+      "paragraph": true,
+      "voice": "king",
+      "narration": "s’écria le roi,",
+      "translation": "— Как, господин маркиз, — воскликнул король, — этот замок тоже ваш?",
+      "transcription": "— Кома́н:, мёсьё́ лё марки́, сэкриа́ лё руа, сё шато́ э тан:ко́р а ву ?",
+      "notes": [
+        {
+          "phrase": "Comment",
+          "body": "В начале восклицания передаёт удивление. По-русски «как?», «неужели?»."
+        },
+        {
+          "phrase": "est encore à vous",
+          "body": "Être à vous — принадлежать вам. Encore значит «тоже», ведь король уже видел луга и поля «маркиза»."
+        }
+      ],
+      "take": "28f9aaf4dde688a03f064cdf0224157025729bd7bf1ad3c892f84d6776623680",
+      "ms": 6144,
+      "starts": [ 100, 620, 1060, 1180, 2320, 2780, 2880, 3728, 3968, 4508, 4748, 5228, 5368 ]
+    },
+    {
+      "fr": "Il ne se peut rien voir de plus beau que cette cour et que tous ces bâtiments qui l’environnent : voyons le dedans, s’il vous plaît.",
+      "paragraph": false,
+      "voice": "king",
+      "translation": "Нельзя увидеть ничего прекраснее этого двора и всех этих зданий, которые его окружают. Посмотрим же, что внутри, если вам угодно.",
+      "transcription": "Иль нё сё пё рьэн: вуар дё плю бо кё сэт кур э кё ту сэ батима́н: ки лан:виро́н : вуайо́н: лё дёда́н:, силь ву плэ.",
+      "notes": [
+        {
+          "phrase": "Il ne se peut rien voir de plus beau",
+          "body": "Необычный для современного языка порядок слов. Сегодня чаще говорят On ne peut rien voir de plus beau."
+        },
+        {
+          "phrase": "voyons le dedans",
+          "body": "Voyons — «посмотрим», форма повелительного наклонения от voir. С артиклем le слово dedans означает внутреннюю часть здания."
+        }
+      ],
+      "take": "54f1dc0758ce08b247f2f3ac5d4c5da412f7103f468b77c9b9db7a866934bddf",
+      "ms": 9816,
+      "starts": [ 180, 360, 560, 780, 1060, 1480, 1920, 2140, 2520, 2900, 3100, 3400, 4140, 4280, 4540, 4860, 5080, 5740, 5900, 7160, 7700, 7900, 8480, 8700, 8880 ]
+    },
+    {
+      "fr": "Le marquis donna la main à la jeune princesse et, suivant le roi qui montait le premier, ils entrèrent dans une grande salle où ils trouvèrent une magnifique collation que l’ogre avait fait préparer pour ses amis, qui le devaient venir voir ce jour-là ; mais qui n’avaient pas osé entrer, sachant que le roi y était.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Маркиз подал руку юной принцессе, и, следуя за королём, который поднимался первым, они вошли в большой зал. Там их ждало великолепное угощение, которое людоед велел приготовить для своих друзей. Они должны были в тот день навестить его, но не осмелились войти, зная, что там король.",
+      "transcription": "Лё марки́ дона́ ля мэн: а ля жён прэн:сэ́с э, сюива́н: лё руа ки мон:тэ́ лё прёмьэ́, иль зан:трэ́р дан: зюн гран:д саль у иль трувэ́р юн маньифи́к коласьо́н: кё логр авэ́ фэ прэпарэ́ пур сэ зами́, ки лё дёвэ́ вёни́р вуар сё жур-ля́ ; мэ ки навэ́ па зозэ́ ан:трэ́, саша́н: кё лё руа и этэ́.",
+      "notes": [
+        {
+          "phrase": "donna la main",
+          "body": "Donner la main à quelqu’un — подать кому-то руку, чтобы помочь идти или подняться."
+        },
+        {
+          "phrase": "avait fait préparer",
+          "body": "Faire préparer — «велеть приготовить». Людоед заранее распорядился насчёт угощения."
+        },
+        {
+          "phrase": "qui le devaient venir voir",
+          "body": "В современном порядке слов qui devaient venir le voir. Le относится к людоеду, которого собирались навестить."
+        },
+        {
+          "phrase": "le roi y était",
+          "body": "Y заменяет указание места. Король был там, в замке."
+        }
+      ],
+      "take": "ed71bf7376995abfee92b60a7bf53a1b121af717a5ffddc1921ac9e2dc09f92c",
+      "ms": 19248,
+      "starts": [ 120, 240, 660, 920, 1060, 1280, 1320, 1460, 1680, 2740, 3000, 3380, 3500, 3800, 3960, 4300, 4380, 5300, 5540, 6000, 6200, 6360, 6720, 7608, 7708, 7848, 8328, 8508, 9168, 10108, 10288, 10788, 11028, 11208, 11728, 11908, 12108, 13028, 13168, 13268, 13568, 13888, 14228, 14348, 15448, 15608, 15728, 16048, 16308, 16588, 17468, 17868, 18008, 18168, 18488, 18588 ]
+    },
+    {
+      "fr": "Le roi, charmé des bonnes qualités de Monsieur le marquis de Carabas, de même que sa fille qui en était folle, et voyant les grands biens qu’il possédait, lui dit, après avoir bu cinq ou six coups : « Il ne tiendra qu’à vous, monsieur le marquis, que vous ne soyez mon gendre. »",
+      "paragraph": true,
+      "voice": "king",
+      "narration": "Le roi, charmé des bonnes qualités de Monsieur le marquis de Carabas, de même que sa fille qui en était folle, et voyant les grands biens qu’il possédait, lui dit, après avoir bu cinq ou six coups :",
+      "translation": "Король был очарован достоинствами господина маркиза де Карабаса, как и его дочь, которая была от маркиза без ума. И, видя, какими богатствами тот владеет, король, выпив раз пять или шесть, сказал ему: «Лишь от вас, господин маркиз, зависит, станете ли вы моим зятем».",
+      "transcription": "Лё руа, шармэ́ дэ бон калитэ́ дё Мёсьё́ лё марки́ дё Караба́, дё мэм кё са фий ки ан: нэтэ́ фоль, э вуайа́н: лэ гран: бьэн: киль посэдэ́, люи ди, апрэ́ завуа́р бю сэн:к у си ку : « Иль нё тьэн:дра́ ка ву, мёсьё́ лё марки́, кё ву нё суайэ́ мон: жан:др. »",
+      "notes": [
+        {
+          "phrase": "qui en était folle",
+          "body": "Être fou de quelqu’un — «быть от кого-то без ума». En здесь указывает на маркиза."
+        },
+        {
+          "phrase": "après avoir bu cinq ou six coups",
+          "body": "Boire un coup значит «выпить разок». Король сделал это пять или шесть раз, прежде чем заговорил о свадьбе."
+        },
+        {
+          "phrase": "Il ne tiendra qu’à vous",
+          "body": "Ne tenir qu’à quelqu’un — «зависеть только от кого-то». Король оставляет решение за маркизом."
+        },
+        {
+          "phrase": "que vous ne soyez mon gendre",
+          "body": "В этом старинном обороте второе ne не меняет смысла на противоположный. Король предлагает маркизу стать его зятем."
+        }
+      ],
+      "take": "9b6a704f15603b98f2e4507e4f09c1738ed92acfac925ae4849164ff78cb5bc0",
+      "ms": 18720,
+      "starts": [ 120, 300, 1080, 1500, 1660, 1940, 2380, 2480, 2840, 2940, 3340, 3440, 4540, 4700, 4940, 5100, 5280, 5580, 5740, 5880, 6140, 7040, 7160, 7520, 7660, 7960, 8220, 8440, 9560, 9780, 10440, 10800, 11100, 11420, 11700, 11860, 12060, 12904, 13104, 13304, 13904, 14204, 14764, 15224, 15344, 16184, 16404, 16584, 16804, 17344, 17624 ]
+    },
+    {
+      "fr": "Le marquis, faisant de grandes révérences, accepta l’honneur que lui faisait le roi, et dès le jour même il épousa la princesse.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Маркиз, отвешивая глубокие поклоны, принял честь, которую оказывал ему король, и в тот же день женился на принцессе.",
+      "transcription": "Лё марки́, фёза́н: дё гран:д рэвэра́н:с, аксэпта́ лонё́р кё люи фёзэ́ лё руа, э дэ лё жур мэм иль эпуза́ ля прэн:сэ́с.",
+      "notes": [
+        {
+          "phrase": "l’honneur que lui faisait le roi",
+          "body": "Faire honneur à quelqu’un — «оказать кому-то честь». Здесь король предлагает маркизу брак с дочерью."
+        },
+        {
+          "phrase": "dès le jour même",
+          "body": "Dès подчёркивает, как быстро сыграли свадьбу. Всё произошло уже в тот же день."
+        }
+      ],
+      "take": "5254750e95096d8f181be49eb3ece644bbf8a3c77369acb7de2fd28e9075fe31",
+      "ms": 8808,
+      "starts": [ 120, 240, 1080, 1420, 1520, 1880, 3000, 3520, 3960, 4100, 4260, 4580, 4680, 5600, 5800, 5980, 6120, 6340, 7040, 7200, 7600, 7720 ]
+    },
+    {
+      "fr": "Le chat devint grand seigneur, il ne courut plus après les souris que pour se divertir.",
+      "paragraph": true,
+      "voice": "paul",
+      "translation": "Кот стал знатным господином и с тех пор гонялся за мышами только ради забавы.",
+      "transcription": "Лё ша дёвэн: гран: сэньё́р, иль нё куру́ плю апрэ́ лэ сури́ кё пур сё дивэрти́р.",
+      "notes": [
+        {
+          "phrase": "grand seigneur",
+          "body": "Знатный и богатый господин, вельможа. Теперь кот сам живёт так, как прежде описывал жизнь хозяина."
+        },
+        {
+          "phrase": "ne courut plus après les souris que",
+          "body": "Courir après — «гоняться за». Оборот ne… plus… que показывает, что у кота осталась лишь одна причина гоняться за мышами."
+        }
+      ],
+      "take": "331186102f3d6d1b844246bbe5db7283f8d377a79bc5b44e5b0c441797874fc5",
+      "ms": 5784,
+      "starts": [ 120, 340, 560, 880, 1180, 2300, 2460, 2600, 2980, 3280, 3540, 3700, 4140, 4340, 4540, 4660 ]
+    }
+  ]
+}

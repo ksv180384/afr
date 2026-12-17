@@ -2,39 +2,21 @@
 
 namespace App\Http\Controllers\App\Word;
 
-use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
-use App\Http\Resources\App\SearchWordResource;
-use App\Http\Resources\PaginateResource;
-use App\Services\App\ProverbService;
 use App\Services\App\WordExerciseDictionary;
-use App\Services\App\WordService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Str;
-use Inertia\Inertia;
 
 class WordController extends Controller
 {
-    public function search(Request $request, WordService $wordService, ProverbService $proverbService)
+    public function redirectToDictionary(Request $request): RedirectResponse
     {
-        $searchText = $request->text;
-        $lang = Helper::isLatin($searchText) ? 'fr' : 'ru';
-        $authUser = Helper::getUserData();
-        $wordsSearch = Str::length($searchText) > 2 ? $wordService->getWordsPaginate(null, $lang) : null;
-        $words = $wordService->wordsRandom();
-        $proverb = $proverbService->proverbRandomOne();
+        $text = $request->query('text');
+        $text = is_string($text) ? trim($text) : '';
 
-        return Inertia::render('Word/SearchWord', [
-            'authUser' => $authUser,
-            'words' => $words,
-            'proverb' => $proverb,
-            'searchText' => $searchText,
-            'wordSearch' => $wordsSearch ? SearchWordResource::collection($wordsSearch->items()) : null,
-            'pagination' => $wordsSearch ? PaginateResource::make($wordsSearch) : null,
-        ]);
+        return redirect()->route('dictionary', $text === '' ? [] : ['text' => $text], 301);
     }
 
     public function exercise(Request $request, WordExerciseDictionary $dictionary, string $mode): JsonResponse
